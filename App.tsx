@@ -6,83 +6,25 @@ import MobileQuickMenu from './components/layout/MobileQuickMenu';
 import ChatList from './components/features/Chat/ChatList';
 import InputArea from './components/features/Chat/InputArea';
 import LandingPage from './components/layout/LandingPage';
-import InAppConfirmModal, { ConfirmOptions } from './components/ui/InAppConfirmModal';
+import { Modal, Button } from './ui';
 import { useGame } from './hooks/useGame';
-import { 环境时间转标准串, normalizeCanonicalGameTime, 结构化时间转标准串 } from './hooks/useGame/timeUtils';
+import { 环境时间转标准串 } from './hooks/useGame/timeUtils';
 import { 获取文生图接口配置, 获取生图词组转化器接口配置, 接口配置是否可用 } from './utils/apiConfig';
+import { toCanonicalGameTimestamp, parseGameTimestampToNumber, formatGameTimestampForDisplay } from './utils/gameTime';
 import { 构建字体注入样式文本, 构建UI文字CSS变量 } from './utils/visualSettings';
 import { 获取图片资源文本地址 } from './utils/imageAssets';
 import { MusicProvider } from './components/features/Music/MusicProvider';
 import { 小说拆分后台调度服务 } from './services/novelDecompositionScheduler';
+import { useMediaQuery } from './hooks/useMediaQuery';
+import { useConfirmDialog } from './hooks/useConfirmDialog';
+import { usePreloadModals } from './hooks/usePreloadModals';
 
-type 可预加载组件<T extends React.ComponentType<any>> = React.LazyExoticComponent<T> & {
-    preload?: () => Promise<unknown>;
-};
 
-const 创建可预加载懒组件 = <T extends React.ComponentType<any>>(
-    loader: () => Promise<{ default: T }>
-): 可预加载组件<T> => {
-    const Component = React.lazy(loader) as 可预加载组件<T>;
-    Component.preload = loader;
-    return Component;
-};
-
-const CharacterModal = 创建可预加载懒组件(() => import('./components/features/Character/CharacterModal'));
-const MobileCharacter = 创建可预加载懒组件(() => import('./components/features/Character/MobileCharacter'));
-const NewGameWizard = 创建可预加载懒组件(() => import('./components/features/NewGame/NewGameWizard'));
-const MobileNewGameWizard = 创建可预加载懒组件(() => import('./components/features/NewGame/mobile/MobileNewGameWizard'));
-const SettingsModal = 创建可预加载懒组件(() => import('./components/features/Settings/SettingsModal'));
-const MobileSettingsModal = 创建可预加载懒组件(() => import('./components/features/Settings/mobile/MobileSettingsModal'));
-const InventoryModal = 创建可预加载懒组件(() => import('./components/features/Inventory/InventoryModal'));
-const MobileInventoryModal = 创建可预加载懒组件(() => import('./components/features/Inventory/MobileInventoryModal'));
-const EquipmentModal = 创建可预加载懒组件(() => import('./components/features/Equipment/EquipmentModal'));
-const BattleModal = 创建可预加载懒组件(() => import('./components/features/Battle/BattleModal'));
-const MobileBattleModal = 创建可预加载懒组件(() => import('./components/features/Battle/MobileBattleModal'));
-const SocialModal = 创建可预加载懒组件(() => import('./components/features/Social/SocialModal'));
-const MobileSocial = 创建可预加载懒组件(() => import('./components/features/Social/MobileSocial'));
-const ImageManagerModal = 创建可预加载懒组件(() => import('./components/features/Social/ImageManagerModal'));
-const MobileImageManagerModal = 创建可预加载懒组件(() => import('./components/features/Social/mobile/MobileImageManagerModal'));
-const WorldbookManagerModal = 创建可预加载懒组件(() => import('./components/features/Worldbook/WorldbookManagerModal'));
-const TeamModal = 创建可预加载懒组件(() => import('./components/features/Team/TeamModal'));
-const MobileTeamModal = 创建可预加载懒组件(() => import('./components/features/Team/MobileTeamModal'));
-const KungfuModal = 创建可预加载懒组件(() => import('./components/features/Kungfu/KungfuModal'));
-const MobileKungfuModal = 创建可预加载懒组件(() => import('./components/features/Kungfu/MobileKungfuModal'));
-const WorldModal = 创建可预加载懒组件(() => import('./components/features/World/WorldModal'));
-const MobileWorldModal = 创建可预加载懒组件(() => import('./components/features/World/MobileWorldModal'));
-const MapModal = 创建可预加载懒组件(() => import('./components/features/Map/MapModal'));
-const MobileMapModal = 创建可预加载懒组件(() => import('./components/features/Map/MobileMapModal'));
-const SectModal = 创建可预加载懒组件(() => import('./components/features/Sect/SectModal'));
-const MobileSect = 创建可预加载懒组件(() => import('./components/features/Sect/MobileSect'));
-const TaskModal = 创建可预加载懒组件(() => import('./components/features/Task/TaskModal'));
-const MobileTask = 创建可预加载懒组件(() => import('./components/features/Task/MobileTask'));
-const AgreementModal = 创建可预加载懒组件(() => import('./components/features/Agreement/AgreementModal'));
-const MobileAgreementModal = 创建可预加载懒组件(() => import('./components/features/Agreement/MobileAgreementModal'));
-const StoryModal = 创建可预加载懒组件(() => import('./components/features/Story/StoryModal'));
-const MobileStory = 创建可预加载懒组件(() => import('./components/features/Story/MobileStory'));
-const HeroinePlanModal = 创建可预加载懒组件(() => import('./components/features/Story/HeroinePlanModal'));
-const MobileHeroinePlanModal = 创建可预加载懒组件(() => import('./components/features/Story/MobileHeroinePlanModal'));
-const MemoryModal = 创建可预加载懒组件(() => import('./components/features/Memory/MemoryModal'));
-const MobileMemory = 创建可预加载懒组件(() => import('./components/features/Memory/MobileMemory'));
-const MemorySummaryFlowModal = 创建可预加载懒组件(() => import('./components/features/Memory/MemorySummaryFlowModal'));
-const MemorySummaryFlowMobileModal = 创建可预加载懒组件(() => import('./components/features/Memory/MemorySummaryFlowMobileModal'));
-const NpcMemorySummaryFlowModal = 创建可预加载懒组件(() => import('./components/features/Memory/NpcMemorySummaryFlowModal'));
-const NpcMemorySummaryFlowMobileModal = 创建可预加载懒组件(() => import('./components/features/Memory/NpcMemorySummaryFlowMobileModal'));
-const SaveLoadModal = 创建可预加载懒组件(() => import('./components/features/SaveLoad/SaveLoadModal'));
-const MobileMusicPlayer = 创建可预加载懒组件(() => import('./components/features/Music/mobile/MobileMusicPlayer'));
-const NovelDecompositionWorkbenchModal = 创建可预加载懒组件(() => import('./components/features/NovelDecomposition/NovelDecompositionWorkbenchModal'));
-
-const 懒加载占位: React.FC = () => (
-    <div className="fixed inset-0 z-[260] flex items-center justify-center bg-black/45 px-6 py-10 text-center backdrop-blur-[2px]">
-        <div className="rounded-2xl border border-wuxia-gold/25 bg-black/78 px-6 py-5 text-xs tracking-[0.22em] text-wuxia-gold/85 shadow-[0_0_36px_rgba(0,0,0,0.52)]">
-            卷轴展开中…
-        </div>
-    </div>
-);
-
-const 懒加载边界: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <React.Suspense fallback={<懒加载占位 />}>{children}</React.Suspense>
-);
-
+declare module 'react' {
+  interface CSSProperties {
+    '--marquee-duration'?: string;
+  }
+}
 
 const App: React.FC = () => {
     const { state, meta, setters, actions } = useGame();
@@ -95,10 +37,7 @@ const App: React.FC = () => {
     const [sceneQuickGenHint, setSceneQuickGenHint] = React.useState(false);
     const [sceneQuickGenToastVisible, setSceneQuickGenToastVisible] = React.useState(false);
     const [contextSnapshot, setContextSnapshot] = React.useState<Awaited<ReturnType<typeof actions.getContextSnapshot>> | undefined>(undefined);
-    const [isMobile, setIsMobile] = React.useState<boolean>(() => {
-        if (typeof window === 'undefined') return false;
-        return window.matchMedia('(max-width: 767px)').matches;
-    });
+    const isMobile = useMediaQuery('(max-width: 767px)');
     React.useEffect(() => {
         const shouldBuildSnapshot = state.showSettings
             && (state.activeTab === 'context' || state.activeTab === 'prompt');
@@ -167,46 +106,8 @@ const App: React.FC = () => {
         meta.builtinPromptEntries,
         meta.worldbooks
     ]);
-    const confirmResolverRef = React.useRef<((value: boolean) => void) | null>(null);
     const 最近小说分解报错提示IDRef = React.useRef('');
-    const [confirmState, setConfirmState] = React.useState<(ConfirmOptions & { open: boolean })>({
-        open: false,
-        title: '请确认',
-        message: '',
-        confirmText: '确认',
-        cancelText: '取消',
-        danger: false
-    });
-
-    const requestConfirm = React.useCallback((options: ConfirmOptions) => {
-        return new Promise<boolean>((resolve) => {
-            confirmResolverRef.current = resolve;
-            setConfirmState({
-                open: true,
-                title: options.title || '请确认',
-                message: options.message,
-                confirmText: options.confirmText || '确认',
-                cancelText: options.cancelText || '取消',
-                danger: options.danger || false
-            });
-        });
-    }, []);
-
-    const resolveConfirm = React.useCallback((accepted: boolean) => {
-        if (confirmResolverRef.current) {
-            confirmResolverRef.current(accepted);
-            confirmResolverRef.current = null;
-        }
-        setConfirmState((prev) => ({ ...prev, open: false }));
-    }, []);
-
-    React.useEffect(() => {
-        const mq = window.matchMedia('(max-width: 767px)');
-        const update = () => setIsMobile(mq.matches);
-        update();
-        mq.addEventListener('change', update);
-        return () => mq.removeEventListener('change', update);
-    }, []);
+    const { confirmState, requestConfirm, resolveConfirm } = useConfirmDialog();
 
     React.useEffect(() => {
         const unsubscribe = 小说拆分后台调度服务.subscribe((schedulerState) => {
@@ -225,70 +126,53 @@ const App: React.FC = () => {
         return unsubscribe;
     }, [actions]);
 
-    React.useEffect(() => {
-        if (state.view !== 'game' || typeof window === 'undefined') return;
-
-        const preloadTargets = isMobile
-            ? [
-                MobileCharacter,
-                MobileInventoryModal,
-                MobileSocial,
-                MobileTask,
-                MobileStory,
-                MobileSettingsModal,
-                MobileMemory,
-                MobileWorldModal,
-                MobileMapModal,
-                MobileMusicPlayer
-            ]
-            : [
-                CharacterModal,
-                InventoryModal,
-                SocialModal,
-                TaskModal,
-                StoryModal,
-                SettingsModal,
-                MemoryModal,
-                WorldModal,
-                MapModal,
-                SaveLoadModal
-            ];
-
-        let cancelled = false;
-        const idleWindow = window as typeof window & {
-            requestIdleCallback?: (callback: IdleRequestCallback, options?: IdleRequestOptions) => number;
-            cancelIdleCallback?: (id: number) => void;
-        };
-
-        let idleId: number | null = null;
-        let timerId: number | null = null;
-
-        const warmup = () => {
-            if (cancelled) return;
-            preloadTargets.forEach((target, index) => {
-                window.setTimeout(() => {
-                    if (cancelled) return;
-                    void target.preload?.();
-                }, index * 160);
-            });
-        };
-
-        if (typeof idleWindow.requestIdleCallback === 'function') {
-            idleId = idleWindow.requestIdleCallback(() => warmup(), { timeout: 1200 });
-        } else {
-            timerId = window.setTimeout(warmup, 600);
-        }
-
-        return () => {
-            cancelled = true;
-            if (idleId !== null && typeof idleWindow.cancelIdleCallback === 'function') {
-                idleWindow.cancelIdleCallback(idleId);
-            }
-            if (timerId !== null) {
-                window.clearTimeout(timerId);
-            }
-        };
-    }, [isMobile, state.view]);
+    const {
+        懒加载边界,
+        懒加载占位,
+        CharacterModal,
+        MobileCharacter,
+        NewGameWizard,
+        MobileNewGameWizard,
+        SettingsModal,
+        MobileSettingsModal,
+        InventoryModal,
+        MobileInventoryModal,
+        EquipmentModal,
+        BattleModal,
+        MobileBattleModal,
+        SocialModal,
+        MobileSocial,
+        ImageManagerModal,
+        MobileImageManagerModal,
+        WorldbookManagerModal,
+        TeamModal,
+        MobileTeamModal,
+        KungfuModal,
+        MobileKungfuModal,
+        WorldModal,
+        MobileWorldModal,
+        MapModal,
+        MobileMapModal,
+        SectModal,
+        MobileSect,
+        TaskModal,
+        MobileTask,
+        AgreementModal,
+        MobileAgreementModal,
+        StoryModal,
+        MobileStory,
+        HeroinePlanModal,
+        MobileHeroinePlanModal,
+        MemoryModal,
+        MobileMemory,
+        MemorySummaryFlowModal,
+        MemorySummaryFlowMobileModal,
+        NpcMemorySummaryFlowModal,
+        NpcMemorySummaryFlowMobileModal,
+        SaveLoadModal,
+        MobileMusicPlayer,
+        NovelDecompositionWorkbenchModal,
+    } = usePreloadModals(isMobile, state.view);
 
     const parseActionOptionText = (option: unknown): string => {
         if (typeof option === 'string') return option.trim();
@@ -303,56 +187,6 @@ const App: React.FC = () => {
             }
         }
         return '';
-    };
-
-    const toCanonicalGameTimestamp = (value: unknown): string | null => {
-        if (value && typeof value === 'object' && !Array.isArray(value)) {
-            return 结构化时间转标准串(value);
-        }
-        if (typeof value !== 'string') return null;
-        const trimmed = value.trim();
-        if (!trimmed) return null;
-        const direct = normalizeCanonicalGameTime(trimmed);
-        if (direct) return direct;
-        const match = trimmed.match(/^(\d{1,6})[-/年](\d{1,2})[-/月](\d{1,2})(?:日)?(?:\s+|[T])?(\d{1,2})[:：时](\d{1,2})/);
-        if (!match) return null;
-        const year = Number(match[1]);
-        const month = Number(match[2]);
-        const day = Number(match[3]);
-        const hour = Number(match[4]);
-        const minute = Number(match[5]);
-        if (
-            !Number.isFinite(year) ||
-            month < 1 || month > 12 ||
-            day < 1 || day > 31 ||
-            hour < 0 || hour > 23 ||
-            minute < 0 || minute > 59
-        ) {
-            return null;
-        }
-        const pad2 = (n: number) => Math.trunc(n).toString().padStart(2, '0');
-        return `${Math.trunc(year)}:${pad2(month)}:${pad2(day)}:${pad2(hour)}:${pad2(minute)}`;
-    };
-
-    const parseGameTimestampToNumber = (timeValue: unknown): number => {
-        const canonical = toCanonicalGameTimestamp(timeValue);
-        if (!canonical) return 0;
-        const m = canonical.match(/^(\d{1,6}):(\d{2}):(\d{2}):(\d{2}):(\d{2})$/);
-        if (!m) return 0;
-        const year = Number(m[1]);
-        const month = Number(m[2]);
-        const day = Number(m[3]);
-        const hour = Number(m[4]);
-        const minute = Number(m[5]);
-        return (((year * 12 + month) * 31 + day) * 24 + hour) * 60 + minute;
-    };
-
-    const formatGameTimestampForDisplay = (timeValue: unknown): string => {
-        const canonical = toCanonicalGameTimestamp(timeValue);
-        if (!canonical) return '未知时间';
-        const m = canonical.match(/^(\d{1,6}):(\d{2}):(\d{2}):(\d{2}):(\d{2})$/);
-        if (!m) return '未知时间';
-        return `${m[1]}年${m[2]}月${m[3]}日 ${m[4]}:${m[5]}`;
     };
 
     const tickerEvents = React.useMemo(() => {
@@ -390,6 +224,9 @@ const App: React.FC = () => {
         [state.环境]
     );
     const 当前背景图片地址 = React.useMemo(() => 获取图片资源文本地址(state.visualConfig?.背景图片), [state.visualConfig?.背景图片]);
+    const 背景图片Style = React.useMemo(() => ({
+        backgroundImage: `url(${当前背景图片地址})`
+    }), [当前背景图片地址]);
     const 玩家头像地址 = React.useMemo(() => {
         const archive = state.角色?.图片档案;
         const selectedAvatarId = typeof archive?.已选头像图片ID === 'string' ? archive.已选头像图片ID.trim() : '';
@@ -673,7 +510,7 @@ const App: React.FC = () => {
 
     return (
         <MusicProvider visualConfig={state.visualConfig} onSaveVisual={actions.saveVisualSettings}>
-            <div className="h-screen w-screen overflow-hidden bg-ink-black relative flex flex-col p-3 transition-colors duration-500" style={uiTextStyleVars}>
+            <div className="h-screen w-screen overflow-hidden bg-ui-base relative flex flex-col p-3 transition-colors duration-500" style={uiTextStyleVars}>
                 {fontFaceStyleText && <style>{fontFaceStyleText}</style>}
             
             {/* View Switching */}
@@ -711,10 +548,10 @@ const App: React.FC = () => {
 
             {state.view === 'game' && (
                 /* Main Game Frame Container */
-                <div className="relative flex-1 flex flex-col w-full h-full rounded-2xl overflow-hidden bg-ink-black shadow-2xl">
+                <div className="relative flex-1 flex flex-col w-full h-full rounded-2xl overflow-hidden bg-ui-base shadow-2xl">
 
                     {/* 顶部导航栏 */}
-                    <div className="shrink-0 z-40 bg-ink-black/90 border-b border-wuxia-gold/20 shadow-[0_10px_30px_rgba(0,0,0,0.8)] relative rounded-t-xl overflow-visible mx-1 mt-1">
+                    <div className="shrink-0 z-40 bg-ui-base/90 border-b border-ui-accent/20 shadow-[0_10px_30px_rgba(0,0,0,0.8)] relative rounded-t-xl overflow-visible mx-1 mt-1">
                         <TopBar 
                             环境={state.环境} 
                             游戏初始时间={state.游戏初始时间}
@@ -728,7 +565,7 @@ const App: React.FC = () => {
                     <div className="flex-1 flex overflow-hidden relative z-10 mx-1 mb-1">
                         
                         {/* 左侧栏 */}
-                        <div className="hidden md:block w-[14.285714%] h-full relative z-20 bg-ink-black/95 border-r border-wuxia-gold/20 flex flex-col shadow-[10px_0_20px_rgba(0,0,0,0.5)]">
+                        <div className="hidden md:block w-[14.285714%] h-full relative z-20 bg-ui-base/95 border-r border-ui-accent/20 flex flex-col shadow-[10px_0_20px_rgba(0,0,0,0.5)]">
                             <LeftPanel
                                 角色={state.角色}
                                 onOpenCharacter={openCharacter}
@@ -745,7 +582,7 @@ const App: React.FC = () => {
                                     className={`absolute inset-0 z-0 bg-cover bg-center pointer-events-none transition-opacity duration-300 ${
                                         chatContentHidden ? 'opacity-100' : 'opacity-35'
                                     }`}
-                                    style={{ backgroundImage: `url(${当前背景图片地址})` }}
+                                    style={背景图片Style}
                                 ></div>
                             )}
                             <div
@@ -847,7 +684,7 @@ const App: React.FC = () => {
                         </div>
 
                         {/* 右侧栏 */}
-                        <div className="hidden md:block w-[14.285714%] h-full relative z-20 bg-ink-black/95 border-l border-wuxia-gold/20 flex flex-col shadow-[-10px_0_20px_rgba(0,0,0,0.5)]">
+                        <div className="hidden md:block w-[14.285714%] h-full relative z-20 bg-ui-base/95 border-l border-ui-accent/20 flex flex-col shadow-[-10px_0_20px_rgba(0,0,0,0.5)]">
                             <RightPanel 
                                 onOpenSettings={openSettings} 
                                 onOpenInventory={openInventory}
@@ -919,18 +756,18 @@ const App: React.FC = () => {
                     />
 
                     {!hideBottomTicker && (
-                        <div className="md:hidden shrink-0 h-[32px] bg-ink-black/90 border-t border-wuxia-gold/20 flex items-center text-[10px] font-mono text-wuxia-gold-dark relative mx-1 mb-1 overflow-hidden pb-[env(safe-area-inset-bottom)]">
-                            <div className="shrink-0 h-full px-2 flex items-center border-r border-gray-800 text-wuxia-gold/90 tracking-wider">
+                        <div className="md:hidden shrink-0 h-[32px] bg-ui-base/90 border-t border-ui-accent/20 flex items-center text-[10px] font-mono text-ui-accent-muted relative mx-1 mb-1 overflow-hidden pb-[env(safe-area-inset-bottom)]">
+                            <div className="shrink-0 h-full px-2 flex items-center border-r border-gray-800 text-ui-accent/90 tracking-wider">
                                 世界大事
                             </div>
                             <div className="flex-1 overflow-hidden relative h-full flex items-center">
-                                <div className="absolute left-0 top-0 bottom-0 w-5 bg-gradient-to-r from-ink-black to-transparent z-10 pointer-events-none"></div>
-                                <div className="absolute right-0 top-0 bottom-0 w-5 bg-gradient-to-l from-ink-black to-transparent z-10 pointer-events-none"></div>
+                                <div className="absolute left-0 top-0 bottom-0 w-5 bg-gradient-to-r from-ui-base to-transparent z-10 pointer-events-none"></div>
+                                <div className="absolute right-0 top-0 bottom-0 w-5 bg-gradient-to-l from-ui-base to-transparent z-10 pointer-events-none"></div>
                                 {tickerEvents && tickerEvents.length > 0 ? (
                                     <div className="w-full overflow-hidden">
                                         <div
-                                            className="flex items-center gap-8 whitespace-nowrap min-w-max animate-marquee-linear text-[10px] text-wuxia-gold/70 tracking-wide"
-                                            style={{ ['--marquee-duration' as any]: '28s' }}
+                                            className="flex items-center gap-8 whitespace-nowrap min-w-max animate-marquee-linear text-[10px] text-ui-accent/70 tracking-wide"
+                                            style={{ '--marquee-duration': '28s' }}
                                         >
                                             <div className="flex items-center gap-8">
                                                 {renderTickerItems(tickerEvents, 'm')}
@@ -950,20 +787,20 @@ const App: React.FC = () => {
                     )}
 
                     {!hideBottomTicker && (
-                        <div className="hidden md:flex shrink-0 h-[37px] bg-ink-black/90 border-t border-wuxia-gold/20 justify-between px-4 items-center text-xs font-mono text-wuxia-gold-dark z-50 shadow-[0_-5px_15px_rgba(0,0,0,0.8)] relative rounded-b-xl mx-1 mb-1 overflow-hidden">
-                            <div className="shrink-0 text-wuxia-gold font-bold mr-2 z-20 bg-ink-black/90 px-2 flex items-center h-full border-r border-gray-800">
+                        <div className="hidden md:flex shrink-0 h-[37px] bg-ui-base/90 border-t border-ui-accent/20 justify-between px-4 items-center text-xs font-mono text-ui-accent-muted z-50 shadow-[0_-5px_15px_rgba(0,0,0,0.8)] relative rounded-b-xl mx-1 mb-1 overflow-hidden">
+                            <div className="shrink-0 text-ui-accent font-bold mr-2 z-20 bg-ui-base/90 px-2 flex items-center h-full border-r border-gray-800">
                                 【世界大事】
                             </div>
 
                             <div className="flex-1 overflow-hidden relative h-full flex items-center mx-2">
-                                <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-ink-black to-transparent z-10 pointer-events-none"></div>
-                                <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-ink-black to-transparent z-10 pointer-events-none"></div>
+                                <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-ui-base to-transparent z-10 pointer-events-none"></div>
+                                <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-ui-base to-transparent z-10 pointer-events-none"></div>
 
                                 {tickerEvents && tickerEvents.length > 0 ? (
                                     <div className="w-full overflow-hidden">
                                         <div
-                                            className="flex items-center gap-10 whitespace-nowrap min-w-max animate-marquee-linear text-[10px] text-wuxia-gold/70 font-mono tracking-wider"
-                                            style={{ ['--marquee-duration' as any]: '36s' }}
+                                            className="flex items-center gap-10 whitespace-nowrap min-w-max animate-marquee-linear text-[10px] text-ui-accent/70 font-mono tracking-wider"
+                                            style={{ '--marquee-duration': '36s' }}
                                         >
                                             <div className="flex items-center gap-10">
                                                 {renderTickerItems(tickerEvents, 'd')}
@@ -980,7 +817,7 @@ const App: React.FC = () => {
                                 )}
                             </div>
 
-                            <div className="shrink-0 text-wuxia-gold font-bold ml-2 z-20 bg-ink-black/90 px-2 flex items-center h-full border-l border-gray-800">
+                            <div className="shrink-0 text-ui-accent font-bold ml-2 z-20 bg-ui-base/90 px-2 flex items-center h-full border-l border-gray-800">
                                 【V0.0.1】
                             </div>
                         </div>
@@ -998,16 +835,16 @@ const App: React.FC = () => {
             )}
 
             {/* Global Golden Border Frame */}
-            <div className="pointer-events-none fixed inset-3 z-[100] border-4 border-double border-wuxia-gold/40 rounded-2xl shadow-[inset_0_0_30px_rgba(0,0,0,0.5)]">
+            <div className="pointer-events-none fixed inset-3 z-[100] border-4 border-double border-ui-accent/40 rounded-2xl shadow-[inset_0_0_30px_rgba(0,0,0,0.5)]">
                 {/* Corner Ornaments */}
-                <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-wuxia-gold rounded-tl-xl shadow-[-2px_-2px_5px_rgba(0,0,0,0.5)]"></div>
-                <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-wuxia-gold rounded-tr-xl shadow-[2px_-2px_5px_rgba(0,0,0,0.5)]"></div>
-                <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-wuxia-gold rounded-bl-xl shadow-[-2px_2px_5px_rgba(0,0,0,0.5)]"></div>
-                <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-wuxia-gold rounded-br-xl shadow-[2px_2px_5px_rgba(0,0,0,0.5)]"></div>
+                <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-ui-accent rounded-tl-xl shadow-[-2px_-2px_5px_rgba(0,0,0,0.5)]"></div>
+                <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-ui-accent rounded-tr-xl shadow-[2px_-2px_5px_rgba(0,0,0,0.5)]"></div>
+                <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-ui-accent rounded-bl-xl shadow-[-2px_2px_5px_rgba(0,0,0,0.5)]"></div>
+                <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-ui-accent rounded-br-xl shadow-[2px_2px_5px_rgba(0,0,0,0.5)]"></div>
                 
                 {/* Mid-point Accents */}
-                <div className="absolute top-1/2 left-0 w-1 h-12 -translate-y-1/2 bg-wuxia-gold/60"></div>
-                <div className="absolute top-1/2 right-0 w-1 h-12 -translate-y-1/2 bg-wuxia-gold/60"></div>
+                <div className="absolute top-1/2 left-0 w-1 h-12 -translate-y-1/2 bg-ui-accent/60"></div>
+                <div className="absolute top-1/2 right-0 w-1 h-12 -translate-y-1/2 bg-ui-accent/60"></div>
             </div>
 
             {/* Save/Load Modal */}
@@ -1132,16 +969,20 @@ const App: React.FC = () => {
                 </懒加载边界>
             )}
 
-            <InAppConfirmModal
+            <Modal
                 open={confirmState.open}
+                onClose={() => resolveConfirm(false)}
+                variant="alert"
                 title={confirmState.title}
-                message={confirmState.message}
-                confirmText={confirmState.confirmText}
-                cancelText={confirmState.cancelText}
-                danger={confirmState.danger}
-                onConfirm={() => resolveConfirm(true)}
-                onCancel={() => resolveConfirm(false)}
-            />
+                footer={
+                    <>
+                        <Button variant="secondary" onClick={() => resolveConfirm(false)}>{confirmState.cancelText}</Button>
+                        <Button variant={confirmState.danger ? 'danger' : 'primary'} onClick={() => resolveConfirm(true)}>{confirmState.confirmText}</Button>
+                    </>
+                }
+            >
+                <p>{confirmState.message}</p>
+            </Modal>
 
             {state.view === 'game' && meta.memorySummaryOpen && (
                 <懒加载边界>

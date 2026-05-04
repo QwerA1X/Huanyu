@@ -404,8 +404,8 @@ const InputArea: React.FC<Props> = ({
     const latestFinishedStage = [...pipelineStages].reverse().find((stage) => stage.progress && stage.progress.phase !== 'start');
     const queueRunning = Boolean(currentRunningStage);
     const queueBadgeClass = queueRunning
-        ? 'border-wuxia-cyan/60 bg-gradient-to-r from-wuxia-cyan/20 via-wuxia-gold/15 to-wuxia-cyan/20 text-wuxia-cyan animate-pulse shadow-[0_0_18px_rgba(34,211,238,0.2)]'
-        : 'border-wuxia-gold/35 bg-black text-wuxia-gold/90 shadow-[0_10px_30px_rgba(0,0,0,0.35)]';
+        ? 'border-ui-info/60 bg-gradient-to-r from-ui-info/20 via-ui-accent/15 to-ui-info/20 text-ui-info animate-pulse shadow-[0_0_18px_rgba(34,211,238,0.2)]'
+        : 'border-ui-accent/35 bg-black text-ui-accent/90 shadow-[0_10px_30px_rgba(0,0,0,0.35)]';
     const 取阶段状态文案 = (phase?: string): string => {
         if (!phase) return '待命';
         if (phase === 'start') return '处理中';
@@ -418,9 +418,9 @@ const InputArea: React.FC<Props> = ({
     const 取阶段状态色 = (phase?: string): string => {
         if (phase === 'done') return 'text-green-400';
         if (phase === 'error') return 'text-red-400';
-        if (phase === 'skipped' || phase === 'cancelled') return 'text-gray-400';
-        if (phase === 'start') return 'text-wuxia-cyan';
-        return 'text-gray-500';
+        if (phase === 'skipped' || phase === 'cancelled') return 'text-ui-text-muted';
+        if (phase === 'start') return 'text-ui-info';
+        return 'text-ui-text-muted';
     };
 
     useEffect(() => {
@@ -440,7 +440,7 @@ const InputArea: React.FC<Props> = ({
     }, [polishProgress, worldEvolutionProgress, planningProgress]);
 
     return (
-        <div className="shrink-0 relative z-20 bg-gradient-to-t from-ink-black/90 via-ink-black/75 to-transparent pb-4 px-4 flex flex-col gap-1 backdrop-blur-[2px]">
+        <div className="shrink-0 relative z-20 bg-gradient-to-t from-ui-base/90 via-ui-base/75 to-transparent pb-4 px-4 flex flex-col gap-1 backdrop-blur-[2px]">
             {/* Quick Actions Chips (Fixed Box Size, Scrolling Text) */}
             {normalizedOptions.length > 0 && (
                 <div
@@ -459,7 +459,7 @@ const InputArea: React.FC<Props> = ({
                                 key={idx}
                                 onClick={() => handleOptionClick(opt)}
                                 disabled={loading}
-                                className="shrink-0 whitespace-nowrap px-6 py-2 bg-white/5 border border-wuxia-gold/30 text-gray-300 rounded hover:bg-wuxia-gold hover:text-ink-black hover:border-wuxia-gold transition-all text-xs tracking-wider shadow-sm min-w-[120px] text-center disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="shrink-0 whitespace-nowrap px-6 py-2 bg-white/5 border border-ui-accent/30 text-ui-text-secondary rounded hover:bg-ui-accent hover:text-ui-base hover:border-ui-accent transition-all text-xs tracking-wider shadow-sm min-w-[120px] text-center disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                  {opt}
                             </button>
@@ -468,17 +468,17 @@ const InputArea: React.FC<Props> = ({
                 </div>
             )}
 
-            <div className="h-px w-full bg-gradient-to-r from-transparent via-wuxia-gold/30 to-transparent my-0.5 opacity-50"></div>
+            <div className="h-px w-full bg-gradient-to-r from-transparent via-ui-accent/30 to-transparent my-0.5 opacity-50"></div>
 
             {isPreparing && recallProgress && (
-                <div className="rounded-lg border border-wuxia-cyan/30 bg-wuxia-cyan/5 p-2 space-y-1">
-                    <div className="flex items-center gap-2 text-xs text-wuxia-cyan">
+                <div className="rounded-lg border border-ui-info/30 bg-ui-info/5 p-2 space-y-1">
+                    <div className="flex items-center gap-2 text-xs text-ui-info">
                         {recallProgress.phase === 'done' ? (
                             <span className="text-green-400">●</span>
                         ) : recallProgress.phase === 'error' ? (
                             <span className="text-red-400">●</span>
                         ) : (
-                            <span className="inline-block w-3 h-3 border-2 border-wuxia-cyan/40 border-t-wuxia-cyan rounded-full animate-spin" />
+                            <span className="inline-block w-3 h-3 border-2 border-ui-info/40 border-t-ui-info rounded-full animate-spin" />
                         )}
                         <span>
                             {recallProgress.phase === 'start' && '剧情回忆检索中...'}
@@ -488,7 +488,7 @@ const InputArea: React.FC<Props> = ({
                         </span>
                     </div>
                     {recallProgress.text && (
-                        <pre className="text-[11px] whitespace-pre-wrap text-gray-300 leading-relaxed max-h-28 overflow-y-auto custom-scrollbar">
+                        <pre className="text-[11px] whitespace-pre-wrap text-ui-text-secondary leading-relaxed max-h-28 overflow-y-auto custom-scrollbar">
                             {recallProgress.text}
                         </pre>
                     )}
@@ -496,12 +496,12 @@ const InputArea: React.FC<Props> = ({
             )}
 
             {attachedRecallPreview && (
-                <div className="rounded-lg border border-wuxia-cyan/30 bg-wuxia-cyan/5 p-2">
+                <div className="rounded-lg border border-ui-info/30 bg-ui-info/5 p-2">
                     <div className="flex items-center justify-between gap-3">
                         <button
                             type="button"
                             onClick={() => setShowAttachedRecall(prev => !prev)}
-                            className="flex-1 flex items-center justify-between text-xs text-wuxia-cyan"
+                            className="flex-1 flex items-center justify-between text-xs text-ui-info"
                         >
                             <span>{pendingRecallTag ? '剧情回忆已回填（待发送）' : '剧情回忆已附加'}（点击{showAttachedRecall ? '收起' : '展开'}）</span>
                             <span>{showAttachedRecall ? '▲' : '▼'}</span>
@@ -521,7 +521,7 @@ const InputArea: React.FC<Props> = ({
                         )}
                     </div>
                     {showAttachedRecall && (
-                        <pre className="mt-2 text-[11px] whitespace-pre-wrap text-gray-300 leading-relaxed max-h-40 overflow-y-auto custom-scrollbar">
+                        <pre className="mt-2 text-[11px] whitespace-pre-wrap text-ui-text-secondary leading-relaxed max-h-40 overflow-y-auto custom-scrollbar">
                             {attachedRecallPreview}
                         </pre>
                     )}
@@ -529,7 +529,7 @@ const InputArea: React.FC<Props> = ({
             )}
 
             {showQuickRestartMenu && canQuickRestart && (
-                <div className="rounded-lg border border-teal-400/30 bg-black/70 p-2 space-y-2">
+                <div className="rounded-lg border border-teal-400/30 bg-ui-base/70 p-2 space-y-2">
                     <div className="text-xs text-teal-300 font-bold tracking-wider">快速重开选项</div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                         <button
@@ -561,7 +561,7 @@ const InputArea: React.FC<Props> = ({
                         <button
                             type="button"
                             onClick={() => setShowQuickRestartMenu(false)}
-                            className="text-[11px] px-2 py-1 rounded border border-gray-700 text-gray-400 hover:text-gray-200"
+                            className="text-[11px] px-2 py-1 rounded border border-gray-700 text-ui-text-muted hover:text-gray-200"
                         >
                             收起
                         </button>
@@ -573,11 +573,11 @@ const InputArea: React.FC<Props> = ({
             <div className="flex items-center gap-1.5 sm:gap-2">
                 
                 {/* Left Controls Group */}
-                <div className="flex shrink-0 items-center gap-0.5 bg-black/40 border border-gray-700/50 rounded-lg p-0.5 h-10 sm:gap-1 sm:rounded-xl sm:p-1 sm:h-12">
+                <div className="flex shrink-0 items-center gap-0.5 bg-ui-base/40 border border-gray-700/50 rounded-lg p-0.5 h-10 sm:gap-1 sm:rounded-xl sm:p-1 sm:h-12">
                     {/* Stream Toggle */}
                     <button 
                         onClick={() => setIsStreaming(!isStreaming)}
-                        className={`w-8 sm:w-10 h-full rounded-md sm:rounded-lg flex items-center justify-center transition-all ${isStreaming ? 'text-wuxia-cyan bg-wuxia-cyan/10' : 'text-gray-600 hover:text-gray-400'}`}
+                        className={`w-8 sm:w-10 h-full rounded-md sm:rounded-lg flex items-center justify-center transition-all ${isStreaming ? 'text-ui-info bg-ui-info/10' : 'text-gray-600 hover:text-ui-text-muted'}`}
                         title={isStreaming ? "流式传输开启" : "流式传输关闭"}
                         disabled={busy}
                     >
@@ -586,7 +586,7 @@ const InputArea: React.FC<Props> = ({
                         </svg>
                     </button>
 
-                    <div className="w-px h-5 sm:h-6 bg-gray-800"></div>
+                    <div className="w-px h-5 sm:h-6 bg-ui-elevated"></div>
 
                     {/* Quick Restart */}
                     {canQuickRestart && (
@@ -601,7 +601,7 @@ const InputArea: React.FC<Props> = ({
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z" />
                                 </svg>
                             </button>
-                            <div className="w-px h-5 sm:h-6 bg-gray-800"></div>
+                            <div className="w-px h-5 sm:h-6 bg-ui-elevated"></div>
                         </>
                     )}
 
@@ -609,7 +609,7 @@ const InputArea: React.FC<Props> = ({
                     <button
                         onClick={() => { void handleReroll(); }}
                         disabled={busy || !canReroll}
-                        className="w-8 sm:w-10 h-full rounded-md sm:rounded-lg flex items-center justify-center text-gray-400 hover:text-wuxia-gold hover:bg-white/5 transition-all disabled:opacity-30"
+                        className="w-8 sm:w-10 h-full rounded-md sm:rounded-lg flex items-center justify-center text-ui-text-muted hover:text-ui-accent hover:bg-white/5 transition-all disabled:opacity-30"
                         title={canReroll ? "重ROLL：回档到上一轮并回填输入" : "暂无可重ROLL回合"}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4 sm:w-5 sm:h-5">
@@ -619,10 +619,10 @@ const InputArea: React.FC<Props> = ({
                 </div>
 
                 {/* Input Field */}
-                <div className={`flex-1 min-w-0 bg-black/40 border border-gray-700/50 rounded-lg h-10 flex items-center px-3 transition-all shadow-inner sm:rounded-xl sm:h-12 sm:px-4 ${busy ? 'opacity-50 cursor-not-allowed' : 'focus-within:border-wuxia-gold/50 focus-within:bg-black/60'}`}>
+                <div className={`flex-1 min-w-0 bg-ui-base/40 border border-ui-border rounded-xl h-10 flex items-center px-3 transition-all shadow-inner sm:h-12 sm:px-4 ${busy ? 'opacity-50 cursor-not-allowed' : 'focus-within:border-ui-accent/50 focus-within:bg-ui-base/60'}`}>
                     <input
                         type="text"
-                        className="w-full bg-transparent text-[13px] sm:text-[15px] text-paper-white font-serif placeholder-gray-600 focus:outline-none"
+                        className="w-full bg-transparent text-[13px] sm:text-[15px] text-ui-text-primary font-sans placeholder-gray-600 focus:outline-none"
                         placeholder={busy ? "等待处理中..." : "输入你的行动..."}
                         value={content}
                         onChange={(e) => setContent(e.target.value)}
@@ -635,7 +635,7 @@ const InputArea: React.FC<Props> = ({
                 {loading ? (
                     <button 
                         onClick={handleStop}
-                        className="w-11 sm:w-14 h-10 sm:h-12 shrink-0 bg-wuxia-red text-white rounded-lg sm:rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(163,24,24,0.3)] hover:bg-red-600 hover:scale-105 active:scale-95 transition-all"
+                        className="w-11 sm:w-14 h-10 sm:h-12 shrink-0 bg-ui-danger text-white rounded-lg sm:rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(163,24,24,0.3)] hover:bg-red-600 hover:scale-105 active:scale-95 transition-all"
                         title="停止生成"
                     >
                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 sm:w-6 sm:h-6">
@@ -646,7 +646,7 @@ const InputArea: React.FC<Props> = ({
                     <button 
                         onClick={() => { void handleSend(); }} 
                         disabled={!content.trim() || busy} 
-                        className="w-11 sm:w-14 h-10 sm:h-12 shrink-0 bg-wuxia-gold text-ink-black rounded-lg sm:rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(230,200,110,0.3)] hover:bg-white hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:scale-100 disabled:shadow-none"
+                        className="w-11 sm:w-14 h-10 sm:h-12 shrink-0 bg-ui-accent text-ui-base rounded-lg sm:rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(230,200,110,0.3)] hover:bg-white hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:scale-100 disabled:shadow-none"
                         title="发送"
                     >
                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 sm:w-6 sm:h-6">
@@ -659,32 +659,32 @@ const InputArea: React.FC<Props> = ({
 
             {parseRepairModal.open && typeof document !== 'undefined' && createPortal((
                 <div
-                    className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+                    className="fixed inset-0 z-[1000] flex items-center justify-center bg-ui-base/75 backdrop-blur-sm p-4"
                 >
                     <div
-                        className="mx-auto w-full max-w-4xl rounded-lg border border-wuxia-cyan/35 bg-black/95 p-5 shadow-[0_0_36px_rgba(0,0,0,0.85)]"
+                        className="mx-auto w-full max-w-4xl rounded-lg border border-ui-info/35 bg-ui-base/95 p-5 shadow-[0_0_36px_rgba(0,0,0,0.85)]"
                     >
                         <div className="flex items-center justify-between gap-4 mb-4">
-                            <h4 className="text-lg font-serif font-bold text-wuxia-cyan">
+                            <h4 className="text-lg font-sans font-bold text-ui-info">
                                 标签结构不完整
                             </h4>
                             <button
                                 type="button"
                                 onClick={() => setParseRepairModal(prev => ({ ...prev, open: false }))}
-                                className="text-gray-400 hover:text-white transition-colors"
+                                className="text-ui-text-muted hover:text-white transition-colors"
                                 aria-label="关闭解析修复弹窗"
                             >
                                 ✕
                             </button>
                         </div>
-                        <div className="text-xs text-gray-300 whitespace-pre-wrap border border-gray-800 rounded-md bg-black/50 p-3 mb-3">
+                        <div className="text-xs text-ui-text-secondary whitespace-pre-wrap border border-ui-border rounded-md bg-ui-base/50 p-3 mb-3">
                             {parseRepairModal.detail}
                         </div>
-                        <div className="text-[11px] text-gray-500 mb-2">可直接手动改标签后恢复，或尝试自动修复恢复。</div>
+                        <div className="text-[11px] text-ui-text-muted mb-2">可直接手动改标签后恢复，或尝试自动修复恢复。</div>
                         <textarea
                             value={parseRepairModal.editedRaw}
                             onChange={(e) => setParseRepairModal(prev => ({ ...prev, editedRaw: e.target.value, error: '' }))}
-                            className="w-full h-56 bg-black/80 border border-gray-700 rounded-md p-3 text-xs text-green-300 font-mono whitespace-pre resize-y outline-none focus:border-wuxia-cyan/60"
+                            className="w-full h-56 bg-ui-base/80 border border-gray-700 rounded-md p-3 text-xs text-green-300 font-mono whitespace-pre resize-y outline-none focus:border-ui-info/60"
                         />
                         {parseRepairModal.error && (
                             <div className="mt-3 text-xs text-red-300 border border-red-500/30 bg-red-950/20 rounded p-2 whitespace-pre-wrap">
@@ -695,14 +695,14 @@ const InputArea: React.FC<Props> = ({
                             <button
                                 type="button"
                                 onClick={() => { void handleApplyParseRepair('auto'); }}
-                                className="px-4 py-2 text-xs font-bold rounded border border-wuxia-cyan/50 text-wuxia-cyan hover:bg-wuxia-cyan/10"
+                                className="px-4 py-2 text-xs font-bold rounded border border-ui-info/50 text-ui-info hover:bg-ui-info/10"
                             >
                                 自动修复并应用
                             </button>
                             <button
                                 type="button"
                                 onClick={() => { void handleApplyParseRepair('manual'); }}
-                                className="px-4 py-2 text-xs font-bold rounded border border-wuxia-gold/50 text-wuxia-gold hover:bg-wuxia-gold/10"
+                                className="px-4 py-2 text-xs font-bold rounded border border-ui-accent/50 text-ui-accent hover:bg-ui-accent/10"
                             >
                                 手动编辑后应用
                             </button>
@@ -729,34 +729,34 @@ const InputArea: React.FC<Props> = ({
 
             {errorModal.open && typeof document !== 'undefined' && createPortal((
                 <div
-                    className="fixed inset-0 z-[1001] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+                    className="fixed inset-0 z-[1001] flex items-center justify-center bg-ui-base/70 backdrop-blur-sm p-4"
                     onClick={() => setErrorModal(prev => ({ ...prev, open: false }))}
                 >
                     <div
-                        className="mx-auto w-full max-w-3xl rounded-lg border border-wuxia-gold/30 bg-black/90 p-5 shadow-[0_0_30px_rgba(0,0,0,0.8)]"
+                        className="mx-auto w-full max-w-3xl rounded-lg border border-ui-accent/30 bg-ui-base/90 p-5 shadow-[0_0_30px_rgba(0,0,0,0.8)]"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-center justify-between gap-4 mb-4">
-                            <h4 className="text-lg font-serif font-bold text-wuxia-gold">
+                            <h4 className="text-lg font-sans font-bold text-ui-accent">
                                 {errorModal.title || '请求失败'}
                             </h4>
                             <button
                                 type="button"
                                 onClick={() => setErrorModal(prev => ({ ...prev, open: false }))}
-                                className="text-gray-400 hover:text-white transition-colors"
+                                className="text-ui-text-muted hover:text-white transition-colors"
                                 aria-label="关闭错误详情"
                             >
                                 ✕
                             </button>
                         </div>
-                        <div className="max-h-[60vh] overflow-y-auto custom-scrollbar rounded-md border border-gray-700/80 bg-black/60 p-3 text-xs text-gray-200 whitespace-pre-wrap">
+                        <div className="max-h-[60vh] overflow-y-auto custom-scrollbar rounded-md border border-gray-700/80 bg-ui-base/60 p-3 text-xs text-gray-200 whitespace-pre-wrap">
                             {errorModal.content}
                         </div>
                         <div className="pt-4 flex justify-end">
                             <button
                                 type="button"
                                 onClick={() => setErrorModal(prev => ({ ...prev, open: false }))}
-                                className="px-6 py-2 text-xs font-bold bg-wuxia-gold text-ink-black rounded hover:bg-white transition-colors"
+                                className="px-6 py-2 text-xs font-bold bg-ui-accent text-ui-base rounded hover:bg-white transition-colors"
                             >
                                 关闭
                             </button>
@@ -796,10 +796,10 @@ const InputArea: React.FC<Props> = ({
                                 </button>
                             </div>
                         ) : (
-                            <div className="rounded-lg border border-wuxia-gold/25 bg-black p-2 space-y-2 shadow-[0_18px_60px_rgba(0,0,0,0.45)] max-h-[34svh] sm:max-h-[42vh] md:max-h-[55vh] overflow-y-auto no-scrollbar">
+                            <div className="rounded-lg border border-ui-accent/25 bg-black p-2 space-y-2 shadow-[0_18px_60px_rgba(0,0,0,0.45)] max-h-[34svh] sm:max-h-[42vh] md:max-h-[55vh] overflow-y-auto no-scrollbar">
                                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                                    <div className="text-wuxia-gold">独立更新阶段队列</div>
-                                    <div className="text-gray-400">
+                                    <div className="text-ui-accent">独立更新阶段队列</div>
+                                    <div className="text-ui-text-muted">
                                         当前阶段：{currentRunningStage?.label || '无'}
                                         {' | '}
                                         上一阶段结果：{latestFinishedStage ? `${latestFinishedStage.label} ${取阶段状态文案(latestFinishedStage.progress?.phase)}` : '无'}
@@ -816,12 +816,12 @@ const InputArea: React.FC<Props> = ({
                                         const commandExpanded = expandedCommandStageId === stage.id;
                                         const isVariableStage = stage.id === 'variable';
                                         return (
-                                            <div key={stage.id} className="rounded border border-gray-800/80 bg-neutral-950 p-2">
+                                            <div key={stage.id} className="rounded border border-ui-border/80 bg-neutral-950 p-2">
                                                 <div className="flex items-center justify-between gap-3">
                                                     <div className="flex items-center gap-2 min-w-0">
-                                                        <span className="text-gray-500 text-[10px]">{index + 1}.</span>
+                                                        <span className="text-ui-text-muted text-[10px]">{index + 1}.</span>
                                                         {phase === 'start' ? (
-                                                            <span className="inline-block w-3 h-3 border-2 border-wuxia-cyan/40 border-t-wuxia-cyan rounded-full animate-spin" />
+                                                            <span className="inline-block w-3 h-3 border-2 border-ui-info/40 border-t-ui-info rounded-full animate-spin" />
                                                         ) : (
                                                             <span className={取阶段状态色(phase)}>●</span>
                                                         )}
@@ -844,7 +844,7 @@ const InputArea: React.FC<Props> = ({
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setExpandedCommandStageId(commandExpanded ? null : stage.id)}
-                                                                className="text-[10px] px-2 py-1 border border-gray-700 text-gray-300 rounded hover:border-wuxia-gold/40 hover:text-white"
+                                                                className="text-[10px] px-2 py-1 border border-gray-700 text-ui-text-secondary rounded hover:border-ui-accent/40 hover:text-white"
                                                             >
                                                                 {commandExpanded ? '收起命令' : '查看命令'}
                                                             </button>
@@ -853,7 +853,7 @@ const InputArea: React.FC<Props> = ({
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setExpandedRawStageId(rawExpanded ? null : stage.id)}
-                                                                className="text-[10px] px-2 py-1 border border-gray-700 text-gray-300 rounded hover:border-wuxia-gold/40 hover:text-white"
+                                                                className="text-[10px] px-2 py-1 border border-gray-700 text-ui-text-secondary rounded hover:border-ui-accent/40 hover:text-white"
                                                             >
                                                                 {rawExpanded ? '收起原始回复' : '查看原始回复'}
                                                             </button>
@@ -861,20 +861,20 @@ const InputArea: React.FC<Props> = ({
                                                     </div>
                                                 </div>
                                                 {stage.progress?.text && (
-                                                    <pre className="mt-2 text-[11px] whitespace-pre-wrap text-gray-300 leading-relaxed max-h-20 sm:max-h-28 overflow-y-auto no-scrollbar">
+                                                    <pre className="mt-2 text-[11px] whitespace-pre-wrap text-ui-text-secondary leading-relaxed max-h-20 sm:max-h-28 overflow-y-auto no-scrollbar">
                                                         {stage.progress.text}
                                                     </pre>
                                                 )}
                                                 {commandExpanded && commandTexts.length > 0 && (
-                                                    <div className="mt-2 rounded border border-wuxia-gold/20 bg-black/55 p-2">
-                                                        <div className="text-[10px] text-wuxia-gold/80 mb-1">本回合命令列表</div>
+                                                    <div className="mt-2 rounded border border-ui-accent/20 bg-ui-base/55 p-2">
+                                                        <div className="text-[10px] text-ui-accent/80 mb-1">本回合命令列表</div>
                                                         <pre className="text-[11px] whitespace-pre-wrap text-sky-100 leading-relaxed max-h-28 sm:max-h-40 overflow-y-auto no-scrollbar">
                                                             {commandTexts.join('\n')}
                                                         </pre>
                                                     </div>
                                                 )}
                                                 {rawExpanded && rawText && (
-                                                    <pre className="mt-2 text-[11px] whitespace-pre-wrap text-emerald-200 leading-relaxed max-h-32 sm:max-h-52 overflow-y-auto no-scrollbar border border-emerald-500/20 bg-black/60 rounded p-2">
+                                                    <pre className="mt-2 text-[11px] whitespace-pre-wrap text-emerald-200 leading-relaxed max-h-32 sm:max-h-52 overflow-y-auto no-scrollbar border border-emerald-500/20 bg-ui-base/60 rounded p-2">
                                                         {rawText}
                                                     </pre>
                                                 )}
@@ -883,11 +883,11 @@ const InputArea: React.FC<Props> = ({
                                     })}
                                 </div>
                                 {historyStages.length > 0 && (
-                                    <div className="rounded border border-wuxia-gold/20 bg-neutral-950 p-2 space-y-2 max-h-36 sm:max-h-64 overflow-y-auto no-scrollbar">
-                                        <div className="text-[11px] text-wuxia-gold">独立链命令历史面板</div>
+                                    <div className="rounded border border-ui-accent/20 bg-neutral-950 p-2 space-y-2 max-h-36 sm:max-h-64 overflow-y-auto no-scrollbar">
+                                        <div className="text-[11px] text-ui-accent">独立链命令历史面板</div>
                                         <div className="grid grid-cols-1 gap-2">
                                             {historyStages.map((stage) => (
-                                                <div key={`history_${stage.id}`} className="rounded border border-gray-800/80 bg-black/50 p-2">
+                                                <div key={`history_${stage.id}`} className="rounded border border-ui-border/80 bg-ui-base/50 p-2">
                                                     <div className="text-[11px] text-gray-100 mb-1">{stage.label}</div>
                                                     <pre className="text-[11px] whitespace-pre-wrap text-sky-100 leading-relaxed max-h-24 sm:max-h-36 overflow-y-auto no-scrollbar">
                                                         {(((stage.progress as { commandTexts?: string[] } | null)?.commandTexts) || []).join('\n')}
@@ -908,4 +908,4 @@ const InputArea: React.FC<Props> = ({
     );
 };
 
-export default InputArea;
+export default React.memo(InputArea);

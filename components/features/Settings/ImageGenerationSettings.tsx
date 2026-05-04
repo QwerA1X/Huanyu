@@ -7,9 +7,7 @@ import {
     词组转化器提示词预设结构,
     PNG画风预设结构
 } from '../../../types';
-import GameButton from '../../ui/GameButton';
-import ToggleSwitch from '../../ui/ToggleSwitch';
-import InlineSelect from '../../ui/InlineSelect';
+import { Button, Toggle, Select } from '@/ui';
 import { 规范化接口设置 } from '../../../utils/apiConfig';
 import { 自动场景横屏尺寸选项, 自动场景竖屏尺寸选项 } from '../../../utils/imageSizeOptions';
 
@@ -116,8 +114,8 @@ const 图片后端需要鉴权 = (backend: 功能模型占位配置结构['文�
 
 const ComfyUI工作流占位提示 = '__PROMPT__ / {{prompt}}，__NEGATIVE_PROMPT__ / {{negative_prompt}}，__WIDTH__ / {{width}}，__HEIGHT__ / {{height}}，__STEPS__ / {{steps}}，__CFG__ / {{cfg}}，__CFG_RESCALE__ / {{cfg_rescale}}，__SAMPLER__ / {{sampler}}，__SCHEDULER__ / {{scheduler}}，__SEED__ / {{seed}}，__SMEA__ / {{smea}}，__SMEA_DYN__ / {{smea_dyn}}';
 
-const 页面容器样式 = 'rounded-2xl border border-fuchsia-500/20 bg-black/25 p-5 space-y-5';
-const 卡片样式 = 'rounded-xl border border-white/10 bg-black/20 p-4 space-y-4';
+const 页面容器样式 = 'rounded-2xl border border-fuchsia-500/20 bg-ui-base/25 p-5 space-y-5';
+const 卡片样式 = 'rounded-xl border border-white/10 bg-ui-base/20 p-4 space-y-4';
 const 标签样式 = 'text-sm font-bold text-fuchsia-200';
 const 生成预设ID = (prefix: string) => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 const 创建空画师串预设 = (scope: 画师串适用页签): 画师串预设结构 => {
@@ -618,16 +616,15 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                         <div>
                             <div className="text-base font-bold text-fuchsia-200">文生图总开关</div>
                         </div>
-                        <ToggleSwitch
+                        <Toggle
                             checked={form.功能模型占位.文生图功能启用}
                             onChange={(next) => updatePlaceholder('文生图功能启用', next)}
-                            ariaLabel="切换文生图总开关"
-                        />
+                                                   />
                     </div>
                 </div>
                 <div className="rounded-xl border border-emerald-500/20 bg-emerald-950/10 p-4">
                     <div className="text-base font-bold text-emerald-200">当前后端</div>
-                    <div className="mt-2 text-xl font-serif text-white">{文生图后端选项.find((item) => item.value === 当前后端)?.label || '未选择'}</div>
+                    <div className="mt-2 text-xl font-sans text-white">{文生图后端选项.find((item) => item.value === 当前后端)?.label || '未选择'}</div>
                 </div>
             </div>
 
@@ -640,12 +637,11 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                 <div className="grid gap-4 md:grid-cols-[1fr_auto]">
                     <div className="space-y-2">
                         <label className={标签样式}>后端类型</label>
-                        <InlineSelect
+                        <Select
                             value={当前后端}
                             options={文生图后端选项}
                             onChange={(value) => handleBackendChange(value as 功能模型占位配置结构['文生图后端类型'])}
-                            buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                        />
+                                                   />
                     </div>
                     <div className="rounded-xl border border-fuchsia-500/20 bg-fuchsia-950/10 px-4 py-3 text-sm text-white">{文生图后端选项.find((item) => item.value === 当前后端)?.label}</div>
                 </div>
@@ -664,7 +660,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     : 当前后端 === 'comfyui'
                                         ? '例如：http://127.0.0.1:8188'
                                         : 'https://api.openai.com/v1'}
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
                         />
                     </div>
                     <div className="space-y-2">
@@ -678,7 +674,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 : 当前后端 === 'sd_webui' || 当前后端 === 'comfyui'
                                     ? '可留空；默认不会发送 Authorization'
                                     : '留空则回退当前接口配置'}
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
                         />
                     </div>
                 </div>
@@ -695,30 +691,29 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                         <div className="flex flex-col gap-3 md:flex-row md:items-end">
                             <div className="flex-1 space-y-2">
                                 <label className={标签样式}>模型名称</label>
-                                <InlineSelect
+                                <Select
                                     value={form.功能模型占位.文生图模型使用模型}
                                     options={文生图模型选项.map((model) => ({ value: model, label: model }))}
                                     onChange={(model) => updatePlaceholder('文生图模型使用模型', model)}
                                     placeholder="请选择或输入模型名"
-                                    buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                                    panelClassName="max-w-full"
+                                                                       panelClassName="max-w-full"
                                 />
                             </div>
-                            <GameButton
+                            <Button
                                 onClick={() => handleFetchModels('文生图模型使用模型', '文生图模型列表')}
                                 variant="secondary"
                                 className="px-4 py-2 text-xs md:min-w-[96px]"
                                 disabled={modelLoading.文生图模型使用模型}
                             >
                                 {modelLoading.文生图模型使用模型 ? '...' : '获取列表'}
-                            </GameButton>
+                            </Button>
                         </div>
                         <input
                             type="text"
                             value={form.功能模型占位.文生图模型使用模型}
                             onChange={(e) => updatePlaceholder('文生图模型使用模型', e.target.value)}
                             placeholder="例如：gpt-image-1 / nai-diffusion-4-5-full"
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
                         />
                     </>
                 ) : (
@@ -732,25 +727,23 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                 <div className="grid gap-4 md:grid-cols-2">
                     <div className="space-y-2">
                         <label className={标签样式}>接口路径模式</label>
-                        <InlineSelect
+                        <Select
                             value={form.功能模型占位.文生图接口路径模式}
                             options={接口路径模式选项}
                             onChange={(value) => updatePlaceholder('文生图接口路径模式', value as 功能模型占位配置结构['文生图接口路径模式'])}
-                            buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                        />
+                                                   />
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white">{activeConfig?.名称 || '未选择接口配置'}</div>
+                    <div className="rounded-xl border border-white/10 bg-ui-base/20 px-4 py-3 text-sm text-white">{activeConfig?.名称 || '未选择接口配置'}</div>
                 </div>
 
                 {form.功能模型占位.文生图接口路径模式 === 'preset' ? (
                     <div className="space-y-2">
                         <label className={标签样式}>预设路径</label>
-                        <InlineSelect
+                        <Select
                             value={当前预设路径}
                             options={当前预设路径选项.map((item) => ({ value: item.value, label: item.label }))}
                             onChange={(value) => updatePlaceholder('文生图预设接口路径', value as 功能模型占位配置结构['文生图预设接口路径'])}
-                            buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                        />
+                                                   />
                     </div>
                 ) : (
                     <div className="space-y-2">
@@ -766,7 +759,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     : 当前后端 === 'comfyui'
                                         ? '/prompt'
                                         : '/v1/images/generations'}
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
                         />
                     </div>
                 )}
@@ -777,23 +770,21 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     <div className="grid gap-4 md:grid-cols-2">
                         <div className="space-y-2">
                             <label className={标签样式}>图片响应格式</label>
-                            <InlineSelect
+                            <Select
                                 value={form.功能模型占位.文生图响应格式}
                                 options={[
                                     { value: 'url', label: 'URL' },
                                     { value: 'b64_json', label: 'Base64 / b64_json' }
                                 ]}
                                 onChange={(value) => updatePlaceholder('文生图响应格式', value as 功能模型占位配置结构['文生图响应格式'])}
-                                buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                            />
+                                                           />
                         </div>
                         <div className="flex items-center justify-between gap-3 rounded-xl border border-fuchsia-500/20 bg-fuchsia-950/10 p-3">
                             <div className="text-sm font-bold text-fuchsia-200">OpenAI 兼容图片请求体</div>
-                            <ToggleSwitch
+                            <Toggle
                                 checked={form.功能模型占位.文生图OpenAI自定义格式}
                                 onChange={(next) => updatePlaceholder('文生图OpenAI自定义格式', next)}
-                                ariaLabel="切换 OpenAI 图片请求体"
-                            />
+                                                           />
                         </div>
                     </div>
                 </div>
@@ -803,32 +794,29 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                 <div className="rounded-2xl border border-emerald-500/25 bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.18),_transparent_55%),rgba(1,10,16,0.7)] p-5 space-y-5">
                     <div className="flex items-center justify-between gap-3">
                         <div className="text-base font-bold text-emerald-200">NovelAI 自定义参数</div>
-                        <ToggleSwitch
+                        <Toggle
                             checked={form.功能模型占位.NovelAI启用自定义参数}
                             onChange={(next) => updatePlaceholder('NovelAI启用自定义参数', next)}
-                            ariaLabel="切换 NovelAI 自定义参数"
-                        />
+                                                   />
                     </div>
 
                     <div className="grid gap-4 md:grid-cols-3">
                         <div className="space-y-2">
                             <label className="text-sm font-bold text-emerald-200">采样方法</label>
-                            <InlineSelect
+                            <Select
                                 value={form.功能模型占位.NovelAI采样器}
                                 options={NovelAI采样器选项}
                                 onChange={(value) => updatePlaceholder('NovelAI采样器', value as 功能模型占位配置结构['NovelAI采样器'])}
-                                buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                                disabled={!form.功能模型占位.NovelAI启用自定义参数}
+                                                               disabled={!form.功能模型占位.NovelAI启用自定义参数}
                             />
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-bold text-emerald-200">噪点表</label>
-                            <InlineSelect
+                            <Select
                                 value={form.功能模型占位.NovelAI噪点表}
                                 options={NovelAI噪点表选项}
                                 onChange={(value) => updatePlaceholder('NovelAI噪点表', value as 功能模型占位配置结构['NovelAI噪点表'])}
-                                buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                                disabled={!form.功能模型占位.NovelAI启用自定义参数}
+                                                               disabled={!form.功能模型占位.NovelAI启用自定义参数}
                             />
                         </div>
                         <div className="space-y-2">
@@ -840,7 +828,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 value={form.功能模型占位.NovelAI步数}
                                 onChange={(e) => updatePlaceholder('NovelAI步数', Math.max(1, Math.min(50, Number(e.target.value) || 28)))}
                                 disabled={!form.功能模型占位.NovelAI启用自定义参数}
-                                className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
                             />
                         </div>
                     </div>
@@ -853,7 +841,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             rows={6}
                             disabled={!form.功能模型占位.NovelAI启用自定义参数}
                             placeholder="例如：lowres, bad anatomy, text, watermark"
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-emerald-400 resize-y disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-emerald-400 resize-y disabled:cursor-not-allowed disabled:opacity-50"
                         />
                     </div>
                 </div>
@@ -868,7 +856,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(e) => updatePlaceholder('ComfyUI工作流JSON', e.target.value)}
                             rows={14}
                             placeholder={'粘贴从 ComfyUI 导出的 API workflow JSON。\n可用占位符：__PROMPT__、__NEGATIVE_PROMPT__、__WIDTH__、__HEIGHT__'}
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 font-mono text-white outline-none transition-all focus:border-fuchsia-400 resize-y"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 font-mono text-white outline-none transition-all focus:border-fuchsia-400 resize-y"
                         />
                     </div>
                     <div className="rounded-xl border border-sky-500/20 bg-sky-950/10 px-4 py-3 text-xs leading-6 text-sky-100">
@@ -887,12 +875,11 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     <div>
                         <div className="text-base font-bold text-cyan-200">NPC 生图使用词组转化器</div>
                     </div>
-                    <ToggleSwitch
+                    <Toggle
                         checked={是否强制启用词组转化器 ? true : form.功能模型占位.NPC生图使用词组转化器}
                         onChange={(next) => updatePlaceholder('NPC生图使用词组转化器', next)}
                         disabled={是否强制启用词组转化器}
-                        ariaLabel="切换 NPC 生图词组转化器"
-                    />
+                                           />
                 </div>
             </div>
 
@@ -902,11 +889,10 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                         <div className="text-base font-bold text-cyan-200">香闺秘档特写强制裸体语义</div>
                         <div className="mt-1 text-xs leading-6 text-cyan-100/70">关闭后不再额外强塞 `nude, naked, unclothed`，仅按原始描述、词组转化器和画师串生成。</div>
                     </div>
-                    <ToggleSwitch
+                    <Toggle
                         checked={form.功能模型占位.香闺秘档特写强制裸体语义}
                         onChange={(next) => updatePlaceholder('香闺秘档特写强制裸体语义', next)}
-                        ariaLabel="切换香闺秘档特写强制裸体语义"
-                    />
+                                           />
                 </div>
             </div>
 
@@ -915,11 +901,10 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     <div>
                         <div className="text-base font-bold text-cyan-200">独立转化器模型</div>
                     </div>
-                    <ToggleSwitch
+                    <Toggle
                         checked={form.功能模型占位.词组转化器启用独立模型}
                         onChange={handleToggleTransformerIndependent}
-                        ariaLabel="切换词组转化器独立模型"
-                    />
+                                           />
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
@@ -931,7 +916,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(e) => updatePlaceholder('词组转化器API地址', e.target.value)}
                             placeholder="留空则沿用主剧情接口"
                             disabled={!form.功能模型占位.词组转化器启用独立模型}
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
                         />
                     </div>
                     <div className="space-y-2">
@@ -942,7 +927,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(e) => updatePlaceholder('词组转化器API密钥', e.target.value)}
                             placeholder="留空则沿用主剧情 API Key"
                             disabled={!form.功能模型占位.词组转化器启用独立模型}
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
                         />
                     </div>
                 </div>
@@ -950,24 +935,23 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                 <div className="flex flex-col gap-3 md:flex-row md:items-end">
                     <div className="flex-1 space-y-2">
                         <label className="text-sm font-bold text-cyan-200">词组转化器模型</label>
-                        <InlineSelect
+                        <Select
                             value={form.功能模型占位.词组转化器启用独立模型 ? form.功能模型占位.词组转化器使用模型 : 主剧情解析模型}
                             options={词组转化器模型选项.map((model) => ({ value: model, label: model }))}
                             onChange={(model) => updatePlaceholder('词组转化器使用模型', model)}
                             disabled={!form.功能模型占位.词组转化器启用独立模型}
                             placeholder={form.功能模型占位.词组转化器启用独立模型 ? '请选择或输入模型' : `跟随主剧情模型：${主剧情解析模型 || '未设置'}`}
-                            buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                            panelClassName="max-w-full"
+                                                       panelClassName="max-w-full"
                         />
                     </div>
-                    <GameButton
+                    <Button
                         onClick={() => handleFetchModels('词组转化器使用模型', '词组转化器模型列表')}
                         variant="secondary"
                         className="px-4 py-2 text-xs md:min-w-[96px]"
                         disabled={modelLoading.词组转化器使用模型}
                     >
                         {modelLoading.词组转化器使用模型 ? '...' : '获取列表'}
-                    </GameButton>
+                    </Button>
                 </div>
 
                 {form.功能模型占位.词组转化器启用独立模型 && (
@@ -976,7 +960,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                         value={form.功能模型占位.词组转化器使用模型}
                         onChange={(e) => updatePlaceholder('词组转化器使用模型', e.target.value)}
                         placeholder="例如：gpt-4o-mini / gemini-2.5-flash"
-                        className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-cyan-400"
+                        className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-cyan-400"
                     />
                 )}
             </div>
@@ -987,11 +971,10 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                         <div className="text-base font-bold text-violet-200">PNG 画风提炼独立模型</div>
                         <div className="mt-1 text-xs leading-6 text-violet-100/70">用于 PNG 元数据提炼画风，不影响生图模型。</div>
                     </div>
-                    <ToggleSwitch
+                    <Toggle
                         checked={form.功能模型占位.PNG提炼启用独立模型}
                         onChange={(next) => updatePlaceholder('PNG提炼启用独立模型', next)}
-                        ariaLabel="切换 PNG 提炼独立模型"
-                    />
+                                           />
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
@@ -1003,7 +986,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(e) => updatePlaceholder('PNG提炼API地址', e.target.value)}
                             placeholder="例如：https://api.openai.com/v1"
                             disabled={!form.功能模型占位.PNG提炼启用独立模型}
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
                         />
                     </div>
                     <div className="space-y-2">
@@ -1014,7 +997,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(e) => updatePlaceholder('PNG提炼API密钥', e.target.value)}
                             placeholder="留空则沿用主剧情 API Key"
                             disabled={!form.功能模型占位.PNG提炼启用独立模型}
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
                         />
                     </div>
                 </div>
@@ -1022,24 +1005,23 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                 <div className="flex flex-col gap-3 md:flex-row md:items-end">
                     <div className="flex-1 space-y-2">
                         <label className="text-sm font-bold text-violet-200">PNG 提炼模型</label>
-                        <InlineSelect
+                        <Select
                             value={form.功能模型占位.PNG提炼使用模型}
                             options={PNG提炼模型选项.map((model) => ({ value: model, label: model }))}
                             onChange={(model) => updatePlaceholder('PNG提炼使用模型', model)}
                             disabled={!form.功能模型占位.PNG提炼启用独立模型}
                             placeholder="请选择或输入模型"
-                            buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                            panelClassName="max-w-full"
+                                                       panelClassName="max-w-full"
                         />
                     </div>
-                    <GameButton
+                    <Button
                         onClick={() => handleFetchModels('PNG提炼使用模型', 'PNG提炼模型列表')}
                         variant="secondary"
                         className="px-4 py-2 text-xs md:min-w-[96px]"
                         disabled={!form.功能模型占位.PNG提炼启用独立模型 || modelLoading.PNG提炼使用模型}
                     >
                         {modelLoading.PNG提炼使用模型 ? '...' : '获取列表'}
-                    </GameButton>
+                    </Button>
                 </div>
                 <input
                     type="text"
@@ -1047,7 +1029,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     onChange={(e) => updatePlaceholder('PNG提炼使用模型', e.target.value)}
                     placeholder="例如：gpt-4o-mini / gemini-2.5-flash"
                     disabled={!form.功能模型占位.PNG提炼启用独立模型}
-                    className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
                 />
             </div>
 
@@ -1062,8 +1044,8 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     <div className="flex flex-wrap gap-2">
                         <button type="button" onClick={handleAddArtistPreset} className="rounded-lg border border-fuchsia-500/30 bg-fuchsia-950/20 px-3 py-2 text-xs text-fuchsia-100">新增</button>
                         <button type="button" onClick={handleDeleteArtistPreset} disabled={!selectedArtistPreset} className="rounded-lg border border-red-500/30 bg-red-950/20 px-3 py-2 text-xs text-red-200 disabled:opacity-40">删除</button>
-                        <button type="button" onClick={handleExportArtistPresets} className="rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-xs text-white">导出</button>
-                        <button type="button" onClick={() => artistImportRef.current?.click()} className="rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-xs text-white">导入</button>
+                        <button type="button" onClick={handleExportArtistPresets} className="rounded-lg border border-white/10 bg-ui-base/30 px-3 py-2 text-xs text-white">导出</button>
+                        <button type="button" onClick={() => artistImportRef.current?.click()} className="rounded-lg border border-white/10 bg-ui-base/30 px-3 py-2 text-xs text-white">导入</button>
                         <input ref={artistImportRef} type="file" accept="application/json" onChange={handleImportArtistPresets} className="hidden" />
                     </div>
                 </div>
@@ -1071,38 +1053,35 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                 <div className="grid gap-4 md:grid-cols-[180px_minmax(0,1fr)]">
                     <div className="space-y-2">
                         <label className={标签样式}>适用范围</label>
-                        <InlineSelect
+                        <Select
                             value={artistPresetScope}
                             options={[
                                 { value: 'npc', label: 'NPC角色' },
                                 { value: 'scene', label: '场景' }
                             ]}
                             onChange={(value) => setArtistPresetScope(value as 画师串适用页签)}
-                            buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                        />
+                                                   />
                     </div>
                     <div className="space-y-2">
                         <label className={标签样式}>当前使用预设</label>
-                        <InlineSelect
+                        <Select
                             value={currentArtistPresetId}
                             options={scopedArtistPresets.map((preset) => ({ value: preset.id, label: preset.名称 }))}
                             onChange={(value) => 更新当前画师串预设ID(artistPresetScope, value)}
                             placeholder="请选择预设"
-                            buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                        />
+                                                   />
                     </div>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-[180px_minmax(0,1fr)]">
                     <div className="space-y-2">
                         <label className={标签样式}>默认PNG预设</label>
-                        <InlineSelect
+                        <Select
                             value={currentAutoPngPresetId}
                             options={pngStylePresets.map((preset) => ({ value: preset.id, label: preset.名称 }))}
                             onChange={(value) => 更新当前PNG预设ID(artistPresetScope, value)}
                             placeholder="不启用"
-                            buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                        />
+                                                   />
                     </div>
                 </div>
 
@@ -1114,7 +1093,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 type="text"
                                 value={selectedArtistPreset.名称}
                                 onChange={(e) => updateArtistPreset(selectedArtistPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))}
-                                className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
                             />
                         </div>
                         <div className="space-y-2">
@@ -1123,7 +1102,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 value={selectedArtistPreset.正面提示词}
                                 onChange={(e) => updateArtistPreset(selectedArtistPreset.id, (preset) => ({ ...preset, 正面提示词: e.target.value, updatedAt: Date.now() }))}
                                 rows={5}
-                                className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400 resize-y"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400 resize-y"
                             />
                         </div>
                         <div className="space-y-2">
@@ -1132,12 +1111,12 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 value={selectedArtistPreset.负面提示词}
                                 onChange={(e) => updateArtistPreset(selectedArtistPreset.id, (preset) => ({ ...preset, 负面提示词: e.target.value, updatedAt: Date.now() }))}
                                 rows={4}
-                                className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400 resize-y"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400 resize-y"
                             />
                         </div>
                     </div>
                 ) : (
-                    <div className="rounded-xl border border-dashed border-white/10 bg-black/20 p-4 text-sm text-gray-400">当前范围还没有预设。</div>
+                    <div className="rounded-xl border border-dashed border-white/10 bg-ui-base/20 p-4 text-sm text-ui-text-muted">当前范围还没有预设。</div>
                 )}
             </div>
 
@@ -1147,8 +1126,8 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     <div className="flex flex-wrap gap-2">
                         <button type="button" onClick={handleAddTransformerPreset} className="rounded-lg border border-cyan-500/30 bg-cyan-950/20 px-3 py-2 text-xs text-cyan-100">新增</button>
                         <button type="button" onClick={handleDeleteTransformerPreset} disabled={!selectedTransformerPreset} className="rounded-lg border border-red-500/30 bg-red-950/20 px-3 py-2 text-xs text-red-200 disabled:opacity-40">删除</button>
-                        <button type="button" onClick={handleExportTransformerPresets} className="rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-xs text-white">导出</button>
-                        <button type="button" onClick={() => transformerImportRef.current?.click()} className="rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-xs text-white">导入</button>
+                        <button type="button" onClick={handleExportTransformerPresets} className="rounded-lg border border-white/10 bg-ui-base/30 px-3 py-2 text-xs text-white">导出</button>
+                        <button type="button" onClick={() => transformerImportRef.current?.click()} className="rounded-lg border border-white/10 bg-ui-base/30 px-3 py-2 text-xs text-white">导入</button>
                         <input ref={transformerImportRef} type="file" accept="application/json" onChange={handleImportTransformerPresets} className="hidden" />
                     </div>
                 </div>
@@ -1156,7 +1135,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                 <div className="grid gap-4 md:grid-cols-[220px_minmax(0,1fr)]">
                     <div className="space-y-2">
                         <label className={标签样式}>适用类型</label>
-                        <InlineSelect
+                        <Select
                             value={transformerPresetScope}
                             options={[
                                 { value: 'nai', label: 'NAI模式专属' },
@@ -1164,18 +1143,16 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 { value: 'scene', label: '场景专属' }
                             ]}
                             onChange={(value) => setTransformerPresetScope(value as 词组预设页签)}
-                            buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                        />
+                                                   />
                     </div>
                     <div className="space-y-2">
                         <label className={标签样式}>当前使用预设</label>
-                        <InlineSelect
+                        <Select
                             value={currentTransformerPresetId}
                             options={scopedTransformerPresets.map((preset) => ({ value: preset.id, label: preset.名称 }))}
                             onChange={(value) => 更新当前词组预设ID(transformerPresetScope, value)}
                             placeholder="请选择预设"
-                            buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                        />
+                                                   />
                     </div>
                 </div>
 
@@ -1187,7 +1164,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 type="text"
                                 value={selectedTransformerPreset.名称}
                                 onChange={(e) => updateTransformerPreset(selectedTransformerPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))}
-                                className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-cyan-400"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-cyan-400"
                             />
                         </div>
                         <div className="space-y-2">
@@ -1196,12 +1173,12 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 value={selectedTransformerPreset.提示词}
                                 onChange={(e) => updateTransformerPreset(selectedTransformerPreset.id, (preset) => ({ ...preset, 提示词: e.target.value, updatedAt: Date.now() }))}
                                 rows={10}
-                                className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-cyan-400 resize-y min-h-[220px]"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-cyan-400 resize-y min-h-[220px]"
                             />
                         </div>
                     </div>
                 ) : (
-                    <div className="rounded-xl border border-dashed border-white/10 bg-black/20 p-4 text-sm text-gray-400">当前类型还没有预设。</div>
+                    <div className="rounded-xl border border-dashed border-white/10 bg-ui-base/20 p-4 text-sm text-ui-text-muted">当前类型还没有预设。</div>
                 )}
             </div>
         </div>
@@ -1237,35 +1214,32 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                         <div>
                             <div className="text-base font-bold text-sky-200">场景生图模式</div>
                         </div>
-                        <ToggleSwitch
+                        <Toggle
                             checked={form.功能模型占位.场景生图启用}
                             onChange={handleToggleSceneMode}
-                            ariaLabel="切换场景生图模式"
-                        />
+                                                   />
                     </div>
 
-                    <div className="rounded-xl border border-sky-900/30 bg-black/20 p-4 space-y-4">
+                    <div className="rounded-xl border border-sky-900/30 bg-ui-base/20 p-4 space-y-4">
                         <div className="flex items-center justify-between gap-3">
                             <div>
                                 <div className="text-base font-bold text-sky-200">场景独立生图接口</div>
                             </div>
-                            <ToggleSwitch
+                            <Toggle
                                 checked={form.功能模型占位.场景生图独立接口启用}
                                 onChange={handleToggleSceneIndependentImageApi}
-                                ariaLabel="切换场景独立生图接口"
-                            />
+                                                           />
                         </div>
 
                         {form.功能模型占位.场景生图独立接口启用 && (
                             <div className="space-y-4">
                                 <div className="space-y-2">
                                     <label className="text-sm font-bold text-sky-200">场景后端类型</label>
-                                    <InlineSelect
+                                    <Select
                                         value={form.功能模型占位.场景生图后端类型}
                                         options={文生图后端选项}
                                         onChange={(value) => updatePlaceholder('场景生图后端类型', value as 功能模型占位配置结构['文生图后端类型'])}
-                                        buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                                    />
+                                                                           />
                                 </div>
 
                                 <div className="grid gap-4 md:grid-cols-2">
@@ -1282,7 +1256,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                                     : 当前场景后端 === 'comfyui'
                                                         ? '例如：http://127.0.0.1:8188'
                                                         : 'https://api.openai.com/v1'}
-                                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-sky-400"
+                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-sky-400"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -1296,7 +1270,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                                 : 当前场景后端 === 当前后端
                                                     ? (当前场景后端 === 'novelai' ? '留空则沿用主文生图 Token' : '留空则沿用主文生图 API Key')
                                                     : (当前场景后端 === 'novelai' ? '当前后端不同，建议填写独立 Token' : '当前后端不同，建议填写独立 API Key')}
-                                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-sky-400"
+                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-sky-400"
                                         />
                                     </div>
                                 </div>
@@ -1306,23 +1280,22 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         <div className="flex flex-col gap-3 md:flex-row md:items-end">
                                             <div className="flex-1 space-y-2">
                                                 <label className="text-sm font-bold text-sky-200">场景模型名称</label>
-                                                <InlineSelect
+                                                <Select
                                                     value={form.功能模型占位.场景生图模型使用模型}
                                                     options={场景文生图模型选项.map((model) => ({ value: model, label: model }))}
                                                     onChange={(model) => updatePlaceholder('场景生图模型使用模型', model)}
                                                     placeholder="请选择或输入场景模型"
-                                                    buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                                                    panelClassName="max-w-full"
+                                                                                                       panelClassName="max-w-full"
                                                 />
                                             </div>
-                                            <GameButton
+                                            <Button
                                                 onClick={() => handleFetchModels('场景生图模型使用模型', '场景模型列表')}
                                                 variant="secondary"
                                                 className="px-4 py-2 text-xs md:min-w-[96px]"
                                                 disabled={modelLoading.场景生图模型使用模型}
                                             >
                                                 {modelLoading.场景生图模型使用模型 ? '...' : '获取列表'}
-                                            </GameButton>
+                                            </Button>
                                         </div>
 
                                         <input
@@ -1330,7 +1303,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                             value={form.功能模型占位.场景生图模型使用模型}
                                             onChange={(e) => updatePlaceholder('场景生图模型使用模型', e.target.value)}
                                             placeholder="例如：nai-diffusion-4-5-full / gpt-image-1"
-                                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-sky-400"
+                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-sky-400"
                                         />
                                     </>
                                 ) : (
@@ -1347,7 +1320,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                             onChange={(e) => updatePlaceholder('场景ComfyUI工作流JSON', e.target.value)}
                                             rows={12}
                                             placeholder={'可留空以沿用主文生图 ComfyUI workflow。\n可用占位符：__PROMPT__、__NEGATIVE_PROMPT__、__WIDTH__、__HEIGHT__'}
-                                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 font-mono text-white outline-none transition-all focus:border-sky-400 resize-y"
+                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 font-mono text-white outline-none transition-all focus:border-sky-400 resize-y"
                                         />
                                         <div className="rounded-xl border border-sky-500/20 bg-sky-950/10 px-4 py-3 text-xs leading-6 text-sky-100">
                                             场景独立接口使用原生 ComfyUI workflow；留空时，如果与主文生图后端同为 ComfyUI，会自动沿用主 workflow。
@@ -1361,7 +1334,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                         <div className="grid gap-4 md:grid-cols-2">
                             <div className="space-y-2">
                                 <label className="text-sm font-bold text-sky-200">场景默认画风</label>
-                                <InlineSelect
+                                <Select
                                     value={form.功能模型占位.自动场景生图画风}
                                     options={[
                                         { value: '通用', label: '通用' },
@@ -1370,43 +1343,39 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         { value: '写实', label: '写实' }
                                     ]}
                                     onChange={(value) => updatePlaceholder('自动场景生图画风', value as 功能模型占位配置结构['自动场景生图画风'])}
-                                    buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                                />
+                                                                   />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-bold text-sky-200">场景构图要求</label>
-                                <InlineSelect
+                                <Select
                                     value={form.功能模型占位.自动场景生图构图要求 || '纯场景'}
                                     options={[
                                         { value: '纯场景', label: '纯场景' },
                                         { value: '故事快照', label: '故事快照' }
                                     ]}
                                     onChange={(value) => updatePlaceholder('自动场景生图构图要求', value as 功能模型占位配置结构['自动场景生图构图要求'])}
-                                    buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                                />
+                                                                   />
                             </div>
                         </div>
                         <div className="grid gap-4 md:grid-cols-2">
                             <div className="space-y-2">
                                 <label className="text-sm font-bold text-sky-200">场景画面方向</label>
-                                <InlineSelect
+                                <Select
                                     value={sceneOrientation}
                                     options={[
                                         { value: '横屏', label: '横屏' },
                                         { value: '竖屏', label: '竖屏' }
                                     ]}
                                     onChange={handleSceneOrientationChange}
-                                    buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                                />
+                                                                   />
                             </div>
                         <div className="space-y-2">
                             <label className="text-sm font-bold text-sky-200">场景分辨率</label>
-                            <InlineSelect
+                            <Select
                                 value={safeSceneResolution}
                                 options={resolvedSceneResolutionOptions}
                                 onChange={(value) => updatePlaceholder('自动场景生图分辨率', value)}
-                                buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                            />
+                                                           />
                         </div>
                     </div>
                     <div className="space-y-2">
@@ -1416,7 +1385,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             value={safeSceneResolution}
                             onChange={(e) => updatePlaceholder('自动场景生图分辨率', e.target.value)}
                             placeholder="例如：1280x720"
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-sky-400"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-sky-400"
                         />
                         <div className="text-xs text-sky-200/70">格式：宽x高（如 1280x720）</div>
                     </div>
@@ -1426,16 +1395,15 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     <div>
                         <div className="text-base font-bold text-amber-200">NPC 自动生图</div>
                     </div>
-                    <ToggleSwitch
+                    <Toggle
                         checked={form.功能模型占位.NPC生图启用}
                         onChange={(next) => updatePlaceholder('NPC生图启用', next)}
-                        ariaLabel="切换 NPC 生图"
-                    />
+                                           />
                 </div>
 <div className="grid gap-4 md:grid-cols-3">
                         <div className="space-y-2">
                             <label className="text-sm font-bold text-amber-200">性别筛选</label>
-                            <InlineSelect
+                            <Select
                                 value={form.功能模型占位.NPC生图性别筛选}
                                 options={[
                                     { value: '全部', label: '全部' },
@@ -1443,24 +1411,22 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     { value: '女', label: '女' }
                                 ]}
                                 onChange={(value) => updatePlaceholder('NPC生图性别筛选', value as 功能模型占位配置结构['NPC生图性别筛选'])}
-                                buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                            />
+                                                           />
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-bold text-amber-200">重要性筛选</label>
-                            <InlineSelect
+                            <Select
                                 value={form.功能模型占位.NPC生图重要性筛选}
                                 options={[
                                     { value: '全部', label: '全部 NPC' },
                                     { value: '仅重要', label: '只生成重要 NPC' }
                                 ]}
                                 onChange={(value) => updatePlaceholder('NPC生图重要性筛选', value as 功能模型占位配置结构['NPC生图重要性筛选'])}
-                                buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                            />
+                                                           />
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-bold text-amber-200">NPC 默认画风</label>
-                            <InlineSelect
+                            <Select
                                 value={form.功能模型占位.自动NPC生图画风}
                                 options={[
                                     { value: '通用', label: '通用' },
@@ -1469,8 +1435,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     { value: '写实', label: '写实' }
                                 ]}
                                 onChange={(value) => updatePlaceholder('自动NPC生图画风', value as 功能模型占位配置结构['自动NPC生图画风'])}
-                                buttonClassName="bg-black/50 border-gray-600 py-2.5"
-                            />
+                                                           />
                         </div>
                     </div>
                 </div>
@@ -1483,10 +1448,10 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
             <div className="rounded-2xl border border-fuchsia-500/30 bg-[radial-gradient(circle_at_top_left,_rgba(217,70,239,0.18),_transparent_42%),linear-gradient(180deg,rgba(16,16,24,0.96),rgba(5,5,10,0.96))] p-5">
                 <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
                     <div>
-                        <h3 className="text-2xl font-bold font-serif text-fuchsia-200">文生图设置</h3>
+                        <h3 className="text-2xl font-bold font-sans text-fuchsia-200">文生图设置</h3>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-right">
-                        <div className="text-sm text-gray-400">当前后端</div>
+                    <div className="rounded-xl border border-white/10 bg-ui-base/25 px-4 py-3 text-right">
+                        <div className="text-sm text-ui-text-muted">当前后端</div>
                         <div className="mt-1 text-base text-white">{文生图后端选项.find((item) => item.value === 当前后端)?.label || '未选择'}</div>
                     </div>
                 </div>
@@ -1499,7 +1464,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onClick={() => setActivePage(item.value)}
                             className={`rounded-xl border px-4 py-3 text-left transition-all ${activePage === item.value
                                 ? 'border-fuchsia-400 bg-fuchsia-500/15 text-white shadow-[0_0_0_1px_rgba(217,70,239,0.25)]'
-                                : 'border-white/10 bg-black/20 text-gray-300 hover:border-fuchsia-500/40 hover:text-white'
+                                : 'border-white/10 bg-ui-base/20 text-ui-text-secondary hover:border-fuchsia-500/40 hover:text-white'
                                 }`}
                         >
                             <div className="text-sm font-semibold">{item.label}</div>
@@ -1515,12 +1480,12 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
             {activePage === 'presets' && renderPresetsPage()}
             {activePage === 'automation' && renderAutomationPage()}
 
-            {message && <p className="animate-pulse text-xs text-wuxia-cyan">{message}</p>}
+            {message && <p className="animate-pulse text-xs text-ui-info">{message}</p>}
 
             <div className="border-t border-fuchsia-500/20 pt-6">
-                <GameButton onClick={handleSave} variant="primary" className="w-full">
+                <Button onClick={handleSave} variant="primary" className="w-full">
                     {showSuccess ? '✔ 文生图配置已保存' : '保存文生图配置'}
-                </GameButton>
+                </Button>
             </div>
         </div>
     );

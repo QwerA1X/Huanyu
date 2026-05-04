@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { OpeningConfig, 剧情系统结构, 接口设置结构 } from '../../../types';
-import GameButton from '../../ui/GameButton';
+import { Button } from '@/ui';
 import { 获取激活小说拆分注入文本 } from '../../../services/novelDecompositionInjection';
 
 interface Props {
@@ -80,24 +80,24 @@ const CurrentNovelDecompositionInjectionSettings: React.FC<Props> = ({ settings,
 
     return (
         <div className="space-y-6">
-            <div className="rounded-md border border-emerald-500/20 bg-black/25 p-4 space-y-4">
+            <div className="rounded-md border border-emerald-500/20 bg-ui-base/25 p-4 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                        <h3 className="text-emerald-200 font-serif font-bold text-xl">当前小说分解注入情况</h3>
-                        <div className="mt-1 text-xs text-gray-400">
+                        <h3 className="text-emerald-200 font-sans font-bold text-xl">当前小说分解注入情况</h3>
+                        <div className="mt-1 text-xs text-ui-text-muted">
                             这里展示当前游玩存档下，实际供“剧情规划分析独立API”和“世界演变独立API”使用的实时小说分解注入内容。
                         </div>
-                        <div className="mt-1 text-xs text-gray-500">
+                        <div className="mt-1 text-xs text-ui-text-muted">
                             该页面读取的是当前存档实时对齐后的注入文本，不是工作台里保存的完整快照。
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
-                        <div className="text-[11px] text-gray-500">
-                            最近刷新：<span className="text-gray-300">{state.refreshedAt > 0 ? new Date(state.refreshedAt).toLocaleString() : '尚未刷新'}</span>
+                        <div className="text-[11px] text-ui-text-muted">
+                            最近刷新：<span className="text-ui-text-secondary">{state.refreshedAt > 0 ? new Date(state.refreshedAt).toLocaleString() : '尚未刷新'}</span>
                         </div>
-                        <GameButton onClick={() => { void refresh(); }} variant="secondary" className="px-4 py-2 text-xs" disabled={state.loading}>
+                        <Button onClick={() => { void refresh(); }} variant="secondary" className="px-4 py-2 text-xs" disabled={state.loading}>
                             {state.loading ? '刷新中...' : '立即刷新'}
-                        </GameButton>
+                        </Button>
                     </div>
                 </div>
 
@@ -108,20 +108,20 @@ const CurrentNovelDecompositionInjectionSettings: React.FC<Props> = ({ settings,
                 )}
 
                 {sections.map((section) => (
-                    <div key={section.id} className="rounded border border-gray-800 bg-black/35 p-4">
+                    <div key={section.id} className="rounded border border-ui-border bg-ui-base/35 p-4">
                         <div className="flex items-center justify-between gap-3">
                             <div className="text-sm font-semibold text-emerald-100">{section.title}</div>
-                            <div className={`text-[11px] ${section.enabled ? 'text-emerald-300' : 'text-gray-500'}`}>
+                            <div className={`text-[11px] ${section.enabled ? 'text-emerald-300' : 'text-ui-text-muted'}`}>
                                 {section.enabled ? '已启用注入' : '当前链路未启用'}
                             </div>
                         </div>
-                        <div className="mt-3 rounded border border-gray-800 bg-black/45">
+                        <div className="mt-3 rounded border border-ui-border bg-ui-base/45">
                             {section.content ? (
                                 <pre className="max-h-[420px] overflow-y-auto custom-scrollbar px-3 py-3 text-[11px] leading-relaxed whitespace-pre-wrap text-emerald-100">
                                     {section.content}
                                 </pre>
                             ) : (
-                                <div className="px-3 py-4 text-xs text-gray-500">
+                                <div className="px-3 py-4 text-xs text-ui-text-muted">
                                     {section.enabled ? section.emptyText : '该链路当前未启用小说分解注入，因此不会生成实时内容。'}
                                 </div>
                             )}

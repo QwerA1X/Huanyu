@@ -1,20 +1,15 @@
 
 import React from 'react';
-import { OrnateBorder } from '../../ui/decorations/OrnateBorder';
-import { 
-    接口设置结构, 提示词结构, ThemePreset, 视觉设置结构, 节日结构, 聊天记录结构,
-    游戏设置结构, 记忆配置结构, 记忆系统结构, NPC结构, TavernCommand, OpeningConfig, 剧情系统结构
+import {
+    接口设置结构, 提示词结构, 视觉设置结构, 聊天记录结构,
+    游戏设置结构, 记忆配置结构, 记忆系统结构, NPC结构, TavernCommand, OpeningConfig, 剧情系统结构, 节日结构, ThemePreset
 } from '../../../types';
 
 const ApiSettings = React.lazy(() => import('./ApiSettings'));
-const ImageGenerationSettings = React.lazy(() => import('./ImageGenerationSettings'));
 const PromptManager = React.lazy(() => import('./PromptManager'));
 const StorageManager = React.lazy(() => import('./StorageManager'));
-const ThemeSettings = React.lazy(() => import('./ThemeSettings'));
 const VisualSettings = React.lazy(() => import('./VisualSettings'));
-const WorldSettings = React.lazy(() => import('./WorldSettings'));
 const GameSettings = React.lazy(() => import('./GameSettings'));
-const RealitySettings = React.lazy(() => import('./RealitySettings'));
 const TavernPresetSettings = React.lazy(() => import('./TavernPresetSettings'));
 const MemorySettings = React.lazy(() => import('./MemorySettings'));
 const HistoryViewer = React.lazy(() => import('./HistoryViewer'));
@@ -31,8 +26,9 @@ const CurrentNovelDecompositionInjectionSettings = React.lazy(() => import('./Cu
 const MusicSettings = React.lazy(() => import('./MusicSettings'));
 const NpcManager = React.lazy(() => import('./NpcManager'));
 const VariableManager = React.lazy(() => import('./VariableManager'));
+const ImageGenerationSettings = React.lazy(() => import('./ImageGenerationSettings'));
 
-type SettingsTab = 'api' | 'image_generation' | 'recall' | 'memory_summary_model' | 'polish' | 'world_evolution' | 'variable_model' | 'planning_model' | 'independent_api_gpt' | 'novel_decomposition' | 'novel_decomposition_runtime' | 'prompt' | 'storage' | 'theme' | 'visual' | 'world' | 'game' | 'reality' | 'tavern_preset' | 'memory' | 'history' | 'context' | 'music' | 'npc_management' | 'variable_manager';
+type SettingsTab = 'api' | 'recall' | 'memory_summary_model' | 'polish' | 'world_evolution' | 'variable_model' | 'planning_model' | 'independent_api_gpt' | 'novel_decomposition' | 'novel_decomposition_runtime' | 'prompt' | 'storage' | 'visual' | 'game' | 'tavern_preset' | 'memory' | 'history' | 'context' | 'music' | 'npc_management' | 'variable_manager' | 'image_generation';
 type RuntimeStateSections = Record<'角色' | '环境' | '社交' | '世界' | '战斗' | '剧情' | '女主剧情规划' | '玩家门派' | '任务列表' | '约定列表' | '记忆系统', unknown>;
 
 type ContextSection = {
@@ -67,8 +63,6 @@ interface Props {
     gameConfig?: 游戏设置结构; 
     memoryConfig?: 记忆配置结构; 
     prompts: 提示词结构[];
-    festivals: 节日结构[];
-    currentTheme: ThemePreset;
     
     // Data Props
     history: 聊天记录结构[]; 
@@ -93,25 +87,25 @@ interface Props {
     onApplyVariableCommand: (command: TavernCommand) => void;
     
     onUpdatePrompts: (prompts: 提示词结构[]) => void;
-    onUpdateFestivals: (festivals: 节日结构[]) => void;
-    onThemeChange: (theme: ThemePreset) => void;
     
     onReturnToHome?: () => void;
     isHome?: boolean;
+    festivals?: 节日结构[];
+    currentTheme?: string;
+    onUpdateFestivals?: (festivals: 节日结构[]) => void;
+    onThemeChange?: (theme: ThemePreset) => void;
     requestConfirm?: (options: { title?: string; message: string; confirmText?: string; cancelText?: string; danger?: boolean }) => Promise<boolean>;
 }
 
-const SettingsModal: React.FC<Props> = ({ 
+const SettingsModal: React.FC<Props> = ({
     activeTab, onTabChange, onClose,
-    apiConfig, visualConfig, gameConfig, memoryConfig, prompts, festivals, currentTheme, history, memorySystem, socialList, runtimeState, currentStory, openingConfig, contextSnapshot,
-    onSaveApi, onSaveVisual, onSaveGame, onSaveMemory, onCreateNpc, onSaveNpc, onDeleteNpc, onStartNpcMemorySummary, onUploadNpcImage, onReplaceVariableSection, onApplyVariableCommand, onUpdatePrompts, onUpdateFestivals, onThemeChange,
+    apiConfig, visualConfig, gameConfig, memoryConfig, prompts, history, memorySystem, socialList, runtimeState, currentStory, openingConfig, contextSnapshot,
+    onSaveApi, onSaveVisual, onSaveGame, onSaveMemory, onCreateNpc, onSaveNpc, onDeleteNpc, onStartNpcMemorySummary, onUploadNpcImage, onReplaceVariableSection, onApplyVariableCommand, onUpdatePrompts,
     onReturnToHome, isHome, requestConfirm
 }) => {
     const tabItems = [
         { id: 'game', label: '游戏设定' },
-        { id: 'reality', label: '真实世界' },
         { id: 'tavern_preset', label: '酒馆预设' },
-        { id: 'world', label: '世界设定' },
         { id: 'memory', label: '记忆配置' },
         { id: 'visual', label: '视觉显示' },
         { id: 'npc_management', label: 'NPC管理' },
@@ -120,7 +114,6 @@ const SettingsModal: React.FC<Props> = ({
         { id: 'history', label: '互动历史' },
         { id: 'context', label: '上下文' },
         { id: 'api', label: '接口连接' },
-        { id: 'image_generation', label: '文生图' },
         { id: 'recall', label: '剧情回忆' },
         { id: 'memory_summary_model', label: '记忆总结' },
         { id: 'polish', label: '文章优化' },
@@ -131,19 +124,17 @@ const SettingsModal: React.FC<Props> = ({
         { id: 'novel_decomposition', label: '小说分解接口' },
         { id: 'novel_decomposition_runtime', label: '当前小说分解注入' },
         { id: 'prompt', label: '提示词' },
-        { id: 'theme', label: '界面风格' },
         { id: 'storage', label: '数据存储' }
     ] as const;
 
     const 设置加载占位 = (
-        <div className="flex min-h-[240px] items-center justify-center rounded-xl border border-wuxia-gold/10 bg-black/20 text-sm tracking-[0.2em] text-wuxia-gold/70">
+        <div className="flex min-h-[240px] items-center justify-center rounded-xl border border-ui-accent/10 bg-ui-base/20 text-sm tracking-[0.2em] text-ui-accent/70">
             设置载入中…
         </div>
     );
 
-    const renderTabContent = () => {
+    const tabContent = React.useMemo(() => {
         if (activeTab === 'api') return <ApiSettings settings={apiConfig} onSave={onSaveApi} />;
-        if (activeTab === 'image_generation') return <ImageGenerationSettings settings={apiConfig} onSave={onSaveApi} />;
         if (activeTab === 'recall') return <RecallModelSettings settings={apiConfig} onSave={onSaveApi} />;
         if (activeTab === 'memory_summary_model') return <MemorySummaryModelSettings settings={apiConfig} onSave={onSaveApi} />;
         if (activeTab === 'polish') return <PolishModelSettings settings={apiConfig} onSave={onSaveApi} />;
@@ -163,8 +154,6 @@ const SettingsModal: React.FC<Props> = ({
             );
         }
         if (activeTab === 'prompt') return <PromptManager prompts={prompts} onUpdate={onUpdatePrompts} requestConfirm={requestConfirm} runtimePromptStates={contextSnapshot?.runtimePromptStates} />;
-        if (activeTab === 'world') return <WorldSettings festivals={festivals || []} onUpdate={onUpdateFestivals} requestConfirm={requestConfirm} />;
-        if (activeTab === 'theme') return <ThemeSettings currentTheme={currentTheme} onThemeChange={onThemeChange} />;
         if (activeTab === 'visual') return <VisualSettings settings={visualConfig} onSave={onSaveVisual} />;
         if (activeTab === 'npc_management') {
             return (
@@ -202,26 +191,26 @@ const SettingsModal: React.FC<Props> = ({
         }
         if (activeTab === 'context') {
             return (
-                <div className="flex min-h-[240px] items-center justify-center rounded-xl border border-wuxia-gold/10 bg-black/20 text-sm tracking-[0.2em] text-wuxia-gold/70">
+                <div className="flex min-h-[240px] items-center justify-center rounded-xl border border-ui-accent/10 bg-ui-base/20 text-sm tracking-[0.2em] text-ui-accent/70">
                     上下文计算中…
                 </div>
             );
         }
         if (activeTab === 'game' && gameConfig && onSaveGame) return <GameSettings settings={gameConfig} onSave={onSaveGame} />;
-        if (activeTab === 'reality' && gameConfig && onSaveGame) return <RealitySettings settings={gameConfig} onSave={onSaveGame} />;
         if (activeTab === 'tavern_preset' && gameConfig && onSaveGame) return <TavernPresetSettings settings={gameConfig} onSave={onSaveGame} />;
         if (activeTab === 'memory' && memoryConfig && onSaveMemory) return <MemorySettings settings={memoryConfig} onSave={onSaveMemory} />;
+        if (activeTab === 'image_generation') return <ImageGenerationSettings settings={apiConfig} onSave={onSaveApi} />;
         return null;
-    };
+    }, [activeTab, apiConfig, gameConfig, visualConfig, memoryConfig, prompts, onSaveApi, onSaveGame, onSaveVisual, onSaveMemory, contextSnapshot, runtimeState, currentStory, socialList, openingConfig, history, memorySystem, requestConfirm]);
 
     return (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[200] overflow-y-auto animate-fadeIn">
+        <div className="fixed inset-0 bg-ui-base/80 backdrop-blur-sm z-[200] overflow-y-auto animate-fadeIn">
             <div className="min-h-full w-full flex items-start md:items-center justify-center p-0 md:p-4">
-                <OrnateBorder className="w-full h-[100dvh] md:max-w-7xl md:h-[85vh] md:max-h-[90vh] flex shadow-[0_0_80px_rgba(0,0,0,0.9)] p-0 overflow-hidden backdrop-blur-md rounded-none md:rounded-2xl">
+                <div className="w-full h-[100dvh] md:max-w-7xl md:h-[85vh] md:max-h-[90vh] flex shadow-[0_0_80px_rgba(0,0,0,0.9)] p-0 overflow-hidden backdrop-blur-md rounded-none md:rounded-2xl">
                     <div className="flex w-full h-full min-h-0">
                     {/* Sidebar */}
-                    <div className="hidden md:flex w-[220px] lg:w-[236px] bg-black/40 border-r border-wuxia-gold/10 flex-col pt-9 relative z-10 min-h-0">
-                        <h2 className="text-xl text-wuxia-gold font-serif font-black px-5 mb-6 italic" style={{ fontFamily: 'var(--ui-页面标题-font-family, inherit)', fontSize: 'var(--ui-页面标题-font-size, 28px)' }}>设置</h2>
+                    <div className="hidden md:flex w-[220px] lg:w-[236px] bg-ui-base/40 border-r border-ui-accent/10 flex-col pt-9 relative z-10 min-h-0">
+                        <h2 className="text-2xl font-semibold text-ui-text px-5 mb-6">设置</h2>
                         <div className="flex-1 overflow-y-auto custom-scrollbar">
                             {tabItems.map(item => (
                                 <button 
@@ -229,8 +218,8 @@ const SettingsModal: React.FC<Props> = ({
                                     onClick={() => onTabChange(item.id as any)}
                                     className={`w-full px-4 py-3 text-left text-sm font-bold tracking-[0.2em] transition-all hover:bg-white/5 hover:pl-6 ${
                                         activeTab === item.id 
-                                        ? 'text-wuxia-gold border-l-4 border-wuxia-gold bg-white/5 shadow-[inset_10px_0_20px_rgba(0,0,0,0.5)]' 
-                                        : 'text-gray-500 border-l-4 border-transparent'
+                                        ? 'text-ui-accent border-l-4 border-ui-accent bg-white/5 shadow-[inset_10px_0_20px_rgba(0,0,0,0.5)]' 
+                                        : 'text-ui-text-muted border-l-4 border-transparent'
                                     }`}
                                 >
                                     {item.label}
@@ -239,7 +228,7 @@ const SettingsModal: React.FC<Props> = ({
                         </div>
 
                         {/* Footer Actions */}
-                        <div className="p-4 border-t border-gray-800/50 space-y-3 bg-black/20">
+                        <div className="p-4 border-t border-ui-border/50 space-y-3 bg-ui-base/20">
                             {!isHome && onReturnToHome && (
                                 <button 
                                     onClick={onReturnToHome}
@@ -254,7 +243,7 @@ const SettingsModal: React.FC<Props> = ({
                             
                             <button 
                                 onClick={onClose}
-                                className="w-full py-3 bg-wuxia-gold text-black font-bold text-xs tracking-[0.2em] hover:bg-white transition-colors shadow-lg"
+                                className="w-full py-3 bg-ui-accent text-black font-bold text-xs tracking-[0.2em] hover:bg-white transition-colors shadow-lg"
                             >
                                 关闭设置
                             </button>
@@ -263,9 +252,9 @@ const SettingsModal: React.FC<Props> = ({
 
                     {/* Mobile Header */}
                     <div className="md:hidden w-full h-full flex flex-col min-h-0">
-                        <div className="shrink-0 border-b border-wuxia-gold/20 bg-black/60">
+                        <div className="shrink-0 border-b border-ui-accent/20 bg-ui-base/60">
                             <div className="px-4 py-3 flex items-center justify-between">
-                                <h2 className="text-lg text-wuxia-gold font-serif font-black tracking-wider" style={{ fontFamily: 'var(--ui-页面标题-font-family, inherit)', fontSize: 'var(--ui-页面标题-font-size, 24px)' }}>设置</h2>
+                                <h2 className="text-2xl font-semibold text-ui-text tracking-wider">设置</h2>
                                 <div className="flex items-center gap-2">
                                     {!isHome && onReturnToHome && (
                                         <button
@@ -277,7 +266,7 @@ const SettingsModal: React.FC<Props> = ({
                                     )}
                                     <button
                                         onClick={onClose}
-                                        className="px-2 py-1 text-[10px] border border-wuxia-gold/50 text-wuxia-gold rounded"
+                                        className="px-2 py-1 text-[10px] border border-ui-accent/50 text-ui-accent rounded"
                                     >
                                         关闭
                                     </button>
@@ -291,8 +280,8 @@ const SettingsModal: React.FC<Props> = ({
                                             onClick={() => onTabChange(item.id as any)}
                                             className={`px-3 py-1.5 rounded border text-xs whitespace-nowrap transition-colors ${
                                                 activeTab === item.id
-                                                    ? 'border-wuxia-gold bg-wuxia-gold/10 text-wuxia-gold'
-                                                    : 'border-gray-700 text-gray-400'
+                                                    ? 'border-ui-accent bg-ui-accent/10 text-ui-accent'
+                                                    : 'border-gray-700 text-ui-text-muted'
                                             }`}
                                         >
                                             {item.label}
@@ -305,19 +294,19 @@ const SettingsModal: React.FC<Props> = ({
                         {/* Content */}
                         <div className="flex-1 min-h-0 p-4 overflow-y-auto relative z-10 custom-scrollbar">
                             <React.Suspense fallback={设置加载占位}>
-                                {renderTabContent()}
+                                {tabContent}
                             </React.Suspense>
                         </div>
                     </div>
 
                     {/* Desktop Content */}
-                    <div className="hidden md:block flex-1 min-h-0 p-8 overflow-y-auto relative z-10 custom-scrollbar">
+                    <div className="hidden md:block flex-1 min-w-0 min-h-0 p-8 overflow-y-auto relative z-10 custom-scrollbar">
                         <React.Suspense fallback={设置加载占位}>
-                            {renderTabContent()}
+                            {tabContent}
                         </React.Suspense>
                     </div>
                     </div>
-                </OrnateBorder>
+                </div>
             </div>
         </div>
     );

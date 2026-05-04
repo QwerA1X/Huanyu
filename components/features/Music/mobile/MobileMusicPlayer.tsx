@@ -46,18 +46,18 @@ const MobileMusicPlayer: React.FC<Props> = ({ open, onClose }) => {
         <div className="fixed inset-0 z-[100] flex items-end justify-center pointer-events-none">
             {/* Backdrop */}
             <div 
-                className="absolute inset-0 bg-black/60 backdrop-blur-sm pointer-events-auto animate-in fade-in duration-300"
+                className="absolute inset-0 bg-ui-base/60 backdrop-blur-sm pointer-events-auto animate-in fade-in duration-300"
                 onClick={onClose}
             ></div>
 
             {/* Panel */}
-            <div className="relative w-full max-w-md bg-zinc-950 border-t border-wuxia-gold/30 rounded-t-3xl p-6 pb-12 pointer-events-auto animate-in slide-in-from-bottom duration-300 flex flex-col items-center">
+            <div className="relative w-full max-w-md bg-zinc-950 border-t border-ui-accent/30 rounded-t-3xl p-6 pb-12 pointer-events-auto animate-in slide-in-from-bottom duration-300 flex flex-col items-center">
                 {/* Drag Handle */}
                 <div className="w-12 h-1 bg-zinc-800 rounded-full mb-6"></div>
 
                 {/* Track Info */}
                 <div className="w-full flex flex-col items-center mb-6">
-                    <div className={`w-36 h-36 rounded-full border-4 border-wuxia-gold/20 shadow-2xl overflow-hidden mb-6 bg-black ${isPlaying ? 'animate-[spin_10s_linear_infinite]' : ''}`}>
+                    <div className={`w-36 h-36 rounded-full border-4 border-ui-accent/20 shadow-2xl overflow-hidden mb-6 bg-black ${isPlaying ? 'animate-[spin_10s_linear_infinite]' : ''}`}>
                         {currentTrack?.封面URL ? (
                             <img src={currentTrack.封面URL} alt="cover" className="w-full h-full object-cover" />
                         ) : (
@@ -67,17 +67,17 @@ const MobileMusicPlayer: React.FC<Props> = ({ open, onClose }) => {
                         )}
                     </div>
                     
-                    <h2 className="text-lg font-bold text-wuxia-gold tracking-widest text-center truncate w-full px-4">
+                    <h2 className="text-lg font-bold text-ui-accent tracking-widest text-center truncate w-full px-4">
                         {currentTrack?.名称 || '未在播放'}
                     </h2>
-                    <p className="text-xs text-gray-500 mt-1 uppercase tracking-widest">
+                    <p className="text-xs text-ui-text-muted mt-1 uppercase tracking-widest">
                         {isPlaying ? '江湖绝响 · 播放中' : '长夜漫漫 · 待机中'}
                     </p>
                 </div>
 
                 {/* Lyrics Gap */}
                 <div className="h-12 w-full flex items-center justify-center px-6 mb-4">
-                    <p className="text-sm text-wuxia-gold/90 italic text-center line-clamp-2 drop-shadow-[0_0_3px_rgba(230,200,110,0.3)]">
+                    <p className="text-sm text-ui-accent/90 italic text-center line-clamp-2 drop-shadow-[0_0_3px_rgba(230,200,110,0.3)]">
                         {currentLyric || (isPlaying ? '🎶 ...' : '曲终人散，余音袅袅')}
                     </p>
                 </div>
@@ -93,11 +93,11 @@ const MobileMusicPlayer: React.FC<Props> = ({ open, onClose }) => {
                         onClick={handleProgressClick}
                     >
                         <div 
-                            className="absolute h-full bg-wuxia-gold shadow-[0_0_10px_rgba(230,200,110,0.5)] rounded-full transition-all duration-200"
+                            className="absolute h-full bg-ui-accent shadow-[0_0_10px_rgba(230,200,110,0.5)] rounded-full transition-all duration-200"
                             style={{ width: `${progress}%` }}
                         ></div>
                         <div 
-                            className="absolute w-3 h-3 bg-white rounded-full shadow-md top-1/2 -translate-y-1/2 -translate-x-1/2 border border-wuxia-gold transition-all"
+                            className="absolute w-3 h-3 bg-white rounded-full shadow-md top-1/2 -translate-y-1/2 -translate-x-1/2 border border-ui-accent transition-all"
                             style={{ left: `${progress}%` }}
                         ></div>
                     </div>
@@ -112,7 +112,7 @@ const MobileMusicPlayer: React.FC<Props> = ({ open, onClose }) => {
                         max="100" 
                         value={volume}
                         onChange={(e) => setVolume(parseInt(e.target.value))}
-                        className="flex-1 h-1 bg-zinc-900 rounded-full appearance-none accent-wuxia-gold/60"
+                        className="flex-1 h-1 bg-zinc-900 rounded-full appearance-none accent-ui-accent/60"
                     />
                 </div>
 
@@ -122,7 +122,7 @@ const MobileMusicPlayer: React.FC<Props> = ({ open, onClose }) => {
                     <button 
                          onClick={() => {
                             const modes: ('list-loop' | 'single-loop' | 'random')[] = ['list-loop', 'single-loop', 'random'];
-                            const next = modes[(modes.indexOf(playMode) + 1) % modes.length];
+                            const next = modes[(modes.indexOf(playMode!) + 1) % modes.length]!;
                             setPlayMode(next);
                         }}
                         className="text-zinc-500 p-2"
@@ -147,7 +147,7 @@ const MobileMusicPlayer: React.FC<Props> = ({ open, onClose }) => {
 
                     <button 
                         onClick={togglePlay}
-                        className="w-16 h-16 rounded-full bg-wuxia-gold text-black flex items-center justify-center shadow-[0_0_20px_rgba(230,200,110,0.4)] active:scale-95 transition-all"
+                        className="w-16 h-16 rounded-full bg-ui-accent text-black flex items-center justify-center shadow-[0_0_20px_rgba(230,200,110,0.4)] active:scale-95 transition-all"
                     >
                         {isPlaying ? (
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>

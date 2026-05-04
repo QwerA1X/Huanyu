@@ -281,27 +281,27 @@ const MemoryModal: React.FC<Props> = ({
     };
 
     return (
-        <div className="fixed inset-0 bg-black/95 backdrop-blur-sm z-[200] hidden md:flex items-center justify-center p-4 animate-fadeIn">
+        <div className="fixed inset-0 bg-ui-base/95 backdrop-blur-sm z-[200] hidden md:flex items-center justify-center p-4 animate-fadeIn">
             {/* 窗口大小对齐 `w-full max-w-7xl max-h-[90vh] h-[90vh]` */}
-            <div className="bg-ink-black/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-wuxia-cyan/30 shadow-[0_0_80px_rgba(0,100,100,0.3)] shadow-wuxia-cyan/10 relative overflow-hidden">
+            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-ui-info/30 shadow-[0_0_80px_rgba(0,100,100,0.3)] shadow-ui-info/10 relative overflow-hidden">
                 
                 {/* 装饰类背景层 */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
                     <div className="absolute inset-0 bg-[url('/assets/images/ui/paper-texture.png')] opacity-[0.03] mix-blend-overlay"></div>
-                    <div className="absolute inset-0 bg-gradient-to-br from-wuxia-cyan/10 via-transparent to-black"></div>
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[500px] font-serif text-wuxia-cyan opacity-[0.02] filter blur-[4px]">
+                    <div className="absolute inset-0 bg-gradient-to-br from-ui-info/10 via-transparent to-black"></div>
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[500px] font-sans text-ui-info opacity-[0.02] filter blur-[4px]">
                         识
                     </div>
                 </div>
 
                 {/* 顶栏 */}
-                <div className="h-16 shrink-0 border-b border-wuxia-cyan/20 bg-gradient-to-r from-cyan-950/80 to-black/40 flex items-center justify-between px-6 relative z-50">
+                <div className="h-16 shrink-0 border-b border-ui-info/20 bg-gradient-to-r from-cyan-950/80 to-black/40 flex items-center justify-between px-6 relative z-50">
                     <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-full border border-wuxia-cyan/50 bg-wuxia-cyan/10 flex items-center justify-center text-wuxia-cyan font-serif font-bold text-xl shadow-[0_0_15px_rgba(34,211,238,0.3)]">
+                        <div className="w-10 h-10 rounded-full border border-ui-info/50 bg-ui-info/10 flex items-center justify-center text-ui-info font-sans font-bold text-xl shadow-[0_0_15px_rgba(34,211,238,0.3)]">
                             忆
                         </div>
                         <div className="flex items-end gap-3">
-                            <h3 className="text-wuxia-cyan/90 font-serif font-bold text-xl tracking-[0.4em] drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]">
+                            <h3 className="text-ui-info/90 font-sans font-bold text-xl tracking-[0.4em] drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]">
                                 识海洞天
                             </h3>
                             <span className="text-[10px] text-cyan-500/50 tracking-widest border border-cyan-800/50 px-2 py-0.5 rounded-full mb-1">
@@ -311,16 +311,17 @@ const MemoryModal: React.FC<Props> = ({
                     </div>
                     <button
                         onClick={onClose}
-                        className="w-10 h-10 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-cyan-400 hover:border-cyan-400 hover:bg-cyan-400/10 transition-all shadow-sm hover:rotate-90 group"
+                        aria-label="关闭"
+                        className="w-10 h-10 flex items-center justify-center rounded-full bg-ui-base/50 border border-gray-700 text-ui-text-muted hover:text-cyan-400 hover:border-cyan-400 hover:bg-cyan-400/10 transition-all shadow-sm hover:rotate-90 group"
                     >
-                        <svg className="w-5 h-5 group-hover:drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-5 h-5 group-hover:drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
                 </div>
 
                 <div className="flex flex-col flex-1 overflow-hidden relative z-10">
-                    <div className="flex border-b border-wuxia-cyan/20 bg-black/40 px-8 pt-6 gap-4 shrink-0 shadow-md relative z-20">
+                    <div className="flex border-b border-ui-info/20 bg-ui-base/40 px-8 pt-6 gap-4 shrink-0 shadow-md relative z-20">
                         {[
                             { id: 'context', label: '浮光掠影', desc: '即刻之念', icon: '✦' },
                             { id: 'short', label: '浅层识海', desc: '近期之忆', icon: '❂' },
@@ -330,15 +331,15 @@ const MemoryModal: React.FC<Props> = ({
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id as TabType)}
-                                className={`px-8 py-3 rounded-t-xl transition-all outline-none font-serif relative group overflow-hidden ${
+                                className={`px-8 py-3 rounded-t-xl transition-all outline-none font-sans relative group overflow-hidden ${
                                     activeTab === tab.id
-                                        ? 'bg-gradient-to-t from-wuxia-cyan/20 to-transparent border-t border-x border-wuxia-cyan/40 shadow-[0_-5px_15px_rgba(34,211,238,0.1)] text-cyan-300'
-                                        : 'text-gray-500 hover:text-cyan-200 hover:bg-wuxia-cyan/5 border border-transparent'
+                                        ? 'bg-gradient-to-t from-ui-info/20 to-transparent border-t border-x border-ui-info/40 shadow-[0_-5px_15px_rgba(34,211,238,0.1)] text-cyan-300'
+                                        : 'text-ui-text-muted hover:text-cyan-200 hover:bg-ui-info/5 border border-transparent'
                                 }`}
                             >
-                                {activeTab === tab.id && <div className="absolute top-0 inset-x-0 h-[2px] bg-wuxia-cyan shadow-[0_0_10px_rgba(34,211,238,0.8)]"></div>}
+                                {activeTab === tab.id && <div className="absolute top-0 inset-x-0 h-[2px] bg-ui-info shadow-[0_0_10px_rgba(34,211,238,0.8)]"></div>}
                                 <div className="flex flex-col items-center gap-1 relative z-10">
-                                    <span className={`text-lg opacity-80 ${activeTab === tab.id ? 'text-wuxia-cyan' : 'group-hover:text-cyan-400 transition-colors'}`}>{tab.icon}</span>
+                                    <span className={`text-lg opacity-80 ${activeTab === tab.id ? 'text-ui-info' : 'group-hover:text-cyan-400 transition-colors'}`}>{tab.icon}</span>
                                     <span className="font-bold tracking-[0.2em]">{tab.label}</span>
                                     <span className={`text-[10px] tracking-widest ${activeTab === tab.id ? 'text-cyan-600' : 'opacity-0 h-0 group-hover:opacity-60 transition-all font-mono'}`}>{tab.desc}</span>
                                 </div>
@@ -347,7 +348,7 @@ const MemoryModal: React.FC<Props> = ({
                     </div>
 
                     {(activeTab === 'short' || activeTab === 'medium') && onStartMemorySummary && (
-                        <div className="shrink-0 border-b border-wuxia-cyan/10 bg-gradient-to-b from-cyan-950/20 to-black/60 px-8 py-4 flex items-center justify-between">
+                        <div className="shrink-0 border-b border-ui-info/10 bg-gradient-to-b from-cyan-950/20 to-black/60 px-8 py-4 flex items-center justify-between">
                             <div className="flex items-end gap-5">
                                 <div className="flex items-center gap-3">
                                     <span className="text-2xl text-cyan-600/50">⟳</span>
@@ -356,7 +357,7 @@ const MemoryModal: React.FC<Props> = ({
                                         <input
                                             value={summaryRange.start}
                                             onChange={(e) => setSummaryRange((prev) => ({ ...prev, start: e.target.value, error: '' }))}
-                                            className="w-24 rounded border border-cyan-800/80 bg-black/60 px-3 py-1.5 text-xs text-cyan-200 outline-none focus:border-cyan-400 font-mono text-center shadow-inner"
+                                            className="w-24 rounded border border-cyan-800/80 bg-ui-base/60 px-3 py-1.5 text-xs text-cyan-200 outline-none focus:border-cyan-400 font-mono text-center shadow-inner"
                                         />
                                     </div>
                                     <div className="text-cyan-800 font-bold px-2 mt-4">-</div>
@@ -365,25 +366,25 @@ const MemoryModal: React.FC<Props> = ({
                                         <input
                                             value={summaryRange.end}
                                             onChange={(e) => setSummaryRange((prev) => ({ ...prev, end: e.target.value, error: '' }))}
-                                            className="w-24 rounded border border-cyan-800/80 bg-black/60 px-3 py-1.5 text-xs text-cyan-200 outline-none focus:border-cyan-400 font-mono text-center shadow-inner"
+                                            className="w-24 rounded border border-cyan-800/80 bg-ui-base/60 px-3 py-1.5 text-xs text-cyan-200 outline-none focus:border-cyan-400 font-mono text-center shadow-inner"
                                         />
                                     </div>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={提交区间总结}
-                                    className="px-6 py-2 h-[34px] text-[11px] rounded border border-wuxia-cyan/40 bg-wuxia-cyan/5 text-wuxia-cyan hover:bg-wuxia-cyan/20 hover:border-wuxia-cyan hover:shadow-[0_0_10px_rgba(34,211,238,0.3)] transition-all font-bold tracking-widest"
+                                    className="px-6 py-2 h-[34px] text-[11px] rounded border border-ui-info/40 bg-ui-info/5 text-ui-info hover:bg-ui-info/20 hover:border-ui-info hover:shadow-[0_0_10px_rgba(34,211,238,0.3)] transition-all font-bold tracking-widest"
                                 >
                                     熔金化元 · 重新提炼
                                 </button>
                                 {summaryRange.error && (
-                                    <div className="text-xs text-wuxia-red bg-wuxia-red/10 border border-wuxia-red/30 px-3 py-1.5 rounded flex items-center gap-2">
+                                    <div className="text-xs text-ui-danger bg-ui-danger/10 border border-ui-danger/30 px-3 py-1.5 rounded flex items-center gap-2">
                                         <span className="animate-pulse">⚠</span> {summaryRange.error}
                                     </div>
                                 )}
                             </div>
-                            <div className="text-xs tracking-widest font-serif text-cyan-500/60 bg-black/40 border border-cyan-900/30 px-4 py-2 rounded-lg">
-                                此识境共存 <span className="text-wuxia-cyan font-bold font-mono">{currentLayerLength}</span> 道神念<br/>
+                            <div className="text-xs tracking-widest font-sans text-cyan-500/60 bg-ui-base/40 border border-cyan-900/30 px-4 py-2 rounded-lg">
+                                此识境共存 <span className="text-ui-info font-bold font-mono">{currentLayerLength}</span> 道神念<br/>
                                 <span className="text-[10px]">凝聚后将升入<span className="text-cyan-400 mx-1">{activeTab === 'short' ? '深层识海' : '神魂烙印'}</span></span>
                             </div>
                         </div>
@@ -392,26 +393,26 @@ const MemoryModal: React.FC<Props> = ({
                     <div className="flex-1 overflow-y-auto custom-scrollbar p-8 relative z-10 bg-gradient-to-b from-transparent to-black/40">
                         <div className="max-w-4xl mx-auto space-y-8 relative pb-10">
                             {/* 时间线轴 */}
-                            <div className="absolute left-[24px] top-6 bottom-0 w-px bg-gradient-to-b from-wuxia-cyan/0 via-wuxia-cyan/20 to-wuxia-cyan/0"></div>
+                            <div className="absolute left-[24px] top-6 bottom-0 w-px bg-gradient-to-b from-ui-info/0 via-ui-info/20 to-ui-info/0"></div>
 
                             {currentData.length > 0 ? currentData.map((mem, idx) => (
                                 <div key={`${activeTab}-${mem.id}-${idx}`} className="relative pl-14 group hover:z-20">
                                     <div className={`absolute left-[18px] top-3 w-3 h-3 rounded-full border-2 transition-all shadow-[0_0_10px_rgba(34,211,238,0.5)] z-10 ${
-                                        activeTab === 'context' ? 'bg-wuxia-cyan border-white text-black group-hover:scale-125' :
-                                            activeTab === 'long' ? 'bg-wuxia-gold border-white text-black group-hover:scale-125' :
-                                                'bg-black border-cyan-500 group-hover:bg-wuxia-cyan group-hover:scale-125'
+                                        activeTab === 'context' ? 'bg-ui-info border-white text-black group-hover:scale-125' :
+                                            activeTab === 'long' ? 'bg-ui-accent border-white text-black group-hover:scale-125' :
+                                                'bg-black border-cyan-500 group-hover:bg-ui-info group-hover:scale-125'
                                     }`}></div>
 
-                                    <div className="bg-gradient-to-br from-black/80 to-black/60 border border-gray-800 p-6 rounded-xl group-hover:bg-black/80 group-hover:border-wuxia-cyan/40 transition-all relative shadow-lg hover:shadow-[0_0_20px_rgba(34,211,238,0.1)] overflow-hidden">
+                                    <div className="bg-gradient-to-br from-black/80 to-black/60 border border-ui-border p-6 rounded-xl group-hover:bg-ui-base/80 group-hover:border-ui-info/40 transition-all relative shadow-lg hover:shadow-[0_0_20px_rgba(34,211,238,0.1)] overflow-hidden">
                                         
-                                        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-radial from-wuxia-cyan/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-radial from-ui-info/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                                         
                                         {mem.rawDate && (
-                                            <div className="text-xs text-cyan-500/70 font-mono mb-4 border-b border-gray-800/80 pb-2 flex items-center gap-2">
+                                            <div className="text-xs text-cyan-500/70 font-mono mb-4 border-b border-ui-border/80 pb-2 flex items-center gap-2">
                                                 <span className="text-base text-cyan-700">◷</span> {mem.rawDate}
                                             </div>
                                         )}
-                                        <p className="text-gray-300 font-serif leading-[2.5] text-sm text-justify whitespace-pre-wrap relative z-10">
+                                        <p className="text-ui-text-secondary font-sans leading-[2.5] text-sm text-justify whitespace-pre-wrap relative z-10">
                                             {mem.content || mem.rawContent}
                                         </p>
                                         
@@ -421,7 +422,7 @@ const MemoryModal: React.FC<Props> = ({
                                                     <span className="w-1.5 h-1.5 rotate-45 bg-cyan-500"></span> 
                                                     浅层映照（待沉淀）
                                                 </div>
-                                                <p className="text-sm text-cyan-100/70 leading-loose whitespace-pre-wrap font-serif">
+                                                <p className="text-sm text-cyan-100/70 leading-loose whitespace-pre-wrap font-sans">
                                                     {mem.syncedShort}
                                                 </p>
                                             </div>
@@ -430,7 +431,7 @@ const MemoryModal: React.FC<Props> = ({
                                             <button
                                                 type="button"
                                                 onClick={() => 打开条目编辑(mem)}
-                                                className="absolute top-4 right-4 px-3 py-1.5 text-[10px] tracking-widest rounded border border-gray-700 bg-black/50 text-gray-400 hover:text-wuxia-cyan hover:border-wuxia-cyan hover:bg-wuxia-cyan/10 transition-colors z-20 shadow-sm opacity-0 group-hover:opacity-100"
+                                                className="absolute top-4 right-4 px-3 py-1.5 text-[10px] tracking-widest rounded border border-gray-700 bg-ui-base/50 text-ui-text-muted hover:text-ui-info hover:border-ui-info hover:bg-ui-info/10 transition-colors z-20 shadow-sm opacity-0 group-hover:opacity-100"
                                             >
                                                 点化神念
                                             </button>
@@ -438,12 +439,12 @@ const MemoryModal: React.FC<Props> = ({
                                     </div>
                                 </div>
                             )) : (
-                                <div className="flex flex-col items-center justify-center pt-32 pb-20 text-cyan-600/30 font-serif gap-6">
+                                <div className="flex flex-col items-center justify-center pt-32 pb-20 text-cyan-600/30 font-sans gap-6">
                                     <div className="w-24 h-24 rounded-full border border-dashed border-cyan-800/50 flex items-center justify-center animate-[spin_20s_linear_infinite]">
                                         <span className="text-5xl opacity-30 transform rotate-45">☯</span>
                                     </div>
                                     <span className="text-2xl tracking-[0.4em] font-bold text-gray-600">灵台澄空，诸念不生</span>
-                                    <span className="text-xs tracking-widest text-gray-500">需历练红尘，方能凝结神识</span>
+                                    <span className="text-xs tracking-widest text-ui-text-muted">需历练红尘，方能凝结神识</span>
                                 </div>
                             )}
                         </div>
@@ -451,26 +452,26 @@ const MemoryModal: React.FC<Props> = ({
                 </div>
 
                 {editItem.open && (
-                    <div className="absolute inset-0 z-[250] bg-black/95 backdrop-blur-md flex items-center justify-center p-6 animate-fadeIn_fast">
-                        <div className="w-full max-w-4xl bg-gradient-to-br from-[#0a0f12] to-black border border-wuxia-cyan/30 rounded-2xl shadow-[0_0_60px_rgba(34,211,238,0.15)] overflow-hidden flex flex-col max-h-full">
+                    <div className="absolute inset-0 z-[250] bg-ui-base/95 backdrop-blur-md flex items-center justify-center p-6 animate-fadeIn_fast">
+                        <div className="w-full max-w-4xl bg-gradient-to-br from-[#0a0f12] to-black border border-ui-info/30 rounded-2xl shadow-[0_0_60px_rgba(34,211,238,0.15)] overflow-hidden flex flex-col max-h-full">
                             
-                            <div className="px-6 py-4 border-b border-wuxia-cyan/20 flex items-center justify-between bg-black/60 relative">
-                                <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-wuxia-cyan/50 to-transparent"></div>
+                            <div className="px-6 py-4 border-b border-ui-info/20 flex items-center justify-between bg-ui-base/60 relative">
+                                <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-ui-info/50 to-transparent"></div>
                                 <div className="flex items-center gap-3">
-                                    <span className="text-xl text-wuxia-cyan animate-pulse">✧</span>
-                                    <div className="text-wuxia-cyan text-base font-bold tracking-[0.3em] font-serif shadow-cyan-500/50 drop-shadow-md">重塑神念</div>
+                                    <span className="text-xl text-ui-info animate-pulse">✧</span>
+                                    <div className="text-ui-info text-base font-bold tracking-[0.3em] font-sans shadow-cyan-500/50 drop-shadow-md">重塑神念</div>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setEditItem((prev) => ({ ...prev, open: false }))}
-                                    className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
+                                    className="w-8 h-8 flex items-center justify-center rounded-full bg-ui-base/50 border border-gray-700 text-ui-text-muted hover:text-white hover:bg-ui-elevated transition-colors"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
                                 </button>
                             </div>
                             
                             <div className="p-6 space-y-5 overflow-y-auto relative custom-scrollbar">
-                                <div className="absolute top-0 right-0 w-64 h-64 bg-wuxia-cyan/5 rounded-full blur-[60px] pointer-events-none"></div>
+                                <div className="absolute top-0 right-0 w-64 h-64 bg-ui-info/5 rounded-full blur-[60px] pointer-events-none"></div>
 
                                 <div className="grid grid-cols-2 gap-6 relative z-10">
                                     <div className="group">
@@ -481,7 +482,7 @@ const MemoryModal: React.FC<Props> = ({
                                             value={editItem.timeStart}
                                             onChange={(e) => setEditItem((prev) => ({ ...prev, timeStart: e.target.value, error: '' }))}
                                             placeholder="例: 天宝元年:正月:初一:子时"
-                                            className="w-full rounded-lg border border-gray-700 bg-black/60 px-4 py-3 text-sm text-cyan-100 font-mono outline-none focus:border-wuxia-cyan/60 focus:bg-cyan-950/20 transition-all shadow-inner"
+                                            className="w-full rounded-lg border border-gray-700 bg-ui-base/60 px-4 py-3 text-sm text-cyan-100 font-mono outline-none focus:border-ui-info/60 focus:bg-cyan-950/20 transition-all shadow-inner"
                                         />
                                     </div>
                                     <div className="group">
@@ -492,19 +493,19 @@ const MemoryModal: React.FC<Props> = ({
                                             value={editItem.timeEnd}
                                             onChange={(e) => setEditItem((prev) => ({ ...prev, timeEnd: e.target.value, error: '' }))}
                                             placeholder="例: 天宝元年:正月:初三:午时"
-                                            className="w-full rounded-lg border border-gray-700 bg-black/60 px-4 py-3 text-sm text-cyan-100 font-mono outline-none focus:border-wuxia-cyan/60 focus:bg-cyan-950/20 transition-all shadow-inner"
+                                            className="w-full rounded-lg border border-gray-700 bg-ui-base/60 px-4 py-3 text-sm text-cyan-100 font-mono outline-none focus:border-ui-info/60 focus:bg-cyan-950/20 transition-all shadow-inner"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="relative z-10 group">
                                     <div className="text-[10px] text-cyan-600/80 mb-2 font-bold tracking-widest uppercase flex items-center gap-2">
-                                        <span className="w-1.5 h-1.5 bg-wuxia-gold rotate-45"></span> 神念真韵 (主要记忆体)
+                                        <span className="w-1.5 h-1.5 bg-ui-accent rotate-45"></span> 神念真韵 (主要记忆体)
                                     </div>
                                     <textarea
                                         value={editItem.main}
                                         onChange={(e) => setEditItem((prev) => ({ ...prev, main: e.target.value, error: '' }))}
-                                        className="w-full h-80 bg-black/60 border border-gray-700 rounded-lg p-5 text-sm leading-8 text-gray-200 font-serif whitespace-pre-wrap resize-y outline-none focus:border-wuxia-gold/50 focus:bg-wuxia-gold/5 transition-all shadow-inner custom-scrollbar"
+                                        className="w-full h-80 bg-ui-base/60 border border-gray-700 rounded-lg p-5 text-sm leading-8 text-gray-200 font-sans whitespace-pre-wrap resize-y outline-none focus:border-ui-accent/50 focus:bg-ui-accent/5 transition-all shadow-inner custom-scrollbar"
                                     />
                                 </div>
 
@@ -516,30 +517,30 @@ const MemoryModal: React.FC<Props> = ({
                                         <textarea
                                             value={editItem.syncedShort}
                                             onChange={(e) => setEditItem((prev) => ({ ...prev, syncedShort: e.target.value, error: '' }))}
-                                            className="w-full h-32 bg-black/80 border border-cyan-900/50 rounded-lg p-4 text-sm leading-7 text-cyan-100/80 font-serif whitespace-pre-wrap resize-y outline-none focus:border-cyan-500/60 focus:bg-cyan-950/30 transition-all custom-scrollbar"
+                                            className="w-full h-32 bg-ui-base/80 border border-cyan-900/50 rounded-lg p-4 text-sm leading-7 text-cyan-100/80 font-sans whitespace-pre-wrap resize-y outline-none focus:border-cyan-500/60 focus:bg-cyan-950/30 transition-all custom-scrollbar"
                                         />
                                     </div>
                                 )}
 
                                 {editItem.error && (
-                                    <div className="text-sm text-wuxia-red bg-wuxia-red/10 border border-wuxia-red/30 rounded-lg p-4 flex items-center gap-3 font-bold tracking-widest">
+                                    <div className="text-sm text-ui-danger bg-ui-danger/10 border border-ui-danger/30 rounded-lg p-4 flex items-center gap-3 font-bold tracking-widest">
                                         <span className="text-xl animate-pulse">🈲</span> {editItem.error}
                                     </div>
                                 )}
                             </div>
 
-                            <div className="px-6 py-4 border-t border-gray-800 bg-black/60 flex justify-end gap-4 relative z-20">
+                            <div className="px-6 py-4 border-t border-ui-border bg-ui-base/60 flex justify-end gap-4 relative z-20">
                                 <button
                                     type="button"
                                     onClick={() => setEditItem((prev) => ({ ...prev, open: false }))}
-                                    className="px-8 py-2.5 text-xs tracking-widest rounded-lg border border-gray-600 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+                                    className="px-8 py-2.5 text-xs tracking-widest rounded-lg border border-gray-600 text-ui-text-secondary hover:bg-ui-elevated hover:text-white transition-colors"
                                 >
                                     弃念
                                 </button>
                                 <button
                                     type="button"
                                     onClick={保存条目编辑}
-                                    className="px-8 py-2.5 text-xs font-bold tracking-widest rounded-lg border border-wuxia-cyan/60 bg-wuxia-cyan/10 text-wuxia-cyan hover:bg-wuxia-cyan/20 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition-all flex items-center gap-2"
+                                    className="px-8 py-2.5 text-xs font-bold tracking-widest rounded-lg border border-ui-info/60 bg-ui-info/10 text-ui-info hover:bg-ui-info/20 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition-all flex items-center gap-2"
                                 >
                                     铭刻 <span>✧</span>
                                 </button>

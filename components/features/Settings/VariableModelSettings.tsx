@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { 接口设置结构, 单接口配置结构, 功能模型占位配置结构 } from '../../../types';
-import GameButton from '../../ui/GameButton';
-import ToggleSwitch from '../../ui/ToggleSwitch';
-import InlineSelect from '../../ui/InlineSelect';
+import { Button, Toggle, Select } from '@/ui';
 import { 规范化接口设置 } from '../../../utils/apiConfig';
 
 interface Props {
@@ -140,29 +138,28 @@ const VariableModelSettings: React.FC<Props> = ({ settings, onSave }) => {
         <div className="space-y-6 text-sm animate-fadeIn">
             <div className="flex items-center justify-between border-b border-cyan-500/30 pb-3 mb-6">
                 <div>
-                    <h3 className="text-cyan-200 font-serif font-bold text-xl">变量生成</h3>
-                    <div className="mt-1 text-xs text-gray-400">统一管理变量生成总开关、模型与接口。这里的开关只影响本地确定性修正和独立变量生成链路，不再向主剧情正文上下文注入旧式变量命令协议。</div>
+                    <h3 className="text-cyan-200 font-sans font-bold text-xl">变量生成</h3>
+                    <div className="mt-1 text-xs text-ui-text-muted">统一管理变量生成总开关、模型与接口。这里的开关只影响本地确定性修正和独立变量生成链路，不再向主剧情正文上下文注入旧式变量命令协议。</div>
                 </div>
             </div>
 
             <div className="rounded-md border border-cyan-500/20 bg-cyan-950/10 p-4 space-y-4">
-                <div className="text-[11px] text-gray-400">
+                <div className="text-[11px] text-ui-text-muted">
                     当前启用接口配置：{activeConfig?.名称 || '未配置'}。开启后，会启用本地确定性修正与独立变量生成链路；关闭后，两者都会停用，但不会影响主剧情正文上下文。
                 </div>
 
-                <label className="flex items-center justify-between gap-3 text-xs text-gray-300">
+                <label className="flex items-center justify-between gap-3 text-xs text-ui-text-secondary">
                     <span>启用变量生成</span>
-                    <ToggleSwitch
+                    <Toggle
                         checked={独立模型开启}
                         onChange={handleToggleIndependent}
-                        ariaLabel="切换变量生成"
-                    />
+                                           />
                 </label>
 
                 <div className="flex gap-3 items-end">
                     <div className="flex-1 space-y-1">
-                        <label className="text-xs text-gray-300">变量生成使用模型</label>
-                        <InlineSelect
+                        <label className="text-xs text-ui-text-secondary">变量生成使用模型</label>
+                        <Select
                             value={variableModelDisplay}
                             options={selectOptions.map((model) => ({
                                 value: model,
@@ -173,23 +170,20 @@ const VariableModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                             placeholder={!独立模型开启
                                 ? `跟随主剧情模型：${主剧情解析模型 || '未设置'}`
                                 : (selectOptions.length ? '请选择模型' : '请先点击获取列表')}
-                            buttonClassName={独立模型开启
-                                ? 'bg-black/50 border-gray-600 py-2.5'
-                                : 'bg-black/30 border-gray-700 py-2.5'}
                         />
                     </div>
-                    <GameButton
+                    <Button
                         onClick={handleFetchModels}
                         variant="secondary"
                         className="px-4 py-2 text-xs"
                         disabled={loadingModels}
                     >
                         {loadingModels ? '...' : '获取列表'}
-                    </GameButton>
+                    </Button>
                 </div>
 
                 <div className="space-y-1">
-                    <label className="text-xs text-gray-300">变量独立 API 地址（可选）</label>
+                    <label className="text-xs text-ui-text-secondary">变量独立 API 地址（可选）</label>
                     <input
                         type="text"
                         value={form.功能模型占位.变量计算API地址 || ''}
@@ -198,17 +192,17 @@ const VariableModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         disabled={!独立模型开启}
                         className={`w-full border p-2 text-white rounded-md outline-none ${
                             独立模型开启
-                                ? 'bg-black/50 border-gray-700 focus:border-cyan-400'
-                                : 'bg-black/30 border-gray-800 text-gray-400'
+                                ? 'bg-ui-base/50 border-gray-700 focus:border-cyan-400'
+                                : 'bg-ui-base/30 border-ui-border text-ui-text-muted'
                         }`}
                     />
-                    <div className="text-[11px] text-gray-500">
+                    <div className="text-[11px] text-ui-text-muted">
                         留空则复用主剧情 Base URL；填写后仅变量生成请求改用此地址。
                     </div>
                 </div>
 
                 <div className="space-y-1">
-                    <label className="text-xs text-gray-300">变量独立 API 密钥（可选）</label>
+                    <label className="text-xs text-ui-text-secondary">变量独立 API 密钥（可选）</label>
                     <input
                         type="password"
                         value={form.功能模型占位.变量计算API密钥 || ''}
@@ -217,26 +211,26 @@ const VariableModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         disabled={!独立模型开启}
                         className={`w-full border p-2 text-white rounded-md outline-none ${
                             独立模型开启
-                                ? 'bg-black/50 border-gray-700 focus:border-cyan-400'
-                                : 'bg-black/30 border-gray-800 text-gray-400'
+                                ? 'bg-ui-base/50 border-gray-700 focus:border-cyan-400'
+                                : 'bg-ui-base/30 border-ui-border text-ui-text-muted'
                         }`}
                     />
-                    <div className="text-[11px] text-gray-500">
+                    <div className="text-[11px] text-ui-text-muted">
                         留空则复用主剧情 API Key；填写后变量生成请求优先使用该密钥。
                     </div>
                 </div>
 
-                <div className="rounded-md border border-cyan-500/20 bg-black/25 p-3 text-[11px] leading-5 text-gray-400">
+                <div className="rounded-md border border-cyan-500/20 bg-ui-base/25 p-3 text-[11px] leading-5 text-ui-text-muted">
                     返回内容只用于变量更新，不参与正文生成。变量模型失败时，会自动回退为“主剧情命令 + 本地变量修正”。
                 </div>
             </div>
 
-            {message && <p className="text-xs text-wuxia-cyan animate-pulse">{message}</p>}
+            {message && <p className="text-xs text-ui-info animate-pulse">{message}</p>}
 
             <div className="pt-6 border-t border-cyan-500/20 mt-8">
-                <GameButton onClick={handleSave} variant="primary" className="w-full">
+                <Button onClick={handleSave} variant="primary" className="w-full">
                     {showSuccess ? '✔ 配置已保存' : '保存设置'}
-                </GameButton>
+                </Button>
             </div>
         </div>
     );

@@ -1,8 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { 提示词结构, PromptCategory } from '../../../types';
-import GameButton from '../../ui/GameButton';
-import ToggleSwitch from '../../ui/ToggleSwitch';
+import { Button, Toggle } from '@/ui';
 
 type RuntimePromptState = {
     当前启用: boolean;
@@ -138,15 +137,15 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
 
     if (editingId && editForm) {
         return (
-            <div className="space-y-3 p-4 bg-black/40 border border-gray-700/50 backdrop-blur-sm relative animate-fadeIn">
+            <div className="space-y-3 p-4 bg-ui-base/40 border border-gray-700/50 backdrop-blur-sm relative animate-fadeIn">
                 <input 
-                    className="w-full bg-black/30 border border-gray-600/50 p-2 text-wuxia-gold focus:border-wuxia-gold outline-none"
+                    className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-ui-accent focus:border-ui-accent outline-none"
                     value={editForm.标题}
                     onChange={e => setEditForm({...editForm, 标题: e.target.value})}
                     placeholder="提示词标题"
                 />
                 <select 
-                     className="w-full bg-black/30 border border-gray-600/50 p-2 text-gray-300 focus:border-wuxia-gold outline-none"
+                     className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-ui-text-secondary focus:border-ui-accent outline-none"
                      value={editForm.类型}
                      onChange={e => setEditForm({...editForm, 类型: e.target.value as any})}
                 >
@@ -155,14 +154,14 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
                     ))}
                 </select>
                 <textarea 
-                    className="w-full h-64 bg-black/30 border border-gray-600/50 p-2 text-xs font-mono text-gray-300 focus:border-wuxia-gold outline-none custom-scrollbar"
+                    className="w-full h-64 bg-ui-base/30 border border-gray-600/50 p-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar"
                     value={editForm.内容}
                     onChange={e => setEditForm({...editForm, 内容: e.target.value})}
                     placeholder="在此输入提示词内容..."
                 />
                  <div className="flex gap-2 justify-end">
-                    <GameButton onClick={() => { setEditingId(null); setEditForm(null); }} variant="secondary">取消</GameButton>
-                    <GameButton onClick={handleSave} variant="primary">保存</GameButton>
+                    <Button onClick={() => { setEditingId(null); setEditForm(null); }} variant="secondary">取消</Button>
+                    <Button onClick={handleSave} variant="primary">保存</Button>
                 </div>
             </div>
         );
@@ -174,22 +173,22 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
                 <div className={`text-xs px-3 py-2 border rounded ${
                     notice.type === 'success'
                         ? 'border-green-500/40 bg-green-900/20 text-green-300'
-                        : 'border-wuxia-red/40 bg-red-900/20 text-red-300'
+                        : 'border-ui-danger/40 bg-red-900/20 text-red-300'
                 }`}>
                     {notice.text}
                 </div>
             )}
-            <div className="flex justify-between items-center mb-2">
+            <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                 <div className="flex gap-2">
-                    <GameButton onClick={handleAddNew} variant="primary" className="text-xs px-4 py-2">新增提示词</GameButton>
-                    <GameButton onClick={handleConvertThinkingTags} variant="secondary" className="text-xs px-4 py-2">
+                    <Button onClick={handleAddNew} variant="primary" className="text-xs px-4 py-2">新增提示词</Button>
+                    <Button onClick={handleConvertThinkingTags} variant="secondary" className="text-xs px-4 py-2">
                         thinking -&gt; think
-                    </GameButton>
+                    </Button>
                 </div>
                 <div className="flex gap-3">
-                    <GameButton onClick={handleExport} variant="secondary" className="text-xs px-4 py-2">导出</GameButton>
+                    <Button onClick={handleExport} variant="secondary" className="text-xs px-4 py-2">导出</Button>
                     <label className="relative cursor-pointer group">
-                        <span className="relative z-10 block px-4 py-2 font-serif font-bold uppercase transition-all duration-200 transform border-2 border-wuxia-cyan text-wuxia-cyan text-xs clip-path-polygon group-hover:-translate-y-1 bg-black/50">导入</span>
+                        <span className="relative z-10 block px-4 py-2 font-sans font-bold uppercase transition-all duration-200 transform border-2 border-ui-info text-ui-info text-xs clip-path-polygon group-hover:-translate-y-1 bg-ui-base/50">导入</span>
                         <input type="file" onChange={handleImport} className="hidden" accept=".json" />
                     </label>
                 </div>
@@ -199,7 +198,7 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
             <div className="flex gap-1 overflow-x-auto pb-2 custom-scrollbar">
                 <button 
                     onClick={() => setActiveCategory('ALL')}
-                    className={`px-3 py-1 text-xs whitespace-nowrap border border-transparent hover:text-wuxia-gold ${activeCategory === 'ALL' ? 'text-wuxia-gold border-b-wuxia-gold bg-white/5' : 'text-gray-500'}`}
+                    className={`px-3 py-1 text-xs whitespace-nowrap border border-transparent hover:text-ui-accent ${activeCategory === 'ALL' ? 'text-ui-accent border-b-ui-accent bg-white/5' : 'text-ui-text-muted'}`}
                 >
                     全部
                 </button>
@@ -207,45 +206,44 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
                     <button 
                         key={cat}
                         onClick={() => setActiveCategory(cat)}
-                        className={`px-3 py-1 text-xs whitespace-nowrap border border-transparent hover:text-wuxia-gold ${activeCategory === cat ? 'text-wuxia-gold border-b-wuxia-gold bg-white/5' : 'text-gray-500'}`}
+                        className={`px-3 py-1 text-xs whitespace-nowrap border border-transparent hover:text-ui-accent ${activeCategory === cat ? 'text-ui-accent border-b-ui-accent bg-white/5' : 'text-ui-text-muted'}`}
                     >
                         {cat}
                     </button>
                 ))}
             </div>
 
-            <div className="space-y-2 max-h-[400px] overflow-y-auto custom-scrollbar pr-2">
+            <div className="space-y-2 custom-scrollbar pr-2">
                 {filteredPrompts.map(p => {
                     const runtimeState = runtimePromptStates?.[p.id];
                     const displayEnabled = runtimeState ? runtimeState.当前启用 : p.启用;
                     const runtimeControlled = runtimeState?.受运行时接管 === true;
                     return (
-                        <div key={p.id} className={`flex justify-between items-center bg-black/30 p-3 border-l-2 transition-colors group ${displayEnabled ? 'border-wuxia-gold bg-wuxia-gold/5' : 'border-gray-700 opacity-60 hover:opacity-100'}`}>
-                            <div className="flex items-center gap-3">
-                                <ToggleSwitch
+                        <div key={p.id} className={`flex justify-between items-center bg-ui-base/30 p-3 border-l-2 transition-colors group ${displayEnabled ? 'border-ui-accent bg-ui-accent/5' : 'border-gray-700 opacity-60 hover:opacity-100'}`}>
+                            <div className="flex items-center gap-3 min-w-0 overflow-hidden">
+                                <Toggle
                                     checked={displayEnabled}
                                     disabled={runtimeControlled}
                                     onChange={() => handleToggleEnable(p.id)}
-                                    ariaLabel={`${displayEnabled ? '禁用' : '启用'}提示词 ${p.标题}`}
-                                />
-                                <div>
-                                    <div className={`font-bold font-serif transition-colors ${displayEnabled ? 'text-wuxia-gold group-hover:text-white' : 'text-gray-500'}`}>
+                                                                   />
+                                <div className="overflow-hidden">
+                                    <div className={`font-bold font-sans transition-colors truncate max-w-[260px] ${displayEnabled ? 'text-ui-accent group-hover:text-white' : 'text-ui-text-muted'}`}>
                                         {p.标题}
                                     </div>
-                                    <div className="text-[10px] text-gray-500 mt-0.5">
+                                    <div className="text-[10px] text-ui-text-muted mt-0.5">
                                         {p.类型} | Chars: {p.内容.length}{runtimeControlled ? ' | 运行时接管' : ''}
                                     </div>
                                 </div>
                             </div>
-                            <div className="flex gap-3">
-                                <button onClick={() => handleEdit(p)} className="text-xs text-wuxia-cyan hover:text-white transition-colors">编辑</button>
-                                <button onClick={() => handleDelete(p.id)} className="text-xs text-wuxia-red hover:text-white transition-colors">删除</button>
+                            <div className="flex gap-3 shrink-0">
+                                <button onClick={() => handleEdit(p)} className="text-xs text-ui-info hover:text-white transition-colors">编辑</button>
+                                <button onClick={() => handleDelete(p.id)} className="text-xs text-ui-danger hover:text-white transition-colors">删除</button>
                             </div>
                         </div>
                     );
                 })}
                 {filteredPrompts.length === 0 && (
-                    <div className="text-center text-gray-600 py-8 text-xs font-serif">
+                    <div className="text-center text-gray-600 py-8 text-xs font-sans">
                         此处空无一物
                     </div>
                 )}

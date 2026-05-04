@@ -62,7 +62,7 @@ const 合并同名登场角色 = (items: unknown[]): string[] => {
         if (!名字) return;
         const existingIndex = indexMap.get(名字);
         if (typeof existingIndex === 'number') {
-            pushIdentity(ordered[existingIndex].identities, 身份);
+            pushIdentity(ordered[existingIndex]!.identities, 身份);
             return;
         }
         const nextIndex = ordered.length;

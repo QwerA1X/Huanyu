@@ -137,6 +137,22 @@ export const 主题列表: 主题定义[] = [
             '--c-wuxia-red': '176 96 62',
             '--c-paper-white': '248 241 224'
         }
+    },
+    {
+        id: 'modern',
+        name: '现代简约黑白',
+        description: '现代简约黑白风格，使用黑白灰色调，适合干净简洁的界面。',
+        colors: ['#0a0a0a', '#111111', '#333333', '#ffffff'],
+        source: '黑白灰现代设计',
+        variables: {
+            '--c-ink-black': '10 10 10',
+            '--c-ink-gray': '17 17 17',
+            '--c-wuxia-gold': '200 200 200',
+            '--c-wuxia-gold-dark': '100 100 100',
+            '--c-wuxia-cyan': '150 150 150',
+            '--c-wuxia-red': '80 80 80',
+            '--c-paper-white': '255 255 255'
+        }
     }
 ];
 
@@ -145,7 +161,7 @@ export const THEMES: Record<ThemePreset, Record<string, string>> = Object.fromEn
 ) as Record<ThemePreset, Record<string, string>>;
 
 export const 获取主题定义 = (theme: ThemePreset): 主题定义 => (
-    主题列表.find((item) => item.id === theme) || 主题列表[0]
+    主题列表.find((item) => item.id === theme) || 主题列表[0]!
 );
 
 export const 应用主题到根元素 = (theme: ThemePreset, root?: HTMLElement) => {

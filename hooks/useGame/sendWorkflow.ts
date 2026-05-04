@@ -285,7 +285,7 @@ export const 执行主剧情发送工作流 = async (
         && lastMessage.content.startsWith('[系统错误]:')
         && historyBeforeSend.length >= 2
     ) {
-        const userMessageCandidate = historyBeforeSend[historyBeforeSend.length - 2];
+        const userMessageCandidate = historyBeforeSend[historyBeforeSend.length - 2]!;
         if (userMessageCandidate.role === 'user') {
             historyBeforeSend = historyBeforeSend.slice(0, -2);
             deps.设置历史记录(historyBeforeSend);
@@ -1068,7 +1068,7 @@ export const 执行主剧情发送工作流 = async (
                 deps.设置历史记录(historyBeforeSend);
                 deps.应用并同步记忆系统(memBeforeSend);
             }
-            console.log('Request aborted by user');
+            console.debug('Request aborted by user');
             return { cancelled: true };
         }
 

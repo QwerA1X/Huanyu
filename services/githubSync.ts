@@ -783,7 +783,7 @@ export async function uploadToCloud(token: string, onProgress?: 云同步进度�
 
     let transferredBytes = 0;
     for (let index = 0; index < parts.length; index += 1) {
-        const part = parts[index];
+        const part = parts[index]!;
         const fileName = 构建分卷文件名(index);
         emit({
             direction: 'upload',
@@ -854,7 +854,7 @@ export async function downloadFromCloud(token: string, onProgress?: 云同步进
     let transferredBytes = 0;
     const parts: Uint8Array[] = [];
     for (let index = 0; index < manifest.parts.length; index += 1) {
-        const partMeta = manifest.parts[index];
+        const partMeta = manifest.parts[index]!;
         const asset = assetMap.get(partMeta.name);
         const downloadUrl = 读取文本(asset?.url) || 读取文本(asset?.browser_download_url);
         if (!asset || !downloadUrl) {

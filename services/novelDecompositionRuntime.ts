@@ -382,7 +382,7 @@ const 默认小说拆分执行器 = async (params: {
                 resetStream: true
             });
             nextSegments[index] = {
-                ...nextSegments[index],
+                ...nextSegments[index]!,
                 处理状态: '处理中',
                 updatedAt: Date.now()
             };
@@ -418,12 +418,12 @@ const 默认小说拆分执行器 = async (params: {
                         const previousTimelineEnd = 获取上一已完成分段结束时间(nextSegments, index);
                         const previousGroupReference = 构建前一组参考文本(nextSegments, index);
                         const nextChapterTitles = index < nextSegments.length - 1
-                            ? (Array.isArray(nextSegments[index + 1]?.章节标题) ? nextSegments[index + 1].章节标题.filter(Boolean) : [])
+                            ? (Array.isArray(nextSegments[index + 1]?.章节标题) ? nextSegments[index + 1]!.章节标题.filter(Boolean) : [])
                             : [];
                         parsedSegment = await 解析小说拆分分段({
                             dataset: workingDataset,
                             segment: {
-                                ...nextSegments[index],
+                                ...nextSegments[index]!,
                                 处理状态: '处理中'
                             },
                             segmentIndex: index,
@@ -487,7 +487,7 @@ const 默认小说拆分执行器 = async (params: {
                     batchInterrupted = true;
                     interruptMode = 当前运行任务控制器?.mode || 读取小说拆分中断模式(error);
                     nextSegments[index] = {
-                        ...nextSegments[index],
+                        ...nextSegments[index]!,
                         处理状态: segment.处理状态 === '失败' ? '失败' : '待处理',
                         最近错误: '',
                         updatedAt: Date.now()
@@ -506,7 +506,7 @@ const 默认小说拆分执行器 = async (params: {
                 }
 
                 nextSegments[index] = {
-                    ...nextSegments[index],
+                    ...nextSegments[index]!,
                     处理状态: '失败',
                     最近错误: error?.message || '未知错误',
                     updatedAt: Date.now()

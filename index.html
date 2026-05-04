@@ -4,9 +4,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>墨色江湖</title>
+    <meta name="description" content="寰宇沙盘 - AI 驱动的武侠世界推演沙盘，沉浸式国风交互体验" />
+    <meta name="theme-color" content="#0E0D0B" />
+    <meta name="theme-color" content="#0E0D0B" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F8F1E0" media="(prefers-color-scheme: light)" />
+    <title>寰宇沙盘</title>
+    <link rel="preconnect" href="https://esm.sh" crossorigin />
+    <link rel="preconnect" href="https://cloud.umami.is" />
     <link rel="stylesheet" href="./styles/root-theme.css" />
     <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./ui/theme.css" />
   <script type="importmap">
 {
   "imports": {
@@ -17,8 +24,47 @@
 }
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="7c5179fc-c789-4e06-b3c0-a4425c37a45a"></script>
-</head>
-  <body class="bg-ink-black text-paper-white font-sans overflow-hidden h-screen w-screen selection:bg-wuxia-red selection:text-white transition-colors duration-500">
+<script>
+  // 主题初始化：深色默认，支持系统偏好与本地存储
+  (function initTheme() {
+    const storageKey = 'lu-one-theme';
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const storedTheme = localStorage.getItem(storageKey);
+    let theme = 'dark'; // 默认深色
+
+    // 优先使用本地存储，其次系统偏好
+    if (storedTheme === 'light' || storedTheme === 'dark') {
+      theme = storedTheme;
+    } else if (prefersDark) {
+      theme = 'dark';
+    } else {
+      theme = 'light';
+    }
+
+    // 应用主题类
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    // 监听系统偏好变化
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (localStorage.getItem(storageKey)) return; // 用户已手动选择，忽略系统变化
+      if (e.matches) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    });
+  })();
+</script>
+  <style>
+      html.dark body { background-color: #0E0D0B; color: #E6E6E6; }
+      html:not(.dark) body { background-color: #F8F1E0; color: #1A1A1A; }
+    </style>
+  </head>
+  <body class="bg-ui-base text-ui-text font-sans overflow-hidden h-screen w-screen selection:bg-ui-accent selection:text-white transition-colors duration-500">
     <div id="root" class="relative z-10 h-full"></div>
   <script type="module" src="/index.tsx"></script>
 </body>

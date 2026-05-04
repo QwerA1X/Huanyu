@@ -182,8 +182,8 @@ const 应用路径命令 = (
 
     let cursor: any = draft;
     for (let index = 0; index < tokens.length - 1; index += 1) {
-        const token = tokens[index];
-        const nextToken = tokens[index + 1];
+        const token = tokens[index]!;
+        const nextToken = tokens[index + 1]!;
         if (typeof token === 'number') {
             if (!Array.isArray(cursor)) return draft;
             if (cursor[token] === undefined) {
@@ -198,7 +198,7 @@ const 应用路径命令 = (
         cursor = cursor[token];
     }
 
-    const lastToken = tokens[tokens.length - 1];
+    const lastToken = tokens[tokens.length - 1]!;
     if (typeof lastToken === 'number') {
         if (!Array.isArray(cursor)) return draft;
         if (action === 'delete') {

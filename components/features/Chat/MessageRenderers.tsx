@@ -53,7 +53,9 @@ const MODIFIER_LABELS: Record<string, string> = {
 const parseModifier = (part: string): JudgmentModifier | null => {
     const modifierMatch = part.match(/^(基础|境界|环境|状态|幸运|装备)\s*([+\-]?\d+(?:\.\d+)?)(?:\s*[(（](.*?)[)）])?$/);
     if (!modifierMatch) return null;
-    const [, key, valueRaw, desc] = modifierMatch;
+    const key = modifierMatch[1]!;
+    const valueRaw = modifierMatch[2]!;
+    const desc = modifierMatch[3];
     return {
         key,
         label: MODIFIER_LABELS[key] || key,
@@ -96,7 +98,7 @@ const parseJudgmentText = (text: string): ParsedJudgment => {
     }
 
     if (parsed.result === '未知' && parts.length > 1) {
-        const fallbackResult = parts[1];
+        const fallbackResult = parts[1]!;
         const isFieldToken = /^(?:触发对象|对象|判定值|胜方|败方|差值|伤害值|消耗|剩余|后果|发现度)[:：\s]/.test(fallbackResult)
             || /^(基础|境界|环境|状态|幸运|装备)\s*[+\-]?\d/.test(fallbackResult) || fallbackResult.startsWith('结果=');
         if (!isFieldToken) {
@@ -105,12 +107,12 @@ const parseJudgmentText = (text: string): ParsedJudgment => {
     }
 
     for (let i = 1; i < parts.length; i++) {
-        const part = parts[i];
+        const part = parts[i]!;
         if (isResultToken(part)) continue;
 
         const targetMatch = part.match(/^(?:触发对象\s+|对象[:：]\s*)(.+)$/);
         if (targetMatch) {
-            parsed.target = targetMatch[1].trim() || parsed.target;
+            parsed.target = targetMatch[1]!.trim() || parsed.target;
             continue;
         }
         const scoreDiffMatch = part.match(/^判定值\s*([+\-]?\d+(?:\.\d+)?)\s*\/\s*难度\s*([+\-]?\d+(?:\.\d+)?)$/);
@@ -121,12 +123,12 @@ const parseJudgmentText = (text: string): ParsedJudgment => {
         }
         const winnerMatch = part.match(/^胜方[:：]\s*(.+)$/);
         if (winnerMatch) {
-            parsed.winner = winnerMatch[1].trim();
+            parsed.winner = winnerMatch[1]!.trim();
             continue;
         }
         const loserMatch = part.match(/^败方[:：]\s*(.+)$/);
         if (loserMatch) {
-            parsed.loser = loserMatch[1].trim();
+            parsed.loser = loserMatch[1]!.trim();
             continue;
         }
         const deltaMatch = part.match(/^差值\s*([+\-]?\d+(?:\.\d+)?)$/);
@@ -141,22 +143,22 @@ const parseJudgmentText = (text: string): ParsedJudgment => {
         }
         const costMatch = part.match(/^消耗[:：]\s*(.+)$/);
         if (costMatch) {
-            parsed.cost = costMatch[1].trim();
+            parsed.cost = costMatch[1]!.trim();
             continue;
         }
         const remainingMatch = part.match(/^剩余[:：]\s*(.+)$/);
         if (remainingMatch) {
-            parsed.remaining = remainingMatch[1].trim();
+            parsed.remaining = remainingMatch[1]!.trim();
             continue;
         }
         const consequenceMatch = part.match(/^后果[:：]\s*(.+)$/);
         if (consequenceMatch) {
-            parsed.consequence = consequenceMatch[1].trim();
+            parsed.consequence = consequenceMatch[1]!.trim();
             continue;
         }
         const discoveryMatch = part.match(/^发现度[:：]\s*(.+)$/);
         if (discoveryMatch) {
-            parsed.discovery = discoveryMatch[1].trim();
+            parsed.discovery = discoveryMatch[1]!.trim();
             continue;
         }
         const modifier = parseModifier(part);
@@ -173,7 +175,7 @@ const parseJudgmentText = (text: string): ParsedJudgment => {
                 label: MODIFIER_LABELS[key] || key,
                 value: valueMatch ? Number(valueMatch[0]) : null,
                 raw: part,
-                description: descMatch ? descMatch[1].trim() : undefined
+                description: descMatch ? descMatch[1]!.trim() : undefined
             });
         }
     }
@@ -190,7 +192,7 @@ const 提取判定前缀名称 = (prefix?: string): string => {
 export const NarratorRenderer: React.FC<{ text: string; visualConfig?: 视觉设置结构 }> = ({ text, visualConfig }) => {
     const style = 构建区域文字样式(visualConfig, '旁白');
     return (
-        <div className="w-full my-1 px-8 py-2 bg-white/5 backdrop-blur-sm border-x-4 border-wuxia-gold/55 leading-relaxed relative overflow-hidden rounded-md shadow-lg transition-all duration-300" style={style}>
+        <div className="w-full my-1 px-8 py-2 bg-white/5 backdrop-blur-sm border-x-4 border-ui-accent/55 leading-relaxed relative overflow-hidden rounded-md shadow-lg transition-all duration-300" style={style}>
             <p className="relative z-10 whitespace-pre-wrap break-words tracking-wide" style={{ fontSize: 'inherit', lineHeight: 'inherit' }}>{text}</p>
         </div>
     );
@@ -252,15 +254,15 @@ export const CharacterRenderer: React.FC<{ sender: string; text: string; visualC
     const roleNameStyle: React.CSSProperties = {
         ...style,
         color: '#f3f4f6',
-        fontSize: `clamp(10px, calc(${style.fontSize || '16px'} * 0.75), 14px)`,
+        fontSize: '13px',
         lineHeight: 1.2,
-        fontWeight: 'bold'
+        fontWeight: 600
     };
 
     return (
         <div className="flex w-full my-3 items-start group pl-1 min-w-0">
             <div className="flex flex-col items-center mr-2.5 sm:mr-5 relative z-20 shrink-0">
-                <div className={`w-11 h-11 sm:w-16 sm:h-16 ${avatarUrl ? 'bg-black/60' : bgClass} rounded-xl sm:rounded-2xl flex items-center justify-center text-white/90 font-black text-lg sm:text-2xl shadow-[0_8px_16px_rgba(0,0,0,0.6)] border border-white/10 sm:border-2 ring-1 ring-wuxia-gold/20 relative overflow-hidden transition-all group-hover:scale-105 group-hover:ring-wuxia-gold/40 duration-500`}>
+                <div className={`w-11 h-11 sm:w-16 sm:h-16 ${avatarUrl ? 'bg-ui-base/60' : bgClass} rounded-xl sm:rounded-2xl flex items-center justify-center text-white/90 font-black text-lg sm:text-2xl shadow-[0_8px_16px_rgba(0,0,0,0.6)] border border-white/10 sm:border-2 ring-1 ring-ui-accent/20 relative overflow-hidden transition-all group-hover:scale-105 group-hover:ring-ui-accent/40 duration-500`}>
                     <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay"></div>
                     {avatarUrl ? (
                         <img src={avatarUrl} alt={`${sender} 头像`} className="relative z-10 w-full h-full object-cover" />
@@ -269,13 +271,13 @@ export const CharacterRenderer: React.FC<{ sender: string; text: string; visualC
                     )}
                     <div className="absolute inset-0 border border-inset border-white/5 pointer-events-none"></div>
                 </div>
-                <div className="mt-1.5 sm:mt-2 bg-black/90 border border-wuxia-gold/30 px-2 sm:px-3 py-0.5 rounded shadow-[0_4px_8px_rgba(0,0,0,0.5)] z-20 max-w-[64px] sm:max-w-[90px] text-center backdrop-blur-md relative">
-                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-wuxia-gold/40 rounded-full"></div>
+                <div className="mt-1.5 sm:mt-2 bg-ui-base/90 border border-ui-accent/30 px-2 sm:px-3 py-0.5 rounded shadow-[0_4px_8px_rgba(0,0,0,0.5)] z-20 max-w-[64px] sm:max-w-[90px] text-center backdrop-blur-md relative">
+                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-ui-accent/40 rounded-full"></div>
                     <span className="tracking-wider truncate block" style={roleNameStyle}>{sender}</span>
                 </div>
             </div>
             <div className="relative flex-1 mt-0.5 sm:mt-1 min-w-0">
-                <div className="relative bg-[#fcfaf7] px-3.5 sm:px-6 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.15)] border border-black/10 z-10 min-h-[52px] sm:min-h-[64px] flex items-center group-hover:border-wuxia-gold/40 transition-colors duration-500">
+                <div className="relative bg-[#fcfaf7] px-3.5 sm:px-6 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.15)] border border-black/10 z-10 min-h-[52px] sm:min-h-[64px] flex items-center group-hover:border-ui-accent/40 transition-colors duration-500">
                     <div className="absolute top-3.5 sm:top-4 -left-1.5 w-3 h-3 sm:w-4 sm:h-4 bg-[#fcfaf7] rotate-45 border-l border-b border-black/10 -z-10"></div>
                     <p className="font-medium relative z-10 tracking-wide whitespace-pre-wrap break-words leading-relaxed text-[#1a1a1a]" style={style}>{text}</p>
                 </div>
@@ -372,11 +374,11 @@ export const JudgmentRenderer: React.FC<{ text: string; thoughtBlock?: JudgmentT
         };
 
         return {
-            border: isSuccess ? 'border-wuxia-gold/50' : 'border-gray-600/50',
+            border: isSuccess ? 'border-ui-accent/50' : 'border-gray-600/50',
             bg: isSuccess ? 'bg-gradient-to-br from-[#1a1500]/90 to-black/90' : 'bg-gradient-to-br from-gray-900/90 to-black/90',
-            accent: isSuccess ? 'text-wuxia-gold' : 'text-gray-400',
-            successColor: isSuccess ? 'text-yellow-200' : 'text-gray-300',
-            bar: isSuccess ? 'bg-wuxia-gold' : 'bg-gray-500',
+            accent: isSuccess ? 'text-ui-accent' : 'text-ui-text-muted',
+            successColor: isSuccess ? 'text-yellow-200' : 'text-ui-text-secondary',
+            bar: isSuccess ? 'bg-ui-accent' : 'bg-gray-500',
             icon: <IconDice size={22} />,
             glow: isSuccess ? 'shadow-[0_0_15px_rgba(212,175,55,0.2)]' : ''
         };
@@ -393,12 +395,12 @@ export const JudgmentRenderer: React.FC<{ text: string; thoughtBlock?: JudgmentT
                 {/* 顶部标题栏 */}
                 <button
                     type="button"
-                    className="relative w-full flex items-center justify-between gap-1 sm:gap-4 px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 bg-black/40 text-left transition-colors duration-300 hover:bg-black/50"
+                    className="relative w-full flex items-center justify-between gap-1 sm:gap-4 px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 bg-ui-base/40 text-left transition-colors duration-300 hover:bg-ui-base/50"
                     onClick={() => setIsExpanded(prev => !prev)}
                 >
                     <div className="flex items-center gap-1 sm:gap-2 min-w-0 pr-1 sm:pr-4 flex-1">
                         <span className="shrink-0 filter drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">{theme.icon}</span>
-                        <span className="text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-gray-300 shrink-0">{displayCategory}</span>
+                        <span className="text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-ui-text-secondary shrink-0">{displayCategory}</span>
                         <span className={`font-black text-xs sm:text-base tracking-[0.1em] sm:tracking-[0.2em] ${theme.accent} truncate`} style={{ fontFamily: style.fontFamily, fontStyle: style.fontStyle }}>{parsed.eventName}</span>
                     </div>
 
@@ -410,12 +412,12 @@ export const JudgmentRenderer: React.FC<{ text: string; thoughtBlock?: JudgmentT
                     
                     <div className="flex items-center gap-1 sm:gap-3 shrink-0 ml-auto">
                         {isExpanded && (
-                            <div className="hidden sm:flex text-[10px] bg-white/5 px-2.5 py-1 rounded-full text-gray-400 border border-white/10 backdrop-blur-sm">
+                            <div className="hidden sm:flex text-[10px] bg-white/5 px-2.5 py-1 rounded-full text-ui-text-muted border border-white/10 backdrop-blur-sm">
                                 <span className="opacity-40 mr-1.5 font-sans tracking-tighter">对象</span>
                                 <span className="text-gray-200 font-bold max-w-[80px] truncate">{parsed.target}</span>
                             </div>
                         )}
-                        <span className="text-[9px] font-mono opacity-50 text-gray-300 border border-white/10 px-1 py-0.5 rounded">{isExpanded ? '收起' : '展开'}</span>
+                        <span className="text-[9px] font-mono opacity-50 text-ui-text-secondary border border-white/10 px-1 py-0.5 rounded">{isExpanded ? '收起' : '展开'}</span>
                     </div>
                 </button>
 
@@ -431,15 +433,15 @@ export const JudgmentRenderer: React.FC<{ text: string; thoughtBlock?: JudgmentT
                     {hasScorePair && (
                         <div className="flex items-center gap-5 sm:gap-8 mb-4 sm:mb-6 relative mt-1 sm:mt-2">
                             <div className="flex flex-col items-center">
-                                <span className="text-[8px] sm:text-[9px] text-gray-500 tracking-[0.2em] sm:tracking-[0.3em] mb-1.5 opacity-60">难度值</span>
-                                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-black/60 border border-white/10 flex items-center justify-center text-gray-500 font-mono font-black text-lg sm:text-xl shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)]">{difficultyValue}</div>
+                                <span className="text-[8px] sm:text-[9px] text-ui-text-muted tracking-[0.2em] sm:tracking-[0.3em] mb-1.5 opacity-60">难度值</span>
+                                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-ui-base/60 border border-white/10 flex items-center justify-center text-ui-text-muted font-mono font-black text-lg sm:text-xl shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)]">{difficultyValue}</div>
                             </div>
 
                             <div className="text-white/10 font-thin text-3xl sm:text-4xl select-none">/</div>
 
                             <div className="flex flex-col items-center group/score">
                                 <span className={`text-[8px] sm:text-[9px] ${theme.accent} tracking-[0.2em] sm:tracking-[0.3em] mb-1.5 opacity-80 font-bold`}>判定值</span>
-                                <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 ${isSuccess ? theme.border : 'border-gray-800'} ${isSuccess ? 'bg-white/5' : 'bg-black/60'} flex items-center justify-center font-black text-3xl sm:text-4xl shadow-[0_10px_30px_rgba(0,0,0,0.6)] ${theme.successColor} relative overflow-hidden transition-all duration-700 group-hover/score:scale-110`} style={{ fontFamily: style.fontFamily, fontStyle: style.fontStyle }}>
+                                <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 ${isSuccess ? theme.border : 'border-ui-border'} ${isSuccess ? 'bg-white/5' : 'bg-ui-base/60'} flex items-center justify-center font-black text-3xl sm:text-4xl shadow-[0_10px_30px_rgba(0,0,0,0.6)] ${theme.successColor} relative overflow-hidden transition-all duration-700 group-hover/score:scale-110`} style={{ fontFamily: style.fontFamily, fontStyle: style.fontStyle }}>
                                     {scoreValue}
                                     {isSuccess && (
                                         <>
@@ -458,8 +460,8 @@ export const JudgmentRenderer: React.FC<{ text: string; thoughtBlock?: JudgmentT
                         {/* 战斗核心数值区域 */}
                         <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center max-w-full px-2 mb-4 sm:mb-5">
                             {parsed.target !== '自身' && (
-                                <div className="flex items-center text-[10px] sm:text-[11px] bg-black/50 border border-white/10 rounded-lg overflow-hidden shrink-0">
-                                    <span className="px-2 py-1 text-gray-500 bg-white/5">对象</span>
+                                <div className="flex items-center text-[10px] sm:text-[11px] bg-ui-base/50 border border-white/10 rounded-lg overflow-hidden shrink-0">
+                                    <span className="px-2 py-1 text-ui-text-muted bg-white/5">对象</span>
                                     <span className="px-2 py-1 text-gray-200 font-bold max-w-[100px] truncate">{parsed.target}</span>
                                 </div>
                             )}
@@ -498,7 +500,7 @@ export const JudgmentRenderer: React.FC<{ text: string; thoughtBlock?: JudgmentT
                         {summaryItems.length > 0 && (
                             <div className="flex flex-wrap gap-1 sm:gap-1.5 justify-center max-w-[95%] mb-4">
                                 {summaryItems.map((item, i) => (
-                                    <div key={`${item}-${i}`} className="text-[9px] sm:text-[10px] px-2.5 sm:px-3 py-1 rounded border border-white/5 bg-black/40 text-gray-300 whitespace-nowrap">
+                                    <div key={`${item}-${i}`} className="text-[9px] sm:text-[10px] px-2.5 sm:px-3 py-1 rounded border border-white/5 bg-ui-base/40 text-ui-text-secondary whitespace-nowrap">
                                         {item}
                                     </div>
                                 ))}
@@ -516,7 +518,7 @@ export const JudgmentRenderer: React.FC<{ text: string; thoughtBlock?: JudgmentT
                                         className={`text-[10px] sm:text-[11px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded border backdrop-blur-md transition-all hover:translate-y-[-2px] flex items-center gap-1.5 ${
                                             isPositive ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300 shadow-[0_2px_8px_rgba(16,185,129,0.2)]' : 
                                             isNegative ? 'border-rose-500/40 bg-rose-500/10 text-rose-300 shadow-[0_2px_8px_rgba(244,63,94,0.2)]' : 
-                                            'border-white/10 bg-white/5 text-gray-400'
+                                            'border-white/10 bg-white/5 text-ui-text-muted'
                                         } whitespace-nowrap`}
                                     >
                                         <span className="opacity-60 font-sans tracking-tight uppercase">{detail.label}</span>
@@ -536,7 +538,7 @@ export const JudgmentRenderer: React.FC<{ text: string; thoughtBlock?: JudgmentT
                             <div className="w-full mt-6 pt-4 border-t border-white/5 text-left">
                                 <button
                                     type="button"
-                                    className={`w-full flex items-center justify-between gap-3 px-4 py-2 rounded-xl border transition-all duration-300 ${showThought ? 'bg-white/10 border-white/20 text-white' : 'bg-black/40 border-white/5 text-gray-400 hover:text-white hover:border-white/10'}`}
+                                    className={`w-full flex items-center justify-between gap-3 px-4 py-2 rounded-xl border transition-all duration-300 ${showThought ? 'bg-white/10 border-white/20 text-white' : 'bg-ui-base/40 border-white/5 text-ui-text-muted hover:text-white hover:border-white/10'}`}
                                     onClick={() => setShowThought(prev => !prev)}
                                 >
                                     <div className="flex items-center gap-2">
@@ -546,7 +548,7 @@ export const JudgmentRenderer: React.FC<{ text: string; thoughtBlock?: JudgmentT
                                     <span className="text-[9px] font-mono opacity-50">{showThought ? '收起' : '展开'}</span>
                                 </button>
                                 {showThought && (
-                                    <div className="mt-3 rounded-xl border border-white/5 bg-black/60 p-4 text-[13px] leading-relaxed text-gray-300 whitespace-pre-wrap break-words font-sans animate-in fade-in slide-in-from-top-2">
+                                    <div className="mt-3 rounded-xl border border-white/5 bg-ui-base/60 p-4 text-[13px] leading-relaxed text-ui-text-secondary whitespace-pre-wrap break-words font-sans animate-in fade-in slide-in-from-top-2">
                                         {thoughtLines.join('\n')}
                                     </div>
                                 )}
@@ -556,7 +558,7 @@ export const JudgmentRenderer: React.FC<{ text: string; thoughtBlock?: JudgmentT
                 </div>
                 )}
             </div>
-            {isCrit && <div className={`absolute inset-0 w-full sm:w-11/12 md:w-5/6 lg:w-3/4 mx-auto rounded-xl bg-gradient-to-r ${isNsfw ? 'from-pink-500/20' : 'from-wuxia-gold/20'} to-transparent blur-md -z-10`}></div>}
+            {isCrit && <div className={`absolute inset-0 w-full sm:w-11/12 md:w-5/6 lg:w-3/4 mx-auto rounded-xl bg-gradient-to-r ${isNsfw ? 'from-pink-500/20' : 'from-ui-accent/20'} to-transparent blur-md -z-10`}></div>}
         </div>
     );
 };

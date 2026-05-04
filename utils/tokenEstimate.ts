@@ -162,7 +162,7 @@ export const countOpenAIChatMessagesTokensWithBreakdown = (
     });
 
     if (items.length > 0) {
-        const last = items[items.length - 1];
+        const last = items[items.length - 1]!;
         last.primingTokens = OpenAI回复预留开销;
         last.totalTokens += OpenAI回复预留开销;
     }

@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { 接口设置结构, 单接口配置结构, 功能模型占位配置结构 } from '../../../types';
-import GameButton from '../../ui/GameButton';
-import ToggleSwitch from '../../ui/ToggleSwitch';
-import InlineSelect from '../../ui/InlineSelect';
+import { Button, Toggle, Select } from '@/ui';
 import { 规范化接口设置 } from '../../../utils/apiConfig';
 
 interface Props {
@@ -122,53 +120,52 @@ const StoryPlanModelSettings: React.FC<Props> = ({ settings, onSave }) => {
         <div className="space-y-6 text-sm animate-fadeIn">
             <div className="flex items-center justify-between border-b border-emerald-500/30 pb-3 mb-6">
                 <div>
-                    <h3 className="text-emerald-200 font-serif font-bold text-xl">剧情规划</h3>
-                    <div className="mt-1 text-xs text-gray-400">为剧情规划池提供独立更新模型，失败时回退为主流程状态。</div>
+                    <h3 className="text-emerald-200 font-sans font-bold text-xl">剧情规划</h3>
+                    <div className="mt-1 text-xs text-ui-text-muted">为剧情规划池提供独立更新模型，失败时回退为主流程状态。</div>
                 </div>
             </div>
 
             <div className="rounded-md border border-emerald-500/20 bg-emerald-950/10 p-4 space-y-4">
-                <div className="text-[11px] text-gray-400">当前启用接口配置：{activeConfig?.名称 || '未配置'}。</div>
-                <label className="flex items-center justify-between gap-3 text-xs text-gray-300">
+                <div className="text-[11px] text-ui-text-muted">当前启用接口配置：{activeConfig?.名称 || '未配置'}。</div>
+                <label className="flex items-center justify-between gap-3 text-xs text-ui-text-secondary">
                     <span>启用剧情规划独立模型</span>
-                    <ToggleSwitch checked={独立模型开启} onChange={handleToggleIndependent} ariaLabel="切换剧情规划独立模型" />
+                    <Toggle checked={独立模型开启} onChange={handleToggleIndependent} />
                 </label>
                 <div className="flex gap-3 items-end">
                     <div className="flex-1 space-y-1">
-                        <label className="text-xs text-gray-300">剧情规划使用模型</label>
-                        <InlineSelect
+                        <label className="text-xs text-ui-text-secondary">剧情规划使用模型</label>
+                        <Select
                             value={modelDisplay}
                             options={selectOptions.map((model) => ({ value: model, label: model }))}
                             onChange={(model) => updatePlaceholder('剧情规划使用模型', model)}
                             disabled={!独立模型开启 || selectOptions.length === 0}
                             placeholder={!独立模型开启 ? `跟随主剧情模型：${主剧情解析模型 || '未设置'}` : (selectOptions.length ? '请选择模型' : '请先点击获取列表')}
-                            buttonClassName={独立模型开启 ? 'bg-black/50 border-gray-600 py-2.5' : 'bg-black/30 border-gray-700 py-2.5'}
-                        />
+                                                   />
                     </div>
-                    <GameButton onClick={handleFetchModels} variant="secondary" className="px-4 py-2 text-xs" disabled={loadingModels}>
+                    <Button onClick={handleFetchModels} variant="secondary" className="px-4 py-2 text-xs" disabled={loadingModels}>
                         {loadingModels ? '...' : '获取列表'}
-                    </GameButton>
+                    </Button>
                 </div>
                 <div className="space-y-1">
-                    <label className="text-xs text-gray-300">剧情规划独立 API 地址（可选）</label>
+                    <label className="text-xs text-ui-text-secondary">剧情规划独立 API 地址（可选）</label>
                     <input
                         type="text"
                         value={form.功能模型占位.剧情规划API地址 || ''}
                         onChange={(e) => updatePlaceholder('剧情规划API地址', e.target.value)}
                         placeholder={activeConfig?.baseUrl || '留空则复用主剧情 Base URL'}
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${独立模型开启 ? 'bg-black/50 border-gray-700 focus:border-emerald-400' : 'bg-black/30 border-gray-800 text-gray-400'}`}
+                        className={`w-full border p-2 text-white rounded-md outline-none ${独立模型开启 ? 'bg-ui-base/50 border-gray-700 focus:border-emerald-400' : 'bg-ui-base/30 border-ui-border text-ui-text-muted'}`}
                     />
                 </div>
                 <div className="space-y-1">
-                    <label className="text-xs text-gray-300">剧情规划独立 API 密钥（可选）</label>
+                    <label className="text-xs text-ui-text-secondary">剧情规划独立 API 密钥（可选）</label>
                     <input
                         type="password"
                         value={form.功能模型占位.剧情规划API密钥 || ''}
                         onChange={(e) => updatePlaceholder('剧情规划API密钥', e.target.value)}
                         placeholder={activeConfig?.apiKey ? '留空则复用主剧情 API Key' : 'sk-...'}
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${独立模型开启 ? 'bg-black/50 border-gray-700 focus:border-emerald-400' : 'bg-black/30 border-gray-800 text-gray-400'}`}
+                        className={`w-full border p-2 text-white rounded-md outline-none ${独立模型开启 ? 'bg-ui-base/50 border-gray-700 focus:border-emerald-400' : 'bg-ui-base/30 border-ui-border text-ui-text-muted'}`}
                     />
                 </div>
             </div>
@@ -176,9 +173,9 @@ const StoryPlanModelSettings: React.FC<Props> = ({ settings, onSave }) => {
             {message && <p className="text-xs text-emerald-300 animate-pulse">{message}</p>}
 
             <div className="pt-6 border-t border-emerald-500/20 mt-8">
-                <GameButton onClick={handleSave} variant="primary" className="w-full">
+                <Button onClick={handleSave} variant="primary" className="w-full">
                     {showSuccess ? '✔ 配置已保存' : '保存设置'}
-                </GameButton>
+                </Button>
             </div>
         </div>
     );

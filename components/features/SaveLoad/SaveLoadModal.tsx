@@ -3,7 +3,7 @@ import * as dbService from '../../../services/dbService';
 import { 导出ZIP存档文件, 解析ZIP存档文件 } from '../../../services/saveArchiveService';
 import { 存档结构 } from '../../../types';
 import { parseJsonWithRepair } from '../../../utils/jsonRepair';
-import GameButton from '../../ui/GameButton';
+import { Button } from '@/ui';
 
 interface Props {
     onClose: () => void;
@@ -208,47 +208,47 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
     const busy = loading || syncing;
 
     return (
-        <div className="fixed inset-0 bg-black/90 backdrop-blur-sm z-[300] flex items-center justify-center p-4 animate-fadeIn">
-            <div className="bg-ink-black/95 border border-wuxia-gold/30 w-full max-w-4xl h-[600px] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.9)] rounded-2xl relative overflow-hidden">
+        <div className="fixed inset-0 bg-ui-base/90 backdrop-blur-sm z-[300] flex items-center justify-center p-4 animate-fadeIn">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-4xl h-[600px] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.9)] rounded-2xl relative overflow-hidden">
 
-                <div className="h-16 shrink-0 border-b border-gray-800/50 bg-black/40 flex items-center justify-between px-6 relative z-50">
-                    <h3 className="text-wuxia-gold font-serif font-bold text-2xl tracking-[0.3em] drop-shadow-md" style={{ fontFamily: 'var(--ui-页面标题-font-family, inherit)', fontSize: 'var(--ui-页面标题-font-size, 28px)', lineHeight: 'var(--ui-页面标题-line-height, 1.2)' }}>
+                <div className="h-16 shrink-0 border-b border-ui-border/50 bg-ui-base/40 flex items-center justify-between px-6 relative z-50">
+                    <h3 className="text-ui-accent font-sans font-bold text-2xl tracking-[0.3em] drop-shadow-md" style={{ fontSize: 'var(--ui-页面标题-font-size, 28px)', lineHeight: 'var(--ui-页面标题-line-height, 1.2)' }}>
                         {mode === 'save' ? '铭刻时光' : '时光回溯'}
                     </h3>
-                    <button onClick={onClose} className="text-gray-500 hover:text-white transition-colors text-2xl" style={{ fontFamily: 'var(--ui-按钮-font-family, inherit)' }}>×</button>
+                    <button onClick={onClose} className="text-ui-text-muted hover:text-white transition-colors text-2xl">×</button>
                 </div>
 
                 <div className="flex-1 flex overflow-hidden">
                     {mode === 'save' && (
-                        <div className="w-[30%] bg-black/20 border-r border-gray-800/50 p-6 flex flex-col gap-4">
-                            <h4 className="text-wuxia-gold font-bold text-sm uppercase tracking-widest" style={{ fontFamily: 'var(--ui-分组标题-font-family, inherit)', fontSize: 'var(--ui-分组标题-font-size, 18px)' }}>手动存档</h4>
-                            <p className="text-xs text-gray-400 leading-relaxed" style={{ fontFamily: 'var(--ui-辅助文本-font-family, inherit)', fontSize: 'var(--ui-辅助文本-font-size, 12px)', lineHeight: 'var(--ui-辅助文本-line-height, 1.5)' }}>
+                        <div className="w-[30%] bg-ui-base/20 border-r border-ui-border/50 p-6 flex flex-col gap-4">
+                            <h4 className="text-ui-accent font-bold text-sm uppercase tracking-widest" style={{ fontSize: 'var(--ui-分组标题-font-size, 18px)' }}>手动存档</h4>
+                            <p className="text-xs text-ui-text-muted leading-relaxed" style={{ fontSize: 'var(--ui-辅助文本-font-size, 12px)', lineHeight: 'var(--ui-辅助文本-line-height, 1.5)' }}>
                                 手动与自动存档都会完整保存全部内容。导出时会按 ZIP 拆分为图片、聊天记录、游戏数据三个目录。
                             </p>
-                            <GameButton onClick={() => { void handleSave(); }} disabled={!onSaveGame || busy} variant="primary" className="w-full">
+                            <Button onClick={() => { void handleSave(); }} disabled={!onSaveGame || busy} variant="primary" className="w-full">
                                 立即保存
-                            </GameButton>
+                            </Button>
                         </div>
                     )}
 
-                    <div className="flex-1 flex flex-col bg-ink-wash/5">
-                        <div className="px-6 pt-4 pb-3 border-b border-gray-800/50 flex justify-end gap-2">
-                            <GameButton
+                    <div className="flex-1 flex flex-col bg-ui-base/50">
+                        <div className="px-6 pt-4 pb-3 border-b border-ui-border/50 flex justify-end gap-2">
+                            <Button
                                 onClick={() => { void handleExport(); }}
                                 disabled={busy}
                                 variant="secondary"
                                 className="px-4 py-2 text-xs"
                             >
                                 导出存档
-                            </GameButton>
-                            <GameButton
+                            </Button>
+                            <Button
                                 onClick={() => { void handleTriggerImport(); }}
                                 disabled={busy}
                                 variant="secondary"
                                 className="px-4 py-2 text-xs"
                             >
                                 导入存档
-                            </GameButton>
+                            </Button>
                             <input
                                 ref={fileInputRef}
                                 type="file"
@@ -263,16 +263,16 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
                             </div>
                         )}
 
-                        <div className="flex border-b border-gray-800/50">
+                        <div className="flex border-b border-ui-border/50">
                             <button
                                 onClick={() => setActiveTab('manual')}
-                                className={`flex-1 py-3 text-sm font-bold tracking-widest transition-colors ${activeTab === 'manual' ? 'bg-wuxia-gold/10 text-wuxia-gold border-b-2 border-wuxia-gold' : 'text-gray-500 hover:text-gray-300'}`}
+                                className={`flex-1 py-3 text-sm font-bold tracking-widest transition-colors ${activeTab === 'manual' ? 'bg-ui-accent/10 text-ui-accent border-b-2 border-ui-accent' : 'text-ui-text-muted hover:text-ui-text-secondary'}`}
                             >
                                 手动存档
                             </button>
                             <button
                                 onClick={() => setActiveTab('auto')}
-                                className={`flex-1 py-3 text-sm font-bold tracking-widest transition-colors ${activeTab === 'auto' ? 'bg-wuxia-gold/10 text-wuxia-gold border-b-2 border-wuxia-gold' : 'text-gray-500 hover:text-gray-300'}`}
+                                className={`flex-1 py-3 text-sm font-bold tracking-widest transition-colors ${activeTab === 'auto' ? 'bg-ui-accent/10 text-ui-accent border-b-2 border-ui-accent' : 'text-ui-text-muted hover:text-ui-text-secondary'}`}
                             >
                                 自动存档
                             </button>
@@ -283,34 +283,34 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
                                 <div className="text-center text-gray-600 py-10">暂无记录</div>
                             )}
                             {loading && (
-                                <div className="text-center text-gray-500 py-10">读取中...</div>
+                                <div className="text-center text-ui-text-muted py-10">读取中...</div>
                             )}
 
                             {filteredSaves.map((save) => (
                                 <div
                                     key={save.id}
                                     onClick={() => { void handleLoadClick(save); }}
-                                    className={`relative bg-black/40 border border-gray-700 p-4 rounded-lg group transition-all flex flex-col gap-2 ${mode === 'load' ? 'cursor-pointer hover:border-wuxia-gold/50 hover:bg-black/60' : ''}`}
+                                    className={`relative bg-ui-base/40 border border-gray-700 p-4 rounded-lg group transition-all flex flex-col gap-2 ${mode === 'load' ? 'cursor-pointer hover:border-ui-accent/50 hover:bg-ui-base/60' : ''}`}
                                 >
                                     <div className="flex justify-between items-start">
                                         <div className="flex items-center gap-2">
-                                            <span className={`text-[10px] px-1.5 rounded border ${save.类型 === 'auto' ? 'border-blue-500 text-blue-400' : 'border-wuxia-gold text-wuxia-gold'}`}>
+                                            <span className={`text-[10px] px-1.5 rounded border ${save.类型 === 'auto' ? 'border-blue-500 text-blue-400' : 'border-ui-accent text-ui-accent'}`}>
                                                 {save.类型 === 'auto' ? 'AUTO' : 'MANUAL'}
                                             </span>
                                             <span className="font-bold text-gray-200 text-sm">{构建存档标题(save)}</span>
-                                            <span className="text-xs text-gray-500">
+                                            <span className="text-xs text-ui-text-muted">
                                                 {save.角色数据?.境界 || '未知境界'}
                                             </span>
                                         </div>
-                                        <div className="text-[10px] text-gray-600 font-mono" style={{ fontFamily: 'var(--ui-等宽信息-font-family, inherit)', fontSize: 'var(--ui-等宽信息-font-size, 12px)' }}>
+                                        <div className="text-[10px] text-gray-600 font-mono" style={{ fontSize: 'var(--ui-等宽信息-font-size, 12px)' }}>
                                             {读取时间文本(save)}
                                         </div>
                                     </div>
 
-                                    <div className="text-xs text-gray-400 border-l-2 border-gray-700 pl-2">
+                                    <div className="text-xs text-ui-text-muted border-l-2 border-gray-700 pl-2">
                                         {读取地点文本(save)} · {读取时间文本(save)}
                                     </div>
-                                    <div className="text-[11px] text-gray-500">
+                                    <div className="text-[11px] text-ui-text-muted">
                                         {构建存档摘要(save)}
                                     </div>
 

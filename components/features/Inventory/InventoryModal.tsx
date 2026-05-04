@@ -11,7 +11,7 @@ interface Props {
 type ItemCategory = '全部' | '装备' | '消耗品' | '材料' | '秘籍' | '杂物';
 
 const categoryColors: Record<ItemCategory, string> = {
-    '全部': 'text-wuxia-gold',
+    '全部': 'text-ui-accent',
     '装备': 'text-amber-400',
     '消耗品': 'text-emerald-400',
     '材料': 'text-cyan-400',
@@ -132,37 +132,38 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
     };
 
     return (
-        <div className="hidden md:flex fixed inset-0 bg-black/90 backdrop-blur-sm z-[200] items-center justify-center p-4 animate-fadeIn">
-            <div className="bg-ink-black/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-wuxia-gold/20 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-wuxia-gold/10 relative overflow-hidden">
+        <div className="hidden md:flex fixed inset-0 bg-ui-base/90 backdrop-blur-sm z-[200] items-center justify-center p-4 animate-fadeIn">
+            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-ui-accent/20 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-ui-accent/10 relative overflow-hidden">
                 <div className="h-14 shrink-0 border-b border-white/10 bg-gradient-to-r from-black/80 to-black/40 flex items-center justify-between px-6 relative z-50">
                     <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-full bg-wuxia-gold animate-pulse shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>
-                        <h3 className="text-wuxia-gold font-serif font-bold text-xl tracking-[0.4em] drop-shadow-md">
+                        <div className="w-2 h-2 rounded-full bg-ui-accent animate-pulse shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>
+                        <h3 className="text-ui-accent font-sans font-bold text-xl tracking-[0.4em] drop-shadow-md">
                             仙途行囊
-                            <span className="text-[10px] text-wuxia-gold/50 ml-2 font-mono tracking-widest border border-wuxia-gold/20 px-2 py-0.5 rounded-full">INVENTORY</span>
+                            <span className="text-[10px] text-ui-accent/50 ml-2 font-mono tracking-widest border border-ui-accent/20 px-2 py-0.5 rounded-full">INVENTORY</span>
                         </h3>
                     </div>
 
                     <div className="flex items-center gap-6">
-                        <div className="flex items-center gap-3 bg-black/40 px-4 py-1.5 rounded border border-wuxia-gold/20 shadow-inner">
-                            <span className="text-[10px] text-wuxia-gold/70 uppercase tracking-widest">负重</span>
-                            <div className="w-32 h-1.5 bg-gray-900 rounded-full overflow-hidden border border-white/5">
+                        <div className="flex items-center gap-3 bg-ui-base/40 px-4 py-1.5 rounded border border-ui-accent/20 shadow-inner">
+                            <span className="text-[10px] text-ui-accent/70 uppercase tracking-widest">负重</span>
+                            <div className="w-32 h-1.5 bg-ui-base rounded-full overflow-hidden border border-white/5">
                                 <div
-                                    className={`h-full transition-all duration-300 ${isOverloaded ? 'bg-red-500 shadow-[0_0_5px_rgba(239,68,68,0.8)]' : weightPercent > 80 ? 'bg-amber-500 shadow-[0_0_5px_rgba(245,158,11,0.8)]' : 'bg-wuxia-gold shadow-[0_0_5px_rgba(212,175,55,0.8)]'}`}
+                                    className={`h-full transition-all duration-300 ${isOverloaded ? 'bg-red-500 shadow-[0_0_5px_rgba(239,68,68,0.8)]' : weightPercent > 80 ? 'bg-amber-500 shadow-[0_0_5px_rgba(245,158,11,0.8)]' : 'bg-ui-accent shadow-[0_0_5px_rgba(212,175,55,0.8)]'}`}
                                     style={{ width: `${weightPercent}%` }}
                                 ></div>
                             </div>
-                            <span className={`text-[10px] font-mono ${isOverloaded ? 'text-red-400' : 'text-gray-300'}`}>
+                            <span className={`text-[10px] font-mono ${isOverloaded ? 'text-red-400' : 'text-ui-text-secondary'}`}>
                                 {totalWeight.toFixed(1)} / {maxWeight}
                             </span>
                         </div>
 
                         <button
                             onClick={onClose}
-                            className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-red-400 hover:border-red-400 hover:bg-red-400/10 transition-all hover:rotate-90"
+                            className="w-8 h-8 flex items-center justify-center rounded-full bg-ui-base/50 border border-gray-700 text-ui-text-muted hover:text-red-400 hover:border-red-400 hover:bg-red-400/10 transition-all hover:rotate-90"
                             title="关闭"
+                            aria-label="关闭"
                         >
-                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                             </svg>
                         </button>
@@ -172,12 +173,12 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                 <div className="flex-1 flex overflow-hidden relative">
                     <div className="absolute inset-0 z-0">
                         <div className="absolute inset-0 bg-ink-wash/5 bg-cover bg-center opacity-30 mix-blend-luminosity filter blur-sm"></div>
-                        <div className="absolute inset-0 bg-gradient-to-br from-wuxia-gold/5 via-transparent to-black"></div>
+                        <div className="absolute inset-0 bg-gradient-to-br from-ui-accent/5 via-transparent to-black"></div>
                     </div>
 
-                    <div className="w-56 shrink-0 border-r border-wuxia-gold/10 bg-black/40 backdrop-blur-sm flex flex-col p-4 gap-2 relative z-10 overflow-y-auto custom-scrollbar">
-                        <div className="text-[10px] text-wuxia-gold/50 tracking-[0.3em] uppercase mb-4 flex items-center gap-2">
-                            <span className="w-1 h-3 bg-wuxia-gold/50 rounded-full"></span>
+                    <div className="w-56 shrink-0 border-r border-ui-accent/10 bg-ui-base/40 backdrop-blur-sm flex flex-col p-4 gap-2 relative z-10 overflow-y-auto custom-scrollbar">
+                        <div className="text-[10px] text-ui-accent/50 tracking-[0.3em] uppercase mb-4 flex items-center gap-2">
+                            <span className="w-1 h-3 bg-ui-accent/50 rounded-full"></span>
                             行囊格位
                         </div>
                         {categories.map(cat => (
@@ -188,29 +189,29 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                     setSelectedItem(null);
                                 }}
                                 className={`flex items-center justify-between px-3 py-3 rounded-xl transition-all relative group overflow-hidden ${activeCategory === cat
-                                    ? 'bg-gradient-to-r from-wuxia-gold/20 to-wuxia-gold/5 border border-wuxia-gold/40 shadow-[0_0_15px_rgba(212,175,55,0.15)]'
+                                    ? 'bg-gradient-to-r from-ui-accent/20 to-ui-accent/5 border border-ui-accent/40 shadow-[0_0_15px_rgba(212,175,55,0.15)]'
                                     : 'border border-transparent hover:border-white/10 hover:bg-white/[0.03]'
                                     }`}
                             >
                                 {activeCategory === cat && (
-                                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-wuxia-gold shadow-[0_0_10px_rgba(212,175,55,0.8)] z-10"></div>
+                                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.8)] z-10"></div>
                                 )}
-                                <span className={`flex items-center gap-3 font-serif ${activeCategory === cat ? 'text-wuxia-gold drop-shadow-sm font-bold' : 'text-gray-300 group-hover:text-gray-200'}`}>
-                                    <span className={`w-5 h-5 flex items-center justify-center ${activeCategory === cat ? 'text-wuxia-gold' : categoryColors[cat]} opacity-80 group-hover:opacity-100`}>
+                                <span className={`flex items-center gap-3 font-sans ${activeCategory === cat ? 'text-ui-accent drop-shadow-sm font-bold' : 'text-ui-text-secondary group-hover:text-gray-200'}`}>
+                                    <span className={`w-5 h-5 flex items-center justify-center ${activeCategory === cat ? 'text-ui-accent' : categoryColors[cat]} opacity-80 group-hover:opacity-100`}>
                                         {renderItemIcon(cat, 'w-4 h-4')}
                                     </span>
                                     <span>{cat}</span>
                                 </span>
-                                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${activeCategory === cat ? 'bg-wuxia-gold/20 text-wuxia-gold border-wuxia-gold/30' : 'bg-black/60 text-gray-500 border-gray-800'}`}>
+                                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${activeCategory === cat ? 'bg-ui-accent/20 text-ui-accent border-ui-accent/30' : 'bg-ui-base/60 text-ui-text-muted border-ui-border'}`}>
                                     {categoryCounts[cat] || 0}
                                 </span>
                             </button>
                         ))}
 
-                        <div className="mt-auto pt-6 border-t border-wuxia-gold/10 space-y-3">
-                            <div className="bg-black/40 p-3 rounded-lg border border-wuxia-gold/5">
-                                <div className="text-[9px] text-gray-500 uppercase tracking-widest mb-1 font-mono">Total Value</div>
-                                <div className="text-sm text-wuxia-gold font-serif flex items-center gap-1.5">
+                        <div className="mt-auto pt-6 border-t border-ui-accent/10 space-y-3">
+                            <div className="bg-ui-base/40 p-3 rounded-lg border border-ui-accent/5">
+                                <div className="text-[9px] text-ui-text-muted uppercase tracking-widest mb-1 font-mono">Total Value</div>
+                                <div className="text-sm text-ui-accent font-sans flex items-center gap-1.5">
                                     <svg className="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zm-1-8H9v-2h2V8h2v2h2v2h-2v2h-2v-2z" /></svg>
                                     {character.物品列表?.reduce((sum, i) => sum + (i.价值 * (i.堆叠数量 || 1)), 0).toLocaleString()} 铜
                                 </div>
@@ -232,7 +233,7 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                             key={item.ID}
                                             onClick={() => handleItemClick(item)}
                                             className={`relative aspect-square group cursor-pointer transition-all active:scale-95 rounded-xl
-                                                ${isSelected ? 'ring-2 ring-wuxia-gold/60 shadow-[0_0_15px_rgba(212,175,55,0.3)] scale-[1.02]' : 'hover:scale-[1.02]'}
+                                                ${isSelected ? 'ring-2 ring-ui-accent/60 shadow-[0_0_15px_rgba(212,175,55,0.3)] scale-[1.02]' : 'hover:scale-[1.02]'}
                                             `}
                                         >
                                             <div className="absolute inset-0 bg-gradient-to-br from-black/80 to-black rounded-xl border border-white/5 opacity-80 group-hover:opacity-100 transition-opacity"></div>
@@ -248,7 +249,7 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                             )}
 
                                             <div className="absolute inset-0 flex items-center justify-center pb-4 transition-transform group-hover:-translate-y-1 duration-300">
-                                                <div className={`w-10 h-10 flex items-center justify-center rounded-full bg-black/40 border border-white/5 shadow-inner ${styles.text}`}>
+                                                <div className={`w-10 h-10 flex items-center justify-center rounded-full bg-ui-base/40 border border-white/5 shadow-inner ${styles.text}`}>
                                                     {renderItemIcon(item.类型, `w-6 h-6 opacity-90 group-hover:opacity-100 drop-shadow-md`)}
                                                 </div>
                                             </div>
@@ -260,7 +261,7 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                             </div>
 
                                             {count > 1 && (
-                                                <div className="absolute top-1 left-1.5 text-[9px] font-mono text-gray-300 bg-black/80 border border-white/10 px-1.5 rounded-sm shadow-sm backdrop-blur">
+                                                <div className="absolute top-1 left-1.5 text-[9px] font-mono text-ui-text-secondary bg-ui-base/80 border border-white/10 px-1.5 rounded-sm shadow-sm backdrop-blur">
                                                     x{count > 999 ? '999+' : count}
                                                 </div>
                                             )}
@@ -269,7 +270,7 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                 })}
                             </div>
                         ) : (
-                            <div className="flex flex-col items-center justify-center h-full text-wuxia-gold/30 gap-4 font-serif relative">
+                            <div className="flex flex-col items-center justify-center h-full text-ui-accent/30 gap-4 font-sans relative">
                                 <div className="absolute inset-0 bg-ink-wash/10 bg-center bg-no-repeat opacity-20 filter blur-sm"></div>
                                 <span className="text-6xl drop-shadow-lg z-10 opacity-40">
                                     <svg viewBox="0 0 24 24" fill="currentColor" className="w-16 h-16 inline-block">
@@ -282,8 +283,8 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                     </div>
 
                     {selectedItem && (
-                        <div className="absolute right-0 top-0 bottom-0 w-[400px] border-l border-wuxia-gold/20 bg-gradient-to-b from-black/95 to-[#0c0d0f]/95 backdrop-blur-md flex flex-col animate-slideInRight shadow-[-20px_0_50px_rgba(0,0,0,0.8)] z-20">
-                            <div className="shrink-0 border-b border-wuxia-gold/10 bg-black/60 p-5 relative overflow-hidden group">
+                        <div className="absolute right-0 top-0 bottom-0 w-[400px] border-l border-ui-accent/20 bg-gradient-to-b from-black/95 to-[#0c0d0f]/95 backdrop-blur-md flex flex-col animate-slideInRight shadow-[-20px_0_50px_rgba(0,0,0,0.8)] z-20">
+                            <div className="shrink-0 border-b border-ui-accent/10 bg-ui-base/60 p-5 relative overflow-hidden group">
                                 <div className={`absolute top-0 right-0 w-32 h-32 rounded-full filter blur-3xl opacity-20 ${getRarityStyles(selectedItem.品质).bg}`}></div>
                                 
                                 <div className="flex gap-4 relative z-10">
@@ -291,14 +292,14 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                         {renderItemIcon(selectedItem.类型, `w-8 h-8 ${getRarityStyles(selectedItem.品质).text} drop-shadow-md`)}
                                     </div>
                                     <div className="flex-1 min-w-0 pr-6">
-                                        <div className={`text-xl font-serif font-bold truncate ${getRarityNameClass(selectedItem.品质)} drop-shadow-sm`}>
+                                        <div className={`text-xl font-sans font-bold truncate ${getRarityNameClass(selectedItem.品质)} drop-shadow-sm`}>
                                             {selectedItem.名称}
                                         </div>
                                         <div className="flex items-center gap-2 mt-2">
                                             <span className={`text-[10px] px-2 py-0.5 rounded border tracking-widest ${getRarityStyles(selectedItem.品质).badge} shadow-sm`}>
                                                 {selectedItem.品质}
                                             </span>
-                                            <span className="text-[10px] text-gray-400 font-serif border border-white/10 px-2 py-0.5 rounded bg-black/40">
+                                            <span className="text-[10px] text-ui-text-muted font-sans border border-white/10 px-2 py-0.5 rounded bg-ui-base/40">
                                                 {selectedItem.类型}
                                             </span>
                                         </div>
@@ -307,7 +308,7 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                 
                                 <button
                                     onClick={() => setSelectedItem(null)}
-                                    className="absolute top-4 right-4 text-gray-500 hover:text-white hover:rotate-90 transition-all bg-black/40 rounded-full p-1"
+                                    className="absolute top-4 right-4 text-ui-text-muted hover:text-white hover:rotate-90 transition-all bg-ui-base/40 rounded-full p-1"
                                 >
                                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -316,45 +317,45 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                             </div>
 
                             <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6 relative z-10">
-                                <div className="text-sm text-gray-300 leading-loose italic border-l-2 border-wuxia-gold/40 pl-4 py-1">
+                                <div className="text-sm text-ui-text-secondary leading-loose italic border-l-2 border-ui-accent/40 pl-4 py-1">
                                     “{selectedItem.描述 || '此物来历未明，待有缘人发掘。'}”
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-3">
-                                    <div className="bg-black/40 border border-white/5 rounded-lg p-3 hover:border-wuxia-gold/20 transition-colors">
+                                    <div className="bg-ui-base/40 border border-white/5 rounded-lg p-3 hover:border-ui-accent/20 transition-colors">
                                         <div className="flex items-center gap-1.5 mb-1.5">
-                                            <svg className="w-3.5 h-3.5 text-wuxia-gold/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" /></svg>
-                                            <div className="text-[10px] text-gray-400 uppercase tracking-widest">重量</div>
+                                            <svg className="w-3.5 h-3.5 text-ui-accent/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" /></svg>
+                                            <div className="text-[10px] text-ui-text-muted uppercase tracking-widest">重量</div>
                                         </div>
                                         <div className="text-xs text-gray-200 font-mono">
-                                            {(selectedItem.重量 * (selectedItem.堆叠数量 || 1)).toFixed(1)} <span className="font-serif text-gray-500">斤</span>
+                                            {(selectedItem.重量 * (selectedItem.堆叠数量 || 1)).toFixed(1)} <span className="font-sans text-ui-text-muted">斤</span>
                                         </div>
                                     </div>
-                                    <div className="bg-black/40 border border-white/5 rounded-lg p-3 hover:border-wuxia-gold/20 transition-colors">
+                                    <div className="bg-ui-base/40 border border-white/5 rounded-lg p-3 hover:border-ui-accent/20 transition-colors">
                                         <div className="flex items-center gap-1.5 mb-1.5">
                                             <svg className="w-3.5 h-3.5 text-amber-500/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                            <div className="text-[10px] text-gray-400 uppercase tracking-widest">价值</div>
+                                            <div className="text-[10px] text-ui-text-muted uppercase tracking-widest">价值</div>
                                         </div>
-                                        <div className="text-xs text-wuxia-gold font-mono">
-                                            {selectedItem.价值.toLocaleString()} <span className="font-serif text-wuxia-gold/70">铜</span>
+                                        <div className="text-xs text-ui-accent font-mono">
+                                            {selectedItem.价值.toLocaleString()} <span className="font-sans text-ui-accent/70">铜</span>
                                         </div>
                                     </div>
-                                    <div className="bg-black/40 border border-white/5 rounded-lg p-3 hover:border-wuxia-gold/20 transition-colors">
+                                    <div className="bg-ui-base/40 border border-white/5 rounded-lg p-3 hover:border-ui-accent/20 transition-colors">
                                         <div className="flex items-center gap-1.5 mb-1.5">
                                             <svg className="w-3.5 h-3.5 text-blue-400/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                                            <div className="text-[10px] text-gray-400 uppercase tracking-widest">耐久</div>
+                                            <div className="text-[10px] text-ui-text-muted uppercase tracking-widest">耐久</div>
                                         </div>
                                         <div className="text-xs text-gray-200 font-mono">
                                             {selectedItem.当前耐久} <span className="text-gray-600">/</span> {selectedItem.最大耐久}
                                         </div>
                                     </div>
-                                    <div className="bg-black/40 border border-white/5 rounded-lg p-3 hover:border-wuxia-gold/20 transition-colors">
+                                    <div className="bg-ui-base/40 border border-white/5 rounded-lg p-3 hover:border-ui-accent/20 transition-colors">
                                         <div className="flex items-center gap-1.5 mb-1.5">
                                             <svg className="w-3.5 h-3.5 text-purple-400/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-                                            <div className="text-[10px] text-gray-400 uppercase tracking-widest">持有</div>
+                                            <div className="text-[10px] text-ui-text-muted uppercase tracking-widest">持有</div>
                                         </div>
                                         <div className="text-xs text-gray-200 font-mono">
-                                            {selectedItem.堆叠数量 || 1} <span className="font-serif text-gray-500">件</span>
+                                            {selectedItem.堆叠数量 || 1} <span className="font-sans text-ui-text-muted">件</span>
                                         </div>
                                     </div>
                                 </div>
@@ -362,29 +363,29 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                 {['武器', '防具', '饰品'].includes(selectedItem.类型) && (
                                     <div className="space-y-3">
                                         <div className="flex items-center gap-2">
-                                            <span className="w-1.5 h-1.5 rotate-45 bg-wuxia-gold/50"></span>
-                                            <div className="text-sm text-wuxia-gold/90 font-bold uppercase tracking-widest font-serif">装备属性</div>
-                                            <div className="flex-1 h-px bg-gradient-to-r from-wuxia-gold/20 to-transparent"></div>
+                                            <span className="w-1.5 h-1.5 rotate-45 bg-ui-accent/50"></span>
+                                            <div className="text-sm text-ui-accent/90 font-bold uppercase tracking-widest font-sans">装备属性</div>
+                                            <div className="flex-1 h-px bg-gradient-to-r from-ui-accent/20 to-transparent"></div>
                                         </div>
-                                        <div className="bg-gradient-to-br from-black/60 to-black/30 border border-wuxia-gold/10 rounded-xl p-4 space-y-3 shadow-inner">
+                                        <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-accent/10 rounded-xl p-4 space-y-3 shadow-inner">
                                             {selectedItem.类型 === '武器' && (
                                                 <>
                                                     <div className="flex justify-between items-center text-sm">
-                                                        <span className="text-gray-400 font-serif">威能</span>
+                                                        <span className="text-ui-text-muted font-sans">威能</span>
                                                         <span className="text-red-400 font-mono bg-red-950/30 px-2 py-0.5 rounded border border-red-900/40">
                                                             {(selectedItem as any).最小攻击} - {(selectedItem as any).最大攻击}
                                                         </span>
                                                     </div>
                                                     <div className="flex justify-between items-center text-sm">
-                                                        <span className="text-gray-400 font-serif">身法修正</span>
+                                                        <span className="text-ui-text-muted font-sans">身法修正</span>
                                                         <span className="text-emerald-300 font-mono">
                                                             {(selectedItem as any).攻速修正 || '1.0'}
                                                         </span>
                                                     </div>
                                                     {(selectedItem as any).武器子类 && (
                                                         <div className="flex justify-between items-center text-sm">
-                                                            <span className="text-gray-400 font-serif">兵器种类</span>
-                                                            <span className="text-gray-200 font-serif">{(selectedItem as any).武器子类}</span>
+                                                            <span className="text-ui-text-muted font-sans">兵器种类</span>
+                                                            <span className="text-gray-200 font-sans">{(selectedItem as any).武器子类}</span>
                                                         </div>
                                                     )}
                                                 </>
@@ -392,29 +393,29 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                             {selectedItem.类型 === '防具' && (
                                                 <>
                                                     <div className="flex justify-between items-center text-sm">
-                                                        <span className="text-gray-400 font-serif">外功护体</span>
+                                                        <span className="text-ui-text-muted font-sans">外功护体</span>
                                                         <span className="text-blue-400 font-mono bg-blue-950/30 px-2 py-0.5 rounded border border-blue-900/40">
                                                             +{(selectedItem as any).物理防御 || 0}
                                                         </span>
                                                     </div>
                                                     <div className="flex justify-between items-center text-sm">
-                                                        <span className="text-gray-400 font-serif">内功护体</span>
+                                                        <span className="text-ui-text-muted font-sans">内功护体</span>
                                                         <span className="text-purple-400 font-mono bg-purple-950/30 px-2 py-0.5 rounded border border-purple-900/40">
                                                             +{(selectedItem as any).内功防御 || 0}
                                                         </span>
                                                     </div>
                                                     {(selectedItem as any).装备位置 && (
                                                         <div className="flex justify-between items-center text-sm">
-                                                            <span className="text-gray-400 font-serif">着装</span>
-                                                            <span className="text-gray-200 font-serif">{(selectedItem as any).装备位置}</span>
+                                                            <span className="text-ui-text-muted font-sans">着装</span>
+                                                            <span className="text-gray-200 font-sans">{(selectedItem as any).装备位置}</span>
                                                         </div>
                                                     )}
                                                 </>
                                             )}
                                             {selectedItem.类型 === '饰品' && (
                                                 <div className="flex justify-between items-center text-sm">
-                                                    <span className="text-gray-400 font-serif">佩戴</span>
-                                                    <span className="text-gray-200 font-serif">
+                                                    <span className="text-ui-text-muted font-sans">佩戴</span>
+                                                    <span className="text-gray-200 font-sans">
                                                         {(selectedItem as any).当前装备部位 || '随身法宝'}
                                                     </span>
                                                 </div>
@@ -427,17 +428,17 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                     <div className="space-y-3">
                                         <div className="flex items-center gap-2">
                                             <span className="w-1.5 h-1.5 rounded-full bg-cyan-500/50"></span>
-                                            <div className="text-sm text-cyan-400/90 font-bold uppercase tracking-widest font-serif">附魔词条</div>
+                                            <div className="text-sm text-cyan-400/90 font-bold uppercase tracking-widest font-sans">附魔词条</div>
                                             <div className="flex-1 h-px bg-gradient-to-r from-cyan-900/40 to-transparent"></div>
                                         </div>
                                         <div className="space-y-2">
                                             {selectedItem.词条列表.map((m, i) => (
                                                 <div key={i} className="text-sm bg-cyan-950/10 border border-cyan-900/30 rounded-lg p-3 flex justify-between items-center hover:bg-cyan-900/20 transition-colors shadow-sm">
                                                     {typeof m === 'string' ? (
-                                                        <span className="text-cyan-200 font-serif">{m}</span>
+                                                        <span className="text-cyan-200 font-sans">{m}</span>
                                                     ) : (
                                                         <>
-                                                            <span className="text-cyan-100 font-serif">{m.名称 || m.属性}</span>
+                                                            <span className="text-cyan-100 font-sans">{m.名称 || m.属性}</span>
                                                             <span className="text-cyan-400 font-mono font-bold bg-cyan-950/40 px-2 py-0.5 rounded">
                                                                 {m.数值 > 0 ? '+' : ''}{m.数值}{m.类型 === '百分比' ? '%' : ''}
                                                             </span>
@@ -453,17 +454,17 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                     <div className="space-y-3">
                                         <div className="flex items-center gap-2">
                                             <span className="w-1 h-3 bg-emerald-500/50 rounded-full"></span>
-                                            <div className="text-sm text-emerald-400/90 font-bold uppercase tracking-widest font-serif">药石之效</div>
+                                            <div className="text-sm text-emerald-400/90 font-bold uppercase tracking-widest font-sans">药石之效</div>
                                             <div className="flex-1 h-px bg-gradient-to-r from-emerald-900/40 to-transparent"></div>
                                         </div>
                                         <div className="space-y-2">
                                             {Array.isArray((selectedItem as any).使用效果) && (selectedItem as any).使用效果.map((eff: any, i: number) => (
                                                 <div key={i} className="text-sm bg-emerald-950/10 border border-emerald-900/30 rounded-lg p-3 flex justify-between items-center group hover:bg-emerald-900/20 transition-colors">
                                                     {typeof eff === 'string' ? (
-                                                        <span className="text-emerald-100 font-serif">{eff}</span>
+                                                        <span className="text-emerald-100 font-sans">{eff}</span>
                                                     ) : (
                                                         <>
-                                                            <span className="text-emerald-200/90 font-serif flex items-center gap-1.5">
+                                                            <span className="text-emerald-200/90 font-sans flex items-center gap-1.5">
                                                                 <svg className="w-4 h-4 text-emerald-500 opacity-60 group-hover:opacity-100" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clipRule="evenodd" /></svg>
                                                                 恢复 {eff?.目标属性 ? String(eff.目标属性).replace('当前', '') : '生机'}
                                                             </span>
@@ -474,7 +475,7 @@ const InventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                             ))}
                                             {(selectedItem as any).毒性 > 0 && (
                                                 <div className="text-sm bg-red-950/20 border-l-2 border-red-800/50 rounded-r-lg p-3 flex justify-between items-center text-red-200/90 hover:bg-red-900/20 transition-colors">
-                                                    <span className="flex items-center gap-1.5 font-serif">
+                                                    <span className="flex items-center gap-1.5 font-sans">
                                                         <span className="text-red-500 text-base">☠</span> 随身毒性
                                                     </span>
                                                     <span className="text-red-400 font-mono bg-red-900/30 px-2 py-0.5 rounded">+{ (selectedItem as any).毒性 }</span>

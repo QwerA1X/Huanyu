@@ -60,7 +60,7 @@ const 规范化章节时间校准 = (value: any): 剧情系统结构['章节时�
                 校准后起始时间: 取文本(item?.校准后起始时间),
                 校准来源时间: 取文本(item?.校准来源时间)
             }))
-            .filter((item) => item.原始起始时间 || item.校准后起始时间)
+            .filter((item: any) => item.原始起始时间 || item.校准后起始时间)
         : []
 );
 
@@ -68,7 +68,7 @@ const 取数字数组 = (value: any): number[] => (
     Array.isArray(value)
         ? value
             .map((item) => Number(item))
-            .filter((item) => Number.isFinite(item))
+            .filter((item: any) => Number.isFinite(item))
         : []
 );
 
@@ -242,7 +242,7 @@ export const 规范化世界状态 = (raw?: any): 世界数据结构 => {
                     行动开始时间: 取文本(item?.行动开始时间),
                     行动结束时间: 取文本(item?.行动结束时间)
                 }))
-                .filter((item) => item.姓名 || item.当前状态 || item.当前行动)
+                .filter((item: any) => item.姓名 || item.当前状态 || item.当前行动)
             : [],
         待执行事件: Array.isArray(world?.待执行事件)
             ? world.待执行事件
@@ -265,7 +265,7 @@ export const 规范化世界状态 = (raw?: any): 世界数据结构 => {
                     关联分歧线: 取字符串数组(item?.关联分歧线),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.事件名 || item.事件说明)
+                .filter((item: any) => item.事件名 || item.事件说明)
             : [],
         进行中事件: Array.isArray(world?.进行中事件)
             ? world.进行中事件
@@ -283,7 +283,7 @@ export const 规范化世界状态 = (raw?: any): 世界数据结构 => {
                     关联分解组: 取数字数组(item?.关联分解组),
                     关联分歧线: 取字符串数组(item?.关联分歧线)
                 }))
-                .filter((item) => item.事件名 || item.事件说明)
+                .filter((item: any) => item.事件名 || item.事件说明)
             : [],
         已结算事件: Array.isArray(world?.已结算事件)
             ? world.已结算事件
@@ -301,7 +301,7 @@ export const 规范化世界状态 = (raw?: any): 世界数据结构 => {
                     关联分解组: 取数字数组(item?.关联分解组),
                     关联分歧线: 取字符串数组(item?.关联分歧线)
                 }))
-                .filter((item) => item.事件名 || item.事件说明)
+                .filter((item: any) => item.事件名 || item.事件说明)
             : [],
         世界镜头规划: Array.isArray(world?.世界镜头规划)
             ? world.世界镜头规划
@@ -317,7 +317,7 @@ export const 规范化世界状态 = (raw?: any): 世界数据结构 => {
                     沉淀内容: 取字符串数组(item?.沉淀内容),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.镜头标题 || item.镜头内容)
+                .filter((item: any) => item.镜头标题 || item.镜头内容)
             : [],
         江湖史册: Array.isArray(world?.江湖史册)
             ? world.江湖史册
@@ -331,7 +331,7 @@ export const 规范化世界状态 = (raw?: any): 世界数据结构 => {
                     关联地点: 取字符串数组(item?.关联地点),
                     关联分歧线: 取字符串数组(item?.关联分歧线)
                 }))
-                .filter((item) => item.标题 || item.归档内容.length > 0)
+                .filter((item: any) => item.标题 || item.归档内容.length > 0)
             : [],
         地图: Array.isArray(world?.地图)
             ? world.地图
@@ -342,7 +342,7 @@ export const 规范化世界状态 = (raw?: any): 世界数据结构 => {
                     归属: 规范化地点归属(item?.归属),
                     内部建筑: 取字符串数组(item?.内部建筑)
                 }))
-                .filter((item) => item.名称 || item.描述)
+                .filter((item: any) => item.名称 || item.描述)
             : [],
         建筑: Array.isArray(world?.建筑)
             ? world.建筑
@@ -351,7 +351,7 @@ export const 规范化世界状态 = (raw?: any): 世界数据结构 => {
                     描述: 取文本(item?.描述),
                     归属: 规范化地点归属(item?.归属)
                 }))
-                .filter((item) => item.名称 || item.描述)
+                .filter((item: any) => item.名称 || item.描述)
             : []
     };
 };
@@ -381,7 +381,7 @@ export const 规范化战斗状态 = (raw?: any): 战斗状态结构 => {
     return {
         是否战斗中: battle?.是否战斗中 === true,
         敌方: Array.isArray(battle?.敌方)
-            ? battle.敌方.map(规范化敌方条目).filter((item) => item.名字 || item.简介)
+            ? battle.敌方.map(规范化敌方条目).filter((item: any) => item.名字 || item.简介)
             : []
     };
 };
@@ -449,7 +449,7 @@ export const 规范化剧情状态 = (raw?: any): 剧情系统结构 => {
                     分歧线变化: 取字符串数组(item?.分歧线变化),
                     记录时间: 取文本(item?.记录时间)
                 }))
-                .filter((item) => item.标题 || item.章节总结.length > 0)
+                .filter((item: any) => item.标题 || item.章节总结.length > 0)
             : [],
         章节时间校准: 规范化章节时间校准(story?.章节时间校准)
     };
@@ -496,7 +496,7 @@ export const 规范化剧情规划状态 = (raw?: any): 剧情规划结构 => {
                     关联势力: 取字符串数组(item?.关联势力),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.标题 || item.任务说明)
+                .filter((item: any) => item.标题 || item.任务说明)
             : [],
         跨章延续事项: Array.isArray(plan?.跨章延续事项)
             ? plan.跨章延续事项
@@ -508,7 +508,7 @@ export const 规范化剧情规划状态 = (raw?: any): 剧情规划结构 => {
                     后续接续条件: 取字符串数组(item?.后续接续条件),
                     终止条件: 取字符串数组(item?.终止条件)
                 }))
-                .filter((item) => item.标题 || item.当前状态.length > 0)
+                .filter((item: any) => item.标题 || item.当前状态.length > 0)
             : [],
         待触发事件: Array.isArray(plan?.待触发事件)
             ? plan.待触发事件
@@ -525,7 +525,7 @@ export const 规范化剧情规划状态 = (raw?: any): 剧情规划结构 => {
                     失败结果: 取字符串数组(item?.失败结果),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.事件名 || item.事件说明)
+                .filter((item: any) => item.事件名 || item.事件说明)
             : [],
         镜头规划: Array.isArray(plan?.镜头规划)
             ? plan.镜头规划
@@ -542,7 +542,7 @@ export const 规范化剧情规划状态 = (raw?: any): 剧情规划结构 => {
                     沉淀内容: 取字符串数组(item?.沉淀内容),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.镜头标题 || item.镜头内容)
+                .filter((item: any) => item.镜头标题 || item.镜头内容)
             : [],
         换章规则: {
             本章完成判定: 取字符串数组(chapterRule?.本章完成判定),
@@ -578,7 +578,7 @@ export const 规范化女主剧情规划状态 = (raw?: any): 女主剧情规划
                     阶段完成判定: 取字符串数组(item?.阶段完成判定),
                     切换条件: 取字符串数组(item?.切换条件)
                 }))
-                .filter((item) => item.阶段名 || item.阶段目标.length > 0)
+                .filter((item: any) => item.阶段名 || item.阶段目标.length > 0)
             : [],
         女主条目: Array.isArray(plan?.女主条目)
             ? plan.女主条目
@@ -594,7 +594,7 @@ export const 规范化女主剧情规划状态 = (raw?: any): 女主剧情规划
                     允许突破条件: 取字符串数组(item?.允许突破条件),
                     失败后回退: 取字符串数组(item?.失败后回退)
                 }))
-                .filter((item) => item.女主姓名)
+                .filter((item: any) => item.女主姓名)
             : [],
         女主互动事件: Array.isArray(plan?.女主互动事件)
             ? plan.女主互动事件
@@ -613,7 +613,7 @@ export const 规范化女主剧情规划状态 = (raw?: any): 女主剧情规划
                     关联剧情任务: 取字符串数组(item?.关联剧情任务),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.女主姓名 || item.事件名)
+                .filter((item: any) => item.女主姓名 || item.事件名)
             : [],
         女主镜头规划: Array.isArray(plan?.女主镜头规划)
             ? plan.女主镜头规划
@@ -628,7 +628,7 @@ export const 规范化女主剧情规划状态 = (raw?: any): 女主剧情规划
                     沉淀内容: 取字符串数组(item?.沉淀内容),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.女主姓名 || item.镜头标题)
+                .filter((item: any) => item.女主姓名 || item.镜头标题)
             : []
     };
 };
@@ -694,7 +694,7 @@ export const 规范化同人剧情规划状态 = (raw?: any): 同人剧情规划
                     完成后沉淀: 取字符串数组(item?.完成后沉淀),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.标题 || item.任务说明)
+                .filter((item: any) => item.标题 || item.任务说明)
             : [],
         分歧线: Array.isArray(plan?.分歧线)
             ? plan.分歧线
@@ -710,7 +710,7 @@ export const 规范化同人剧情规划状态 = (raw?: any): 同人剧情规划
                     回收条件: 取字符串数组(item?.回收条件),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.分歧线名 || item.起点事件)
+                .filter((item: any) => item.分歧线名 || item.起点事件)
             : [],
         待触发事件: Array.isArray(plan?.待触发事件)
             ? plan.待触发事件
@@ -730,7 +730,7 @@ export const 规范化同人剧情规划状态 = (raw?: any): 同人剧情规划
                     若偏转则转入哪条分歧线: 取字符串数组(item?.若偏转则转入哪条分歧线),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.事件名 || item.事件说明)
+                .filter((item: any) => item.事件名 || item.事件说明)
             : [],
         镜头规划: Array.isArray(plan?.镜头规划)
             ? plan.镜头规划
@@ -746,7 +746,7 @@ export const 规范化同人剧情规划状态 = (raw?: any): 同人剧情规划
                     作用: 取字符串数组(item?.作用),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.镜头标题 || item.镜头内容)
+                .filter((item: any) => item.镜头标题 || item.镜头内容)
             : [],
         换组规则: {
             当前组完成判定: 取字符串数组(switchRule?.当前组完成判定),
@@ -783,7 +783,7 @@ export const 规范化同人女主剧情规划状态 = (raw?: any): 同人女主
                     完成判定: 取字符串数组(item?.完成判定),
                     切换条件: 取字符串数组(item?.切换条件)
                 }))
-                .filter((item) => item.阶段名 || item.阶段目标.length > 0)
+                .filter((item: any) => item.阶段名 || item.阶段目标.length > 0)
             : [],
         女主条目: Array.isArray(plan?.女主条目)
             ? plan.女主条目
@@ -804,7 +804,7 @@ export const 规范化同人女主剧情规划状态 = (raw?: any): 同人女主
                     允许突破条件: 取字符串数组(item?.允许突破条件),
                     失败后回退: 取字符串数组(item?.失败后回退)
                 }))
-                .filter((item) => item.女主姓名)
+                .filter((item: any) => item.女主姓名)
             : [],
         女主互动事件: Array.isArray(plan?.女主互动事件)
             ? plan.女主互动事件
@@ -826,7 +826,7 @@ export const 规范化同人女主剧情规划状态 = (raw?: any): 同人女主
                     与主剧情联动: 取字符串数组(item?.与主剧情联动),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.女主姓名 || item.事件名)
+                .filter((item: any) => item.女主姓名 || item.事件名)
             : [],
         女主镜头规划: Array.isArray(plan?.女主镜头规划)
             ? plan.女主镜头规划
@@ -842,7 +842,7 @@ export const 规范化同人女主剧情规划状态 = (raw?: any): 同人女主
                     沉淀内容: 取字符串数组(item?.沉淀内容),
                     当前状态: 取文本(item?.当前状态)
                 }))
-                .filter((item) => item.女主姓名 || item.镜头标题)
+                .filter((item: any) => item.女主姓名 || item.镜头标题)
             : []
     };
 };
@@ -933,7 +933,7 @@ export const 按回合窗口裁剪历史 = (sourceHistory: 聊天记录结构[],
     const firstVisibleTurnPos = turnAnchors.length - normalizedLimit;
     if (firstVisibleTurnPos <= 0) return [...history];
 
-    const prevTurnAnchor = turnAnchors[firstVisibleTurnPos - 1];
+    const prevTurnAnchor = turnAnchors[firstVisibleTurnPos - 1]!;
     const sliceStart = Math.min(history.length, prevTurnAnchor + 1);
     return history.slice(sliceStart);
 };

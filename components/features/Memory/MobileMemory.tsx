@@ -277,18 +277,18 @@ const MobileMemory: React.FC<Props> = ({
     };
 
     return (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ink-black/95 border border-wuxia-gold/30 w-full max-w-[600px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
-                <div className="h-12 shrink-0 border-b border-gray-800/60 bg-black/40 flex items-center justify-between px-4">
+        <div className="fixed inset-0 bg-ui-base/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[600px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+                <div className="h-12 shrink-0 border-b border-ui-border/60 bg-ui-base/40 flex items-center justify-between px-4">
                     <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full border border-wuxia-gold/50 bg-wuxia-gold/10 flex items-center justify-center text-wuxia-gold font-serif font-bold">
+                        <div className="w-8 h-8 rounded-full border border-ui-accent/50 bg-ui-accent/10 flex items-center justify-center text-ui-accent font-sans font-bold">
                             忆
                         </div>
-                        <div className="text-wuxia-gold font-serif font-bold text-base tracking-[0.2em]">记忆宫殿</div>
+                        <div className="text-ui-accent font-sans font-bold text-base tracking-[0.2em]">记忆宫殿</div>
                     </div>
                     <button
                         onClick={onClose}
-                        className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-wuxia-red hover:border-wuxia-red transition-all"
+                        className="w-8 h-8 flex items-center justify-center rounded-full bg-ui-base/50 border border-gray-700 text-ui-text-muted hover:text-ui-danger hover:border-ui-danger transition-all"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -296,7 +296,7 @@ const MobileMemory: React.FC<Props> = ({
                     </button>
                 </div>
 
-                <div className="border-b border-gray-800/60 bg-black/30 px-3 py-2 overflow-x-auto no-scrollbar">
+                <div className="border-b border-ui-border/60 bg-ui-base/30 px-3 py-2 overflow-x-auto no-scrollbar">
                     <div className="flex gap-2">
                         {[
                             { id: 'context', label: '即时' },
@@ -309,8 +309,8 @@ const MobileMemory: React.FC<Props> = ({
                                 onClick={() => setActiveTab(tab.id as TabType)}
                                 className={`px-3 py-1.5 text-[11px] rounded-full border transition-all ${
                                     activeTab === tab.id
-                                        ? 'bg-wuxia-gold/15 text-wuxia-gold border-wuxia-gold'
-                                        : 'border-gray-800 text-gray-500'
+                                        ? 'bg-ui-accent/15 text-ui-accent border-ui-accent'
+                                        : 'border-ui-border text-ui-text-muted'
                                 }`}
                             >
                                 {tab.label}
@@ -320,49 +320,49 @@ const MobileMemory: React.FC<Props> = ({
                 </div>
 
                 {(activeTab === 'short' || activeTab === 'medium') && onStartMemorySummary && (
-                    <div className="shrink-0 border-b border-gray-800/60 bg-black/25 p-3 space-y-2">
-                        <div className="text-[10px] text-gray-500">手动重总结区间，按原始顺序填写，1 = 最早。</div>
+                    <div className="shrink-0 border-b border-ui-border/60 bg-ui-base/25 p-3 space-y-2">
+                        <div className="text-[10px] text-ui-text-muted">手动重总结区间，按原始顺序填写，1 = 最早。</div>
                         <div className="grid grid-cols-2 gap-2">
                             <input
                                 value={summaryRange.start}
                                 onChange={(e) => setSummaryRange((prev) => ({ ...prev, start: e.target.value, error: '' }))}
                                 placeholder="起始条目"
-                                className="rounded border border-gray-700 bg-black/60 px-3 py-2 text-[11px] text-gray-200 outline-none"
+                                className="rounded border border-gray-700 bg-ui-base/60 px-3 py-2 text-[11px] text-gray-200 outline-none"
                             />
                             <input
                                 value={summaryRange.end}
                                 onChange={(e) => setSummaryRange((prev) => ({ ...prev, end: e.target.value, error: '' }))}
                                 placeholder="结束条目"
-                                className="rounded border border-gray-700 bg-black/60 px-3 py-2 text-[11px] text-gray-200 outline-none"
+                                className="rounded border border-gray-700 bg-ui-base/60 px-3 py-2 text-[11px] text-gray-200 outline-none"
                             />
                         </div>
                         <button
                             type="button"
                             onClick={提交区间总结}
-                            className="w-full px-3 py-2 text-[11px] rounded border border-wuxia-cyan/50 text-wuxia-cyan"
+                            className="w-full px-3 py-2 text-[11px] rounded border border-ui-info/50 text-ui-info"
                         >
                             重新总结并转入{activeTab === 'short' ? '中期' : '长期'}记忆
                         </button>
-                        <div className="text-[10px] text-gray-500">当前共 {currentLayerLength} 条。</div>
+                        <div className="text-[10px] text-ui-text-muted">当前共 {currentLayerLength} 条。</div>
                         {summaryRange.error && <div className="text-[11px] text-red-300">{summaryRange.error}</div>}
                     </div>
                 )}
 
                 <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4 space-y-3 bg-ink-wash/5">
                     {currentData.length > 0 ? currentData.map((mem, idx) => (
-                        <div key={`${activeTab}-${mem.id}-${idx}`} className="bg-black/40 border border-gray-800 rounded-xl p-4 relative">
+                        <div key={`${activeTab}-${mem.id}-${idx}`} className="bg-ui-base/40 border border-ui-border rounded-xl p-4 relative">
                             {mem.rawDate && (
-                                <div className="text-[9px] text-gray-500 font-mono mb-2 border-b border-gray-800/50 pb-1">
+                                <div className="text-[9px] text-ui-text-muted font-mono mb-2 border-b border-ui-border/50 pb-1">
                                     {mem.rawDate}
                                 </div>
                             )}
-                            <p className="text-gray-300 font-serif leading-relaxed text-sm whitespace-pre-wrap">
+                            <p className="text-ui-text-secondary font-sans leading-relaxed text-sm whitespace-pre-wrap">
                                 {mem.content || mem.rawContent}
                             </p>
                             {activeTab === 'context' && mem.syncedShort && (
-                                <div className="mt-2 border-t border-gray-800/70 pt-2">
-                                    <div className="text-[10px] text-wuxia-cyan/80 mb-1">短期摘要（待转入）</div>
-                                    <p className="text-[11px] text-gray-400 leading-relaxed whitespace-pre-wrap">
+                                <div className="mt-2 border-t border-ui-border/70 pt-2">
+                                    <div className="text-[10px] text-ui-info/80 mb-1">短期摘要（待转入）</div>
+                                    <p className="text-[11px] text-ui-text-muted leading-relaxed whitespace-pre-wrap">
                                         {mem.syncedShort}
                                     </p>
                                 </div>
@@ -371,28 +371,28 @@ const MobileMemory: React.FC<Props> = ({
                                 <button
                                     type="button"
                                     onClick={() => 打开条目编辑(mem)}
-                                    className="absolute top-2 right-2 px-2 py-1 text-[10px] rounded border border-wuxia-cyan/40 text-wuxia-cyan"
+                                    className="absolute top-2 right-2 px-2 py-1 text-[10px] rounded border border-ui-info/40 text-ui-info"
                                 >
                                     编辑
                                 </button>
                             )}
                         </div>
                     )) : (
-                        <div className="text-center py-16 text-gray-600 italic font-serif">
+                        <div className="text-center py-16 text-gray-600 italic font-sans">
                             此记忆层暂无内容。
                         </div>
                     )}
                 </div>
 
                 {editItem.open && (
-                    <div className="absolute inset-0 z-[80] bg-black/90 backdrop-blur-sm p-3 flex flex-col">
-                        <div className="rounded-xl border border-wuxia-cyan/40 bg-black/95 flex-1 min-h-0 flex flex-col">
-                            <div className="px-3 py-2 border-b border-gray-800 flex items-center justify-between">
-                                <div className="text-wuxia-cyan text-xs font-bold">编辑记忆条目</div>
+                    <div className="absolute inset-0 z-[80] bg-ui-base/90 backdrop-blur-sm p-3 flex flex-col">
+                        <div className="rounded-xl border border-ui-info/40 bg-ui-base/95 flex-1 min-h-0 flex flex-col">
+                            <div className="px-3 py-2 border-b border-ui-border flex items-center justify-between">
+                                <div className="text-ui-info text-xs font-bold">编辑记忆条目</div>
                                 <button
                                     type="button"
                                     onClick={() => setEditItem((prev) => ({ ...prev, open: false }))}
-                                    className="px-2 py-1 text-[10px] rounded border border-gray-700 text-gray-400"
+                                    className="px-2 py-1 text-[10px] rounded border border-gray-700 text-ui-text-muted"
                                 >
                                     关闭
                                 </button>
@@ -402,24 +402,24 @@ const MobileMemory: React.FC<Props> = ({
                                     value={editItem.timeStart}
                                     onChange={(e) => setEditItem((prev) => ({ ...prev, timeStart: e.target.value, error: '' }))}
                                     placeholder="开始时间戳 YYYY:MM:DD:HH:MM"
-                                    className="w-full rounded border border-gray-700 bg-black/80 px-3 py-2 text-[11px] text-gray-200 outline-none"
+                                    className="w-full rounded border border-gray-700 bg-ui-base/80 px-3 py-2 text-[11px] text-gray-200 outline-none"
                                 />
                                 <input
                                     value={editItem.timeEnd}
                                     onChange={(e) => setEditItem((prev) => ({ ...prev, timeEnd: e.target.value, error: '' }))}
                                     placeholder="结束时间戳（可选）"
-                                    className="w-full rounded border border-gray-700 bg-black/80 px-3 py-2 text-[11px] text-gray-200 outline-none"
+                                    className="w-full rounded border border-gray-700 bg-ui-base/80 px-3 py-2 text-[11px] text-gray-200 outline-none"
                                 />
                                 <textarea
                                     value={editItem.main}
                                     onChange={(e) => setEditItem((prev) => ({ ...prev, main: e.target.value, error: '' }))}
-                                    className="w-full flex-1 min-h-0 bg-black/80 border border-gray-700 rounded-md p-2 text-[11px] text-green-300 font-mono whitespace-pre resize-none outline-none no-scrollbar"
+                                    className="w-full flex-1 min-h-0 bg-ui-base/80 border border-gray-700 rounded-md p-2 text-[11px] text-green-300 font-mono whitespace-pre resize-none outline-none no-scrollbar"
                                 />
                                 {editItem.tab === 'context' && (
                                     <textarea
                                         value={editItem.syncedShort}
                                         onChange={(e) => setEditItem((prev) => ({ ...prev, syncedShort: e.target.value, error: '' }))}
-                                        className="w-full h-24 bg-black/80 border border-gray-700 rounded-md p-2 text-[11px] text-gray-300 font-mono whitespace-pre resize-none outline-none no-scrollbar"
+                                        className="w-full h-24 bg-ui-base/80 border border-gray-700 rounded-md p-2 text-[11px] text-ui-text-secondary font-mono whitespace-pre resize-none outline-none no-scrollbar"
                                         placeholder="短期摘要（将自动附加同一时间戳）"
                                     />
                                 )}
@@ -432,14 +432,14 @@ const MobileMemory: React.FC<Props> = ({
                                     <button
                                         type="button"
                                         onClick={() => setEditItem((prev) => ({ ...prev, open: false }))}
-                                        className="px-3 py-1.5 text-[11px] rounded border border-gray-700 text-gray-300"
+                                        className="px-3 py-1.5 text-[11px] rounded border border-gray-700 text-ui-text-secondary"
                                     >
                                         取消
                                     </button>
                                     <button
                                         type="button"
                                         onClick={保存条目编辑}
-                                        className="px-3 py-1.5 text-[11px] rounded border border-wuxia-cyan/50 text-wuxia-cyan"
+                                        className="px-3 py-1.5 text-[11px] rounded border border-ui-info/50 text-ui-info"
                                     >
                                         保存
                                     </button>

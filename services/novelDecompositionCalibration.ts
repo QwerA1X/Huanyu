@@ -201,22 +201,22 @@ export const 应用剧情小说时间校准到分段 = (
     const anchor = 获取分段可用校准锚点(规范化章节时间校准列表(calibrations), segment);
     if (!anchor) return segment;
     const offsetMinutes = 计算小说时间偏移分钟(anchor.原始起始时间, anchor.校准后起始时间);
-    if (!Number.isFinite(offsetMinutes) || offsetMinutes === 0) return segment;
+    if (offsetMinutes == null || !Number.isFinite(offsetMinutes) || offsetMinutes === 0) return segment;
 
     return {
         ...segment,
-        时间线起点: 平移小说时间锚点(segment.时间线起点, offsetMinutes) || segment.时间线起点,
-        时间线终点: 平移小说时间锚点(segment.时间线终点, offsetMinutes) || segment.时间线终点,
+        时间线起点: (segment.时间线起点 != null ? 平移小说时间锚点(segment.时间线起点, offsetMinutes) : null) ?? segment.时间线起点,
+        时间线终点: (segment.时间线终点 != null ? 平移小说时间锚点(segment.时间线终点, offsetMinutes) : null) ?? segment.时间线终点,
         关键事件: (Array.isArray(segment.关键事件) ? segment.关键事件 : []).map((event) => ({
             ...event,
-            开始时间: 平移小说时间锚点(event.开始时间, offsetMinutes) || event.开始时间,
-            最早开始时间: 平移小说时间锚点(event.最早开始时间, offsetMinutes) || event.最早开始时间,
-            最迟开始时间: 平移小说时间锚点(event.最迟开始时间, offsetMinutes) || event.最迟开始时间,
-            结束时间: 平移小说时间锚点(event.结束时间, offsetMinutes) || event.结束时间
+            开始时间: (event.开始时间 != null ? 平移小说时间锚点(event.开始时间, offsetMinutes) : null) ?? event.开始时间,
+            最早开始时间: (event.最早开始时间 != null ? 平移小说时间锚点(event.最早开始时间, offsetMinutes) : null) ?? event.最早开始时间,
+            最迟开始时间: (event.最迟开始时间 != null ? 平移小说时间锚点(event.最迟开始时间, offsetMinutes) : null) ?? event.最迟开始时间,
+            结束时间: (event.结束时间 != null ? 平移小说时间锚点(event.结束时间, offsetMinutes) : null) ?? event.结束时间
         })),
         时间线: (Array.isArray(segment.时间线) ? segment.时间线 : []).map((timeline) => ({
             ...timeline,
-            时间锚点: 平移小说时间锚点(timeline.时间锚点, offsetMinutes) || timeline.时间锚点
+            时间锚点: (timeline.时间锚点 != null ? 平移小说时间锚点(timeline.时间锚点, offsetMinutes) : null) ?? timeline.时间锚点
         }))
     };
 };

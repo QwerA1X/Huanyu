@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { 环境信息结构, 节日结构, 视觉设置结构 } from '../../types';
 import { 构建区域文字样式 } from '../../utils/visualSettings';
 import { normalizeCanonicalGameTime } from '../../hooks/useGame/timeUtils';
+import { parseCanonicalGameTime, toGameMinuteValue } from '../../utils/gameTime';
+import { ThemeToggle } from './ThemeToggle';
 
 interface Props {
     环境: 环境信息结构;
@@ -74,11 +76,11 @@ const TopItem: React.FC<{
             onTouchEnd={handleTouchEnd}
             onContextMenu={(e) => isLongPressActive.current && e.preventDefault()} // Block context menu on long press
         >
-            <div className={`absolute -inset-1.5 border-x border-wuxia-gold/0 group-hover:border-wuxia-gold/20 transition-all duration-500 scale-y-50 group-hover:scale-y-100 ${isExpanded ? 'border-wuxia-gold/40 scale-y-100' : ''}`}></div>
+            <div className={`absolute -inset-1.5 border-x border-ui-accent/0 group-hover:border-ui-accent/20 transition-all duration-500 scale-y-50 group-hover:scale-y-100 ${isExpanded ? 'border-ui-accent/40 scale-y-100' : ''}`}></div>
             <div className="text-[8px] md:text-[9px] tracking-[0.18em] mb-0.5" style={{ ...areaStyle, color: labelColor, fontSize: undefined as any, lineHeight: undefined as any }}>
                 {label}
             </div>
-            <div className={`whitespace-nowrap text-xs md:text-sm drop-shadow-md transition-transform ${highlight ? 'font-bold animate-pulse scale-[1.03]' : 'group-hover:scale-[1.03]'} ${isExpanded ? 'text-wuxia-gold font-bold' : ''}`} style={areaStyle}>
+            <div className={`whitespace-nowrap text-xs md:text-sm drop-shadow-md transition-transform ${highlight ? 'font-bold animate-pulse scale-[1.03]' : 'group-hover:scale-[1.03]'} ${isExpanded ? 'text-ui-accent font-bold' : ''}`} style={areaStyle}>
                 {value}
             </div>
         </div>
@@ -101,14 +103,14 @@ const DetailCard: React.FC<{
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
         >
-            <div className="relative w-64 md:w-80 bg-black/90 backdrop-blur-md border border-wuxia-gold/30 rounded-xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden group">
+            <div className="relative w-64 md:w-80 bg-black/90 backdrop-blur-md border border-ui-accent/30 rounded-xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden group">
                 {/* Reference style elements */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-wuxia-gold/40 to-transparent"></div>
-                <div className="absolute -right-16 -top-16 w-32 h-32 bg-wuxia-gold/5 rounded-full blur-3xl group-hover:bg-wuxia-gold/10 transition-colors duration-500"></div>
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-ui-accent/40 to-transparent"></div>
+                <div className="absolute -right-16 -top-16 w-32 h-32 bg-ui-accent/5 rounded-full blur-3xl group-hover:bg-ui-accent/10 transition-colors duration-500"></div>
                 
-                <h3 className="text-wuxia-gold font-bold text-lg mb-3 border-b border-wuxia-gold/10 pb-1 flex justify-between items-center" style={areaStyle}>
+                <h3 className="text-ui-accent font-bold text-lg mb-3 border-b border-ui-accent/10 pb-1 flex justify-between items-center" style={areaStyle}>
                     {title}
-                    {onClose && <button onClick={onClose} className="text-wuxia-gold/50 hover:text-wuxia-gold transition-colors text-xs p-1">✕</button>}
+                    {onClose && <button onClick={onClose} className="text-ui-accent/50 hover:text-ui-accent transition-colors text-xs p-1">✕</button>}
                 </h3>
                 <div className="text-sm space-y-2 opacity-90 leading-relaxed" style={areaStyle}>
                     {content}
@@ -119,7 +121,7 @@ const DetailCard: React.FC<{
 };
 
 const Divider = () => (
-    <div className="h-4 md:h-5 w-px bg-gradient-to-b from-transparent via-wuxia-gold/30 to-transparent mx-0.5 md:mx-1"></div>
+    <div className="h-4 md:h-5 w-px bg-gradient-to-b from-transparent via-ui-accent/30 to-transparent mx-0.5 md:mx-1"></div>
 );
 
 const parseEnvTime = (env?: 环境信息结构): { year: number; month: number; day: number; hour: number; minute: number } | null => {
@@ -157,24 +159,6 @@ const mapMinuteToKe = (minute: number): string => {
     if (minute < 30) return '一刻';
     if (minute < 45) return '二刻';
     return '三刻';
-};
-
-const parseCanonicalGameTime = (raw?: string): { year: number; month: number; day: number; hour: number; minute: number } | null => {
-    if (typeof raw !== 'string') return null;
-    const match = raw.trim().match(/^(\d{1,6}):(\d{2}):(\d{2}):(\d{2}):(\d{2})$/);
-    if (!match) return null;
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
-    const hour = Number(match[4]);
-    const minute = Number(match[5]);
-    if (![year, month, day, hour, minute].every(Number.isFinite)) return null;
-    return { year, month, day, hour, minute };
-};
-
-const toGameMinuteValue = (time: { year: number; month: number; day: number; hour: number; minute: number } | null): number | null => {
-    if (!time) return null;
-    return (((time.year * 12 + time.month) * 31 + time.day) * 24 + time.hour) * 60 + time.minute;
 };
 
 const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festivals = [], visualConfig }) => {
@@ -311,7 +295,7 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
 
     return (
         <div className="h-12 md:h-[58px] w-full flex items-center justify-center relative overflow-visible z-50 bg-[#000]" style={{ color: topBarStyle.color, fontFamily: topBarStyle.fontFamily, fontStyle: topBarStyle.fontStyle }}>
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-ink-black via-wuxia-gold/40 to-ink-black"></div>
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-ui-base via-ui-accent/40 to-ui-base"></div>
             <div className="flex items-center justify-between w-full px-4 md:px-20 relative z-10 h-full">
                 <div className="flex items-center">
                     <div className="md:hidden relative">
@@ -331,8 +315,8 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                                 visualConfig={visualConfig}
                                 content={
                                     <>
-                                        <p><span className="text-wuxia-gold/60">当前天气：</span>{weatherDisplay}</p>
-                                        <p><span className="text-wuxia-gold/60">预计结束：</span>{weatherEnd}</p>
+                                        <p><span className="text-ui-accent/60">当前天气：</span>{weatherDisplay}</p>
+                                        <p><span className="text-ui-accent/60">预计结束：</span>{weatherEnd}</p>
                                     </>
                                 }
                             />
@@ -346,8 +330,8 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                                 content={
                                     <div className="space-y-4">
                                         {(环境.环境变量 || []).map((ev, i) => (
-                                            <div key={i} className="border-l-2 border-wuxia-gold/20 pl-2">
-                                                <div className="font-bold text-wuxia-gold">{ev.名称}</div>
+                                            <div key={i} className="border-l-2 border-ui-accent/20 pl-2">
+                                                <div className="font-bold text-ui-accent">{ev.名称}</div>
                                                 <div className="text-xs opacity-80 mt-1">{ev.描述}</div>
                                                 {ev.效果 && <div className="text-[10px] text-green-400/80 mt-1 italic">{ev.效果}</div>}
                                             </div>
@@ -377,7 +361,7 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                                     visualConfig={visualConfig}
                                     content={
                                         <div className="flex items-center gap-4">
-                                            <div className="w-12 h-12 flex items-center justify-center bg-wuxia-gold/10 rounded-full border border-wuxia-gold/20">
+                                            <div className="w-12 h-12 flex items-center justify-center bg-ui-accent/10 rounded-full border border-ui-accent/20">
                                                 <svg viewBox="0 0 64 64" className="w-8 h-8">
                                                     <circle fill="#fbbf24" r="5" cy="24" cx="19"></circle>
                                                     <path d="M46.5 31.5h-.32a10.49 10.49 0 00-19.11-8 7 7 0 00-10.57 6 7.21 7.21 0 00.1 1.14A7.5 7.5 0 0018 45.5a4.19 4.19 0 00.5 0v0h28a7 7 0 000-14z" fill="#f3f7fe"></path>
@@ -385,7 +369,7 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                                             </div>
                                             <div>
                                                 <p className="text-lg font-bold">{weatherDisplay}</p>
-                                                <p className="text-xs text-wuxia-gold/60">预计结束：{weatherEnd}</p>
+                                                <p className="text-xs text-ui-accent/60">预计结束：{weatherEnd}</p>
                                             </div>
                                         </div>
                                     }
@@ -412,8 +396,8 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                                     content={
                                         <div className="space-y-4">
                                             {(环境.环境变量 || []).map((ev, i) => (
-                                                <div key={i} className="border-l-2 border-wuxia-gold/20 pl-2">
-                                                    <div className="font-bold text-wuxia-gold">{ev.名称}</div>
+                                                <div key={i} className="border-l-2 border-ui-accent/20 pl-2">
+                                                    <div className="font-bold text-ui-accent">{ev.名称}</div>
                                                     <div className="text-xs opacity-80 mt-1">{ev.描述}</div>
                                                     {ev.效果 && <div className="text-[10px] text-green-400/80 mt-1 italic">{ev.效果}</div>}
                                                 </div>
@@ -429,14 +413,14 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
 
                 <div className="absolute left-1/2 top-0 transform -translate-x-1/2 h-full flex flex-col items-center justify-start pt-0 z-20">
                     <div className="flex gap-8 md:gap-16 w-full justify-center absolute top-0">
-                        <div className="w-[2px] h-7 md:h-8 bg-gradient-to-b from-wuxia-gold/40 to-black"></div>
-                        <div className="w-[2px] h-7 md:h-8 bg-gradient-to-b from-wuxia-gold/40 to-black"></div>
+                        <div className="w-[2px] h-7 md:h-8 bg-gradient-to-b from-ui-accent/40 to-black"></div>
+                        <div className="w-[2px] h-7 md:h-8 bg-gradient-to-b from-ui-accent/40 to-black"></div>
                     </div>
-                    <div onClick={toggleFullScreen} className="mt-2.5 md:mt-4 bg-[#111] border-2 border-double border-wuxia-gold/50 px-4 md:px-10 py-1.5 md:py-3 rounded-lg shadow-[0_10px_20px_rgba(0,0,0,0.8)] relative flex flex-col items-center min-w-[164px] md:min-w-[240px] transform hover:scale-105 transition-transform duration-500 cursor-pointer">
-                        <div className="absolute top-1 left-1 w-2 h-2 border-t border-l border-wuxia-gold/50"></div>
-                        <div className="absolute top-1 right-1 w-2 h-2 border-t border-r border-wuxia-gold/50"></div>
-                        <div className="absolute bottom-1 left-1 w-2 h-2 border-b border-l border-wuxia-gold/50"></div>
-                        <div className="absolute bottom-1 right-1 w-2 h-2 border-b border-r border-wuxia-gold/50"></div>
+                    <div onClick={toggleFullScreen} className="mt-2.5 md:mt-4 bg-[#111] border-2 border-double border-ui-accent/50 px-4 md:px-10 py-1.5 md:py-3 rounded-lg shadow-[0_10px_20px_rgba(0,0,0,0.8)] relative flex flex-col items-center min-w-[164px] md:min-w-[240px] transform hover:scale-105 transition-transform duration-500 cursor-pointer">
+                        <div className="absolute top-1 left-1 w-2 h-2 border-t border-l border-ui-accent/50"></div>
+                        <div className="absolute top-1 right-1 w-2 h-2 border-t border-r border-ui-accent/50"></div>
+                        <div className="absolute bottom-1 left-1 w-2 h-2 border-b border-l border-ui-accent/50"></div>
+                        <div className="absolute bottom-1 right-1 w-2 h-2 border-b border-r border-ui-accent/50"></div>
                         <div className="hidden md:block tracking-[0.08em] md:tracking-[0.1em] text-shadow" style={{ ...topBarStyle, fontWeight: 700, fontSize: 'clamp(1rem,1.2vw,1.25rem)', lineHeight: 1.3 }}>
                             {fullDateStr}
                         </div>
@@ -445,7 +429,7 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                             <div style={{ ...topBarStyle, fontSize: '1rem', fontWeight: 700, letterSpacing: '0.12em' }}>{mobileClockStr}</div>
                         </div>
                         <div
-                            className="absolute -bottom-2.5 md:-bottom-3 bg-wuxia-red text-[8px] md:text-[10px] px-2 md:px-3 py-[1px] md:py-[2px] rounded border border-wuxia-gold/30 shadow-md flex items-center gap-1 z-30 font-bold tracking-widest max-w-[220px] md:max-w-[460px]"
+                            className="absolute -bottom-2.5 md:-bottom-3 bg-ui-danger text-[8px] md:text-[10px] px-2 md:px-3 py-[1px] md:py-[2px] rounded border border-ui-accent/30 shadow-md flex items-center gap-1 z-30 font-bold tracking-widest max-w-[220px] md:max-w-[460px]"
                             style={{ color: topBarStyle.color, fontFamily: topBarStyle.fontFamily, fontStyle: topBarStyle.fontStyle }}
                         >
                             <span className="md:hidden opacity-90 truncate" title={mobileLocationBadge}>{mobileLocationBadge}</span>
@@ -473,12 +457,12 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                                 visualConfig={visualConfig}
                                 content={
                                     <div className="space-y-2">
-                                        <div className="text-lg font-bold text-wuxia-gold">{festivalDisplay}</div>
+                                        <div className="text-lg font-bold text-ui-accent">{festivalDisplay}</div>
                                         <div className="text-xs italic opacity-80">{环境.节日?.简介 || (currentFestival?.描述) || '正是寻常好时节。'}</div>
                                         {(环境.节日?.效果 || currentFestival?.效果) && (
-                                            <div className="mt-3 p-2 bg-wuxia-gold/5 border border-wuxia-gold/10 rounded">
-                                                <div className="text-[10px] text-wuxia-gold/60 mb-1">时节影响</div>
-                                                <div className="text-xs text-wuxia-gold">{环境.节日?.效果 || currentFestival?.效果}</div>
+                                            <div className="mt-3 p-2 bg-ui-accent/5 border border-ui-accent/10 rounded">
+                                                <div className="text-[10px] text-ui-accent/60 mb-1">时节影响</div>
+                                                <div className="text-xs text-ui-accent">{环境.节日?.效果 || currentFestival?.效果}</div>
                                             </div>
                                         )}
                                     </div>
@@ -506,12 +490,12 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                                     visualConfig={visualConfig}
                                     content={
                                         <div className="space-y-2">
-                                            <div className="text-lg font-bold text-wuxia-gold">{festivalDisplay}</div>
+                                            <div className="text-lg font-bold text-ui-accent">{festivalDisplay}</div>
                                             <div className="text-xs italic opacity-80">{环境.节日?.简介 || (currentFestival?.描述) || '正是寻常好时节。'}</div>
                                             {(环境.节日?.效果 || currentFestival?.效果) && (
-                                                <div className="mt-3 p-2 bg-wuxia-gold/5 border border-wuxia-gold/10 rounded">
-                                                    <div className="text-[10px] text-wuxia-gold/60 mb-1">时节影响</div>
-                                                    <div className="text-xs text-wuxia-gold">{环境.节日?.效果 || currentFestival?.效果}</div>
+                                                <div className="mt-3 p-2 bg-ui-accent/5 border border-ui-accent/10 rounded">
+                                                    <div className="text-[10px] text-ui-accent/60 mb-1">时节影响</div>
+                                                    <div className="text-xs text-ui-accent">{环境.节日?.效果 || currentFestival?.效果}</div>
                                                 </div>
                                             )}
                                         </div>
@@ -521,12 +505,14 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                         </div>
                         <Divider />
                         <TopItem label="历程" value={`第 ${derivedDayCount} 天`} visualConfig={visualConfig} />
+                        <Divider />
+                        <ThemeToggle className="flex items-center justify-center p-1.5 rounded border border-ui-accent/20 text-ui-accent/70 hover:text-ui-accent hover:border-ui-accent/40 hover:bg-ui-accent/5 transition-all duration-300" />
                     </div>
                 </div>
             </div>
-            <div className="absolute bottom-0 w-full h-[1px] bg-gradient-to-r from-transparent via-wuxia-gold/50 to-transparent"></div>
+            <div className="absolute bottom-0 w-full h-[1px] bg-gradient-to-r from-transparent via-ui-accent/50 to-transparent"></div>
         </div>
     );
 };
 
-export default TopBar;
+export default React.memo(TopBar);

@@ -18,7 +18,7 @@ import type {
 } from '../../../types';
 import { use图片资源回源预取 } from '../../../hooks/useImageAssetPrefetch';
 import { 获取图片展示地址, 获取图片资源文本地址, 是否存在本地图片副本, 格式化本地图片描述 } from '../../../utils/imageAssets';
-import ToggleSwitch from '../../ui/ToggleSwitch';
+import { Toggle } from '@/ui';
 import { 规范化接口设置 } from '../../../utils/apiConfig';
 import { 自动场景横屏尺寸选项, 自动场景竖屏尺寸选项 } from '../../../utils/imageSizeOptions';
 import { IconScroll } from '../../ui/Icons';
@@ -223,25 +223,25 @@ const 角色锚点有可用内容 = (anchor?: Partial<角色锚点结构> | null
 
 const 标签按钮样式 = (active: boolean): string => `w-full text-left px-4 py-3 border-l-2 text-sm transition-colors flex items-center gap-3 ${
     active
-        ? 'border-wuxia-gold bg-wuxia-gold/10 text-wuxia-gold text-shadow-glow font-bold'
-        : 'border-transparent text-gray-400 hover:text-gray-200 hover:bg-white/5'
+        ? 'border-ui-accent bg-ui-accent/10 text-ui-accent text-shadow-glow font-bold'
+        : 'border-transparent text-ui-text-muted hover:text-gray-200 hover:bg-white/5'
 }`;
 
 const 次级按钮样式 = (danger = false): string => `inline-flex items-center justify-center gap-2 px-3 py-2 rounded border text-sm transition-all duration-300 ${
     danger
         ? 'border-red-900/50 bg-red-950/30 text-red-300 hover:border-red-700 hover:shadow-[0_0_10px_rgba(185,28,28,0.3)]'
-        : 'border-wuxia-gold/30 bg-black/50 text-gray-300 hover:text-wuxia-gold hover:border-wuxia-gold/60 hover:shadow-[0_0_15px_rgba(212,175,55,0.2)]'
+        : 'border-ui-accent/30 bg-ui-base/50 text-ui-text-secondary hover:text-ui-accent hover:border-ui-accent/60 hover:shadow-[0_0_15px_rgba(212,175,55,0.2)]'
 }`;
 
-const 主按钮样式 = (disabled: boolean): string => `inline-flex items-center justify-center gap-2 px-6 py-2 rounded border font-serif text-sm md:text-base transition-all duration-300 ${
+const 主按钮样式 = (disabled: boolean): string => `inline-flex items-center justify-center gap-2 px-6 py-2 rounded border font-sans text-sm md:text-base transition-all duration-300 ${
     disabled
-        ? 'border-gray-800 text-gray-600 bg-black/40 cursor-not-allowed'
-        : 'border-wuxia-gold/50 bg-wuxia-gold/15 text-wuxia-gold text-shadow-glow hover:border-wuxia-gold hover:bg-wuxia-gold/25 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]'
+        ? 'border-ui-border text-gray-600 bg-ui-base/40 cursor-not-allowed'
+        : 'border-ui-accent/50 bg-ui-accent/15 text-ui-accent text-shadow-glow hover:border-ui-accent hover:bg-ui-accent/25 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]'
 }`;
 
-const 卡片样式 = 'rounded border border-wuxia-gold/20 bg-black/40 backdrop-blur-sm shadow-[0_4px_20px_rgba(0,0,0,0.5)]';
-const 小标题样式 = 'text-[10px] md:text-xs text-wuxia-gold/70 tracking-widest uppercase font-serif drop-shadow-md';
-const 摘要卡片样式 = 'rounded border border-wuxia-gold/20 bg-gradient-to-br from-black/60 to-black/30 p-3 h-[112px] overflow-hidden relative group hover:border-wuxia-gold/40 transition-colors shadow-inner';
+const 卡片样式 = 'rounded border border-ui-accent/20 bg-ui-base/40 backdrop-blur-sm shadow-[0_4px_20px_rgba(0,0,0,0.5)]';
+const 小标题样式 = 'text-[10px] md:text-xs text-ui-accent/70 tracking-widest uppercase font-sans drop-shadow-md';
+const 摘要卡片样式 = 'rounded border border-ui-accent/20 bg-gradient-to-br from-black/60 to-black/30 p-3 h-[112px] overflow-hidden relative group hover:border-ui-accent/40 transition-colors shadow-inner';
 const 生成预设ID = (prefix: string): string => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 const 预设输入拦截键盘事件 = (event: React.KeyboardEvent<HTMLElement>) => {
     event.stopPropagation();
@@ -255,7 +255,7 @@ const 预设输入拦截键盘事件 = (event: React.KeyboardEvent<HTMLElement>)
 
 const 统计卡: React.FC<{ label: string; value: React.ReactNode; tone?: 'default' | 'success' | 'warning' | 'danger' | 'info' }> = ({ label, value, tone = 'default' }) => {
     const toneClass = {
-        default: 'border-gray-800 bg-black/35 text-white',
+        default: 'border-ui-border bg-ui-base/35 text-white',
         success: 'border-emerald-900/40 bg-emerald-950/10 text-emerald-300',
         warning: 'border-amber-900/40 bg-amber-950/10 text-amber-300',
         danger: 'border-red-900/40 bg-red-950/10 text-red-300',
@@ -271,10 +271,10 @@ const 统计卡: React.FC<{ label: string; value: React.ReactNode; tone?: 'defau
 };
 
 const 空状态: React.FC<{ title: string; desc?: string }> = ({ title, desc }) => (
-    <div className="min-h-[280px] rounded-2xl border border-dashed border-gray-800 bg-black/20 flex items-center justify-center text-center px-6">
+    <div className="min-h-[280px] rounded-2xl border border-dashed border-ui-border bg-ui-base/20 flex items-center justify-center text-center px-6">
         <div>
-            <div className="text-base md:text-lg text-gray-300 font-serif">{title}</div>
-            {desc && <div className="text-sm text-gray-500 mt-2 max-w-xl">{desc}</div>}
+            <div className="text-base md:text-lg text-ui-text-secondary font-sans">{title}</div>
+            {desc && <div className="text-sm text-ui-text-muted mt-2 max-w-xl">{desc}</div>}
         </div>
     </div>
 );
@@ -533,7 +533,7 @@ const ImageManagerModal: React.FC<Props> = ({
 
     React.useEffect(() => {
         if (!selectedNpcId && npcOptions.length > 0) {
-            setSelectedNpcId(npcOptions[0].id);
+            setSelectedNpcId(npcOptions[0]!.id);
         }
     }, [npcOptions, selectedNpcId]);
 
@@ -979,7 +979,7 @@ const ImageManagerModal: React.FC<Props> = ({
         }
         const exists = npcLibraryGroups.some((group) => group.npc.id === libraryNpcId);
         if (!libraryNpcId || !exists) {
-            setLibraryNpcId(npcLibraryGroups[0].npc.id);
+            setLibraryNpcId(npcLibraryGroups[0]!.npc.id);
         }
     }, [activeTab, npcLibraryGroups, libraryNpcId]);
 
@@ -1897,18 +1897,18 @@ const ImageManagerModal: React.FC<Props> = ({
     const renderManualTab = () => (
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6">
             {/* 左侧：手动生成控制区 */}
-            <div className="bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 space-y-6 relative overflow-hidden flex flex-col">
+            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 space-y-6 relative overflow-hidden flex flex-col">
                 {/* 装饰性背景 */}
                 <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-[radial-gradient(circle,rgba(212,175,55,0.15)_0%,transparent_70%)] rounded-full blur-2xl pointer-events-none"></div>
 
-                <div className="flex items-center justify-between relative z-10 border-b border-wuxia-gold/10 pb-4">
+                <div className="flex items-center justify-between relative z-10 border-b border-ui-accent/10 pb-4">
                     <div>
-                        <div className="text-wuxia-gold font-serif text-2xl tracking-widest text-shadow-glow">手动生成</div>
-                        <div className="text-xs text-gray-500 mt-1 uppercase tracking-widest">Manual Creation Array</div>
+                        <div className="text-ui-accent font-sans text-2xl tracking-widest text-shadow-glow">手动生成</div>
+                        <div className="text-xs text-ui-text-muted mt-1 uppercase tracking-widest">Manual Creation Array</div>
                     </div>
-                    <div className="rounded border border-wuxia-gold/20 bg-black/40 px-3 py-1.5 text-right shrink-0">
-                        <div className="text-[10px] text-gray-500 uppercase tracking-widest">处理模式</div>
-                        <div className="text-xs text-wuxia-gold mt-0.5">{manualBackgroundMode ? '后台队列' : '前台等待'}</div>
+                    <div className="rounded border border-ui-accent/20 bg-ui-base/40 px-3 py-1.5 text-right shrink-0">
+                        <div className="text-[10px] text-ui-text-muted uppercase tracking-widest">处理模式</div>
+                        <div className="text-xs text-ui-accent mt-0.5">{manualBackgroundMode ? '后台队列' : '前台等待'}</div>
                     </div>
                 </div>
 
@@ -1922,7 +1922,7 @@ const ImageManagerModal: React.FC<Props> = ({
                         ? 'border-emerald-900/40 bg-emerald-950/20 text-emerald-300'
                         : 当前手动角色锚点
                             ? 'border-yellow-900/40 bg-yellow-950/20 text-yellow-300'
-                            : 'border-wuxia-gold/15 bg-black/30 text-gray-400'
+                            : 'border-ui-accent/15 bg-ui-base/30 text-ui-text-muted'
                 }`}>
                     {!selectedNpcId
                         ? '未选择角色，无法检查角色锚点。'
@@ -1943,13 +1943,13 @@ const ImageManagerModal: React.FC<Props> = ({
                                 setManualError('');
                                 setManualStatusText('');
                             }}
-                            className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5 transition-all appearance-none"
+                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                         >
                             {npcOptions.length <= 0 ? (
                                 <option value="">暂无可选角色</option>
                             ) : (
                                 npcOptions.map((npc) => (
-                                    <option key={npc.id} value={npc.id} className="bg-gray-900">
+                                    <option key={npc.id} value={npc.id} className="bg-ui-base">
                                         {npc.姓名}{npc.性别 ? ` · ${npc.性别}` : ''}{npc.是否主要角色 ? ' · 主要角色' : ''}
                                     </option>
                                 ))
@@ -1960,26 +1960,26 @@ const ImageManagerModal: React.FC<Props> = ({
                     <div className="space-y-2">
                         <label className={小标题样式}>构图预设</label>
                         <div className="grid grid-cols-4 gap-3">
-                            <button type="button" onClick={() => setManualComposition('头像')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '头像' ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'}`}>
-                                <div className="text-sm font-serif">头像</div>
+                            <button type="button" onClick={() => setManualComposition('头像')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '头像' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
+                                <div className="text-sm font-sans">头像</div>
                                 <div className="text-[10px] mt-1 opacity-60">1:1 特写</div>
                             </button>
-                            <button type="button" onClick={() => setManualComposition('半身')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '半身' ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'}`}>
-                                <div className="text-sm font-serif">半身像</div>
+                            <button type="button" onClick={() => setManualComposition('半身')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '半身' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
+                                <div className="text-sm font-sans">半身像</div>
                                 <div className="text-[10px] mt-1 opacity-60">3:4 半身</div>
                             </button>
-                            <button type="button" onClick={() => setManualComposition('立绘')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '立绘' ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'}`}>
-                                <div className="text-sm font-serif">立绘</div>
+                            <button type="button" onClick={() => setManualComposition('立绘')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '立绘' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
+                                <div className="text-sm font-sans">立绘</div>
                                 <div className="text-[10px] mt-1 opacity-60">全身立绘</div>
                             </button>
-                            <button type="button" onClick={() => setManualComposition('自定义')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '自定义' ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'}`}>
-                                <div className="text-sm font-serif">自定义</div>
+                            <button type="button" onClick={() => setManualComposition('自定义')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '自定义' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
+                                <div className="text-sm font-sans">自定义</div>
                                 <div className="text-[10px] mt-1 opacity-60">构图描述</div>
                             </button>
                         </div>
                         {isCustomComposition && (
                             <div className="space-y-2">
-                                <div className="text-[10px] text-gray-500">自定义构图说明</div>
+                                <div className="text-[10px] text-ui-text-muted">自定义构图说明</div>
                                 <input
                                     value={manualCustomComposition}
                                     onChange={(e) => {
@@ -1987,7 +1987,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         setManualError('');
                                     }}
                                     placeholder="例如：45度侧脸半身、古风战斗姿势、低机位仰拍"
-                                    className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-xs text-gray-200 outline-none focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5 transition-all"
+                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
                                 />
                             </div>
                         )}
@@ -2003,7 +2003,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     onClick={() => {
                                         setManualStyle(style);
                                     }}
-                                    className={`rounded border px-3 py-2 text-xs font-serif transition-all duration-300 ${manualStyle === style ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold shadow-[0_0_12px_rgba(212,175,55,0.2)]' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'}`}
+                                    className={`rounded border px-3 py-2 text-xs font-sans transition-all duration-300 ${manualStyle === style ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_12px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}
                                 >
                                     {style}
                                 </button>
@@ -2021,7 +2021,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     setManualSizePreset('none');
                                 }}
                                 disabled={!isCustomComposition}
-                                className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === 'none' ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
+                                className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === 'none' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
                             >
                                 无要求
                             </button>
@@ -2034,7 +2034,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         setManualSizePreset(preset);
                                     }}
                                     disabled={!isCustomComposition}
-                                    className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === preset ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
+                                    className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === preset ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
                                 >
                                     {preset}
                                 </button>
@@ -2046,20 +2046,20 @@ const ImageManagerModal: React.FC<Props> = ({
                                     setManualSizePreset('custom');
                                 }}
                                 disabled={!isCustomComposition}
-                                className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === 'custom' ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
+                                className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === 'custom' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
                             >
                                 自定义
                             </button>
                         </div>
                         {isCustomComposition && manualSizePreset !== 'custom' && manualSizePreset !== 'none' && (
                             <div className="flex items-center gap-2">
-                                <span className="text-[10px] text-gray-500">倍率</span>
+                                <span className="text-[10px] text-ui-text-muted">倍率</span>
                                 {(['1x', '2x'] as const).map((scale) => (
                                     <button
                                         key={scale}
                                         type="button"
                                         onClick={() => setManualSizeScale(scale)}
-                                        className={`rounded border px-2 py-1 text-[10px] transition-all duration-300 ${manualSizeScale === scale ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'}`}
+                                        className={`rounded border px-2 py-1 text-[10px] transition-all duration-300 ${manualSizeScale === scale ? 'border-ui-accent bg-ui-accent/20 text-ui-accent' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}
                                     >
                                         {scale.toUpperCase()}
                                     </button>
@@ -2068,7 +2068,7 @@ const ImageManagerModal: React.FC<Props> = ({
                         )}
                         <div className="grid grid-cols-2 gap-3">
                             <div className="space-y-1">
-                                <div className="text-[10px] text-gray-500">宽 (px)</div>
+                                <div className="text-[10px] text-ui-text-muted">宽 (px)</div>
                                 <input
                                     value={manualWidth}
                                     onChange={(e) => {
@@ -2077,11 +2077,11 @@ const ImageManagerModal: React.FC<Props> = ({
                                     }}
                                     disabled={!isCustomComposition || manualSizePreset !== 'custom'}
                                     placeholder={manualPresetSize?.宽 || '1024'}
-                                    className={`w-full rounded border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${!isCustomComposition || manualSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5'}`}
+                                    className={`w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${!isCustomComposition || manualSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-ui-accent/60 focus:bg-ui-accent/5'}`}
                                 />
                             </div>
                             <div className="space-y-1">
-                                <div className="text-[10px] text-gray-500">高 (px)</div>
+                                <div className="text-[10px] text-ui-text-muted">高 (px)</div>
                                 <input
                                     value={manualHeight}
                                     onChange={(e) => {
@@ -2090,15 +2090,15 @@ const ImageManagerModal: React.FC<Props> = ({
                                     }}
                                     disabled={!isCustomComposition || manualSizePreset !== 'custom'}
                                     placeholder={manualPresetSize?.高 || '1024'}
-                                    className={`w-full rounded border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${!isCustomComposition || manualSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5'}`}
+                                    className={`w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${!isCustomComposition || manualSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-ui-accent/60 focus:bg-ui-accent/5'}`}
                                 />
                             </div>
                         </div>
-                        <div className="text-[10px] text-gray-500">
+                        <div className="text-[10px] text-ui-text-muted">
                             当前尺寸：{manualSizeValue || (manualSizePreset === 'none' || !isCustomComposition ? '无要求' : '未填写')}
                         </div>
                         {!isCustomComposition && (
-                            <div className="text-[10px] text-gray-500">内置构图已包含推荐尺寸，选择自定义构图后可启用。</div>
+                            <div className="text-[10px] text-ui-text-muted">内置构图已包含推荐尺寸，选择自定义构图后可启用。</div>
                         )}
                     </div>
 
@@ -2107,21 +2107,21 @@ const ImageManagerModal: React.FC<Props> = ({
                         <select
                             value={manualArtistPresetId}
                             onChange={(e) => setManualArtistPresetId(e.target.value)}
-                            className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5 transition-all appearance-none"
+                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                         >
                             {artistPresets.length <= 0 ? (
                                 <option value="">未配置预设</option>
                             ) : (
                                 artistPresets.map((preset) => (
-                                    <option key={preset.id} value={preset.id} className="bg-gray-900">
+                                    <option key={preset.id} value={preset.id} className="bg-ui-base">
                                         {preset.名称}
                                     </option>
                                 ))
                             )}
                         </select>
-                        <div className="rounded border border-wuxia-gold/10 bg-black/30 p-3 text-xs text-gray-400 space-y-1.5 shadow-inner">
-                            <div className="line-clamp-2"><span className="text-wuxia-gold/60">正向提示词：</span>{selectedArtistPreset?.正面提示词?.trim() || '无'}</div>
-                            <div className="line-clamp-1"><span className="text-wuxia-gold/60">负向提示词：</span>{selectedArtistPreset?.负面提示词?.trim() || '无'}</div>
+                        <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
+                            <div className="line-clamp-2"><span className="text-ui-accent/60">正向提示词：</span>{selectedArtistPreset?.正面提示词?.trim() || '无'}</div>
+                            <div className="line-clamp-1"><span className="text-ui-accent/60">负向提示词：</span>{selectedArtistPreset?.负面提示词?.trim() || '无'}</div>
                         </div>
                     </div>
                     <div className="space-y-2">
@@ -2129,18 +2129,18 @@ const ImageManagerModal: React.FC<Props> = ({
                         <select
                             value={manualPngPresetId}
                             onChange={(e) => setManualPngPresetId(e.target.value)}
-                            className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5 transition-all appearance-none"
+                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                         >
                             <option value="">不启用</option>
                             {pngStylePresets.map((preset) => (
-                                <option key={preset.id} value={preset.id} className="bg-gray-900">
+                                <option key={preset.id} value={preset.id} className="bg-ui-base">
                                     {preset.名称}
                                 </option>
                             ))}
                         </select>
-                        <div className="rounded border border-wuxia-gold/10 bg-black/30 p-3 text-xs text-gray-400 space-y-1.5 shadow-inner">
-                            <div className="line-clamp-2"><span className="text-wuxia-gold/60">PNG正向：</span>{selectedManualPngPreset?.正面提示词?.trim() || '无'}</div>
-                            <div className="line-clamp-1"><span className="text-wuxia-gold/60">PNG负向：</span>{selectedManualPngPreset?.负面提示词?.trim() || '无'}</div>
+                        <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
+                            <div className="line-clamp-2"><span className="text-ui-accent/60">PNG正向：</span>{selectedManualPngPreset?.正面提示词?.trim() || '无'}</div>
+                            <div className="line-clamp-1"><span className="text-ui-accent/60">PNG负向：</span>{selectedManualPngPreset?.负面提示词?.trim() || '无'}</div>
                         </div>
                     </div>
 
@@ -2151,7 +2151,7 @@ const ImageManagerModal: React.FC<Props> = ({
                             onChange={(e) => setManualExtraRequirement(e.target.value)}
                             rows={3}
                             placeholder="如：白衣飘飘、御剑横空、雷电环绕..."
-                            className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-4 py-3 text-sm text-gray-200 outline-none resize-y focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5 transition-all"
+                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none resize-y focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
                         />
                     </div>
                 </div>
@@ -2159,29 +2159,28 @@ const ImageManagerModal: React.FC<Props> = ({
 
             {/* 右侧：状态与控制 和 天魔秘引 */}
             <div className="flex flex-col gap-6">
-                <div className="bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 space-y-4 flex-1 flex flex-col">
-                    <div className="border-b border-wuxia-gold/10 pb-3 mb-1">
-                        <div className="text-lg font-serif text-wuxia-gold tracking-wider">任务设置</div>
+                <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 space-y-4 flex-1 flex flex-col">
+                    <div className="border-b border-ui-accent/10 pb-3 mb-1">
+                        <div className="text-lg font-sans text-ui-accent tracking-wider">任务设置</div>
                     </div>
 
-                    <div className="rounded border border-wuxia-gold/10 bg-black/30 p-4 space-y-4">
+                    <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-4 space-y-4">
                         <div className="flex items-center justify-between gap-3">
                             <div>
                                 <div className="text-sm font-medium text-gray-200">后台处理</div>
-                                <div className="text-xs text-gray-500 mt-1">提交后任务会进入队列，你可以继续进行其他操作。</div>
+                                <div className="text-xs text-ui-text-muted mt-1">提交后任务会进入队列，你可以继续进行其他操作。</div>
                             </div>
-                            <ToggleSwitch
+                            <Toggle
                                 checked={manualBackgroundMode}
                                 onChange={setManualBackgroundMode}
-                                ariaLabel="切换后台队列模式"
-                            />
+                                                           />
                         </div>
 
                         {manualActiveTask && (
-                            <div className="rounded border border-wuxia-gold/20 bg-wuxia-gold/5 p-3 text-sm">
+                            <div className="rounded border border-ui-accent/20 bg-ui-accent/5 p-3 text-sm">
                                 <div className="flex items-center gap-2 mb-2">
                                     <span className={`text-[10px] px-2 py-0.5 rounded border ${队列状态样式[manualActiveTask.状态]}`}>{队列状态文案[manualActiveTask.状态]}</span>
-                                    <span className="text-gray-400 text-xs">{格式化时间(manualActiveTask.创建时间)}</span>
+                                    <span className="text-ui-text-muted text-xs">{格式化时间(manualActiveTask.创建时间)}</span>
                                 </div>
                                 <div className="text-gray-200">{manualActiveTask.进度文本 || '任务正在处理中...'}</div>
                             </div>
@@ -2193,11 +2192,11 @@ const ImageManagerModal: React.FC<Props> = ({
                     )}
 
                     {manualStatusText && (
-                        <div className="rounded border border-wuxia-gold/40 bg-wuxia-gold/10 p-3 text-sm text-wuxia-gold whitespace-pre-wrap shadow-[0_0_15px_rgba(212,175,55,0.1)]">{manualStatusText}</div>
+                        <div className="rounded border border-ui-accent/40 bg-ui-accent/10 p-3 text-sm text-ui-accent whitespace-pre-wrap shadow-[0_0_15px_rgba(212,175,55,0.1)]">{manualStatusText}</div>
                     )}
 
                     <div className="mt-auto pt-4 flex gap-3">
-                        <button type="button" onClick={handleOpenConfirm} disabled={!canSubmitManual} className={`flex-1 rounded border px-4 py-3 text-sm font-serif tracking-widest transition-all duration-300 ${canSubmitManual ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold hover:bg-wuxia-gold/30 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]' : 'border-gray-800 bg-black/40 text-gray-600 cursor-not-allowed'}`}>
+                        <button type="button" onClick={handleOpenConfirm} disabled={!canSubmitManual} className={`flex-1 rounded border px-4 py-3 text-sm font-sans tracking-widest transition-all duration-300 ${canSubmitManual ? 'border-ui-accent bg-ui-accent/20 text-ui-accent hover:bg-ui-accent/30 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]' : 'border-ui-border bg-ui-base/40 text-gray-600 cursor-not-allowed'}`}>
                             {manualBackgroundMode ? '加入队列' : '立即生成'}
                         </button>
                         <button type="button" onClick={() => setActiveTab('queue')} className={次级按钮样式()}>
@@ -2210,8 +2209,8 @@ const ImageManagerModal: React.FC<Props> = ({
                     <div className="bg-[#0c0d0f]/90 border border-fuchsia-900/40 rounded shadow-[0_0_30px_rgba(192,38,211,0.05)] p-5 space-y-4 lg:col-span-2">
                         <div className="flex items-center justify-between border-b border-fuchsia-900/20 pb-3">
                             <div>
-                                <div className="text-fuchsia-400 font-serif text-lg tracking-wider">私密部位特写</div>
-                                <div className="text-[10px] text-gray-500 mt-1">为当前角色生成私密部位特写图片。</div>
+                                <div className="text-fuchsia-400 font-sans text-lg tracking-wider">私密部位特写</div>
+                                <div className="text-[10px] text-ui-text-muted mt-1">为当前角色生成私密部位特写图片。</div>
                             </div>
                             <button
                                 type="button"
@@ -2232,7 +2231,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             key={style}
                                             type="button"
                                             onClick={() => setSecretStyle(style)}
-                                            className={`rounded border px-2 py-2 text-xs font-serif transition-all duration-300 ${secretStyle === style ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_12px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-black/40 text-gray-400 hover:border-fuchsia-700/50'}`}
+                                            className={`rounded border px-2 py-2 text-xs font-sans transition-all duration-300 ${secretStyle === style ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_12px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
                                         >
                                             {style}
                                         </button>
@@ -2245,7 +2244,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     <button
                                         type="button"
                                         onClick={() => setSecretSizePreset('none')}
-                                        className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === 'none' ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_10px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-black/40 text-gray-400 hover:border-fuchsia-700/50'}`}
+                                        className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === 'none' ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_10px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
                                     >
                                         无要求
                                     </button>
@@ -2254,7 +2253,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             key={preset}
                                             type="button"
                                             onClick={() => setSecretSizePreset(preset)}
-                                            className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === preset ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_10px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-black/40 text-gray-400 hover:border-fuchsia-700/50'}`}
+                                            className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === preset ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_10px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
                                         >
                                             {preset}
                                         </button>
@@ -2262,20 +2261,20 @@ const ImageManagerModal: React.FC<Props> = ({
                                     <button
                                         type="button"
                                         onClick={() => setSecretSizePreset('custom')}
-                                        className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === 'custom' ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_10px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-black/40 text-gray-400 hover:border-fuchsia-700/50'}`}
+                                        className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === 'custom' ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_10px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
                                     >
                                         自定义
                                     </button>
                                 </div>
                                 {secretSizePreset !== 'custom' && secretSizePreset !== 'none' && (
                                     <div className="flex items-center gap-2">
-                                        <span className="text-[10px] text-gray-500">倍率</span>
+                                        <span className="text-[10px] text-ui-text-muted">倍率</span>
                                         {(['1x', '2x'] as const).map((scale) => (
                                             <button
                                                 key={scale}
                                                 type="button"
                                                 onClick={() => setSecretSizeScale(scale)}
-                                                className={`rounded border px-2 py-1 text-[10px] transition-all duration-300 ${secretSizeScale === scale ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200' : 'border-fuchsia-900/30 bg-black/40 text-gray-400 hover:border-fuchsia-700/50'}`}
+                                                className={`rounded border px-2 py-1 text-[10px] transition-all duration-300 ${secretSizeScale === scale ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
                                             >
                                                 {scale.toUpperCase()}
                                             </button>
@@ -2284,7 +2283,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 )}
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="space-y-1">
-                                        <div className="text-[10px] text-gray-500">宽 (px)</div>
+                                        <div className="text-[10px] text-ui-text-muted">宽 (px)</div>
                                         <input
                                             value={secretWidth}
                                             onChange={(e) => {
@@ -2293,11 +2292,11 @@ const ImageManagerModal: React.FC<Props> = ({
                                             }}
                                             disabled={secretSizePreset !== 'custom'}
                                             placeholder={secretPresetSize?.宽 || '1024'}
-                                            className={`w-full rounded border border-fuchsia-900/30 bg-black/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${secretSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-fuchsia-400 focus:bg-fuchsia-900/10'}`}
+                                            className={`w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${secretSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-fuchsia-400 focus:bg-fuchsia-900/10'}`}
                                         />
                                     </div>
                                     <div className="space-y-1">
-                                        <div className="text-[10px] text-gray-500">高 (px)</div>
+                                        <div className="text-[10px] text-ui-text-muted">高 (px)</div>
                                         <input
                                             value={secretHeight}
                                             onChange={(e) => {
@@ -2306,11 +2305,11 @@ const ImageManagerModal: React.FC<Props> = ({
                                             }}
                                             disabled={secretSizePreset !== 'custom'}
                                             placeholder={secretPresetSize?.高 || '1024'}
-                                            className={`w-full rounded border border-fuchsia-900/30 bg-black/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${secretSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-fuchsia-400 focus:bg-fuchsia-900/10'}`}
+                                            className={`w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${secretSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-fuchsia-400 focus:bg-fuchsia-900/10'}`}
                                         />
                                     </div>
                                 </div>
-                                <div className="text-[10px] text-gray-500">
+                                <div className="text-[10px] text-ui-text-muted">
                                     当前尺寸：{secretSizeValue || (secretSizePreset === 'none' ? '无要求' : '未填写')}
                                 </div>
                             </div>
@@ -2322,19 +2321,19 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <select
                                     value={secretArtistPresetId}
                                     onChange={(e) => setSecretArtistPresetId(e.target.value)}
-                                    className="w-full rounded border border-fuchsia-900/30 bg-black/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all appearance-none"
+                                    className="w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all appearance-none"
                                 >
                                     {artistPresets.length <= 0 ? (
                                         <option value="">未配置预设</option>
                                     ) : (
                                         artistPresets.map((preset) => (
-                                            <option key={preset.id} value={preset.id} className="bg-gray-900">
+                                            <option key={preset.id} value={preset.id} className="bg-ui-base">
                                                 {preset.名称}
                                             </option>
                                         ))
                                     )}
                                 </select>
-                                <div className="rounded border border-fuchsia-900/20 bg-black/30 p-3 text-xs text-gray-400 space-y-1.5 shadow-inner">
+                                <div className="rounded border border-fuchsia-900/20 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
                                     <div className="line-clamp-2"><span className="text-fuchsia-400/70">正向提示词：</span>{selectedSecretArtistPreset?.正面提示词?.trim() || '无'}</div>
                                     <div className="line-clamp-1"><span className="text-fuchsia-400/70">负向提示词：</span>{selectedSecretArtistPreset?.负面提示词?.trim() || '无'}</div>
                                 </div>
@@ -2344,16 +2343,16 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <select
                                     value={secretPngPresetId}
                                     onChange={(e) => setSecretPngPresetId(e.target.value)}
-                                    className="w-full rounded border border-fuchsia-900/30 bg-black/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all appearance-none"
+                                    className="w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all appearance-none"
                                 >
                                     <option value="">不启用</option>
                                     {pngStylePresets.map((preset) => (
-                                        <option key={preset.id} value={preset.id} className="bg-gray-900">
+                                        <option key={preset.id} value={preset.id} className="bg-ui-base">
                                             {preset.名称}
                                         </option>
                                     ))}
                                 </select>
-                                <div className="rounded border border-fuchsia-900/20 bg-black/30 p-3 text-xs text-gray-400 space-y-1.5 shadow-inner">
+                                <div className="rounded border border-fuchsia-900/20 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
                                     <div className="line-clamp-2"><span className="text-fuchsia-400/70">PNG正向：</span>{selectedSecretPngPreset?.正面提示词?.trim() || '无'}</div>
                                     <div className="line-clamp-1"><span className="text-fuchsia-400/70">PNG负向：</span>{selectedSecretPngPreset?.负面提示词?.trim() || '无'}</div>
                                 </div>
@@ -2365,7 +2364,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     onChange={(e) => setSecretExtraRequirement(e.target.value)}
                                     rows={3}
                                     placeholder="如：近景柔光、细节清晰、细腻写实..."
-                                    className="w-full rounded border border-fuchsia-900/30 bg-black/60 px-4 py-3 text-sm text-gray-200 outline-none resize-y focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all"
+                                    className="w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none resize-y focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all"
                                 />
                             </div>
                         </div>
@@ -2385,9 +2384,9 @@ const ImageManagerModal: React.FC<Props> = ({
                             {selectedNpcSecretPartRecords.map((item) => {
                                 const imageSrc = 获取图片展示地址(item.result);
                                 return (
-                                    <div key={item.part} className="rounded border border-fuchsia-900/20 bg-black/40 p-3 flex flex-col gap-2">
+                                    <div key={item.part} className="rounded border border-fuchsia-900/20 bg-ui-base/40 p-3 flex flex-col gap-2">
                                         <div className="flex items-center justify-between">
-                                            <div className="text-sm font-serif text-fuchsia-300">{item.label}</div>
+                                            <div className="text-sm font-sans text-fuchsia-300">{item.label}</div>
                                             <button
                                                 type="button"
                                                 onClick={() => { void handleSubmitSecretPart(item.part); }}
@@ -2400,7 +2399,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         {imageSrc ? (
                                             <img src={imageSrc} alt={`${selectedNpc.姓名}${item.label}`} className="w-full flex-1 aspect-square object-cover rounded border border-fuchsia-900/30" />
                                         ) : (
-                                            <div className="w-full flex-1 aspect-square rounded border border-dashed border-fuchsia-900/30 bg-black/20 flex items-center justify-center text-xs text-gray-600 font-serif">
+                                            <div className="w-full flex-1 aspect-square rounded border border-dashed border-fuchsia-900/30 bg-ui-base/20 flex items-center justify-center text-xs text-gray-600 font-sans">
                                                 暂无图片
                                             </div>
                                         )}
@@ -2416,12 +2415,12 @@ const ImageManagerModal: React.FC<Props> = ({
             </div>
 
             {/* 预览面板 */}
-            <div className="lg:col-span-2 bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] grid grid-cols-1 md:grid-cols-2 overflow-hidden mt-6">
-                <div className="border-b md:border-b-0 md:border-r border-wuxia-gold/10 flex flex-col">
-                    <div className="p-4 border-b border-wuxia-gold/10 bg-black/20 flex items-center justify-between">
-                        <div className="text-wuxia-gold font-serif text-lg tracking-wider">图片预览</div>
+            <div className="lg:col-span-2 bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] grid grid-cols-1 md:grid-cols-2 overflow-hidden mt-6">
+                <div className="border-b md:border-b-0 md:border-r border-ui-accent/10 flex flex-col">
+                    <div className="p-4 border-b border-ui-accent/10 bg-ui-base/20 flex items-center justify-between">
+                        <div className="text-ui-accent font-sans text-lg tracking-wider">图片预览</div>
                         {selectedNpcLatestRecord && (
-                            <button type="button" onClick={() => setActiveTab('library')} className="text-xs text-wuxia-gold/70 hover:text-wuxia-gold underline underline-offset-4 decoration-wuxia-gold/30 transition-colors">
+                            <button type="button" onClick={() => setActiveTab('library')} className="text-xs text-ui-accent/70 hover:text-ui-accent underline underline-offset-4 decoration-ui-accent/30 transition-colors">
                                 查看图库
                             </button>
                         )}
@@ -2437,40 +2436,40 @@ const ImageManagerModal: React.FC<Props> = ({
                             </button>
                         ) : (
                             <div className="text-center">
-                                <div className="text-wuxia-gold/40 text-4xl mb-3">☯</div>
-                                <div className="text-gray-500 font-serif">暂无可预览图片</div>
+                                <div className="text-ui-accent/40 text-4xl mb-3">☯</div>
+                                <div className="text-ui-text-muted font-sans">暂无可预览图片</div>
                             </div>
                         )}
                     </div>
                 </div>
-                <div className="flex flex-col border-wuxia-gold/10">
-                   <div className="p-4 border-b border-wuxia-gold/10 bg-black/20">
-                       <div className="text-wuxia-gold font-serif text-lg tracking-wider">角色资料</div>
+                <div className="flex flex-col border-ui-accent/10">
+                   <div className="p-4 border-b border-ui-accent/10 bg-ui-base/20">
+                       <div className="text-ui-accent font-sans text-lg tracking-wider">角色资料</div>
                    </div>
                     <div className="flex-1 p-5 overflow-y-auto custom-scrollbar">
                         <div className="grid grid-cols-2 gap-4 mb-6">
                             <div>
                                 <div className={小标题样式}>姓名</div>
-                                <div className="text-sm text-gray-200 mt-1 font-serif">{selectedNpc?.姓名 || '未知'}</div>
+                                <div className="text-sm text-gray-200 mt-1 font-sans">{selectedNpc?.姓名 || '未知'}</div>
                             </div>
                             {显示境界 && (
                                 <div>
                                     <div className={小标题样式}>境界</div>
-                                    <div className="text-sm text-gray-200 mt-1 font-serif">{selectedNpc?.境界 || '凡人'}</div>
+                                    <div className="text-sm text-gray-200 mt-1 font-sans">{selectedNpc?.境界 || '凡人'}</div>
                                 </div>
                             )}
                             <div>
                                 <div className={小标题样式}>身份</div>
-                                <div className="text-sm text-gray-200 mt-1 font-serif">{selectedNpc?.身份 || '散修'}</div>
+                                <div className="text-sm text-gray-200 mt-1 font-sans">{selectedNpc?.身份 || '散修'}</div>
                             </div>
                             <div>
                                 <div className={小标题样式}>性别</div>
-                                <div className="text-sm text-gray-200 mt-1 font-serif">{selectedNpc?.性别 || '未知'}</div>
+                                <div className="text-sm text-gray-200 mt-1 font-sans">{selectedNpc?.性别 || '未知'}</div>
                             </div>
                         </div>
-                        <div className="space-y-2 border-t border-wuxia-gold/10 pt-4">
+                        <div className="space-y-2 border-t border-ui-accent/10 pt-4">
                             <div className={小标题样式}>角色设定</div>
-                            <div className="text-sm text-gray-300 leading-relaxed whitespace-pre-wrap font-serif opacity-80">
+                            <div className="text-sm text-ui-text-secondary leading-relaxed whitespace-pre-wrap font-sans opacity-80">
                                 {selectedNpcSummary || '未找到角色资料'}
                             </div>
                         </div>
@@ -2481,11 +2480,11 @@ const ImageManagerModal: React.FC<Props> = ({
     );
     const renderLibraryTab = () => (
         <div className="grid grid-cols-1 md:grid-cols-[160px_minmax(0,1fr)] lg:grid-cols-[184px_minmax(0,1fr)] gap-6">
-            <div className="bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 flex flex-col">
-                <div className="flex items-center justify-between border-b border-wuxia-gold/10 pb-4 mb-4 shrink-0">
+            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 flex flex-col">
+                <div className="flex items-center justify-between border-b border-ui-accent/10 pb-4 mb-4 shrink-0">
                     <div>
-                        <div className="text-wuxia-gold font-serif text-xl tracking-wider text-shadow-glow">角色图库</div>
-                        <div className="text-[10px] text-gray-500 mt-1 uppercase tracking-widest">Character Archive</div>
+                        <div className="text-ui-accent font-sans text-xl tracking-wider text-shadow-glow">角色图库</div>
+                        <div className="text-[10px] text-ui-text-muted mt-1 uppercase tracking-widest">Character Archive</div>
                     </div>
                 </div>
                 <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-2">
@@ -2498,14 +2497,14 @@ const ImageManagerModal: React.FC<Props> = ({
                                 onClick={() => setLibraryNpcId(group.npc.id)}
                                 className={`w-full flex items-center justify-between p-3 rounded border transition-all duration-300 ${
                                     isSelected
-                                        ? 'border-wuxia-gold/80 bg-wuxia-gold/15 shadow-[0_0_15px_rgba(212,175,55,0.2)]'
-                                        : 'border-wuxia-gold/10 bg-black/40 hover:border-wuxia-gold/40 hover:bg-white/5'
+                                        ? 'border-ui-accent/80 bg-ui-accent/15 shadow-[0_0_15px_rgba(212,175,55,0.2)]'
+                                        : 'border-ui-accent/10 bg-ui-base/40 hover:border-ui-accent/40 hover:bg-white/5'
                                 }`}
                             >
                                 <div className="text-left">
-                                    <div className={`font-serif ${isSelected ? 'text-wuxia-gold' : 'text-gray-300'}`}>{group.npc.姓名}</div>
+                                    <div className={`font-sans ${isSelected ? 'text-ui-accent' : 'text-ui-text-secondary'}`}>{group.npc.姓名}</div>
                                 </div>
-                                <div className={`text-xs px-2 py-0.5 rounded ${isSelected ? 'bg-wuxia-gold/20 text-wuxia-gold border border-wuxia-gold/30' : 'bg-black/60 text-gray-400 border border-gray-800'}`}>
+                                <div className={`text-xs px-2 py-0.5 rounded ${isSelected ? 'bg-ui-accent/20 text-ui-accent border border-ui-accent/30' : 'bg-ui-base/60 text-ui-text-muted border border-ui-border'}`}>
                                     {group.records.length}
                                 </div>
                             </button>
@@ -2514,22 +2513,22 @@ const ImageManagerModal: React.FC<Props> = ({
                 </div>
             </div>
 
-            <div className="bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 flex flex-col relative min-w-0">
+            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 flex flex-col relative min-w-0">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
                 
                 {!currentLibraryGroup ? (
                     <空状态 title="未找到匹配图片" desc="未找到符合筛选条件的记录，请调整筛选条件或先生成图片。" />
                 ) : (
                     <div className="flex flex-col h-full relative z-10 space-y-4">
-                        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-wuxia-gold/10 pb-4 shrink-0">
+                        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ui-accent/10 pb-4 shrink-0">
                             <div>
-                                <div className="text-wuxia-gold font-serif text-2xl tracking-wider text-shadow-glow flex items-center gap-3">
+                                <div className="text-ui-accent font-sans text-2xl tracking-wider text-shadow-glow flex items-center gap-3">
                                     {currentLibraryGroup.npc.姓名}
                                 </div>
-                                <div className="text-[11px] text-gray-400 mt-2 space-x-3 flex items-center">
-                                    <span className="px-2 py-0.5 rounded border border-wuxia-gold/20 bg-wuxia-gold/5">{currentLibraryGroup.npc.性别 || '未知性别'}</span>
-                                    <span className="px-2 py-0.5 rounded border border-wuxia-gold/20 bg-wuxia-gold/5">{currentLibraryGroup.npc.是否主要角色 ? '主要角色' : '普通角色'}</span>
-                                    <span className="px-2 py-0.5 rounded border border-wuxia-gold/20 bg-wuxia-gold/5 text-wuxia-gold/80">共 {currentLibraryGroup.records.length} 张图片</span>
+                                <div className="text-[11px] text-ui-text-muted mt-2 space-x-3 flex items-center">
+                                    <span className="px-2 py-0.5 rounded border border-ui-accent/20 bg-ui-accent/5">{currentLibraryGroup.npc.性别 || '未知性别'}</span>
+                                    <span className="px-2 py-0.5 rounded border border-ui-accent/20 bg-ui-accent/5">{currentLibraryGroup.npc.是否主要角色 ? '主要角色' : '普通角色'}</span>
+                                    <span className="px-2 py-0.5 rounded border border-ui-accent/20 bg-ui-accent/5 text-ui-accent/80">共 {currentLibraryGroup.records.length} 张图片</span>
                                 </div>
                             </div>
                             <div className="flex flex-wrap gap-2">
@@ -2576,8 +2575,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                     ].filter(Boolean);
                                     
                                     return (
-                                        <div key={`${record.NPC标识}_${imageId || result.生成时间}`} className="rounded border border-wuxia-gold/20 bg-black/40 overflow-hidden flex flex-col hover:border-wuxia-gold/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300 group">
-                                            <div className="aspect-[3/4] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b border-wuxia-gold/10 flex items-center justify-center relative overflow-hidden">
+                                        <div key={`${record.NPC标识}_${imageId || result.生成时间}`} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col hover:border-ui-accent/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300 group">
+                                            <div className="aspect-[3/4] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b border-ui-accent/10 flex items-center justify-center relative overflow-hidden">
                                                 {imageSrc ? (
                                                     <button
                                                         type="button"
@@ -2587,17 +2586,17 @@ const ImageManagerModal: React.FC<Props> = ({
                                                         <img src={imageSrc} alt={`${record.NPC姓名} 图片`} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                                                     </button>
                                                 ) : (
-                                                    <div className="text-xs text-gray-500 font-serif">图片不可用</div>
+                                                    <div className="text-xs text-ui-text-muted font-sans">图片不可用</div>
                                                 )}
                                                 
                                                 <div className="absolute top-2 left-2 flex flex-col gap-1.5 opacity-90 transition-opacity group-hover:opacity-100">
-                                                    <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-black/60 shadow-md ${状态样式[status]}`}>
+                                                    <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 shadow-md ${状态样式[status]}`}>
                                                         {状态文案[status]}
                                                     </span>
                                                     {当前用途标签.map((label) => (
                                                         <span
                                                             key={`${imageId}_${label}`}
-                                                            className="rounded border border-wuxia-gold/60 bg-wuxia-gold/20 backdrop-blur-sm px-2 py-0.5 text-[10px] text-wuxia-gold shadow-[0_0_10px_rgba(212,175,55,0.3)] w-fit"
+                                                            className="rounded border border-ui-accent/60 bg-ui-accent/20 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.3)] w-fit"
                                                         >
                                                             {label}
                                                         </span>
@@ -2605,24 +2604,24 @@ const ImageManagerModal: React.FC<Props> = ({
                                                 </div>
                                             </div>
                                             <div className="p-4 flex flex-col flex-1 bg-gradient-to-b from-transparent to-black/30">
-                                                <div className="flex items-start justify-between gap-3 border-b border-wuxia-gold/10 pb-2 mb-3">
-                                                    <div className="text-sm font-serif text-wuxia-gold/90">{获取NPC构图文案(result.构图, result.部位)}</div>
-                                                    <div className="text-[10px] text-gray-500 font-mono tracking-wider">{格式化时间(result.生成时间)}</div>
+                                                <div className="flex items-start justify-between gap-3 border-b border-ui-accent/10 pb-2 mb-3">
+                                                    <div className="text-sm font-sans text-ui-accent/90">{获取NPC构图文案(result.构图, result.部位)}</div>
+                                                    <div className="text-[10px] text-ui-text-muted font-mono tracking-wider">{格式化时间(result.生成时间)}</div>
                                                 </div>
                                                 <div className="grid grid-cols-2 gap-3 text-[11px] mb-3">
-                                                    <div className="rounded border border-wuxia-gold/10 bg-black/40 p-2 text-center text-gray-300 hover:text-gray-100 transition-colors cursor-help group/tooltip" title={result.使用模型 || '未记录'}>
-                                                        <div className="text-wuxia-gold/50 mb-1">使用模型</div>
+                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/40 p-2 text-center text-ui-text-secondary hover:text-gray-100 transition-colors cursor-help group/tooltip" title={result.使用模型 || '未记录'}>
+                                                        <div className="text-ui-accent/50 mb-1">使用模型</div>
                                                         <div className="truncate">{result.使用模型 || '未记录'}</div>
                                                     </div>
-                                                    <div className="rounded border border-wuxia-gold/10 bg-black/40 p-2 text-center text-gray-300 hover:text-gray-100 transition-colors cursor-help group/tooltip" title={result.画风 || '未记录'}>
-                                                        <div className="text-wuxia-gold/50 mb-1">画风</div>
+                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/40 p-2 text-center text-ui-text-secondary hover:text-gray-100 transition-colors cursor-help group/tooltip" title={result.画风 || '未记录'}>
+                                                        <div className="text-ui-accent/50 mb-1">画风</div>
                                                         <div className="truncate">{result.画风 || '未记录'}</div>
                                                     </div>
                                                 </div>
                                                 <div className="text-[10px] text-gray-600 mb-4 h-4 truncate" title={格式化本地图片描述(result.本地路径)}>
                                                     本地路径：{格式化本地图片描述(result.本地路径)}
                                                 </div>
-                                                <div className="mt-auto pt-2 flex flex-col gap-2 border-t border-wuxia-gold/10">
+                                                <div className="mt-auto pt-2 flex flex-col gap-2 border-t border-ui-accent/10">
                                                     <div className="flex flex-wrap justify-end gap-2">
                                                         {canSelectAvatar && (
                                                             <button
@@ -2725,14 +2724,14 @@ const ImageManagerModal: React.FC<Props> = ({
     );
 
     const renderQueueTab = () => (
-        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
+        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
             
             <div className="relative z-10 flex flex-col h-full">
-                <div className="flex flex-wrap items-center justify-between border-b border-wuxia-gold/10 pb-4 mb-4 shrink-0 gap-4">
+                <div className="flex flex-wrap items-center justify-between border-b border-ui-accent/10 pb-4 mb-4 shrink-0 gap-4">
                     <div>
-                        <div className="text-wuxia-gold font-serif text-xl tracking-wider text-shadow-glow">统一生成队列</div>
-                        <div className="text-[10px] text-gray-500 mt-1">所有角色和场景的生成任务都会显示在这里。</div>
+                        <div className="text-ui-accent font-sans text-xl tracking-wider text-shadow-glow">统一生成队列</div>
+                        <div className="text-[10px] text-ui-text-muted mt-1">所有角色和场景的生成任务都会显示在这里。</div>
                     </div>
                     <div className="flex flex-wrap gap-2">
                         {onClearQueue && (
@@ -2764,15 +2763,15 @@ const ImageManagerModal: React.FC<Props> = ({
                             if (entry.类型 === 'scene') {
                                 const task = entry.task as 场景生图任务记录;
                                 return (
-                                    <div key={task.id} className="rounded border border-wuxia-gold/20 bg-black/40 p-4 relative group hover:border-wuxia-gold/40 transition-colors">
-                                        <div className="absolute top-0 right-0 px-2 py-0.5 bg-wuxia-gold/10 border-b border-l border-wuxia-gold/20 text-[10px] text-wuxia-gold/80 font-serif rounded-bl">
+                                    <div key={task.id} className="rounded border border-ui-accent/20 bg-ui-base/40 p-4 relative group hover:border-ui-accent/40 transition-colors">
+                                        <div className="absolute top-0 right-0 px-2 py-0.5 bg-ui-accent/10 border-b border-l border-ui-accent/20 text-[10px] text-ui-accent/80 font-sans rounded-bl">
                                             场景任务
                                         </div>
                                         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                                             <div className="pr-16">
-                                                <div className="text-lg font-serif text-wuxia-gold/90">{task.摘要 || '未命名场景'}</div>
-                                                <div className="text-[10px] text-gray-500 mt-1 flex flex-wrap items-center gap-2">
-                                                    <span className="px-1.5 py-0.5 rounded bg-black/50 border border-wuxia-gold/10 text-wuxia-gold/70">{task.场景类型 || '未分类'}</span>
+                                                <div className="text-lg font-sans text-ui-accent/90">{task.摘要 || '未命名场景'}</div>
+                                                <div className="text-[10px] text-ui-text-muted mt-1 flex flex-wrap items-center gap-2">
+                                                    <span className="px-1.5 py-0.5 rounded bg-ui-base/50 border border-ui-accent/10 text-ui-accent/70">{task.场景类型 || '未分类'}</span>
                                                     <span>来源: {来源文案[task.来源]}</span>
                                                 </div>
                                             </div>
@@ -2786,22 +2785,22 @@ const ImageManagerModal: React.FC<Props> = ({
                                             </div>
                                         </div>
                                         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-[11px]">
-                                            <div className="rounded border border-wuxia-gold/10 bg-black/50 p-2.5">
-                                                <div className="text-wuxia-gold/50 mb-1">创建时间</div>
-                                                <div className="text-gray-300 font-mono text-[10px]">{格式化时间(task.创建时间)}</div>
+                                            <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-2.5">
+                                                <div className="text-ui-accent/50 mb-1">创建时间</div>
+                                                <div className="text-ui-text-secondary font-mono text-[10px]">{格式化时间(task.创建时间)}</div>
                                             </div>
-                                            <div className="rounded border border-wuxia-gold/10 bg-black/50 p-2.5">
-                                                <div className="text-wuxia-gold/50 mb-1">开始 / 完成</div>
-                                                <div className="text-gray-300 font-mono text-[10px]">{格式化时间(task.开始时间)} / {格式化时间(task.完成时间)}</div>
+                                            <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-2.5">
+                                                <div className="text-ui-accent/50 mb-1">开始 / 完成</div>
+                                                <div className="text-ui-text-secondary font-mono text-[10px]">{格式化时间(task.开始时间)} / {格式化时间(task.完成时间)}</div>
                                             </div>
-                                            <div className="rounded border border-wuxia-gold/10 bg-black/50 p-2.5">
-                                                <div className="text-wuxia-gold/50 mb-1">模型 / 画风</div>
-                                                <div className="text-gray-300 truncate" title={[task.使用模型, task.画风].filter(Boolean).join(' / ')}>{[task.使用模型, task.画风].filter(Boolean).join(' / ') || '未定'}</div>
+                                            <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-2.5">
+                                                <div className="text-ui-accent/50 mb-1">模型 / 画风</div>
+                                                <div className="text-ui-text-secondary truncate" title={[task.使用模型, task.画风].filter(Boolean).join(' / ')}>{[task.使用模型, task.画风].filter(Boolean).join(' / ') || '未定'}</div>
                                             </div>
-                                            <div className="rounded border border-wuxia-gold/10 bg-black/50 p-2.5 relative overflow-hidden">
-                                                <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-wuxia-gold/30"></div>
-                                                <div className="text-wuxia-gold/50 mb-1 pl-1">任务进度 ({获取生图阶段中文(task.进度阶段 || 从任务状态推导阶段(task.状态))})</div>
-                                                <div className="text-gray-300 pl-1">{task.进度文本 || task.错误信息 || '场景生成中...'}</div>
+                                            <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-2.5 relative overflow-hidden">
+                                                <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-ui-accent/30"></div>
+                                                <div className="text-ui-accent/50 mb-1 pl-1">任务进度 ({获取生图阶段中文(task.进度阶段 || 从任务状态推导阶段(task.状态))})</div>
+                                                <div className="text-ui-text-secondary pl-1">{task.进度文本 || task.错误信息 || '场景生成中...'}</div>
                                             </div>
                                         </div>
                                     </div>
@@ -2810,17 +2809,17 @@ const ImageManagerModal: React.FC<Props> = ({
 
                             const task = entry.task as NPC生图任务记录;
                             return (
-                                <div key={task.id} className="rounded border border-wuxia-gold/20 bg-black/40 p-4 relative group hover:border-wuxia-gold/40 transition-colors">
-                                    <div className="absolute top-0 right-0 px-2 py-0.5 bg-wuxia-gold/10 border-b border-l border-wuxia-gold/20 text-[10px] text-wuxia-gold/80 font-serif rounded-bl">
+                                <div key={task.id} className="rounded border border-ui-accent/20 bg-ui-base/40 p-4 relative group hover:border-ui-accent/40 transition-colors">
+                                    <div className="absolute top-0 right-0 px-2 py-0.5 bg-ui-accent/10 border-b border-l border-ui-accent/20 text-[10px] text-ui-accent/80 font-sans rounded-bl">
                                         角色任务
                                     </div>
                                     <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                                         <div className="pr-16">
-                                            <div className="text-lg font-serif text-wuxia-gold/90">{task.NPC姓名}</div>
-                                            <div className="text-[10px] text-gray-500 mt-1 flex flex-wrap items-center gap-2">
+                                            <div className="text-lg font-sans text-ui-accent/90">{task.NPC姓名}</div>
+                                            <div className="text-[10px] text-ui-text-muted mt-1 flex flex-wrap items-center gap-2">
                                                 <span>{task.NPC性别 || '未知'}</span>
                                                 <span>{task.NPC身份 || '未知身份'}</span>
-                                                <span className="px-1.5 py-0.5 rounded bg-black/50 border border-wuxia-gold/10 text-wuxia-gold/70">{获取NPC构图文案(task.构图, task.部位)}</span>
+                                                <span className="px-1.5 py-0.5 rounded bg-ui-base/50 border border-ui-accent/10 text-ui-accent/70">{获取NPC构图文案(task.构图, task.部位)}</span>
                                                 <span>来源: {来源文案[task.来源]}</span>
                                             </div>
                                         </div>
@@ -2834,33 +2833,33 @@ const ImageManagerModal: React.FC<Props> = ({
                                         </div>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-[11px]">
-                                        <div className="rounded border border-wuxia-gold/10 bg-black/50 p-2.5">
-                                            <div className="text-wuxia-gold/50 mb-1">创建时间</div>
-                                            <div className="text-gray-300 font-mono text-[10px]">{格式化时间(task.创建时间)}</div>
+                                        <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-2.5">
+                                            <div className="text-ui-accent/50 mb-1">创建时间</div>
+                                            <div className="text-ui-text-secondary font-mono text-[10px]">{格式化时间(task.创建时间)}</div>
                                         </div>
-                                        <div className="rounded border border-wuxia-gold/10 bg-black/50 p-2.5">
-                                            <div className="text-wuxia-gold/50 mb-1">开始 / 完成</div>
-                                            <div className="text-gray-300 font-mono text-[10px]">{格式化时间(task.开始时间)} / {格式化时间(task.完成时间)}</div>
+                                        <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-2.5">
+                                            <div className="text-ui-accent/50 mb-1">开始 / 完成</div>
+                                            <div className="text-ui-text-secondary font-mono text-[10px]">{格式化时间(task.开始时间)} / {格式化时间(task.完成时间)}</div>
                                         </div>
-                                        <div className="rounded border border-wuxia-gold/10 bg-black/50 p-2.5">
-                                            <div className="text-wuxia-gold/50 mb-1">模型 / 画风</div>
-                                            <div className="text-gray-300 truncate" title={[task.使用模型, task.画风].filter(Boolean).join(' / ')}>{[task.使用模型, task.画风].filter(Boolean).join(' / ') || '未定'}</div>
+                                        <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-2.5">
+                                            <div className="text-ui-accent/50 mb-1">模型 / 画风</div>
+                                            <div className="text-ui-text-secondary truncate" title={[task.使用模型, task.画风].filter(Boolean).join(' / ')}>{[task.使用模型, task.画风].filter(Boolean).join(' / ') || '未定'}</div>
                                         </div>
-                                        <div className="rounded border border-wuxia-gold/10 bg-black/50 p-2.5 relative overflow-hidden">
-                                            <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-wuxia-gold/30"></div>
-                                            <div className="text-wuxia-gold/50 mb-1 pl-1">任务进度 ({获取生图阶段中文(task.进度阶段 || 从任务状态推导阶段(task.状态))})</div>
-                                            <div className="text-gray-300 pl-1">{task.进度文本 || task.错误信息 || '图片生成中...'}</div>
+                                        <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-2.5 relative overflow-hidden">
+                                            <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-ui-accent/30"></div>
+                                            <div className="text-ui-accent/50 mb-1 pl-1">任务进度 ({获取生图阶段中文(task.进度阶段 || 从任务状态推导阶段(task.状态))})</div>
+                                            <div className="text-ui-text-secondary pl-1">{task.进度文本 || task.错误信息 || '图片生成中...'}</div>
                                         </div>
                                     </div>
                                     {task.状态 === 'failed' && (
-                                        <div className="mt-4 pt-3 border-t border-wuxia-gold/10 flex flex-wrap justify-end gap-2">
+                                        <div className="mt-4 pt-3 border-t border-ui-accent/10 flex flex-wrap justify-end gap-2">
                                             {task.构图 !== '部位特写' && (
                                                 <button type="button" onClick={() => 打开手动生图页(从任务标识提取NPCID(task.NPC标识), task.构图 === '部位特写' ? '头像' : (task.构图 || '头像'))} className={次级按钮样式()}>
                                                     手动重试
                                                 </button>
                                             )}
                                             {onRetryImage && task.构图 !== '部位特写' && (
-                                                <button type="button" onClick={() => onRetryImage(从任务标识提取NPCID(task.NPC标识))} className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded border border-wuxia-gold/40 bg-wuxia-gold/10 text-wuxia-gold hover:bg-wuxia-gold/20 text-xs transition-colors shadow-[0_0_10px_rgba(212,175,55,0.1)]">
+                                                <button type="button" onClick={() => onRetryImage(从任务标识提取NPCID(task.NPC标识))} className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded border border-ui-accent/40 bg-ui-accent/10 text-ui-accent hover:bg-ui-accent/20 text-xs transition-colors shadow-[0_0_10px_rgba(212,175,55,0.1)]">
                                                     重试任务
                                                 </button>
                                             )}
@@ -2871,9 +2870,9 @@ const ImageManagerModal: React.FC<Props> = ({
                         })
                     ) : (
                         <div className="flex-1 flex flex-col items-center justify-center text-center p-10 min-h-[300px]">
-                            <div className="text-wuxia-gold/20 text-6xl mb-4 font-serif">☯</div>
-                            <div className="text-wuxia-gold/60 font-serif text-lg mb-2">当前没有生成任务</div>
-                            <div className="text-gray-500 text-xs">新的角色或场景生成任务会显示在这里。</div>
+                            <div className="text-ui-accent/20 text-6xl mb-4 font-sans">☯</div>
+                            <div className="text-ui-accent/60 font-sans text-lg mb-2">当前没有生成任务</div>
+                            <div className="text-ui-text-muted text-xs">新的角色或场景生成任务会显示在这里。</div>
                         </div>
                     )}
                 </div>
@@ -2885,13 +2884,13 @@ const ImageManagerModal: React.FC<Props> = ({
         <div className="grid grid-cols-1 xl:grid-cols-[380px_minmax(0,1fr)] gap-6 h-full">
             {/* 左侧：当前场景与生成记录 */}
             <div className="flex flex-col gap-6">
-                <div className="bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative overflow-hidden flex flex-col min-h-[460px]">
+                <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative overflow-hidden flex flex-col min-h-[460px]">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
                     
-                    <div className="flex items-center justify-between border-b border-wuxia-gold/10 pb-4 mb-4 relative z-10">
+                    <div className="flex items-center justify-between border-b border-ui-accent/10 pb-4 mb-4 relative z-10">
                         <div>
-                            <div className="text-wuxia-gold font-serif text-xl tracking-wider text-shadow-glow">当前场景壁纸</div>
-                            <div className="text-[10px] text-gray-500 mt-1 uppercase tracking-widest">Current Wallpaper</div>
+                            <div className="text-ui-accent font-sans text-xl tracking-wider text-shadow-glow">当前场景壁纸</div>
+                            <div className="text-[10px] text-ui-text-muted mt-1 uppercase tracking-widest">Current Wallpaper</div>
                         </div>
                     </div>
 
@@ -2899,26 +2898,26 @@ const ImageManagerModal: React.FC<Props> = ({
                         {获取图片展示地址(当前壁纸记录) ? (
                             <button
                                 type="button"
-                                className="flex-1 rounded border border-wuxia-gold/20 bg-black/40 overflow-hidden flex flex-col group hover:border-wuxia-gold/40 transition-colors text-left"
+                                className="flex-1 rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col group hover:border-ui-accent/40 transition-colors text-left"
                                 onClick={() => 打开图片查看器(获取图片展示地址(当前壁纸记录), 当前壁纸记录?.摘要 || '当前场景壁纸')}
                                 title="点击查看图片大图"
                             >
                                 <div className="flex-1 bg-[radial-gradient(circle_at_center,#1a1a1c,black)] flex items-center justify-center relative overflow-hidden">
                                      <img src={获取图片展示地址(当前壁纸记录)} alt="当前壁纸" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                                     <div className="absolute top-2 right-2 px-2 py-0.5 rounded border border-wuxia-gold/40 bg-wuxia-gold/20 backdrop-blur-sm text-[10px] text-wuxia-gold shadow-[0_0_10px_rgba(212,175,55,0.3)]">
+                                     <div className="absolute top-2 right-2 px-2 py-0.5 rounded border border-ui-accent/40 bg-ui-accent/20 backdrop-blur-sm text-[10px] text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.3)]">
                                          当前使用中
                                      </div>
-                                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center">
-                                         <div className="opacity-0 group-hover:opacity-100 transition-opacity rounded-full border border-wuxia-gold/40 bg-black/55 p-3 backdrop-blur-sm">
-                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6 text-wuxia-gold">
+                                     <div className="absolute inset-0 bg-ui-base/0 group-hover:bg-ui-base/25 transition-colors flex items-center justify-center">
+                                         <div className="opacity-0 group-hover:opacity-100 transition-opacity rounded-full border border-ui-accent/40 bg-ui-base/55 p-3 backdrop-blur-sm">
+                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6 text-ui-accent">
                                                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
                                              </svg>
                                          </div>
                                      </div>
                                 </div>
-                                <div className="p-3 border-t border-wuxia-gold/10 bg-gradient-to-b from-transparent to-black/50">
-                                    <div className="text-sm font-serif text-wuxia-gold/90 mb-1">{当前壁纸记录?.摘要 || '未命名场景'}</div>
-                                    <div className="text-[10px] text-gray-500 flex justify-between">
+                                <div className="p-3 border-t border-ui-accent/10 bg-gradient-to-b from-transparent to-black/50">
+                                    <div className="text-sm font-sans text-ui-accent/90 mb-1">{当前壁纸记录?.摘要 || '未命名场景'}</div>
+                                    <div className="text-[10px] text-ui-text-muted flex justify-between">
                                         <span>模型: {当前壁纸记录?.使用模型 || '未记录'}</span>
                                         <span>回合: {当前壁纸记录?.来源回合 || '无'}</span>
                                     </div>
@@ -2928,17 +2927,17 @@ const ImageManagerModal: React.FC<Props> = ({
                                 </div>
                             </button>
                         ) : (
-                            <div className="flex-1 rounded border border-dashed border-wuxia-gold/20 bg-black/20 flex flex-col items-center justify-center text-center p-6">
-                                <div className="text-wuxia-gold/30 text-5xl mb-4">⛰️</div>
-                                <div className="text-gray-400 font-serif mb-2">暂无场景壁纸</div>
+                            <div className="flex-1 rounded border border-dashed border-ui-accent/20 bg-ui-base/20 flex flex-col items-center justify-center text-center p-6">
+                                <div className="text-ui-accent/30 text-5xl mb-4">⛰️</div>
+                                <div className="text-ui-text-muted font-sans mb-2">暂无场景壁纸</div>
                                 <div className="text-xs text-gray-600">当前尚未指定任何场景壁纸</div>
                             </div>
                         )}
                     </div>
                 </div>
 
-                <div className="bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded p-5 relative">
-                    <div className="text-wuxia-gold font-serif text-lg tracking-wider border-b border-wuxia-gold/10 pb-3 mb-4">场景生成统计</div>
+                <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 relative">
+                    <div className="text-ui-accent font-sans text-lg tracking-wider border-b border-ui-accent/10 pb-3 mb-4">场景生成统计</div>
                     <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
                         <统计卡 label="图片总数" value={sceneStats.total} />
                         <统计卡 label="成功" value={sceneStats.success} tone="success" />
@@ -2947,11 +2946,11 @@ const ImageManagerModal: React.FC<Props> = ({
                         <统计卡 label="队列总数" value={sceneStats.queueTotal} tone="info" />
                         <统计卡 label="运行中" value={sceneStats.queueRunning} tone="info" />
                     </div>
-                    <div className="mt-4 rounded border border-wuxia-gold/20 bg-black/30 p-4">
+                    <div className="mt-4 rounded border border-ui-accent/20 bg-ui-base/30 p-4">
                         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
                             <div>
-                                <div className="text-sm font-serif text-wuxia-gold/90">场景历史数量限制</div>
-                                <div className="mt-1 text-[11px] text-gray-500">当前 {sceneStats.total} / {sceneArchiveLimit}，超限时会自动删除最旧场景图。</div>
+                                <div className="text-sm font-sans text-ui-accent/90">场景历史数量限制</div>
+                                <div className="mt-1 text-[11px] text-ui-text-muted">当前 {sceneStats.total} / {sceneArchiveLimit}，超限时会自动删除最旧场景图。</div>
                             </div>
                             <div className="flex items-center gap-2">
                                 <input
@@ -2960,7 +2959,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     max={100}
                                     value={sceneArchiveLimitDraft}
                                     onChange={(e) => setSceneArchiveLimitDraft(e.target.value)}
-                                    className="w-24 rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-wuxia-gold/90 outline-none focus:border-wuxia-gold/50"
+                                    className="w-24 rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-accent/90 outline-none focus:border-ui-accent/50"
                                 />
                                 <button type="button" onClick={() => { void handleSaveSceneArchiveLimit(); }} className={次级按钮样式()}>
                                     应用上限
@@ -2968,7 +2967,7 @@ const ImageManagerModal: React.FC<Props> = ({
                             </div>
                         </div>
                     </div>
-                    <div className="mt-5 pt-4 border-t border-wuxia-gold/10 flex flex-col gap-3">
+                    <div className="mt-5 pt-4 border-t border-ui-accent/10 flex flex-col gap-3">
                         <div className="space-y-2">
                             <label className={小标题样式}>场景构图要求</label>
                             <div className="grid grid-cols-2 gap-2">
@@ -2977,13 +2976,13 @@ const ImageManagerModal: React.FC<Props> = ({
                                         key={mode}
                                         type="button"
                                         onClick={() => setSceneCompositionRequirement(mode)}
-                                        className={`rounded border px-3 py-2 text-xs font-serif transition-all duration-300 ${sceneCompositionRequirement === mode ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold shadow-[0_0_12px_rgba(212,175,55,0.2)]' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'}`}
+                                        className={`rounded border px-3 py-2 text-xs font-sans transition-all duration-300 ${sceneCompositionRequirement === mode ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_12px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}
                                     >
                                         {mode}
                                     </button>
                                 ))}
                             </div>
-                            <div className="text-[10px] text-gray-500">选择场景画面是纯景观还是带人物互动的故事快照。</div>
+                            <div className="text-[10px] text-ui-text-muted">选择场景画面是纯景观还是带人物互动的故事快照。</div>
                         </div>
                         <div className="space-y-2">
                             <label className={小标题样式}>画面方向</label>
@@ -2993,7 +2992,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         key={orientation}
                                         type="button"
                                         onClick={() => setSceneOrientation(orientation)}
-                                        className={`rounded border px-3 py-2 text-xs font-serif transition-all duration-300 ${sceneOrientation === orientation ? 'border-wuxia-gold bg-wuxia-gold/20 text-wuxia-gold shadow-[0_0_12px_rgba(212,175,55,0.2)]' : 'border-wuxia-gold/20 bg-black/40 text-gray-400 hover:border-wuxia-gold/50'}`}
+                                        className={`rounded border px-3 py-2 text-xs font-sans transition-all duration-300 ${sceneOrientation === orientation ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_12px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}
                                     >
                                         {orientation}
                                     </button>
@@ -3006,10 +3005,10 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <select
                                     value={sceneResolution}
                                     onChange={(e) => setSceneResolution(e.target.value)}
-                                    className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5 transition-all appearance-none"
+                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                                 >
                                     {sceneResolutionOptions.map((option) => (
-                                        <option key={option.value} value={option.value} className="bg-gray-900">
+                                        <option key={option.value} value={option.value} className="bg-ui-base">
                                             {option.label}
                                         </option>
                                     ))}
@@ -3018,9 +3017,9 @@ const ImageManagerModal: React.FC<Props> = ({
                                     value={sceneResolution}
                                     onChange={(e) => setSceneResolution(e.target.value)}
                                     placeholder="自定义分辨率，如 1280x720"
-                                    className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-xs text-gray-200 outline-none focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5 transition-all"
+                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
                                 />
-                                <div className="text-[10px] text-gray-500">当前分辨率：{sceneResolution || '未选择'}</div>
+                                <div className="text-[10px] text-ui-text-muted">当前分辨率：{sceneResolution || '未选择'}</div>
                                 <div className="text-[10px] text-amber-400/80">提示：NAI 等后端可能只支持固定分辨率，填写不支持的尺寸会导致生成失败。</div>
                             </div>
                         </div>
@@ -3031,7 +3030,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 onChange={(e) => setSceneExtraRequirement(e.target.value)}
                                 rows={3}
                                 placeholder="如：夜雨江湖、远景俯瞰、人物剪影..."
-                                className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-sm text-gray-200 outline-none resize-y focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5 transition-all"
+                                className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none resize-y focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
                             />
                         </div>
                         <div className="space-y-2">
@@ -3039,21 +3038,21 @@ const ImageManagerModal: React.FC<Props> = ({
                             <select
                                 value={sceneManualArtistPresetId}
                                 onChange={(e) => setSceneManualArtistPresetId(e.target.value)}
-                                className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5 transition-all appearance-none"
+                                className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                             >
                                 {sceneArtistPresets.length <= 0 ? (
                                     <option value="">未配置预设</option>
                                 ) : (
                                     sceneArtistPresets.map((preset) => (
-                                        <option key={preset.id} value={preset.id} className="bg-gray-900">
+                                        <option key={preset.id} value={preset.id} className="bg-ui-base">
                                             {preset.名称}
                                         </option>
                                     ))
                                 )}
                             </select>
-                            <div className="rounded border border-wuxia-gold/10 bg-black/30 p-3 text-xs text-gray-400 space-y-1.5 shadow-inner">
-                                <div className="line-clamp-2"><span className="text-wuxia-gold/60">正向提示词：</span>{selectedSceneArtistPreset?.正面提示词?.trim() || '无'}</div>
-                                <div className="line-clamp-1"><span className="text-wuxia-gold/60">负向提示词：</span>{selectedSceneArtistPreset?.负面提示词?.trim() || '无'}</div>
+                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
+                                <div className="line-clamp-2"><span className="text-ui-accent/60">正向提示词：</span>{selectedSceneArtistPreset?.正面提示词?.trim() || '无'}</div>
+                                <div className="line-clamp-1"><span className="text-ui-accent/60">负向提示词：</span>{selectedSceneArtistPreset?.负面提示词?.trim() || '无'}</div>
                             </div>
                         </div>
                         <div className="space-y-2">
@@ -3061,33 +3060,32 @@ const ImageManagerModal: React.FC<Props> = ({
                             <select
                                 value={sceneManualPngPresetId}
                                 onChange={(e) => setSceneManualPngPresetId(e.target.value)}
-                                className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-wuxia-gold/60 focus:bg-wuxia-gold/5 transition-all appearance-none"
+                                className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                             >
                                 <option value="">不启用</option>
                                 {pngStylePresets.map((preset) => (
-                                    <option key={preset.id} value={preset.id} className="bg-gray-900">
+                                    <option key={preset.id} value={preset.id} className="bg-ui-base">
                                         {preset.名称}
                                     </option>
                                 ))}
                             </select>
-                            <div className="rounded border border-wuxia-gold/10 bg-black/30 p-3 text-xs text-gray-400 space-y-1.5 shadow-inner">
-                                <div className="line-clamp-2"><span className="text-wuxia-gold/60">PNG正向提示词：</span>{selectedScenePngPreset?.正面提示词?.trim() || '无'}</div>
-                                <div className="line-clamp-1"><span className="text-wuxia-gold/60">PNG负向提示词：</span>{selectedScenePngPreset?.负面提示词?.trim() || '无'}</div>
+                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
+                                <div className="line-clamp-2"><span className="text-ui-accent/60">PNG正向提示词：</span>{selectedScenePngPreset?.正面提示词?.trim() || '无'}</div>
+                                <div className="line-clamp-1"><span className="text-ui-accent/60">PNG负向提示词：</span>{selectedScenePngPreset?.负面提示词?.trim() || '无'}</div>
                             </div>
                         </div>
-                        <div className="rounded border border-wuxia-gold/20 bg-black/40 px-4 py-3 flex items-center justify-between gap-4">
+                        <div className="rounded border border-ui-accent/20 bg-ui-base/40 px-4 py-3 flex items-center justify-between gap-4">
                             <div>
                                 <div className="text-sm font-medium text-gray-200">后台处理</div>
-                                <div className="text-[11px] text-gray-500 mt-1">开启后，场景生成会直接进入后台队列，不阻塞当前页面。</div>
+                                <div className="text-[11px] text-ui-text-muted mt-1">开启后，场景生成会直接进入后台队列，不阻塞当前页面。</div>
                             </div>
-                            <ToggleSwitch
+                            <Toggle
                                 checked={manualBackgroundMode}
                                 onChange={setManualBackgroundMode}
-                                ariaLabel="切换场景后台处理模式"
-                            />
+                                                           />
                         </div>
                         {sceneStatusText && (
-                            <div className="rounded border border-wuxia-gold/40 bg-wuxia-gold/10 p-3 text-sm text-wuxia-gold whitespace-pre-wrap shadow-[0_0_15px_rgba(212,175,55,0.1)]">{sceneStatusText}</div>
+                            <div className="rounded border border-ui-accent/40 bg-ui-accent/10 p-3 text-sm text-ui-accent whitespace-pre-wrap shadow-[0_0_15px_rgba(212,175,55,0.1)]">{sceneStatusText}</div>
                         )}
                         <div className="flex flex-wrap gap-2 justify-end">
                             {onGenerateSceneImage && (
@@ -3116,15 +3114,15 @@ const ImageManagerModal: React.FC<Props> = ({
             </div>
 
             {/* 右侧：场景生成与历史 */}
-            <div className="bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 flex flex-col relative min-h-0">
+            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 flex flex-col relative min-h-0">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
                 
                 <div className="flex flex-col h-full relative z-10 space-y-6">
                     {/* 场景队列 */}
                     {(sceneQueueList.length > 0 || onClearSceneQueue) && (
                         <div className="flex flex-col shrink-0 max-h-[30%] min-h-[120px]">
-                            <div className="flex items-center justify-between border-b border-wuxia-gold/10 pb-3 mb-3 shrink-0">
-                                <div className="text-wuxia-gold font-serif text-lg tracking-wider text-shadow-glow">场景队列</div>
+                            <div className="flex items-center justify-between border-b border-ui-accent/10 pb-3 mb-3 shrink-0">
+                                <div className="text-ui-accent font-sans text-lg tracking-wider text-shadow-glow">场景队列</div>
                                 <div className="flex gap-2">
                                     {onClearSceneQueue && (
                                         <>
@@ -3141,11 +3139,11 @@ const ImageManagerModal: React.FC<Props> = ({
                             <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-2">
                                 {sceneQueueList.length > 0 ? (
                                     sceneQueueList.map((task) => (
-                                        <div key={task.id} className="rounded border border-wuxia-gold/20 bg-black/40 p-3 hover:border-wuxia-gold/40 transition-colors">
+                                        <div key={task.id} className="rounded border border-ui-accent/20 bg-ui-base/40 p-3 hover:border-ui-accent/40 transition-colors">
                                             <div className="flex items-start justify-between gap-3">
                                                 <div>
-                                                    <div className="text-wuxia-gold/90 font-serif">{task.摘要 || '场景生成'}</div>
-                                                    <div className="text-[10px] text-gray-500 mt-1">回合：{task.来源回合 || '未知'} · {格式化时间(task.创建时间)}</div>
+                                                    <div className="text-ui-accent/90 font-sans">{task.摘要 || '场景生成'}</div>
+                                                    <div className="text-[10px] text-ui-text-muted mt-1">回合：{task.来源回合 || '未知'} · {格式化时间(task.创建时间)}</div>
                                                 </div>
                                                 <div className="flex items-center gap-2">
                                                     <span className={`text-[10px] px-2 py-0.5 rounded border ${队列状态样式[task.状态]}`}>{队列状态文案[task.状态]}</span>
@@ -3156,17 +3154,17 @@ const ImageManagerModal: React.FC<Props> = ({
                                                     )}
                                                 </div>
                                             </div>
-                                            <div className="text-[11px] text-gray-400 mt-2">{task.进度文本 || '正在生成场景图片...'}</div>
+                                            <div className="text-[11px] text-ui-text-muted mt-2">{task.进度文本 || '正在生成场景图片...'}</div>
                                             {(task.场景类型 || task.场景判定说明) && (
-                                                <div className="mt-2 text-[10px] text-gray-500 border-t border-wuxia-gold/10 pt-2 flex items-center gap-2">
-                                                    <span className="px-1.5 py-0.5 rounded border border-wuxia-gold/20 bg-wuxia-gold/5">{task.场景类型 || '未分类'}</span>
+                                                <div className="mt-2 text-[10px] text-ui-text-muted border-t border-ui-accent/10 pt-2 flex items-center gap-2">
+                                                    <span className="px-1.5 py-0.5 rounded border border-ui-accent/20 bg-ui-accent/5">{task.场景类型 || '未分类'}</span>
                                                     {task.场景判定说明 && <span className="truncate">{task.场景判定说明}</span>}
                                                 </div>
                                             )}
                                         </div>
                                     ))
                                 ) : (
-                                    <div className="text-center text-sm text-gray-600 py-4 font-serif">场景队列为空</div>
+                                    <div className="text-center text-sm text-gray-600 py-4 font-sans">场景队列为空</div>
                                 )}
                             </div>
                         </div>
@@ -3174,9 +3172,9 @@ const ImageManagerModal: React.FC<Props> = ({
 
                     {/* 场景历史 */}
                     <div className="flex flex-col flex-1 min-h-0">
-                        <div className="flex items-center justify-between border-b border-wuxia-gold/10 pb-3 mb-4 shrink-0">
-                            <div className="text-wuxia-gold font-serif text-lg tracking-wider text-shadow-glow">场景历史</div>
-                            <div className="text-[10px] text-gray-500">{sceneHistory.length} 条记录</div>
+                        <div className="flex items-center justify-between border-b border-ui-accent/10 pb-3 mb-4 shrink-0">
+                            <div className="text-ui-accent font-sans text-lg tracking-wider text-shadow-glow">场景历史</div>
+                            <div className="text-[10px] text-ui-text-muted">{sceneHistory.length} 条记录</div>
                         </div>
                         <div className="flex-1 overflow-y-auto custom-scrollbar pr-2">
                             {sceneHistory.length > 0 ? (
@@ -3192,36 +3190,36 @@ const ImageManagerModal: React.FC<Props> = ({
                                         const canUseSceneImage = Boolean(imageId && imageSrc && status === 'success');
                                         
                                         return (
-                                            <div key={imageId || result.生成时间} className="rounded border border-wuxia-gold/20 bg-black/40 overflow-hidden flex flex-col hover:border-wuxia-gold/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300 group">
-                                                <div className="aspect-[16/9] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b border-wuxia-gold/10 flex items-center justify-center relative overflow-hidden">
+                                            <div key={imageId || result.生成时间} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col hover:border-ui-accent/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300 group">
+                                                <div className="aspect-[16/9] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b border-ui-accent/10 flex items-center justify-center relative overflow-hidden">
                                                     {imageSrc ? (
                                                         <img src={imageSrc} alt={result?.摘要 || '场景'} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                                                     ) : (
-                                                        <div className="text-xs text-gray-500 font-serif">图片不可用</div>
+                                                        <div className="text-xs text-ui-text-muted font-sans">图片不可用</div>
                                                     )}
                                                     
                                                     <div className="absolute top-2 left-2 flex flex-col gap-1.5 opacity-90 transition-opacity group-hover:opacity-100">
-                                                        <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-black/60 shadow-md ${状态样式[status]}`}>
+                                                        <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 shadow-md ${状态样式[status]}`}>
                                                             {状态文案[status]}
                                                         </span>
                                                         {isCurrentWallpaper && (
-                                                            <span className="rounded border border-wuxia-gold/60 bg-wuxia-gold/20 backdrop-blur-sm px-2 py-0.5 text-[10px] text-wuxia-gold shadow-[0_0_10px_rgba(212,175,55,0.3)] w-fit">
+                                                            <span className="rounded border border-ui-accent/60 bg-ui-accent/20 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.3)] w-fit">
                                                                 当前壁纸
                                                             </span>
                                                         )}
                                                     </div>
                                                 </div>
                                                 <div className="p-3 flex flex-col flex-1 bg-gradient-to-b from-transparent to-black/30">
-                                                    <div className="flex items-start justify-between gap-2 border-b border-wuxia-gold/10 pb-2 mb-2">
+                                                    <div className="flex items-start justify-between gap-2 border-b border-ui-accent/10 pb-2 mb-2">
                                                         <div className="min-w-0">
-                                                            <div className="text-sm font-serif text-wuxia-gold/90 truncate">{result?.摘要 || '未命名场景'}</div>
-                                                            <div className="text-[10px] text-gray-500 mt-0.5">回合：{result?.来源回合 || '?'} · {格式化时间(result?.生成时间)}</div>
+                                                            <div className="text-sm font-sans text-ui-accent/90 truncate">{result?.摘要 || '未命名场景'}</div>
+                                                            <div className="text-[10px] text-ui-text-muted mt-0.5">回合：{result?.来源回合 || '?'} · {格式化时间(result?.生成时间)}</div>
                                                         </div>
                                                     </div>
                                                     
                                                     {(result?.场景类型 || result?.场景判定说明) && (
-                                                        <div className="text-[10px] text-gray-400 mb-2 bg-black/30 p-1.5 rounded border border-wuxia-gold/5 flex flex-wrap gap-1.5 items-center">
-                                                            <span className="text-wuxia-gold/70">[{result?.场景类型 || '未知'}]</span>
+                                                        <div className="text-[10px] text-ui-text-muted mb-2 bg-ui-base/30 p-1.5 rounded border border-ui-accent/5 flex flex-wrap gap-1.5 items-center">
+                                                            <span className="text-ui-accent/70">[{result?.场景类型 || '未知'}]</span>
                                                             <span className="truncate flex-1" title={result?.场景判定说明}>{result?.场景判定说明}</span>
                                                         </div>
                                                     )}
@@ -3270,19 +3268,19 @@ const ImageManagerModal: React.FC<Props> = ({
                                                     </div>
                                                     
                                                     <details className="mt-3 group/details">
-                                                        <summary className={`text-[11px] text-gray-400 cursor-pointer select-none hover:text-wuxia-gold transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
+                                                        <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                             最终正向提示词
                                                         </summary>
-                                                        <div className="mt-2 text-[10px] text-gray-300/80 bg-black/50 p-2 rounded border border-wuxia-gold/10 whitespace-pre-wrap break-words max-h-24 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                        <div className="mt-2 text-[10px] text-ui-text-secondary/80 bg-ui-base/50 p-2 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-24 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                             {result?.最终正向提示词 || result?.生图词组 || '未记录提示词'}
                                                         </div>
                                                     </details>
                                                     {!!result?.最终负向提示词 && (
                                                         <details className="mt-2 group/details">
-                                                            <summary className={`text-[11px] text-gray-400 cursor-pointer select-none hover:text-wuxia-gold transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
+                                                            <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                                 最终负面提示词
                                                             </summary>
-                                                            <div className="mt-2 text-[10px] text-gray-300/80 bg-black/50 p-2 rounded border border-wuxia-gold/10 whitespace-pre-wrap break-words max-h-24 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                            <div className="mt-2 text-[10px] text-ui-text-secondary/80 bg-ui-base/50 p-2 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-24 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                                 {result.最终负向提示词}
                                                             </div>
                                                         </details>
@@ -3303,14 +3301,14 @@ const ImageManagerModal: React.FC<Props> = ({
     );
 
     const renderHistoryTab = () => (
-        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
+        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
             
             <div className="relative z-10 flex flex-col h-full">
-                <div className="flex flex-wrap items-center justify-between border-b border-wuxia-gold/10 pb-4 mb-4 shrink-0 gap-4">
+                <div className="flex flex-wrap items-center justify-between border-b border-ui-accent/10 pb-4 mb-4 shrink-0 gap-4">
                     <div>
-                        <div className="text-wuxia-gold font-serif text-xl tracking-wider text-shadow-glow">全部生成历史</div>
-                        <div className="text-[10px] text-gray-500 mt-1 uppercase tracking-widest">Chronicles of the Past</div>
+                        <div className="text-ui-accent font-sans text-xl tracking-wider text-shadow-glow">全部生成历史</div>
+                        <div className="text-[10px] text-ui-text-muted mt-1 uppercase tracking-widest">Chronicles of the Past</div>
                     </div>
                     <div className="flex flex-wrap gap-2">
                         {onClearImageHistory && (
@@ -3351,8 +3349,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                     const status = result?.状态 || 'success';
                                     
                                     return (
-                                        <div key={entry.key} className="rounded border border-wuxia-gold/20 bg-black/40 overflow-hidden flex flex-col xl:flex-row group hover:border-wuxia-gold/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300">
-                                            <div className="xl:w-1/3 aspect-[16/9] xl:aspect-auto xl:min-h-[240px] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b xl:border-b-0 xl:border-r border-wuxia-gold/10 flex items-center justify-center relative overflow-hidden">
+                                        <div key={entry.key} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col xl:flex-row group hover:border-ui-accent/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300">
+                                            <div className="xl:w-1/3 aspect-[16/9] xl:aspect-auto xl:min-h-[240px] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b xl:border-b-0 xl:border-r border-ui-accent/10 flex items-center justify-center relative overflow-hidden">
                                                 {imageSrc ? (
                                                     <button
                                                         type="button"
@@ -3363,24 +3361,24 @@ const ImageManagerModal: React.FC<Props> = ({
                                                         <img src={imageSrc} alt={result?.摘要 || '场景'} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                                                     </button>
                                                 ) : (
-                                                    <div className="text-xs text-gray-500 font-serif">图片不可用</div>
+                                                    <div className="text-xs text-ui-text-muted font-sans">图片不可用</div>
                                                 )}
                                                 <div className="absolute top-2 left-2 flex flex-col gap-1.5 opacity-90 transition-opacity group-hover:opacity-100">
-                                                    <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-black/60 shadow-md ${状态样式[status]}`}>
+                                                    <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 shadow-md ${状态样式[status]}`}>
                                                         {状态文案[status]}
                                                     </span>
-                                                    <span className="rounded border border-wuxia-gold/40 bg-black/60 backdrop-blur-sm px-2 py-0.5 text-[10px] text-wuxia-gold/80 shadow-md w-fit">
+                                                    <span className="rounded border border-ui-accent/40 bg-ui-base/60 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent/80 shadow-md w-fit">
                                                         场景
                                                     </span>
                                                 </div>
                                             </div>
                                             
                                             <div className="p-4 flex flex-col flex-1 bg-gradient-to-b xl:bg-gradient-to-r from-transparent to-black/30">
-                                                <div className="flex items-start justify-between gap-3 border-b border-wuxia-gold/10 pb-3 mb-4">
+                                                <div className="flex items-start justify-between gap-3 border-b border-ui-accent/10 pb-3 mb-4">
                                                     <div>
-                                                        <div className="text-lg font-serif text-wuxia-gold/90">{result?.摘要 || '未命名场景'}</div>
-                                                        <div className="text-[10px] text-gray-500 mt-1 flex gap-2 items-center">
-                                                            <span className="px-1.5 py-0.5 rounded border border-wuxia-gold/20 bg-wuxia-gold/5 text-wuxia-gold/70">{result?.场景类型 || '未分类'}</span>
+                                                        <div className="text-lg font-sans text-ui-accent/90">{result?.摘要 || '未命名场景'}</div>
+                                                        <div className="text-[10px] text-ui-text-muted mt-1 flex gap-2 items-center">
+                                                            <span className="px-1.5 py-0.5 rounded border border-ui-accent/20 bg-ui-accent/5 text-ui-accent/70">{result?.场景类型 || '未分类'}</span>
                                                             <span className="font-mono">{格式化时间(result?.生成时间)}</span>
                                                         </div>
                                                     </div>
@@ -3394,17 +3392,17 @@ const ImageManagerModal: React.FC<Props> = ({
                                                 </div>
                                                 
                                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 flex-1">
-                                                    <div className="rounded border border-wuxia-gold/10 bg-black/50 p-3">
-                                                        <div className="text-wuxia-gold/50 text-[10px] mb-1">使用模型</div>
-                                                        <div className="text-gray-300 text-xs font-mono break-words">{result.使用模型 || '未记录'}</div>
+                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-3">
+                                                        <div className="text-ui-accent/50 text-[10px] mb-1">使用模型</div>
+                                                        <div className="text-ui-text-secondary text-xs font-mono break-words">{result.使用模型 || '未记录'}</div>
                                                     </div>
-                                                    <div className="rounded border border-wuxia-gold/10 bg-black/50 p-3">
-                                                        <div className="text-wuxia-gold/50 text-[10px] mb-1">画风偏好 / 附加预设</div>
-                                                        <div className="text-gray-300 text-xs font-mono break-words">{[result.画风, result.画师串].filter(Boolean).join(' / ') || '无'}</div>
+                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-3">
+                                                        <div className="text-ui-accent/50 text-[10px] mb-1">画风偏好 / 附加预设</div>
+                                                        <div className="text-ui-text-secondary text-xs font-mono break-words">{[result.画风, result.画师串].filter(Boolean).join(' / ') || '无'}</div>
                                                     </div>
-                                                    <div className="rounded border border-wuxia-gold/10 bg-black/50 p-3 md:col-span-2">
-                                                        <div className="text-wuxia-gold/50 text-[10px] mb-1">本地路径</div>
-                                                        <div className="text-gray-300 text-[10px] font-mono break-all">{格式化本地图片描述(result.本地路径)}</div>
+                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-3 md:col-span-2">
+                                                        <div className="text-ui-accent/50 text-[10px] mb-1">本地路径</div>
+                                                        <div className="text-ui-text-secondary text-[10px] font-mono break-all">{格式化本地图片描述(result.本地路径)}</div>
                                                     </div>
                                                     {result.错误信息 && (
                                                         <div className="rounded border border-red-900/40 bg-red-950/20 p-3 md:col-span-2 text-red-200 text-xs font-mono break-words">
@@ -3415,26 +3413,26 @@ const ImageManagerModal: React.FC<Props> = ({
                                                 
                                                 <div className="flex flex-col gap-2">
                                                     <details className="group/details">
-                                                        <summary className={`text-[11px] text-gray-400 cursor-pointer select-none hover:text-wuxia-gold transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
+                                                        <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                             最终正向提示词
                                                         </summary>
-                                                        <div className="mt-2 text-[10px] text-gray-400/80 bg-black/80 p-3 rounded border border-wuxia-gold/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                        <div className="mt-2 text-[10px] text-ui-text-muted/80 bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                             {result.最终正向提示词 || result.生图词组 || '未记录提示词'}
                                                         </div>
                                                     </details>
                                                     {!!result.最终负向提示词 && (
                                                         <details className="group/details">
-                                                            <summary className={`text-[11px] text-gray-400 cursor-pointer select-none hover:text-wuxia-gold transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
+                                                            <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                                 最终负面提示词
                                                             </summary>
-                                                            <div className="mt-2 text-[10px] text-gray-400/80 bg-black/80 p-3 rounded border border-wuxia-gold/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                            <div className="mt-2 text-[10px] text-ui-text-muted/80 bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                                 {result.最终负向提示词}
                                                             </div>
                                                         </details>
                                                     )}
                                                 </div>
                                                 
-                                                <div className="mt-4 pt-3 flex flex-wrap justify-end gap-2 border-t border-wuxia-gold/10">
+                                                <div className="mt-4 pt-3 flex flex-wrap justify-end gap-2 border-t border-ui-accent/10">
                                                     {imageSrc && (
                                                         <button
                                                             type="button"
@@ -3485,8 +3483,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                 const hasLocalCopy = 是否存在本地图片副本(result);
                                 
                                 return (
-                                    <div key={entry.key} className="rounded border border-wuxia-gold/20 bg-black/40 overflow-hidden flex flex-col xl:flex-row group hover:border-wuxia-gold/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300">
-                                        <div className="xl:w-1/3 aspect-[3/4] xl:aspect-auto xl:min-h-[300px] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b xl:border-b-0 xl:border-r border-wuxia-gold/10 flex items-center justify-center relative overflow-hidden">
+                                    <div key={entry.key} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col xl:flex-row group hover:border-ui-accent/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300">
+                                        <div className="xl:w-1/3 aspect-[3/4] xl:aspect-auto xl:min-h-[300px] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b xl:border-b-0 xl:border-r border-ui-accent/10 flex items-center justify-center relative overflow-hidden">
                                             {imageSrc ? (
                                                 <button
                                                     type="button"
@@ -3497,25 +3495,25 @@ const ImageManagerModal: React.FC<Props> = ({
                                                     <img src={imageSrc} alt={`${record.NPC姓名} 图片`} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                                                 </button>
                                             ) : (
-                                                    <div className="text-xs text-gray-500 font-serif">图片不可用</div>
+                                                    <div className="text-xs text-ui-text-muted font-sans">图片不可用</div>
                                             )}
                                             <div className="absolute top-2 left-2 flex flex-col gap-1.5 opacity-90 transition-opacity group-hover:opacity-100">
-                                                <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-black/60 shadow-md ${状态样式[status]}`}>
+                                                <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 shadow-md ${状态样式[status]}`}>
                                                     {状态文案[status]}
                                                 </span>
-                                                <span className="rounded border border-wuxia-gold/40 bg-black/60 backdrop-blur-sm px-2 py-0.5 text-[10px] text-wuxia-gold/80 shadow-md w-fit">
+                                                <span className="rounded border border-ui-accent/40 bg-ui-base/60 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent/80 shadow-md w-fit">
                                                     角色
                                                 </span>
                                             </div>
                                         </div>
                                         
                                         <div className="p-4 flex flex-col flex-1 bg-gradient-to-b xl:bg-gradient-to-r from-transparent to-black/30">
-                                            <div className="flex items-start justify-between gap-3 border-b border-wuxia-gold/10 pb-3 mb-4">
+                                            <div className="flex items-start justify-between gap-3 border-b border-ui-accent/10 pb-3 mb-4">
                                                 <div>
-                                                    <div className="text-lg font-serif text-wuxia-gold/90">{record.NPC姓名}</div>
-                                                    <div className="text-[10px] text-gray-500 mt-1 flex gap-2 items-center">
+                                                    <div className="text-lg font-sans text-ui-accent/90">{record.NPC姓名}</div>
+                                                    <div className="text-[10px] text-ui-text-muted mt-1 flex gap-2 items-center">
                                                         <span>{record.NPC性别 || '未知'}</span>
-                                                        <span className="px-1.5 py-0.5 rounded border border-wuxia-gold/20 bg-wuxia-gold/5 text-wuxia-gold/70">{获取NPC构图文案(result.构图, result.部位)}</span>
+                                                        <span className="px-1.5 py-0.5 rounded border border-ui-accent/20 bg-ui-accent/5 text-ui-accent/70">{获取NPC构图文案(result.构图, result.部位)}</span>
                                                         <span className="font-mono">{格式化时间(result.生成时间)}</span>
                                                     </div>
                                                 </div>
@@ -3529,17 +3527,17 @@ const ImageManagerModal: React.FC<Props> = ({
                                             </div>
                                             
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 flex-1">
-                                                <div className="rounded border border-wuxia-gold/10 bg-black/50 p-3">
-                                                    <div className="text-wuxia-gold/50 text-[10px] mb-1">使用模型</div>
-                                                    <div className="text-gray-300 text-xs font-mono break-words">{result.使用模型 || '未记录'}</div>
+                                                <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-3">
+                                                    <div className="text-ui-accent/50 text-[10px] mb-1">使用模型</div>
+                                                    <div className="text-ui-text-secondary text-xs font-mono break-words">{result.使用模型 || '未记录'}</div>
                                                 </div>
-                                                <div className="rounded border border-wuxia-gold/10 bg-black/50 p-3">
-                                                    <div className="text-wuxia-gold/50 text-[10px] mb-1">画风偏好 / 附加预设</div>
-                                                    <div className="text-gray-300 text-xs font-mono break-words">{[result.画风, result.画师串].filter(Boolean).join(' / ') || '无'}</div>
+                                                <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-3">
+                                                    <div className="text-ui-accent/50 text-[10px] mb-1">画风偏好 / 附加预设</div>
+                                                    <div className="text-ui-text-secondary text-xs font-mono break-words">{[result.画风, result.画师串].filter(Boolean).join(' / ') || '无'}</div>
                                                 </div>
-                                                <div className="rounded border border-wuxia-gold/10 bg-black/50 p-3 md:col-span-2">
-                                                    <div className="text-wuxia-gold/50 text-[10px] mb-1">本地路径</div>
-                                                    <div className="text-gray-300 text-[10px] font-mono break-all">{格式化本地图片描述(result.本地路径)}</div>
+                                                <div className="rounded border border-ui-accent/10 bg-ui-base/50 p-3 md:col-span-2">
+                                                    <div className="text-ui-accent/50 text-[10px] mb-1">本地路径</div>
+                                                    <div className="text-ui-text-secondary text-[10px] font-mono break-all">{格式化本地图片描述(result.本地路径)}</div>
                                                 </div>
                                                 {result.错误信息 && (
                                                     <div className="rounded border border-red-900/40 bg-red-950/20 p-3 md:col-span-2 text-red-200 text-xs font-mono break-words">
@@ -3550,34 +3548,34 @@ const ImageManagerModal: React.FC<Props> = ({
                                             
                                             <div className="flex flex-col gap-2">
                                                 <details className="group/details">
-                                                    <summary className={`text-[11px] text-gray-400 cursor-pointer select-none hover:text-wuxia-gold transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
+                                                    <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                         最终正向提示词
                                                     </summary>
-                                                    <div className="mt-2 text-[10px] text-gray-400/80 bg-black/80 p-3 rounded border border-wuxia-gold/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                    <div className="mt-2 text-[10px] text-ui-text-muted/80 bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                         {result.最终正向提示词 || result.生图词组 || '未记录提示词'}
                                                     </div>
                                                 </details>
                                                 {!!result.最终负向提示词 && (
                                                     <details className="group/details">
-                                                        <summary className={`text-[11px] text-gray-400 cursor-pointer select-none hover:text-wuxia-gold transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
+                                                        <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                             最终负面提示词
                                                         </summary>
-                                                        <div className="mt-2 text-[10px] text-gray-400/80 bg-black/80 p-3 rounded border border-wuxia-gold/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                        <div className="mt-2 text-[10px] text-ui-text-muted/80 bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                             {result.最终负向提示词}
                                                         </div>
                                                     </details>
                                                 )}
                                                 <details className="group/details">
-                                                    <summary className={`text-[11px] text-gray-400 cursor-pointer select-none hover:text-wuxia-gold transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
+                                                    <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                         原始描述
                                                     </summary>
-                                                    <div className="mt-2 text-[10px] text-gray-400/80 bg-black/80 p-3 rounded border border-wuxia-gold/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                    <div className="mt-2 text-[10px] text-ui-text-muted/80 bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                         {result.原始描述 || '未记录描述'}
                                                     </div>
                                                 </details>
                                             </div>
                                             
-                                            <div className="mt-4 pt-3 flex flex-wrap justify-end gap-2 border-t border-wuxia-gold/10">
+                                            <div className="mt-4 pt-3 flex flex-wrap justify-end gap-2 border-t border-ui-accent/10">
                                                 {imageSrc && (
                                                     <button
                                                         type="button"
@@ -3610,9 +3608,9 @@ const ImageManagerModal: React.FC<Props> = ({
                         </div>
                     ) : (
                         <div className="flex-1 flex flex-col items-center justify-center text-center p-10 min-h-[400px]">
-                            <div className="text-wuxia-gold/20 text-6xl mb-4 font-serif"><IconScroll size={64} /></div>
-                            <div className="text-wuxia-gold/60 font-serif text-lg mb-2">暂无历史记录</div>
-                            <div className="text-gray-500 text-xs">成功、失败与处理中记录都会在这里留档，目前尚无记录。</div>
+                            <div className="text-ui-accent/20 text-6xl mb-4 font-sans"><IconScroll size={64} /></div>
+                            <div className="text-ui-accent/60 font-sans text-lg mb-2">暂无历史记录</div>
+                            <div className="text-ui-text-muted text-xs">成功、失败与处理中记录都会在这里留档，目前尚无记录。</div>
                         </div>
                     )}
                 </div>
@@ -3621,14 +3619,14 @@ const ImageManagerModal: React.FC<Props> = ({
     );
 
     const renderPresetsTab = () => (
-        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
+        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
             
             <div className="relative z-10 flex flex-col h-full">
-                <div className="flex flex-wrap items-center justify-between border-b border-wuxia-gold/10 pb-4 mb-4 shrink-0 gap-4">
+                <div className="flex flex-wrap items-center justify-between border-b border-ui-accent/10 pb-4 mb-4 shrink-0 gap-4">
                     <div>
-                        <div className="text-wuxia-gold font-serif text-xl tracking-wider text-shadow-glow">规则预设</div>
-                        <div className="text-[10px] text-gray-500 mt-1 uppercase tracking-widest">Formation Matrices</div>
+                        <div className="text-ui-accent font-sans text-xl tracking-wider text-shadow-glow">规则预设</div>
+                        <div className="text-[10px] text-ui-text-muted mt-1 uppercase tracking-widest">Formation Matrices</div>
                     </div>
                     <button
                         type="button"
@@ -3641,18 +3639,18 @@ const ImageManagerModal: React.FC<Props> = ({
                 </div>
 
                 <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-6">
-                    <div className="rounded border border-wuxia-gold/20 bg-black/40 p-5 relative group hover:border-wuxia-gold/40 transition-colors">
-                        <div className="absolute top-0 right-0 px-2 py-0.5 bg-wuxia-gold/10 border-b border-l border-wuxia-gold/20 text-[10px] text-wuxia-gold/80 font-serif rounded-bl">
+                    <div className="rounded border border-ui-accent/20 bg-ui-base/40 p-5 relative group hover:border-ui-accent/40 transition-colors">
+                        <div className="absolute top-0 right-0 px-2 py-0.5 bg-ui-accent/10 border-b border-l border-ui-accent/20 text-[10px] text-ui-accent/80 font-sans rounded-bl">
                             灵蕴附加
                         </div>
                         <div className="mb-4">
-                            <div className="text-sm font-serif text-wuxia-gold/90">自动画师串预设</div>
-                            <div className="text-[10px] text-gray-500 mt-1">自动生图时默认附加的画师串预设。</div>
+                            <div className="text-sm font-sans text-ui-accent/90">自动画师串预设</div>
+                            <div className="text-[10px] text-ui-text-muted mt-1">自动生图时默认附加的画师串预设。</div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">生灵附加 (NPC)</label>
-                                <select value={presetFeature?.当前NPC画师串预设ID || ''} onChange={(e) => handleSelectAutoArtistPreset('npc', e.target.value)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all font-serif">
+                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">生灵附加 (NPC)</label>
+                                <select value={presetFeature?.当前NPC画师串预设ID || ''} onChange={(e) => handleSelectAutoArtistPreset('npc', e.target.value)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all font-sans">
                                     <option value="">不启用</option>
                                     {autoNpcArtistPresets.map((preset) => (
                                         <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -3660,8 +3658,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                 </select>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">NPC PNG预设</label>
-                                <select value={presetFeature?.当前NPCPNG画风预设ID || ''} onChange={(e) => handleSelectAutoPngPreset('npc', e.target.value)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all font-serif">
+                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">NPC PNG预设</label>
+                                <select value={presetFeature?.当前NPCPNG画风预设ID || ''} onChange={(e) => handleSelectAutoPngPreset('npc', e.target.value)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all font-sans">
                                     <option value="">不启用</option>
                                     {pngStylePresets.map((preset) => (
                                         <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -3669,8 +3667,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                 </select>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">场景预设</label>
-                                <select value={presetFeature?.当前场景画师串预设ID || ''} onChange={(e) => handleSelectAutoArtistPreset('scene', e.target.value)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all font-serif">
+                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">场景预设</label>
+                                <select value={presetFeature?.当前场景画师串预设ID || ''} onChange={(e) => handleSelectAutoArtistPreset('scene', e.target.value)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all font-sans">
                                     <option value="">不启用</option>
                                     {autoSceneArtistPresets.map((preset) => (
                                         <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -3678,8 +3676,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                 </select>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">场景 PNG预设</label>
-                                <select value={presetFeature?.当前场景PNG画风预设ID || ''} onChange={(e) => handleSelectAutoPngPreset('scene', e.target.value)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all font-serif">
+                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">场景 PNG预设</label>
+                                <select value={presetFeature?.当前场景PNG画风预设ID || ''} onChange={(e) => handleSelectAutoPngPreset('scene', e.target.value)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all font-sans">
                                     <option value="">不启用</option>
                                     {pngStylePresets.map((preset) => (
                                         <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -3689,14 +3687,14 @@ const ImageManagerModal: React.FC<Props> = ({
                         </div>
                     </div>
 
-                    <div className="rounded border border-wuxia-gold/20 bg-black/40 p-5 relative group hover:border-wuxia-gold/40 transition-colors">
-                        <div className="absolute top-0 right-0 px-2 py-0.5 bg-wuxia-gold/10 border-b border-l border-wuxia-gold/20 text-[10px] text-wuxia-gold/80 font-serif rounded-bl">
+                    <div className="rounded border border-ui-accent/20 bg-ui-base/40 p-5 relative group hover:border-ui-accent/40 transition-colors">
+                        <div className="absolute top-0 right-0 px-2 py-0.5 bg-ui-accent/10 border-b border-l border-ui-accent/20 text-[10px] text-ui-accent/80 font-sans rounded-bl">
                             角色锚点
                         </div>
-                        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-wuxia-gold/10 pb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-ui-accent/10 pb-3">
                             <div>
-                                <div className="text-sm font-serif text-wuxia-gold/90">角色锚定管理</div>
-                                <div className="text-[10px] text-gray-500 mt-1">角色锚点严格跟随 NPC，每个角色只保留一个锚点。后续生图会直接附加锚点，词组转化器只生成镜头、动作、构图与环境。</div>
+                                <div className="text-sm font-sans text-ui-accent/90">角色锚定管理</div>
+                                <div className="text-[10px] text-ui-text-muted mt-1">角色锚点严格跟随 NPC，每个角色只保留一个锚点。后续生图会直接附加锚点，词组转化器只生成镜头、动作、构图与环境。</div>
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 <button
@@ -3715,10 +3713,10 @@ const ImageManagerModal: React.FC<Props> = ({
                         <div className="grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-4">
                             <div className="space-y-3">
                                 <div className="space-y-2">
-                                    <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">锚点列表</label>
+                                    <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">锚点列表</label>
                                     <div className="space-y-3 max-h-[420px] overflow-y-auto custom-scrollbar pr-1">
                                         {characterAnchors.length <= 0 ? (
-                                            <div className="rounded border border-dashed border-wuxia-gold/20 bg-black/20 p-4 text-xs text-gray-500 text-center">
+                                            <div className="rounded border border-dashed border-ui-accent/20 bg-ui-base/20 p-4 text-xs text-ui-text-muted text-center">
                                                 暂无角色锚点
                                             </div>
                                         ) : (
@@ -3733,19 +3731,19 @@ const ImageManagerModal: React.FC<Props> = ({
                                                             setCharacterAnchorEditorId(anchor.id);
                                                             setCharacterAnchorNpcId(anchor.npcId);
                                                         }}
-                                                        className={`w-full rounded border p-3 text-left transition-all duration-300 ${isSelected ? 'border-wuxia-gold/80 bg-wuxia-gold/10 shadow-[0_0_16px_rgba(212,175,55,0.25)]' : 'border-wuxia-gold/10 bg-black/40 hover:border-wuxia-gold/40 hover:bg-white/5'}`}
+                                                        className={`w-full rounded border p-3 text-left transition-all duration-300 ${isSelected ? 'border-ui-accent/80 bg-ui-accent/10 shadow-[0_0_16px_rgba(212,175,55,0.25)]' : 'border-ui-accent/10 bg-ui-base/40 hover:border-ui-accent/40 hover:bg-white/5'}`}
                                                     >
                                                         <div className="flex items-start justify-between gap-2">
                                                             <div className="min-w-0">
-                                                                <div className={`text-sm font-serif truncate ${isSelected ? 'text-wuxia-gold' : 'text-gray-300'}`}>{anchor.名称 || '未命名锚点'}</div>
-                                                                <div className="text-[10px] text-gray-500 mt-1 truncate">{npcName || '未绑定角色'}</div>
+                                                                <div className={`text-sm font-sans truncate ${isSelected ? 'text-ui-accent' : 'text-ui-text-secondary'}`}>{anchor.名称 || '未命名锚点'}</div>
+                                                                <div className="text-[10px] text-ui-text-muted mt-1 truncate">{npcName || '未绑定角色'}</div>
                                                             </div>
                                                             <div className="flex flex-col items-end gap-1 shrink-0">
-                                                                <span className={`text-[10px] px-2 py-0.5 rounded border ${anchor.是否启用 ? 'border-emerald-700/50 text-emerald-300 bg-emerald-950/20' : 'border-gray-700 text-gray-400 bg-black/30'}`}>{anchor.是否启用 ? '启用' : '停用'}</span>
-                                                                {anchor.场景生图自动注入 && <span className="text-[10px] text-wuxia-gold/60">场景联动</span>}
+                                                                <span className={`text-[10px] px-2 py-0.5 rounded border ${anchor.是否启用 ? 'border-emerald-700/50 text-emerald-300 bg-emerald-950/20' : 'border-gray-700 text-ui-text-muted bg-ui-base/30'}`}>{anchor.是否启用 ? '启用' : '停用'}</span>
+                                                                {anchor.场景生图自动注入 && <span className="text-[10px] text-ui-accent/60">场景联动</span>}
                                                             </div>
                                                         </div>
-                                                        <div className="text-[10px] text-gray-500 mt-2 line-clamp-3">{anchor.正面提示词 || '未填写稳定提示词'}</div>
+                                                        <div className="text-[10px] text-ui-text-muted mt-2 line-clamp-3">{anchor.正面提示词 || '未填写稳定提示词'}</div>
                                                     </button>
                                                 );
                                             })
@@ -3757,7 +3755,7 @@ const ImageManagerModal: React.FC<Props> = ({
                             <div className="space-y-4">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                     <div className="space-y-2">
-                                        <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">绑定 NPC</label>
+                                        <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">绑定 NPC</label>
                                         <select
                                             value={characterAnchorDraft?.npcId || characterAnchorNpcId}
                                             onChange={(e) => {
@@ -3766,7 +3764,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                 setCharacterAnchorNpcId(nextNpcId);
                                             }}
                                             disabled={characterAnchorExtractStage === 'extracting'}
-                                            className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all font-serif"
+                                            className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all font-sans"
                                         >
                                             <option value="">请选择角色</option>
                                             {characterAnchorNpcOptions.map((npc) => (
@@ -3775,7 +3773,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         </select>
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">提取附加要求</label>
+                                        <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">提取附加要求</label>
                                         <input
                                             type="text"
                                             value={characterAnchorExtractRequirement}
@@ -3783,7 +3781,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             onKeyDown={预设输入拦截键盘事件}
                                             placeholder="例如：更重视脸部、发色、胸型和常驻衣着"
                                             disabled={characterAnchorExtractStage === 'extracting'}
-                                            className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all"
+                                            className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all"
                                         />
                                     </div>
                                 </div>
@@ -3794,7 +3792,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             ? 'border-red-900/40 bg-red-950/20 text-red-300'
                                             : characterAnchorExtractStage === 'done'
                                                 ? 'border-emerald-900/40 bg-emerald-950/20 text-emerald-300'
-                                                : 'border-wuxia-gold/20 bg-black/30 text-wuxia-gold/80'
+                                                : 'border-ui-accent/20 bg-ui-base/30 text-ui-accent/80'
                                     }`}>
                                         {characterAnchorExtractMessage}
                                     </div>
@@ -3803,79 +3801,79 @@ const ImageManagerModal: React.FC<Props> = ({
                                 {characterAnchorDraft ? (
                                     <>
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">锚点名称</label>
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">锚点名称</label>
                                             <input
                                                 type="text"
                                                 value={characterAnchorDraft.名称}
                                                 onChange={(e) => setCharacterAnchorDraft((prev) => prev ? { ...prev, 名称: e.target.value } : prev)}
                                                 onKeyDown={预设输入拦截键盘事件}
-                                                className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-wuxia-gold/90 outline-none focus:border-wuxia-gold/50 transition-all font-serif"
+                                                className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-accent/90 outline-none focus:border-ui-accent/50 transition-all font-sans"
                                             />
                                         </div>
 
                                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                            <div className="rounded border border-wuxia-gold/10 bg-black/30 p-3 flex items-center justify-between gap-3">
+                                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 flex items-center justify-between gap-3">
                                                 <div>
-                                                    <div className="text-[11px] text-wuxia-gold/70 uppercase tracking-wider">启用锚点</div>
-                                                    <div className="text-[10px] text-gray-500 mt-1">关闭后不参与生图</div>
+                                                    <div className="text-[11px] text-ui-accent/70 uppercase tracking-wider">启用锚点</div>
+                                                    <div className="text-[10px] text-ui-text-muted mt-1">关闭后不参与生图</div>
                                                 </div>
-                                                <ToggleSwitch checked={characterAnchorDraft.是否启用 !== false} onChange={(next) => setCharacterAnchorDraft((prev) => prev ? { ...prev, 是否启用: next } : prev)} ariaLabel="切换角色锚点启用" />
+                                                <Toggle checked={characterAnchorDraft.是否启用 !== false} onChange={(next) => setCharacterAnchorDraft((prev) => prev ? { ...prev, 是否启用: next } : prev)} />
                                             </div>
-                                            <div className="rounded border border-wuxia-gold/10 bg-black/30 p-3 flex items-center justify-between gap-3">
+                                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 flex items-center justify-between gap-3">
                                                 <div>
-                                                    <div className="text-[11px] text-wuxia-gold/70 uppercase tracking-wider">默认附加</div>
-                                                    <div className="text-[10px] text-gray-500 mt-1">NPC 单图自动带入</div>
+                                                    <div className="text-[11px] text-ui-accent/70 uppercase tracking-wider">默认附加</div>
+                                                    <div className="text-[10px] text-ui-text-muted mt-1">NPC 单图自动带入</div>
                                                 </div>
-                                                <ToggleSwitch checked={characterAnchorDraft.生成时默认附加 === true} onChange={(next) => setCharacterAnchorDraft((prev) => prev ? { ...prev, 生成时默认附加: next } : prev)} ariaLabel="切换默认附加" />
+                                                <Toggle checked={characterAnchorDraft.生成时默认附加 === true} onChange={(next) => setCharacterAnchorDraft((prev) => prev ? { ...prev, 生成时默认附加: next } : prev)} />
                                             </div>
-                                            <div className="rounded border border-wuxia-gold/10 bg-black/30 p-3 flex items-center justify-between gap-3">
+                                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 flex items-center justify-between gap-3">
                                                 <div>
-                                                    <div className="text-[11px] text-wuxia-gold/70 uppercase tracking-wider">场景联动</div>
-                                                    <div className="text-[10px] text-gray-500 mt-1">场景图自动注入</div>
+                                                    <div className="text-[11px] text-ui-accent/70 uppercase tracking-wider">场景联动</div>
+                                                    <div className="text-[10px] text-ui-text-muted mt-1">场景图自动注入</div>
                                                 </div>
-                                                <ToggleSwitch checked={characterAnchorDraft.场景生图自动注入 === true} onChange={(next) => setCharacterAnchorDraft((prev) => prev ? { ...prev, 场景生图自动注入: next } : prev)} ariaLabel="切换场景联动" />
+                                                <Toggle checked={characterAnchorDraft.场景生图自动注入 === true} onChange={(next) => setCharacterAnchorDraft((prev) => prev ? { ...prev, 场景生图自动注入: next } : prev)} />
                                             </div>
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">正面提示词</label>
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">正面提示词</label>
                                             <textarea
                                                 value={characterAnchorDraft.正面提示词}
                                                 onChange={(e) => setCharacterAnchorDraft((prev) => prev ? { ...prev, 正面提示词: e.target.value } : prev)}
                                                 onKeyDown={预设输入拦截键盘事件}
                                                 rows={6}
-                                                className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono"
+                                                className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">负面提示词</label>
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">负面提示词</label>
                                             <textarea
                                                 value={characterAnchorDraft.负面提示词}
                                                 onChange={(e) => setCharacterAnchorDraft((prev) => prev ? { ...prev, 负面提示词: e.target.value } : prev)}
                                                 onKeyDown={预设输入拦截键盘事件}
                                                 rows={3}
-                                                className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono"
+                                                className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono"
                                             />
                                         </div>
 
                                         <div className="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-3">
-                                            <div className="rounded border border-wuxia-gold/10 bg-black/30 p-3">
-                                                <div className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider mb-2">结构化特征</div>
-                                                <div className="text-[11px] text-gray-400 whitespace-pre-wrap break-words font-mono leading-relaxed">
+                                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3">
+                                                <div className="text-[11px] text-ui-accent/60 uppercase tracking-wider mb-2">结构化特征</div>
+                                                <div className="text-[11px] text-ui-text-muted whitespace-pre-wrap break-words font-mono leading-relaxed">
                                                     {读取角色锚点特征摘要(characterAnchorDraft)}
                                                 </div>
                                             </div>
-                                            <div className="rounded border border-wuxia-gold/10 bg-black/30 p-3 space-y-2">
-                                                <div className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider">当前状态</div>
-                                                <div className="text-[11px] text-gray-400">来源：{characterAnchorDraft.来源}</div>
-                                                <div className="text-[11px] text-gray-400">模型：{characterAnchorDraft.提取模型信息 || '未记录'}</div>
-                                                <div className="text-[11px] text-gray-400">绑定角色：{characterAnchorNpcOptions.find((item) => item.id === characterAnchorDraft.npcId)?.姓名 || '未绑定'}</div>
+                                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 space-y-2">
+                                                <div className="text-[11px] text-ui-accent/60 uppercase tracking-wider">当前状态</div>
+                                                <div className="text-[11px] text-ui-text-muted">来源：{characterAnchorDraft.来源}</div>
+                                                <div className="text-[11px] text-ui-text-muted">模型：{characterAnchorDraft.提取模型信息 || '未记录'}</div>
+                                                <div className="text-[11px] text-ui-text-muted">绑定角色：{characterAnchorNpcOptions.find((item) => item.id === characterAnchorDraft.npcId)?.姓名 || '未绑定'}</div>
                                             </div>
                                         </div>
                                     </>
                                 ) : (
-                                    <div className="rounded border border-dashed border-wuxia-gold/20 bg-black/20 p-6 text-sm text-wuxia-gold/40 text-center font-serif">
+                                    <div className="rounded border border-dashed border-ui-accent/20 bg-ui-base/20 p-6 text-sm text-ui-accent/40 text-center font-sans">
                                         请选择一个 NPC，再直接 AI 提取该角色的唯一锚点。
                                     </div>
                                 )}
@@ -3883,14 +3881,14 @@ const ImageManagerModal: React.FC<Props> = ({
                         </div>
                     </div>
 
-                    <div className="rounded border border-wuxia-gold/20 bg-black/40 p-5 relative group hover:border-wuxia-gold/40 transition-colors">
-                        <div className="absolute top-0 right-0 px-2 py-0.5 bg-wuxia-gold/10 border-b border-l border-wuxia-gold/20 text-[10px] text-wuxia-gold/80 font-serif rounded-bl">
+                    <div className="rounded border border-ui-accent/20 bg-ui-base/40 p-5 relative group hover:border-ui-accent/40 transition-colors">
+                        <div className="absolute top-0 right-0 px-2 py-0.5 bg-ui-accent/10 border-b border-l border-ui-accent/20 text-[10px] text-ui-accent/80 font-sans rounded-bl">
                             PNG画风预设
                         </div>
-                        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-wuxia-gold/10 pb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-ui-accent/10 pb-3">
                             <div>
-                                <div className="text-sm font-serif text-wuxia-gold/90">PNG 解析与画风复用</div>
-                                <div className="text-[10px] text-gray-500 mt-1">导入 PNG 后自动解析并提炼画风，可保存为预设并作为封面。</div>
+                                <div className="text-sm font-sans text-ui-accent/90">PNG 解析与画风复用</div>
+                                <div className="text-[10px] text-ui-text-muted mt-1">导入 PNG 后自动解析并提炼画风，可保存为预设并作为封面。</div>
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 <button
@@ -3918,10 +3916,10 @@ const ImageManagerModal: React.FC<Props> = ({
 
                         <div className="grid grid-cols-1 md:grid-cols-[220px_minmax(0,1fr)] gap-4">
                             <div className="space-y-3">
-                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">预设列表</label>
+                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">预设列表</label>
                                 <div className="space-y-3 max-h-[420px] overflow-y-auto custom-scrollbar pr-1">
                                     {pngStylePresets.length <= 0 ? (
-                                        <div className="rounded border border-dashed border-wuxia-gold/20 bg-black/20 p-4 text-xs text-gray-500 text-center">
+                                        <div className="rounded border border-dashed border-ui-accent/20 bg-ui-base/20 p-4 text-xs text-ui-text-muted text-center">
                                             暂无 PNG 画风预设
                                         </div>
                                     ) : (
@@ -3938,19 +3936,19 @@ const ImageManagerModal: React.FC<Props> = ({
                                                             void onSetCurrentPngStylePreset(preset.id);
                                                         }
                                                     }}
-                                                    className={`w-full rounded border p-3 text-left transition-all duration-300 ${isSelected ? 'border-wuxia-gold/80 bg-wuxia-gold/10 shadow-[0_0_16px_rgba(212,175,55,0.25)]' : 'border-wuxia-gold/10 bg-black/40 hover:border-wuxia-gold/40 hover:bg-white/5'}`}
+                                                    className={`w-full rounded border p-3 text-left transition-all duration-300 ${isSelected ? 'border-ui-accent/80 bg-ui-accent/10 shadow-[0_0_16px_rgba(212,175,55,0.25)]' : 'border-ui-accent/10 bg-ui-base/40 hover:border-ui-accent/40 hover:bg-white/5'}`}
                                                 >
                                                     <div className="flex gap-3 items-center">
-                                                        <div className={`w-20 h-14 rounded border overflow-hidden bg-black/60 flex items-center justify-center ${isSelected ? 'border-wuxia-gold/60' : 'border-wuxia-gold/20'}`}>
+                                                        <div className={`w-20 h-14 rounded border overflow-hidden bg-ui-base/60 flex items-center justify-center ${isSelected ? 'border-ui-accent/60' : 'border-ui-accent/20'}`}>
                                                             {coverSrc ? (
                                                                 <img src={coverSrc} alt={preset.名称} className="w-full h-full object-cover" />
                                                             ) : (
-                                                                <div className="text-[10px] text-gray-500">无封面</div>
+                                                                <div className="text-[10px] text-ui-text-muted">无封面</div>
                                                             )}
                                                         </div>
                                                         <div className="flex-1 min-w-0">
-                                                            <div className={`text-sm font-serif truncate ${isSelected ? 'text-wuxia-gold' : 'text-gray-300'}`}>{preset.名称 || '未命名预设'}{preset.id === currentPngStylePresetId ? ' · 当前' : ''}</div>
-                                                            <div className="text-[10px] text-gray-500 mt-1 line-clamp-2">
+                                                            <div className={`text-sm font-sans truncate ${isSelected ? 'text-ui-accent' : 'text-ui-text-secondary'}`}>{preset.名称 || '未命名预设'}{preset.id === currentPngStylePresetId ? ' · 当前' : ''}</div>
+                                                            <div className="text-[10px] text-ui-text-muted mt-1 line-clamp-2">
                                                                 {preset.正面提示词 || '未提炼画风内容'}
                                                             </div>
                                                         </div>
@@ -3967,143 +3965,142 @@ const ImageManagerModal: React.FC<Props> = ({
                                     <>
                                         <div className="grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)] gap-3 items-start">
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">封面</label>
-                                                <div className="rounded border border-wuxia-gold/20 bg-black/40 aspect-[4/3] overflow-hidden flex items-center justify-center">
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">封面</label>
+                                                <div className="rounded border border-ui-accent/20 bg-ui-base/40 aspect-[4/3] overflow-hidden flex items-center justify-center">
                                                     {pngPresetDraft.封面 ? (
                                                         <img src={获取图片资源文本地址(pngPresetDraft.封面)} alt={pngPresetDraft.名称} className="w-full h-full object-cover" />
                                                     ) : (
-                                                        <div className="text-[10px] text-gray-500">未设置封面</div>
+                                                        <div className="text-[10px] text-ui-text-muted">未设置封面</div>
                                                     )}
                                                 </div>
                                             </div>
                                             <div className="space-y-3">
                                                 <div className="space-y-2">
-                                                    <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">预设名称</label>
+                                                    <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">预设名称</label>
                                                     <input
                                                         type="text"
                                                         value={pngPresetDraft.名称}
                                                         onChange={(e) => updatePngPresetDraft((preset) => ({ ...preset, 名称: e.target.value }))}
                                                         onKeyDown={预设输入拦截键盘事件}
-                                                        className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-wuxia-gold/90 outline-none focus:border-wuxia-gold/50 transition-all font-serif"
+                                                        className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-accent/90 outline-none focus:border-ui-accent/50 transition-all font-sans"
                                                     />
                                                 </div>
                                                 <div className="grid grid-cols-2 gap-3 text-[11px]">
-                                                    <div className="rounded border border-wuxia-gold/10 bg-black/40 p-2">
-                                                        <div className="text-wuxia-gold/50 mb-1">来源</div>
-                                                        <div className="text-gray-300">{pngPresetDraft.来源}</div>
+                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/40 p-2">
+                                                        <div className="text-ui-accent/50 mb-1">来源</div>
+                                                        <div className="text-ui-text-secondary">{pngPresetDraft.来源}</div>
                                                     </div>
-                                                    <div className="rounded border border-wuxia-gold/10 bg-black/40 p-2">
-                                                        <div className="text-wuxia-gold/50 mb-1">LoRA 数量</div>
-                                                        <div className="text-gray-300">{pngPresetDraft.参数?.LoRA列表?.length || 0}</div>
+                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/40 p-2">
+                                                        <div className="text-ui-accent/50 mb-1">LoRA 数量</div>
+                                                        <div className="text-ui-text-secondary">{pngPresetDraft.参数?.LoRA列表?.length || 0}</div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">画师串</label>
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">画师串</label>
                                             <textarea
                                                 value={pngPresetDraft.画师串}
                                                 onChange={(e) => updatePngPresetDraft((preset) => ({ ...preset, 画师串: e.target.value }))}
                                                 onKeyDown={预设输入拦截键盘事件}
                                                 rows={3}
-                                                className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono"
+                                                className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">正面提示词</label>
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">正面提示词</label>
                                             <textarea
                                                 value={pngPresetDraft.正面提示词}
                                                 onChange={(e) => updatePngPresetDraft((preset) => ({ ...preset, 正面提示词: e.target.value }))}
                                                 onKeyDown={预设输入拦截键盘事件}
                                                 rows={5}
-                                                className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono"
+                                                className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">负面提示词</label>
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">负面提示词</label>
                                             <textarea
                                                 value={pngPresetDraft.负面提示词}
                                                 onChange={(e) => updatePngPresetDraft((preset) => ({ ...preset, 负面提示词: e.target.value }))}
                                                 onKeyDown={预设输入拦截键盘事件}
                                                 rows={3}
-                                                className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono"
+                                                className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono"
                                             />
                                         </div>
 
-                                        <div className="rounded border border-wuxia-gold/10 bg-black/30 px-3 py-3">
+                                        <div className="rounded border border-ui-accent/10 bg-ui-base/30 px-3 py-3">
                                             <div className="flex items-center justify-between gap-3">
                                                 <div>
-                                                    <div className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider">优先复刻原参数</div>
-                                                    <div className="text-[10px] text-gray-500 mt-1">开启后，当前 PNG 预设会把解析出的步数、采样器、CFG、SMEA 等参数一并下发到生图后端；分辨率与 Seed 会自动剔除。</div>
+                                                    <div className="text-[11px] text-ui-accent/60 uppercase tracking-wider">优先复刻原参数</div>
+                                                    <div className="text-[10px] text-ui-text-muted mt-1">开启后，当前 PNG 预设会把解析出的步数、采样器、CFG、SMEA 等参数一并下发到生图后端；分辨率与 Seed 会自动剔除。</div>
                                                 </div>
-                                                <ToggleSwitch
+                                                <Toggle
                                                     checked={pngPresetDraft.优先复刻原参数 === true}
                                                     onChange={(next) => updatePngPresetDraft((preset) => ({ ...preset, 优先复刻原参数: next }))}
-                                                    ariaLabel="切换优先复刻原参数"
-                                                />
+                                                                                                   />
                                             </div>
                                         </div>
 
                                         <details className="group/details">
-                                            <summary className={`text-[11px] text-gray-400 cursor-pointer select-none hover:text-wuxia-gold transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
+                                            <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                 解析参数与元数据
                                             </summary>
-                                            <div className="mt-2 grid grid-cols-1 gap-3 text-[10px] text-gray-400/80">
-                                                <div className="rounded border border-wuxia-gold/10 bg-black/60 p-3 whitespace-pre-wrap break-words font-mono">
-                                                    <div className="text-wuxia-gold/70 mb-2">原始正面提示词</div>
+                                            <div className="mt-2 grid grid-cols-1 gap-3 text-[10px] text-ui-text-muted/80">
+                                                <div className="rounded border border-ui-accent/10 bg-ui-base/60 p-3 whitespace-pre-wrap break-words font-mono">
+                                                    <div className="text-ui-accent/70 mb-2">原始正面提示词</div>
                                                     {pngPresetDraft.原始正面提示词 || '未记录'}
                                                 </div>
-                                                <div className="rounded border border-wuxia-gold/10 bg-black/60 p-3 whitespace-pre-wrap break-words font-mono">
-                                                    <div className="text-wuxia-gold/70 mb-2">剥离后正面提示词</div>
+                                                <div className="rounded border border-ui-accent/10 bg-ui-base/60 p-3 whitespace-pre-wrap break-words font-mono">
+                                                    <div className="text-ui-accent/70 mb-2">剥离后正面提示词</div>
                                                     {pngPresetDraft.剥离后正面提示词 || '未记录'}
                                                 </div>
-                                                <div className="rounded border border-wuxia-gold/10 bg-black/60 p-3 whitespace-pre-wrap break-words font-mono">
-                                                    <div className="text-wuxia-gold/70 mb-2">AI提炼正面提示词</div>
+                                                <div className="rounded border border-ui-accent/10 bg-ui-base/60 p-3 whitespace-pre-wrap break-words font-mono">
+                                                    <div className="text-ui-accent/70 mb-2">AI提炼正面提示词</div>
                                                     {pngPresetDraft.AI提炼正面提示词 || '未记录'}
                                                 </div>
                                             </div>
-                                            <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3 text-[10px] text-gray-400/80">
-                                                <div className="rounded border border-wuxia-gold/10 bg-black/60 p-3 whitespace-pre-wrap break-words font-mono">
+                                            <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3 text-[10px] text-ui-text-muted/80">
+                                                <div className="rounded border border-ui-accent/10 bg-ui-base/60 p-3 whitespace-pre-wrap break-words font-mono">
                                                     {pngPresetDraft.参数 ? JSON.stringify(pngPresetDraft.参数, null, 2) : '未解析参数'}
                                                 </div>
-                                                <div className="rounded border border-wuxia-gold/10 bg-black/60 p-3 whitespace-pre-wrap break-words font-mono">
+                                                <div className="rounded border border-ui-accent/10 bg-ui-base/60 p-3 whitespace-pre-wrap break-words font-mono">
                                                     {pngPresetDraft.原始元数据 || '未记录原始元数据'}
                                                 </div>
                                             </div>
                                         </details>
                                     </>
                                 ) : (
-                                    <div className="rounded border border-dashed border-wuxia-gold/20 bg-black/20 p-6 text-sm text-wuxia-gold/40 text-center font-serif">
+                                    <div className="rounded border border-dashed border-ui-accent/20 bg-ui-base/20 p-6 text-sm text-ui-accent/40 text-center font-sans">
                                         尚未选择 PNG 画风预设。请导入 PNG 或从列表选择预设。
                                     </div>
                                 )}
                             </div>
                         </div>
 
-                        <div className="mt-5 pt-4 border-t border-wuxia-gold/10 grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div className="mt-5 pt-4 border-t border-ui-accent/10 grid grid-cols-1 md:grid-cols-3 gap-3">
                             <div className="space-y-2">
-                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">导入时预设名称</label>
+                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">导入时预设名称</label>
                                 <input
                                     type="text"
                                     value={pngPresetImportName}
                                     onChange={(e) => setPngPresetImportName(e.target.value)}
                                     onKeyDown={预设输入拦截键盘事件}
                                     placeholder="可选，默认使用 PNG 文件名"
-                                    className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all"
+                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all"
                                 />
                             </div>
                             <div className="md:col-span-2 space-y-2">
-                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">额外提炼要求</label>
+                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">额外提炼要求</label>
                                 <input
                                     type="text"
                                     value={pngPresetImportRequirement}
                                     onChange={(e) => setPngPresetImportRequirement(e.target.value)}
                                     onKeyDown={预设输入拦截键盘事件}
                                     placeholder="例如：偏重画风、光影、材质与线条风格"
-                                    className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all"
+                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all"
                                 />
                             </div>
                         </div>
@@ -4111,8 +4108,8 @@ const ImageManagerModal: React.FC<Props> = ({
                             <div className="flex items-center gap-2 text-xs">
                                 {pngImportStage === 'parsing' && (
                                     <>
-                                        <span className="w-4 h-4 rounded-full border-2 border-wuxia-gold border-t-transparent animate-spin" />
-                                        <span className="text-wuxia-gold/80">{pngImportMessage || '正在解析 PNG...'}</span>
+                                        <span className="w-4 h-4 rounded-full border-2 border-ui-accent border-t-transparent animate-spin" />
+                                        <span className="text-ui-accent/80">{pngImportMessage || '正在解析 PNG...'}</span>
                                     </>
                                 )}
                                 {pngImportStage === 'done' && (
@@ -4122,16 +4119,15 @@ const ImageManagerModal: React.FC<Props> = ({
                                     <span className="text-red-400">{pngImportMessage || 'PNG 解析失败。'}</span>
                                 )}
                             </div>
-                            <div className="flex items-center gap-3 rounded border border-wuxia-gold/20 bg-black/30 px-3 py-2">
+                            <div className="flex items-center gap-3 rounded border border-ui-accent/20 bg-ui-base/30 px-3 py-2">
                                 <div className="text-right">
                                     <div className="text-xs text-gray-200">后台处理</div>
-                                    <div className="text-[10px] text-gray-500">{manualBackgroundMode ? '提交后台' : '前台等待'}</div>
+                                    <div className="text-[10px] text-ui-text-muted">{manualBackgroundMode ? '提交后台' : '前台等待'}</div>
                                 </div>
-                                <ToggleSwitch
+                                <Toggle
                                     checked={manualBackgroundMode}
                                     onChange={setManualBackgroundMode}
-                                    ariaLabel="切换PNG解析后台处理模式"
-                                />
+                                                                   />
                             </div>
                             <div className="flex flex-wrap gap-2 justify-end">
                                 <button
@@ -4154,12 +4150,12 @@ const ImageManagerModal: React.FC<Props> = ({
                         </div>
                     </div>
 
-                    <div className="rounded border border-wuxia-gold/20 bg-black/40 p-5 relative group hover:border-wuxia-gold/40 transition-colors">
-                        <div className="absolute top-0 right-0 px-2 py-0.5 bg-wuxia-gold/10 border-b border-l border-wuxia-gold/20 text-[10px] text-wuxia-gold/80 font-serif rounded-bl">
+                    <div className="rounded border border-ui-accent/20 bg-ui-base/40 p-5 relative group hover:border-ui-accent/40 transition-colors">
+                        <div className="absolute top-0 right-0 px-2 py-0.5 bg-ui-accent/10 border-b border-l border-ui-accent/20 text-[10px] text-ui-accent/80 font-sans rounded-bl">
                             画师串管理
                         </div>
-                        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-wuxia-gold/10 pb-3">
-                            <div className="text-sm font-serif text-wuxia-gold/90">画师串预设管理</div>
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-ui-accent/10 pb-3">
+                            <div className="text-sm font-sans text-ui-accent/90">画师串预设管理</div>
                             <div className="flex flex-wrap gap-2">
                                 <button type="button" onClick={handleAddArtistPreset} className={次级按钮样式()}>新增预设</button>
                                 <button type="button" onClick={handleDeleteArtistPreset} disabled={!editorSelectedArtistPreset} className={次级按钮样式(true)}>删除</button>
@@ -4173,15 +4169,15 @@ const ImageManagerModal: React.FC<Props> = ({
 
                         <div className="grid grid-cols-1 md:grid-cols-[180px_minmax(0,1fr)] gap-4 mb-4">
                             <div className="space-y-2">
-                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">适用范围</label>
-                                <select value={artistPresetScope} onChange={(e) => setArtistPresetScope(e.target.value as 'npc' | 'scene')} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all font-serif">
+                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">适用范围</label>
+                                <select value={artistPresetScope} onChange={(e) => setArtistPresetScope(e.target.value as 'npc' | 'scene')} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all font-sans">
                                     <option value="npc">NPC</option>
                                     <option value="scene">场景</option>
                                 </select>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">当前编辑</label>
-                                <select value={editorArtistPresetId} onChange={(e) => setEditorArtistPresetId(e.target.value)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all font-serif">
+                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">当前编辑</label>
+                                <select value={editorArtistPresetId} onChange={(e) => setEditorArtistPresetId(e.target.value)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all font-sans">
                                     <option value="">未选择预设</option>
                                     {editorScopedArtistPresets.map((preset) => (
                                         <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -4191,26 +4187,26 @@ const ImageManagerModal: React.FC<Props> = ({
                         </div>
 
                         {editorSelectedArtistPreset ? (
-                            <div className="space-y-4 pt-4 border-t border-wuxia-gold/10">
+                            <div className="space-y-4 pt-4 border-t border-ui-accent/10">
                                 <div className="space-y-2">
-                                    <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">预设名称</label>
-                                    <input type="text" value={editorSelectedArtistPreset.名称} onChange={(e) => updateArtistPreset(editorSelectedArtistPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-wuxia-gold/90 outline-none focus:border-wuxia-gold/50 transition-all font-serif" />
+                                    <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">预设名称</label>
+                                    <input type="text" value={editorSelectedArtistPreset.名称} onChange={(e) => updateArtistPreset(editorSelectedArtistPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-accent/90 outline-none focus:border-ui-accent/50 transition-all font-sans" />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">画师串</label>
-                                    <textarea value={editorSelectedArtistPreset.画师串} onChange={(e) => updateArtistPreset(editorSelectedArtistPreset.id, (preset) => ({ ...preset, 画师串: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={3} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                    <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">画师串</label>
+                                    <textarea value={editorSelectedArtistPreset.画师串} onChange={(e) => updateArtistPreset(editorSelectedArtistPreset.id, (preset) => ({ ...preset, 画师串: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={3} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">正面提示词</label>
-                                    <textarea value={editorSelectedArtistPreset.正面提示词} onChange={(e) => updateArtistPreset(editorSelectedArtistPreset.id, (preset) => ({ ...preset, 正面提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={5} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                    <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">正面提示词</label>
+                                    <textarea value={editorSelectedArtistPreset.正面提示词} onChange={(e) => updateArtistPreset(editorSelectedArtistPreset.id, (preset) => ({ ...preset, 正面提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={5} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">负向提示词</label>
-                                    <textarea value={editorSelectedArtistPreset.负面提示词} onChange={(e) => updateArtistPreset(editorSelectedArtistPreset.id, (preset) => ({ ...preset, 负面提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={3} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-400 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                    <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">负向提示词</label>
+                                    <textarea value={editorSelectedArtistPreset.负面提示词} onChange={(e) => updateArtistPreset(editorSelectedArtistPreset.id, (preset) => ({ ...preset, 负面提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={3} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-muted outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                 </div>
                             </div>
                         ) : (
-                            <div className="rounded border border-dashed border-wuxia-gold/20 bg-black/20 p-6 text-sm text-wuxia-gold/40 text-center font-serif">
+                            <div className="rounded border border-dashed border-ui-accent/20 bg-ui-base/20 p-6 text-sm text-ui-accent/40 text-center font-sans">
                                 请先选择或新增预设。
                             </div>
                         )}
@@ -4224,8 +4220,8 @@ const ImageManagerModal: React.FC<Props> = ({
     const renderRulesTab = () => {
         const 规则切换按钮样式 = (active: boolean) => `rounded-full border px-4 py-2 text-xs tracking-[0.18em] uppercase transition-all ${
             active
-                ? 'border-wuxia-gold/50 bg-wuxia-gold/15 text-wuxia-gold shadow-[0_0_12px_rgba(212,175,55,0.12)]'
-                : 'border-wuxia-gold/15 bg-black/30 text-gray-400 hover:border-wuxia-gold/30 hover:text-wuxia-gold/80'
+                ? 'border-ui-accent/50 bg-ui-accent/15 text-ui-accent shadow-[0_0_12px_rgba(212,175,55,0.12)]'
+                : 'border-ui-accent/15 bg-ui-base/30 text-ui-text-muted hover:border-ui-accent/30 hover:text-ui-accent/80'
         }`;
 
         const 当前规则标题 = activeRuleSection === 'npc'
@@ -4235,12 +4231,12 @@ const ImageManagerModal: React.FC<Props> = ({
                 : '场景判定规则';
 
         return (
-            <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-wuxia-gold/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
+            <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
-                <div className="relative z-10 flex items-center justify-between gap-4 pb-4 border-b border-wuxia-gold/10">
+                <div className="relative z-10 flex items-center justify-between gap-4 pb-4 border-b border-ui-accent/10">
                     <div>
-                        <div className="text-wuxia-gold font-serif text-2xl tracking-widest text-shadow-glow">提示词规则中心</div>
-                        <div className="text-xs text-gray-500 mt-1 uppercase tracking-widest">Rule Center</div>
+                        <div className="text-ui-accent font-sans text-2xl tracking-widest text-shadow-glow">提示词规则中心</div>
+                        <div className="text-xs text-ui-text-muted mt-1 uppercase tracking-widest">Rule Center</div>
                     </div>
                     <button
                         type="button"
@@ -4253,23 +4249,23 @@ const ImageManagerModal: React.FC<Props> = ({
                 </div>
 
                 <div className="relative z-10 flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-5 mt-5">
-                    <div className="rounded border border-wuxia-gold/20 bg-black/35">
+                    <div className="rounded border border-ui-accent/20 bg-ui-base/35">
                         <button
                             type="button"
                             onClick={() => setModelRulePanelOpen((prev) => !prev)}
                             className="w-full flex items-center justify-between gap-4 px-4 py-3 text-left"
                         >
                             <div>
-                                <div className="text-[11px] tracking-[0.24em] uppercase text-wuxia-gold/50">模型规则集</div>
-                                <div className="text-xs text-gray-500 mt-1">选择当前启用的模型规则，并编辑基础模式与锚定模式规则。</div>
+                                <div className="text-[11px] tracking-[0.24em] uppercase text-ui-accent/50">模型规则集</div>
+                                <div className="text-xs text-ui-text-muted mt-1">选择当前启用的模型规则，并编辑基础模式与锚定模式规则。</div>
                             </div>
                             <div className="flex items-center gap-3 shrink-0">
-                                <div className="text-xs text-wuxia-gold/70">{editorSelectedModelTransformerPreset?.名称 || '未选择规则集'}</div>
-                                <span className="text-wuxia-gold/70 text-sm">{modelRulePanelOpen ? '收起' : '展开'}</span>
+                                <div className="text-xs text-ui-accent/70">{editorSelectedModelTransformerPreset?.名称 || '未选择规则集'}</div>
+                                <span className="text-ui-accent/70 text-sm">{modelRulePanelOpen ? '收起' : '展开'}</span>
                             </div>
                         </button>
                         {modelRulePanelOpen && (
-                            <div className="px-4 pb-4 border-t border-wuxia-gold/10 space-y-4">
+                            <div className="px-4 pb-4 border-t border-ui-accent/10 space-y-4">
                                 <div className="flex flex-wrap gap-2 pt-4">
                                     <button type="button" onClick={handleAddModelTransformerPreset} className={次级按钮样式()}>新增规则集</button>
                                     <button type="button" onClick={handleDeleteModelTransformerPreset} disabled={!editorSelectedModelTransformerPreset} className={次级按钮样式(true)}>删除当前</button>
@@ -4282,8 +4278,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] gap-4">
                                     <div className="space-y-4">
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">当前编辑</label>
-                                            <select value={modelTransformerPresetEditorId} onChange={(e) => setModelTransformerPresetEditorId(e.target.value)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all font-serif">
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">当前编辑</label>
+                                            <select value={modelTransformerPresetEditorId} onChange={(e) => setModelTransformerPresetEditorId(e.target.value)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all font-sans">
                                                 <option value="">未选择规则集</option>
                                                 {editorModelTransformerPresets.map((preset) => (
                                                     <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -4292,27 +4288,25 @@ const ImageManagerModal: React.FC<Props> = ({
                                         </div>
                                         {editorSelectedModelTransformerPreset && (
                                             <div className="space-y-3">
-                                                <div className="rounded border border-wuxia-gold/10 bg-wuxia-gold/5 p-3 flex items-center justify-between gap-3">
+                                                <div className="rounded border border-ui-accent/10 bg-ui-accent/5 p-3 flex items-center justify-between gap-3">
                                                     <div>
-                                                        <div className="text-sm font-serif text-wuxia-gold/90">启用当前规则集</div>
-                                                        <div className="text-[10px] text-gray-500 mt-1">锚定模式开启后，会直接改用锚定模式模型规则。</div>
+                                                        <div className="text-sm font-sans text-ui-accent/90">启用当前规则集</div>
+                                                        <div className="text-[10px] text-ui-text-muted mt-1">锚定模式开启后，会直接改用锚定模式模型规则。</div>
                                                     </div>
-                                                    <ToggleSwitch
+                                                    <Toggle
                                                         checked={editorSelectedModelTransformerPreset.是否启用 === true}
                                                         onChange={(enabled) => handleToggleModelTransformerPreset(editorSelectedModelTransformerPreset.id, enabled)}
-                                                        ariaLabel={`开启 ${editorSelectedModelTransformerPreset.名称}`}
-                                                    />
+                                                                                                           />
                                                 </div>
-                                                <div className="rounded border border-wuxia-gold/10 bg-black/30 p-3 flex items-center justify-between gap-3">
+                                                <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 flex items-center justify-between gap-3">
                                                     <div>
-                                                        <div className="text-sm font-serif text-wuxia-gold/90">兼容模式</div>
-                                                        <div className="text-[10px] text-gray-500 mt-1">开启后，画师串与 PNG 画风正面词会先发给 AI 提炼，再写入最终提示词，不再后处理硬拼。</div>
+                                                        <div className="text-sm font-sans text-ui-accent/90">兼容模式</div>
+                                                        <div className="text-[10px] text-ui-text-muted mt-1">开启后，画师串与 PNG 画风正面词会先发给 AI 提炼，再写入最终提示词，不再后处理硬拼。</div>
                                                     </div>
-                                                    <ToggleSwitch
+                                                    <Toggle
                                                         checked={presetFeature?.词组转化兼容模式 === true}
                                                         onChange={(enabled) => updatePresetFeature((feature) => ({ ...feature, 词组转化兼容模式: enabled }))}
-                                                        ariaLabel="切换词组转化兼容模式"
-                                                    />
+                                                                                                           />
                                                 </div>
                                             </div>
                                         )}
@@ -4320,31 +4314,31 @@ const ImageManagerModal: React.FC<Props> = ({
                                     {editorSelectedModelTransformerPreset ? (
                                         <div className="space-y-4">
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">规则集名称</label>
-                                                <input type="text" value={editorSelectedModelTransformerPreset.名称} onChange={(e) => updateModelTransformerPreset(editorSelectedModelTransformerPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-wuxia-gold/90 outline-none focus:border-wuxia-gold/50 transition-all font-serif" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">规则集名称</label>
+                                                <input type="text" value={editorSelectedModelTransformerPreset.名称} onChange={(e) => updateModelTransformerPreset(editorSelectedModelTransformerPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-accent/90 outline-none focus:border-ui-accent/50 transition-all font-sans" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">基础模型规则</label>
-                                                <textarea value={editorSelectedModelTransformerPreset.模型专属提示词} onChange={(e) => updateModelTransformerPreset(editorSelectedModelTransformerPreset.id, (preset) => ({ ...preset, 模型专属提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={5} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">基础模型规则</label>
+                                                <textarea value={editorSelectedModelTransformerPreset.模型专属提示词} onChange={(e) => updateModelTransformerPreset(editorSelectedModelTransformerPreset.id, (preset) => ({ ...preset, 模型专属提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={5} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">锚定模式模型规则</label>
-                                                <textarea value={editorSelectedModelTransformerPreset.锚定模式模型提示词 || ''} onChange={(e) => updateModelTransformerPreset(editorSelectedModelTransformerPreset.id, (preset) => ({ ...preset, 锚定模式模型提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={5} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">锚定模式模型规则</label>
+                                                <textarea value={editorSelectedModelTransformerPreset.锚定模式模型提示词 || ''} onChange={(e) => updateModelTransformerPreset(editorSelectedModelTransformerPreset.id, (preset) => ({ ...preset, 锚定模式模型提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={5} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="rounded border border-dashed border-wuxia-gold/20 bg-black/20 p-4 text-sm text-wuxia-gold/40 text-center font-serif">请先选择或新增模型规则集。</div>
+                                        <div className="rounded border border-dashed border-ui-accent/20 bg-ui-base/20 p-4 text-sm text-ui-accent/40 text-center font-sans">请先选择或新增模型规则集。</div>
                                     )}
                                 </div>
                             </div>
                         )}
                     </div>
 
-                    <div className="rounded border border-wuxia-gold/20 bg-black/35 p-4 space-y-4">
+                    <div className="rounded border border-ui-accent/20 bg-ui-base/35 p-4 space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <div className="text-[11px] tracking-[0.24em] uppercase text-wuxia-gold/50">规则模板</div>
-                                <div className="text-xs text-gray-500 mt-1">按模块切换编辑 NPC、场景和场景判定规则。</div>
+                                <div className="text-[11px] tracking-[0.24em] uppercase text-ui-accent/50">规则模板</div>
+                                <div className="text-xs text-ui-text-muted mt-1">按模块切换编辑 NPC、场景和场景判定规则。</div>
                             </div>
 
                             <div className="flex flex-wrap gap-2">
@@ -4353,11 +4347,11 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <button type="button" onClick={() => setActiveRuleSection('scene_judge')} className={规则切换按钮样式(activeRuleSection === 'scene_judge')}>场景判定规则</button>
                             </div>
                         </div>
-                        <div className="rounded border border-wuxia-gold/10 bg-black/30 p-4">
-                            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-wuxia-gold/10">
+                        <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-4">
+                            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-ui-accent/10">
                                 <div>
-                                    <div className="text-sm font-serif text-wuxia-gold/85">{当前规则标题}</div>
-                                    <div className="text-xs text-gray-500 mt-1">
+                                    <div className="text-sm font-sans text-ui-accent/85">{当前规则标题}</div>
+                                    <div className="text-xs text-ui-text-muted mt-1">
                                         {activeRuleSection === 'npc' && '角色图使用基础规则；锚定开启后改用专属锚定规则。'}
                                         {activeRuleSection === 'scene' && '场景图使用空间与构图规则；角色锚定存在时改用场景锚定规则。'}
                                         {activeRuleSection === 'scene_judge' && '用于判断当前文本应生成风景场景还是场景快照。'}
@@ -4389,8 +4383,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] gap-4">
                                     <div className="space-y-3">
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">当前生效</label>
-                                            <select value={当前生效NPC预设ID} onChange={(e) => handleSelectDefaultNpcTransformerPreset(e.target.value)} disabled={Boolean(activeModelTransformerPreset)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all font-serif disabled:opacity-50 disabled:cursor-not-allowed">
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">当前生效</label>
+                                            <select value={当前生效NPC预设ID} onChange={(e) => handleSelectDefaultNpcTransformerPreset(e.target.value)} disabled={Boolean(activeModelTransformerPreset)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all font-sans disabled:opacity-50 disabled:cursor-not-allowed">
                                                 <option value="">不启用</option>
                                                 {npcTransformerPresets.map((preset) => (
                                                     <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -4398,8 +4392,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                             </select>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">当前编辑</label>
-                                            <select value={npcTransformerPresetEditorId} onChange={(e) => setNpcTransformerPresetEditorId(e.target.value)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all font-serif">
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">当前编辑</label>
+                                            <select value={npcTransformerPresetEditorId} onChange={(e) => setNpcTransformerPresetEditorId(e.target.value)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all font-sans">
                                                 <option value="">未选择规则</option>
                                                 {npcTransformerPresets.map((preset) => (
                                                     <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -4410,28 +4404,28 @@ const ImageManagerModal: React.FC<Props> = ({
                                     {editorSelectedNpcTransformerPreset ? (
                                         <div className="space-y-4">
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">规则名称</label>
-                                                <input type="text" value={editorSelectedNpcTransformerPreset.名称} onChange={(e) => updateTransformerPreset(editorSelectedNpcTransformerPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-wuxia-gold/90 outline-none focus:border-wuxia-gold/50 transition-all font-serif" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">规则名称</label>
+                                                <input type="text" value={editorSelectedNpcTransformerPreset.名称} onChange={(e) => updateTransformerPreset(editorSelectedNpcTransformerPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-accent/90 outline-none focus:border-ui-accent/50 transition-all font-sans" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">基础转化规则</label>
-                                                <textarea value={editorSelectedNpcTransformerPreset.提示词} onChange={(e) => updateTransformerPreset(editorSelectedNpcTransformerPreset.id, (preset) => ({ ...preset, 提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={8} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">基础转化规则</label>
+                                                <textarea value={editorSelectedNpcTransformerPreset.提示词} onChange={(e) => updateTransformerPreset(editorSelectedNpcTransformerPreset.id, (preset) => ({ ...preset, 提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={8} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">锚定模式专属规则</label>
-                                                <textarea value={editorSelectedNpcTransformerPreset.角色锚定模式提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedNpcTransformerPreset.id, (preset) => ({ ...preset, 角色锚定模式提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={6} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">锚定模式专属规则</label>
+                                                <textarea value={editorSelectedNpcTransformerPreset.角色锚定模式提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedNpcTransformerPreset.id, (preset) => ({ ...preset, 角色锚定模式提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={6} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">无锚点回退规则</label>
-                                                <textarea value={editorSelectedNpcTransformerPreset.无锚点回退提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedNpcTransformerPreset.id, (preset) => ({ ...preset, 无锚点回退提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={4} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">无锚点回退规则</label>
+                                                <textarea value={editorSelectedNpcTransformerPreset.无锚点回退提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedNpcTransformerPreset.id, (preset) => ({ ...preset, 无锚点回退提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={4} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">输出格式规则</label>
-                                                <textarea value={editorSelectedNpcTransformerPreset.输出格式提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedNpcTransformerPreset.id, (preset) => ({ ...preset, 输出格式提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={4} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">输出格式规则</label>
+                                                <textarea value={editorSelectedNpcTransformerPreset.输出格式提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedNpcTransformerPreset.id, (preset) => ({ ...preset, 输出格式提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={4} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="rounded border border-dashed border-wuxia-gold/20 bg-black/20 p-4 text-sm text-wuxia-gold/40 text-center">暂无 NPC 转化规则。</div>
+                                        <div className="rounded border border-dashed border-ui-accent/20 bg-ui-base/20 p-4 text-sm text-ui-accent/40 text-center">暂无 NPC 转化规则。</div>
                                     )}
                                 </div>
                             )}
@@ -4440,8 +4434,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] gap-4">
                                     <div className="space-y-3">
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">当前生效</label>
-                                            <select value={当前生效场景预设ID} onChange={(e) => handleSelectDefaultSceneTransformerPreset(e.target.value)} disabled={Boolean(activeModelTransformerPreset)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all font-serif disabled:opacity-50 disabled:cursor-not-allowed">
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">当前生效</label>
+                                            <select value={当前生效场景预设ID} onChange={(e) => handleSelectDefaultSceneTransformerPreset(e.target.value)} disabled={Boolean(activeModelTransformerPreset)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all font-sans disabled:opacity-50 disabled:cursor-not-allowed">
                                                 <option value="">不启用</option>
                                                 {sceneTransformerPresets.map((preset) => (
                                                     <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -4449,8 +4443,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                             </select>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">当前编辑</label>
-                                            <select value={sceneTransformerPresetEditorId} onChange={(e) => setSceneTransformerPresetEditorId(e.target.value)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all font-serif">
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">当前编辑</label>
+                                            <select value={sceneTransformerPresetEditorId} onChange={(e) => setSceneTransformerPresetEditorId(e.target.value)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all font-sans">
                                                 <option value="">未选择规则</option>
                                                 {sceneTransformerPresets.map((preset) => (
                                                     <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -4461,28 +4455,28 @@ const ImageManagerModal: React.FC<Props> = ({
                                     {editorSelectedSceneTransformerPreset ? (
                                         <div className="space-y-4">
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">规则名称</label>
-                                                <input type="text" value={editorSelectedSceneTransformerPreset.名称} onChange={(e) => updateTransformerPreset(editorSelectedSceneTransformerPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-wuxia-gold/90 outline-none focus:border-wuxia-gold/50 transition-all font-serif" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">规则名称</label>
+                                                <input type="text" value={editorSelectedSceneTransformerPreset.名称} onChange={(e) => updateTransformerPreset(editorSelectedSceneTransformerPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-accent/90 outline-none focus:border-ui-accent/50 transition-all font-sans" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">基础转化规则</label>
-                                                <textarea value={editorSelectedSceneTransformerPreset.提示词} onChange={(e) => updateTransformerPreset(editorSelectedSceneTransformerPreset.id, (preset) => ({ ...preset, 提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={8} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">基础转化规则</label>
+                                                <textarea value={editorSelectedSceneTransformerPreset.提示词} onChange={(e) => updateTransformerPreset(editorSelectedSceneTransformerPreset.id, (preset) => ({ ...preset, 提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={8} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">场景锚定专属规则</label>
-                                                <textarea value={editorSelectedSceneTransformerPreset.场景角色锚定模式提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedSceneTransformerPreset.id, (preset) => ({ ...preset, 场景角色锚定模式提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={6} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">场景锚定专属规则</label>
+                                                <textarea value={editorSelectedSceneTransformerPreset.场景角色锚定模式提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedSceneTransformerPreset.id, (preset) => ({ ...preset, 场景角色锚定模式提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={6} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">无锚点回退规则</label>
-                                                <textarea value={editorSelectedSceneTransformerPreset.无锚点回退提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedSceneTransformerPreset.id, (preset) => ({ ...preset, 无锚点回退提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={4} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">无锚点回退规则</label>
+                                                <textarea value={editorSelectedSceneTransformerPreset.无锚点回退提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedSceneTransformerPreset.id, (preset) => ({ ...preset, 无锚点回退提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={4} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">输出格式规则</label>
-                                                <textarea value={editorSelectedSceneTransformerPreset.输出格式提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedSceneTransformerPreset.id, (preset) => ({ ...preset, 输出格式提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={4} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">输出格式规则</label>
+                                                <textarea value={editorSelectedSceneTransformerPreset.输出格式提示词 || ''} onChange={(e) => updateTransformerPreset(editorSelectedSceneTransformerPreset.id, (preset) => ({ ...preset, 输出格式提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={4} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="rounded border border-dashed border-wuxia-gold/20 bg-black/20 p-4 text-sm text-wuxia-gold/40 text-center">暂无场景转化规则。</div>
+                                        <div className="rounded border border-dashed border-ui-accent/20 bg-ui-base/20 p-4 text-sm text-ui-accent/40 text-center">暂无场景转化规则。</div>
                                     )}
                                 </div>
                             )}
@@ -4491,8 +4485,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] gap-4">
                                     <div className="space-y-3">
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">当前生效</label>
-                                            <select value={当前生效场景判定预设ID} onChange={(e) => handleSelectDefaultSceneJudgePreset(e.target.value)} disabled={Boolean(activeModelTransformerPreset)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all font-serif disabled:opacity-50 disabled:cursor-not-allowed">
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">当前生效</label>
+                                            <select value={当前生效场景判定预设ID} onChange={(e) => handleSelectDefaultSceneJudgePreset(e.target.value)} disabled={Boolean(activeModelTransformerPreset)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all font-sans disabled:opacity-50 disabled:cursor-not-allowed">
                                                 <option value="">不启用</option>
                                                 {sceneJudgePresets.map((preset) => (
                                                     <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -4500,8 +4494,8 @@ const ImageManagerModal: React.FC<Props> = ({
                                             </select>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">当前编辑</label>
-                                            <select value={sceneJudgePresetEditorId} onChange={(e) => setSceneJudgePresetEditorId(e.target.value)} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all font-serif">
+                                            <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">当前编辑</label>
+                                            <select value={sceneJudgePresetEditorId} onChange={(e) => setSceneJudgePresetEditorId(e.target.value)} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all font-sans">
                                                 <option value="">未选择规则</option>
                                                 {sceneJudgePresets.map((preset) => (
                                                     <option key={preset.id} value={preset.id}>{preset.名称}</option>
@@ -4512,16 +4506,16 @@ const ImageManagerModal: React.FC<Props> = ({
                                     {editorSelectedSceneJudgePreset ? (
                                         <div className="space-y-4">
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">规则名称</label>
-                                                <input type="text" value={editorSelectedSceneJudgePreset.名称} onChange={(e) => updateTransformerPreset(editorSelectedSceneJudgePreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-sm text-wuxia-gold/90 outline-none focus:border-wuxia-gold/50 transition-all font-serif" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">规则名称</label>
+                                                <input type="text" value={editorSelectedSceneJudgePreset.名称} onChange={(e) => updateTransformerPreset(editorSelectedSceneJudgePreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-sm text-ui-accent/90 outline-none focus:border-ui-accent/50 transition-all font-sans" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[11px] text-wuxia-gold/60 uppercase tracking-wider block">判定规则</label>
-                                                <textarea value={editorSelectedSceneJudgePreset.提示词} onChange={(e) => updateTransformerPreset(editorSelectedSceneJudgePreset.id, (preset) => ({ ...preset, 提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={10} className="w-full rounded border border-wuxia-gold/20 bg-black/50 px-3 py-2 text-xs text-gray-300 outline-none focus:border-wuxia-gold/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
+                                                <label className="text-[11px] text-ui-accent/60 uppercase tracking-wider block">判定规则</label>
+                                                <textarea value={editorSelectedSceneJudgePreset.提示词} onChange={(e) => updateTransformerPreset(editorSelectedSceneJudgePreset.id, (preset) => ({ ...preset, 提示词: e.target.value, updatedAt: Date.now() }))} onKeyDown={预设输入拦截键盘事件} rows={10} className="w-full rounded border border-ui-accent/20 bg-ui-base/50 px-3 py-2 text-xs text-ui-text-secondary outline-none focus:border-ui-accent/50 transition-all custom-scrollbar resize-y font-mono leading-relaxed" />
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="rounded border border-dashed border-wuxia-gold/20 bg-black/20 p-4 text-sm text-wuxia-gold/40 text-center">暂无场景判定规则。</div>
+                                        <div className="rounded border border-dashed border-ui-accent/20 bg-ui-base/20 p-4 text-sm text-ui-accent/40 text-center">暂无场景判定规则。</div>
                                     )}
                                 </div>
                             )}
@@ -4534,9 +4528,9 @@ const ImageManagerModal: React.FC<Props> = ({
     };
 
     return (
-        <div className="fixed inset-0 z-[230] bg-black/90 backdrop-blur-md flex items-center justify-center p-0 md:p-4 animate-fadeIn overflow-hidden">
+        <div className="fixed inset-0 z-[230] bg-ui-base/90 backdrop-blur-md flex items-center justify-center p-0 md:p-4 animate-fadeIn overflow-hidden">
             <div
-                className="w-full h-full md:max-w-7xl md:h-[85vh] md:min-h-0 bg-[#070708]/90 md:border border-wuxia-gold/30 md:rounded overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.95)] flex"
+                className="w-full h-full md:max-w-7xl md:h-[85vh] md:min-h-0 bg-[#070708]/90 md:border border-ui-accent/30 md:rounded overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.95)] flex"
                 onClick={(event) => event.stopPropagation()}
                 onMouseDown={(event) => event.stopPropagation()}
                 onKeyDownCapture={(event) => {
@@ -4550,10 +4544,10 @@ const ImageManagerModal: React.FC<Props> = ({
                 }}
             >
                 {/* 侧边栏 */}
-                <div className="w-20 md:w-56 shrink-0 border-r border-wuxia-gold/20 bg-black/60 flex flex-col items-center md:items-stretch py-6 space-y-8 z-20">
+                <div className="w-20 md:w-56 shrink-0 border-r border-ui-accent/20 bg-ui-base/60 flex flex-col items-center md:items-stretch py-6 space-y-8 z-20">
                     <div className="hidden md:block px-6">
-                        <div className="text-wuxia-gold font-serif font-bold text-2xl tracking-[0.2em] text-shadow-glow drop-shadow-lg">图像工作台</div>
-                        <div className="text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Image Matrix</div>
+                        <div className="text-ui-accent font-sans font-bold text-2xl tracking-[0.2em] text-shadow-glow drop-shadow-lg">图像工作台</div>
+                        <div className="text-[10px] text-ui-text-muted mt-2 uppercase tracking-widest">Image Matrix</div>
                     </div>
                     <div className="flex-1 space-y-1 mt-4 md:mt-0 w-full overflow-y-auto custom-scrollbar">
                         <button type="button" onClick={() => setActiveTab('manual')} className={标签按钮样式(activeTab === 'manual')}>
@@ -4592,7 +4586,7 @@ const ImageManagerModal: React.FC<Props> = ({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="absolute right-4 top-4 z-50 w-10 h-10 flex items-center justify-center rounded border border-gray-700 bg-black/50 text-gray-300 hover:text-red-400 hover:border-red-800 transition-colors shadow-lg"
+                        className="absolute right-4 top-4 z-50 w-10 h-10 flex items-center justify-center rounded border border-gray-700 bg-ui-base/50 text-ui-text-secondary hover:text-red-400 hover:border-red-800 transition-colors shadow-lg"
                         title="关闭"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
@@ -4602,9 +4596,9 @@ const ImageManagerModal: React.FC<Props> = ({
 
                     <div className="flex-1 overflow-y-auto custom-scrollbar flex flex-col">
                         {activeTab !== 'manual' && activeTab !== 'scene' && activeTab !== 'presets' && activeTab !== 'rules' && (
-                            <div className="shrink-0 px-6 py-6 border-b border-wuxia-gold/10 bg-black/30 space-y-5">
+                            <div className="shrink-0 px-6 py-6 border-b border-ui-accent/10 bg-ui-base/30 space-y-5">
                                 <div className="pr-12">
-                                    <div className="text-wuxia-gold/90 font-serif text-lg tracking-wider">图片筛选</div>
+                                    <div className="text-ui-accent/90 font-sans text-lg tracking-wider">图片筛选</div>
                                 </div>
                                 <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3">
                                     <统计卡 label="图片总数" value={图片统计.total} />
@@ -4625,7 +4619,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             value={filters.角色姓名 || ''}
                                             onChange={(e) => setFilters((prev) => ({ ...prev, 角色姓名: e.target.value }))}
                                             placeholder="输入角色名筛选"
-                                            className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-wuxia-gold/60 focus:bg-black/90 transition-colors"
+                                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-base/90 transition-colors"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -4633,7 +4627,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         <select
                                             value={filters.状态 || '全部'}
                                             onChange={(e) => setFilters((prev) => ({ ...prev, 状态: e.target.value as 图片管理筛选条件['状态'] }))}
-                                            className="w-full rounded border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-wuxia-gold/60 focus:bg-black/90 transition-colors"
+                                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-base/90 transition-colors"
                                         >
                                             <option value="全部">全部</option>
                                             <option value="success">成功</option>
@@ -4643,9 +4637,9 @@ const ImageManagerModal: React.FC<Props> = ({
                                     </div>
                                     <div className="space-y-2">
                                         <label className={小标题样式}>当前统计</label>
-                                        <div className="h-[38px] rounded border border-wuxia-gold/10 bg-black/40 px-3 flex items-center justify-between text-sm text-gray-300">
+                                        <div className="h-[38px] rounded border border-ui-accent/10 bg-ui-base/40 px-3 flex items-center justify-between text-sm text-ui-text-secondary">
                                             <span>当前视图</span>
-                                            <span className="text-wuxia-gold font-medium tracking-widest drop-shadow-md">
+                                            <span className="text-ui-accent font-medium tracking-widest drop-shadow-md">
                                             {activeTab === 'library' && `${npcLibraryGroups.length} 个角色`}
                                             {activeTab === 'queue' && `${filteredCombinedQueue.length} 条任务`}
                                             {activeTab === 'history' && `${combinedHistoryRecords.length} 条记录`}
@@ -4677,17 +4671,17 @@ const ImageManagerModal: React.FC<Props> = ({
 
             {imageViewer && (
                 <div
-                    className="absolute inset-0 z-[250] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4"
+                    className="absolute inset-0 z-[250] bg-ui-base/95 backdrop-blur-sm flex items-center justify-center p-4"
                     onClick={() => setImageViewer(null)}
                 >
                     <div
-                        className="relative max-w-[92vw] max-h-[94vh] rounded-lg overflow-hidden border border-wuxia-gold/20 shadow-[0_0_50px_rgba(212,175,55,0.16)]"
+                        className="relative max-w-[92vw] max-h-[94vh] rounded-lg overflow-hidden border border-ui-accent/20 shadow-[0_0_50px_rgba(212,175,55,0.16)]"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <img src={imageViewer.src} alt={imageViewer.alt} className="max-w-[92vw] max-h-[94vh] object-contain bg-black" />
                         <button
                             type="button"
-                            className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-black/60 border border-gray-700 text-gray-300"
+                            className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-ui-base/60 border border-gray-700 text-ui-text-secondary"
                             onClick={() => setImageViewer(null)}
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
@@ -4699,28 +4693,28 @@ const ImageManagerModal: React.FC<Props> = ({
             )}
 
             {manualFlowStage !== 'idle' && (
-                <div className="absolute inset-0 z-[240] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-                    <div className="w-full max-w-lg rounded border border-wuxia-gold/30 bg-[#0c0d0f]/95 shadow-[0_0_50px_rgba(212,175,55,0.15)] p-5 md:p-6 space-y-5 relative">
+                <div className="absolute inset-0 z-[240] bg-ui-base/80 backdrop-blur-md flex items-center justify-center p-4">
+                    <div className="w-full max-w-lg rounded border border-ui-accent/30 bg-[#0c0d0f]/95 shadow-[0_0_50px_rgba(212,175,55,0.15)] p-5 md:p-6 space-y-5 relative">
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_100%)] pointer-events-none"></div>
                         <div className="relative z-10">
-                            <div className="text-wuxia-gold font-serif font-bold text-xl tracking-[0.15em] text-shadow-glow">
+                            <div className="text-ui-accent font-sans font-bold text-xl tracking-[0.15em] text-shadow-glow">
                                 {manualFlowStage === 'submitting' ? (manualBackgroundMode ? '任务已提交（后台处理）' : '正在提交任务') : '确认生成图片'}
                             </div>
-                            <div className="text-sm text-gray-400 mt-2 font-serif">
+                            <div className="text-sm text-ui-text-muted mt-2 font-sans">
                                 {manualFlowStage === 'submitting'
                                     ? (manualBackgroundMode ? '任务已进入后台队列，可直接关闭当前提示。' : '系统正在提交任务，请稍候...')
                                     : '请确认角色与生成参数无误。'}
                             </div>
                         </div>
 
-                        <div className="relative z-10 rounded border border-wuxia-gold/20 bg-black/40 p-4 space-y-4 text-sm font-serif">
-                            <div className="flex items-center justify-between gap-3 border-b border-wuxia-gold/10 pb-2">
-                                <span className="text-wuxia-gold/60">目标角色</span>
-                                <span className="text-wuxia-gold/90">{selectedNpc?.姓名 || '未选择角色'}</span>
+                        <div className="relative z-10 rounded border border-ui-accent/20 bg-ui-base/40 p-4 space-y-4 text-sm font-sans">
+                            <div className="flex items-center justify-between gap-3 border-b border-ui-accent/10 pb-2">
+                                <span className="text-ui-accent/60">目标角色</span>
+                                <span className="text-ui-accent/90">{selectedNpc?.姓名 || '未选择角色'}</span>
                             </div>
-                            <div className="flex items-center justify-between gap-3 border-b border-wuxia-gold/10 pb-2">
-                                <span className="text-wuxia-gold/60">构图</span>
-                                <span className="text-gray-300">
+                            <div className="flex items-center justify-between gap-3 border-b border-ui-accent/10 pb-2">
+                                <span className="text-ui-accent/60">构图</span>
+                                <span className="text-ui-text-secondary">
                                     {manualComposition === '头像'
                                         ? '头像 (1024:1024)'
                                         : manualComposition === '半身'
@@ -4730,39 +4724,39 @@ const ImageManagerModal: React.FC<Props> = ({
                                                 : (manualCustomComposition.trim() ? `自定义：${manualCustomComposition.trim()}` : '自定义构图')}
                                 </span>
                             </div>
-                            <div className="flex items-center justify-between gap-3 border-b border-wuxia-gold/10 pb-2">
-                                <span className="text-wuxia-gold/60">处理模式</span>
-                                <span className="text-gray-300">{manualBackgroundMode ? '后台处理' : '前台等待'}</span>
+                            <div className="flex items-center justify-between gap-3 border-b border-ui-accent/10 pb-2">
+                                <span className="text-ui-accent/60">处理模式</span>
+                                <span className="text-ui-text-secondary">{manualBackgroundMode ? '后台处理' : '前台等待'}</span>
                             </div>
                             <div className="space-y-2">
-                                <div className="text-wuxia-gold/60">额外要求</div>
-                                <div className="max-h-[84px] overflow-y-auto custom-scrollbar whitespace-pre-wrap break-words text-gray-300 rounded border border-wuxia-gold/10 bg-black/50 p-3 font-mono text-xs leading-relaxed">
+                                <div className="text-ui-accent/60">额外要求</div>
+                                <div className="max-h-[84px] overflow-y-auto custom-scrollbar whitespace-pre-wrap break-words text-ui-text-secondary rounded border border-ui-accent/10 bg-ui-base/50 p-3 font-mono text-xs leading-relaxed">
                                     {manualExtraRequirement.trim() || '无'}
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <div className="text-wuxia-gold/60">角色资料</div>
-                                <div className="max-h-[140px] overflow-y-auto custom-scrollbar whitespace-pre-wrap break-words text-gray-300 rounded border border-wuxia-gold/10 bg-black/50 p-3 text-xs leading-relaxed">
+                                <div className="text-ui-accent/60">角色资料</div>
+                                <div className="max-h-[140px] overflow-y-auto custom-scrollbar whitespace-pre-wrap break-words text-ui-text-secondary rounded border border-ui-accent/10 bg-ui-base/50 p-3 text-xs leading-relaxed">
                                     {selectedNpcSummary || '暂无资料'}
                                 </div>
                             </div>
                         </div>
                         {manualFlowStage === 'submitting' ? (
-                            <div className="relative z-10 rounded border border-wuxia-gold/30 bg-wuxia-gold/5 p-4 space-y-3">
-                                <div className="flex items-center gap-3 text-wuxia-gold/90">
-                                    <div className="w-5 h-5 rounded-full border-2 border-wuxia-gold border-t-transparent animate-spin" />
+                            <div className="relative z-10 rounded border border-ui-accent/30 bg-ui-accent/5 p-4 space-y-3">
+                                <div className="flex items-center gap-3 text-ui-accent/90">
+                                    <div className="w-5 h-5 rounded-full border-2 border-ui-accent border-t-transparent animate-spin" />
                                     <div>
-                                        <div className="font-serif tracking-wider">{recentManualQueueTask?.进度文本 || recentQueueTask?.进度文本 || manualStatusText || '正在提交任务或等待状态更新...'}</div>
-                                        <div className="text-[10px] text-wuxia-gold/60 mt-1 uppercase tracking-widest">当前阶段：{获取生图阶段中文((recentManualQueueTask?.进度阶段 || recentQueueTask?.进度阶段) || 从任务状态推导阶段(recentManualQueueTask?.状态 || recentQueueTask?.状态))}</div>
+                                        <div className="font-sans tracking-wider">{recentManualQueueTask?.进度文本 || recentQueueTask?.进度文本 || manualStatusText || '正在提交任务或等待状态更新...'}</div>
+                                        <div className="text-[10px] text-ui-accent/60 mt-1 uppercase tracking-widest">当前阶段：{获取生图阶段中文((recentManualQueueTask?.进度阶段 || recentQueueTask?.进度阶段) || 从任务状态推导阶段(recentManualQueueTask?.状态 || recentQueueTask?.状态))}</div>
                                     </div>
                                 </div>
                                 {(recentManualQueueTask?.状态 || recentQueueTask?.状态) === 'success' && (
-                                    <div className="rounded border border-emerald-900/50 bg-emerald-950/20 px-3 py-2 text-sm text-emerald-400 font-serif">
+                                    <div className="rounded border border-emerald-900/50 bg-emerald-950/20 px-3 py-2 text-sm text-emerald-400 font-sans">
                                         图片已生成并保存到图库。
                                     </div>
                                 )}
                                 {(recentManualQueueTask?.状态 || recentQueueTask?.状态) === 'failed' && (
-                                    <div className="rounded border border-red-900/50 bg-red-950/20 px-3 py-2 text-sm text-red-400 whitespace-pre-wrap break-words font-serif">
+                                    <div className="rounded border border-red-900/50 bg-red-950/20 px-3 py-2 text-sm text-red-400 whitespace-pre-wrap break-words font-sans">
                                         {recentManualQueueTask?.错误信息 || recentQueueTask?.错误信息 || '图片生成失败。'}
                                     </div>
                                 )}

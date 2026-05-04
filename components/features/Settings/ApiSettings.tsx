@@ -4,8 +4,7 @@ import {
     接口供应商类型,
     单接口配置结构
 } from '../../../types';
-import GameButton from '../../ui/GameButton';
-import InlineSelect from '../../ui/InlineSelect';
+import { Button, Select } from '@/ui';
 import * as textAIService from '../../../services/ai/text';
 import {
     创建接口配置模板,
@@ -383,37 +382,36 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
 
     return (
         <div className="space-y-6 text-sm animate-fadeIn">
-            <div className="mb-6 flex items-center justify-between border-b border-wuxia-gold/30 pb-3">
+            <div className="mb-6 flex items-center justify-between border-b border-ui-accent/30 pb-3">
                 <div>
-                    <h3 className="text-xl font-bold font-serif text-wuxia-gold">接口配置中心</h3>
-                    <div className="mt-1 text-xs text-gray-400">这里只保留主接口连接与主剧情模型设置；功能模型请到对应独立页面管理。</div>
+                    <h3 className="text-xl font-bold font-sans text-ui-accent">接口配置中心</h3>
+                    <div className="mt-1 text-xs text-ui-text-muted">这里只保留主接口连接与主剧情模型设置；功能模型请到对应独立页面管理。</div>
                 </div>
             </div>
 
-            <div className="space-y-4 rounded-md border border-wuxia-gold/20 bg-black/30 p-4">
-                <div className="text-xs text-gray-400">当前支持：Gemini / Claude / OpenAI / DeepSeek / 智谱 / OpenAI 兼容接口。文本请求统一按 Chat Completions 方式发起。</div>
+            <div className="space-y-4 rounded-md border border-ui-accent/20 bg-ui-base/30 p-4">
+                <div className="text-xs text-ui-text-muted">当前支持：Gemini / Claude / OpenAI / DeepSeek / 智谱 / OpenAI 兼容接口。文本请求统一按 Chat Completions 方式发起。</div>
                 <div className="grid gap-3 md:grid-cols-[1fr_auto]">
                     <div className="space-y-2">
-                        <label className="text-sm font-bold text-wuxia-cyan">新建配置 - 供应商</label>
-                        <InlineSelect
+                        <label className="text-sm font-bold text-ui-info">新建配置 - 供应商</label>
+                        <Select
                             value={newProvider}
                             options={providerOptions.map((provider) => ({
                                 value: provider,
                                 label: 供应商标签[provider]
                             }))}
                             onChange={(provider) => setNewProvider(provider)}
-                            buttonClassName="border-gray-700 bg-black/60 py-2.5"
-                        />
+                                                   />
                     </div>
 
                     <div className="md:self-end">
-                        <GameButton onClick={handleCreateConfig} variant="secondary" className="w-full md:w-auto">新建配置</GameButton>
+                        <Button onClick={handleCreateConfig} variant="secondary" className="w-full md:w-auto">新建配置</Button>
                     </div>
                 </div>
             </div>
 
             {form.configs.length === 0 ? (
-                <div className="rounded-md border border-dashed border-gray-700 bg-black/20 p-6 text-center text-gray-400">
+                <div className="rounded-md border border-dashed border-gray-700 bg-ui-base/20 p-6 text-center text-ui-text-muted">
                     还没有任何接口配置，请先点击上方“新建配置”。
                 </div>
             ) : (
@@ -429,8 +427,8 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 }}
                                 className={`w-full rounded-md border px-3 py-2 text-left transition-colors ${
                                     activeConfig?.id === cfg.id
-                                        ? 'border-wuxia-gold bg-wuxia-gold/10 text-wuxia-gold'
-                                        : 'border-gray-700 bg-black/40 text-gray-300 hover:border-gray-500'
+                                        ? 'border-ui-accent bg-ui-accent/10 text-ui-accent'
+                                        : 'border-gray-700 bg-ui-base/40 text-ui-text-secondary hover:border-gray-500'
                                 }`}
                             >
                                 <div className="truncate font-bold">{cfg.名称 || '未命名配置'}</div>
@@ -443,50 +441,50 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                         <div className="space-y-4">
                             <div className="grid gap-3 md:grid-cols-2">
                                 <div className="space-y-2">
-                                    <label className="text-sm font-bold text-wuxia-cyan">配置名称</label>
+                                    <label className="text-sm font-bold text-ui-info">配置名称</label>
                                     <input
                                         type="text"
                                         value={activeConfig.名称}
                                         onChange={(e) => updateActiveConfig({ 名称: e.target.value })}
                                         placeholder="例如：主线生成配置"
-                                        className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-wuxia-gold"
+                                        className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-sm font-bold text-wuxia-cyan">供应商</label>
+                                    <label className="text-sm font-bold text-ui-info">供应商</label>
                                     <input
                                         type="text"
                                         value={供应商标签[activeConfig.供应商]}
                                         disabled
-                                        className="w-full rounded-md border border-gray-700 bg-black/40 p-3 text-gray-400"
+                                        className="w-full rounded-md border border-gray-700 bg-ui-base/40 p-3 text-ui-text-muted"
                                     />
                                 </div>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-wuxia-cyan">接口地址 (Base URL)</label>
+                                <label className="text-sm font-bold text-ui-info">接口地址 (Base URL)</label>
                                 <input
                                     type="text"
                                     value={activeConfig.baseUrl}
                                     onChange={(e) => updateActiveConfig({ baseUrl: e.target.value })}
                                     placeholder="https://api.openai.com/v1"
-                                    className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-wuxia-gold"
+                                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-wuxia-cyan">密钥 (API Key)</label>
+                                <label className="text-sm font-bold text-ui-info">密钥 (API Key)</label>
                                 <input
                                     type="password"
                                     value={activeConfig.apiKey}
                                     onChange={(e) => updateActiveConfig({ apiKey: e.target.value })}
                                     placeholder="sk-..."
-                                    className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-wuxia-gold"
+                                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-wuxia-cyan">最大输出 Token（可选）</label>
+                                <label className="text-sm font-bold text-ui-info">最大输出 Token（可选）</label>
                                 <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
                                     {最大输出档位预设.map((preset) => {
                                         const selected = 当前最大输出档位 === preset.id;
@@ -505,8 +503,8 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                                 }}
                                                 className={`rounded-md border px-3 py-2 text-xs transition-colors ${
                                                     selected
-                                                        ? 'border-wuxia-gold bg-wuxia-gold/15 text-wuxia-gold'
-                                                        : 'border-gray-700 bg-black/40 text-gray-300 hover:border-gray-500'
+                                                        ? 'border-ui-accent bg-ui-accent/15 text-ui-accent'
+                                                        : 'border-gray-700 bg-ui-base/40 text-ui-text-secondary hover:border-gray-500'
                                                 }`}
                                             >
                                                 {preset.label}
@@ -535,16 +533,16 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                             });
                                         }}
                                         placeholder="输入自定义最大输出 Token"
-                                        className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-wuxia-gold"
+                                        className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
                                     />
                                 )}
 
-                                <div className="text-[11px] text-gray-400">统一档位：8K / 32K / 64K。若模型上限不在档位内，请使用自定义输入。</div>
-                                <div className="text-[11px] text-gray-400">留空时默认按 8192 发送，并根据模型上下文自动钳制。</div>
+                                <div className="text-[11px] text-ui-text-muted">统一档位：8K / 32K / 64K。若模型上限不在档位内，请使用自定义输入。</div>
+                                <div className="text-[11px] text-ui-text-muted">留空时默认按 8192 发送，并根据模型上下文自动钳制。</div>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-wuxia-cyan">温度 Temperature（留空自动）</label>
+                                <label className="text-sm font-bold text-ui-info">温度 Temperature（留空自动）</label>
                                 <input
                                     type="number"
                                     min={0}
@@ -565,53 +563,53 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         });
                                     }}
                                     placeholder="留空按场景默认（主剧情0.7/世界0.8/回忆0.2）"
-                                    className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-wuxia-gold"
+                                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
                                 />
-                                <div className="text-[11px] text-gray-400">OpenAI/Gemini/DeepSeek 范围 0-2；Claude 范围 0-1（超过 1 会自动按 1 发送）。</div>
+                                <div className="text-[11px] text-ui-text-muted">OpenAI/Gemini/DeepSeek 范围 0-2；Claude 范围 0-1（超过 1 会自动按 1 发送）。</div>
                             </div>
 
                             <div className="pt-1">
-                                <GameButton
+                                <Button
                                     onClick={handleTestConnection}
                                     variant="secondary"
                                     className="w-full"
                                     disabled={testingConnection}
                                 >
                                     {testingConnection ? '测试中...' : '测试连接'}
-                                </GameButton>
-                                <div className="mt-1 text-[11px] text-gray-400">将发送一次极短请求验证 API 连通性与当前模型可用性。</div>
+                                </Button>
+                                <div className="mt-1 text-[11px] text-ui-text-muted">将发送一次极短请求验证 API 连通性与当前模型可用性。</div>
                             </div>
 
                             <div className="pt-2">
-                                <GameButton onClick={handleDeleteActive} variant="danger" className="w-full">
+                                <Button onClick={handleDeleteActive} variant="danger" className="w-full">
                                     删除当前配置
-                                </GameButton>
+                                </Button>
                             </div>
                         </div>
                     )}
                 </div>
             )}
 
-            <div className="space-y-4 rounded-md border border-wuxia-gold/20 bg-black/25 p-4">
+            <div className="space-y-4 rounded-md border border-ui-accent/20 bg-ui-base/25 p-4">
                 <div>
-                    <h4 className="font-bold font-serif text-wuxia-gold">主剧情模型</h4>
-                    <div className="text-[11px] text-gray-400">这里只有主剧情模型。剧情回忆、变量生成、世界演变、文生图等功能模型请到各自独立页面设置。</div>
+                    <h4 className="font-bold font-sans text-ui-accent">主剧情模型</h4>
+                    <div className="text-[11px] text-ui-text-muted">这里只有主剧情模型。剧情回忆、变量生成、世界演变、文生图等功能模型请到各自独立页面设置。</div>
                 </div>
 
-                <div className="space-y-3 rounded-md border border-gray-700/70 bg-black/40 p-3">
+                <div className="space-y-3 rounded-md border border-gray-700/70 bg-ui-base/40 p-3">
                     <div className="flex items-center justify-between gap-3">
-                        <label className="text-sm font-bold text-wuxia-cyan">主剧情使用模型（必选）</label>
-                        <GameButton
+                        <label className="text-sm font-bold text-ui-info">主剧情使用模型（必选）</label>
+                        <Button
                             onClick={handleFetchMainModels}
                             variant="secondary"
                             className="px-4 py-2 text-xs md:min-w-[92px]"
                             disabled={loadingMainModels}
                         >
                             {loadingMainModels ? '...' : '获取列表'}
-                        </GameButton>
+                        </Button>
                     </div>
 
-                    <InlineSelect
+                    <Select
                         value={主剧情解析模型}
                         options={主剧情模型选项.map((model) => ({
                             value: model,
@@ -633,16 +631,15 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                         }}
                         disabled={主剧情模型选项.length === 0}
                         placeholder={主剧情模型选项.length ? '请选择模型' : '请先点击获取列表'}
-                        buttonClassName="bg-black/50 border-gray-600 py-2.5"
                         panelClassName="max-w-full"
                     />
 
                     {主剧情模型选项.length === 0 && (
-                        <div className="text-[11px] text-gray-500">请先获取模型列表，或直接在下方手动输入模型名称。</div>
+                        <div className="text-[11px] text-ui-text-muted">请先获取模型列表，或直接在下方手动输入模型名称。</div>
                     )}
 
                     <div className="space-y-2">
-                        <label className="text-[11px] font-bold text-gray-300">编辑模型名称</label>
+                        <label className="text-[11px] font-bold text-ui-text-secondary">编辑模型名称</label>
                         <input
                             type="text"
                             value={主剧情解析模型}
@@ -661,62 +658,62 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 }
                             }}
                             placeholder="可直接手动输入模型名称"
-                            className="w-full rounded-md border-2 border-transparent bg-black/50 p-3 text-white outline-none transition-all focus:border-wuxia-gold"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
                         />
                     </div>
 
                     {当前模型推荐 && (
-                        <div className="rounded-md border border-cyan-500/20 bg-cyan-950/10 p-3 text-[11px] leading-5 text-gray-300">
+                        <div className="rounded-md border border-cyan-500/20 bg-cyan-950/10 p-3 text-[11px] leading-5 text-ui-text-secondary">
                             <div className="font-bold text-cyan-200">{当前模型推荐.providerLabel} · {当前模型推荐.modelLabel}</div>
                             <div>建议输出档位：{当前模型推荐.suggestedSelection.toLocaleString()} tokens；官方上限约 {当前模型推荐.officialMaxOutput.toLocaleString()}。</div>
                             <div>{当前模型推荐.note}</div>
-                            <div className="text-gray-500">参考：{当前模型推荐.sourceLabel}（{当前模型推荐.updatedAt}）</div>
+                            <div className="text-ui-text-muted">参考：{当前模型推荐.sourceLabel}（{当前模型推荐.updatedAt}）</div>
                         </div>
                     )}
                 </div>
             </div>
 
-            {message && <p className="animate-pulse text-xs text-wuxia-cyan">{message}</p>}
+            {message && <p className="animate-pulse text-xs text-ui-info">{message}</p>}
 
-            <div className="mt-8 border-t border-wuxia-gold/20 pt-6">
-                <GameButton onClick={handleSave} variant="primary" className="w-full">
+            <div className="mt-8 border-t border-ui-accent/20 pt-6">
+                <Button onClick={handleSave} variant="primary" className="w-full">
                     {showSuccess ? '✔ 配置已保存' : '保存配置'}
-                </GameButton>
+                </Button>
             </div>
 
             {testResultModal.open && (
                 <div
-                    className="fixed inset-0 z-[260] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+                    className="fixed inset-0 z-[260] flex items-center justify-center bg-ui-base/70 p-4 backdrop-blur-sm"
                     onClick={() => setTestResultModal((prev) => ({ ...prev, open: false }))}
                 >
                     <div
-                        className="w-full max-w-3xl rounded-lg border border-wuxia-gold/30 bg-black/90 p-5 shadow-[0_0_30px_rgba(0,0,0,0.8)]"
+                        className="w-full max-w-3xl rounded-lg border border-ui-accent/30 bg-ui-base/90 p-5 shadow-[0_0_30px_rgba(0,0,0,0.8)]"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="mb-4 flex items-center justify-between gap-4">
-                            <h4 className={`text-lg font-bold font-serif ${testResultModal.ok ? 'text-green-400' : 'text-red-400'}`}>
+                            <h4 className={`text-lg font-bold font-sans ${testResultModal.ok ? 'text-green-400' : 'text-red-400'}`}>
                                 {testResultModal.title || '连接测试结果'}
                             </h4>
                             <button
                                 type="button"
                                 onClick={() => setTestResultModal((prev) => ({ ...prev, open: false }))}
-                                className="text-gray-400 transition-colors hover:text-white"
+                                className="text-ui-text-muted transition-colors hover:text-white"
                                 aria-label="关闭测试结果"
                             >
                                 ✕
                             </button>
                         </div>
-                        <div className="max-h-[60vh] overflow-y-auto rounded-md border border-gray-700/80 bg-black/60 p-3 text-xs whitespace-pre-wrap text-gray-200 custom-scrollbar">
+                        <div className="max-h-[60vh] overflow-y-auto rounded-md border border-gray-700/80 bg-ui-base/60 p-3 text-xs whitespace-pre-wrap text-gray-200 custom-scrollbar">
                             {testResultModal.content}
                         </div>
                         <div className="flex justify-end pt-4">
-                            <GameButton
+                            <Button
                                 onClick={() => setTestResultModal((prev) => ({ ...prev, open: false }))}
                                 variant="primary"
                                 className="px-6"
                             >
                                 关闭
-                            </GameButton>
+                            </Button>
                         </div>
                     </div>
                 </div>

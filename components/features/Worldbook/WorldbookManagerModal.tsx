@@ -2,8 +2,7 @@ import React from 'react';
 import type { 世界书结构, 世界书条目结构, 世界书作用域, 世界书类型, 世界书条目形态, 世界书预设组结构, 内置提示词条目结构 } from '../../../types';
 import { 内置提示词分类顺序, 构建内置提示词导出数据, 解析内置提示词导入数据, 规范化内置提示词列表 } from '../../../utils/builtinPrompts';
 import { 世界书作用域选项, 世界书类型选项, 世界书条目形态选项, 世界书注入模式选项, 创建空世界书, 创建空世界书条目, 创建空世界书预设组, 获取世界书条目注入说明, 构建世界书导出数据, 构建世界书预设组导出数据, 应用世界书预设组到世界书列表, 解析世界书导入数据, 解析世界书预设组导入数据, 规范化世界书列表, 规范化世界书预设组列表 } from '../../../utils/worldbook';
-import type { ConfirmOptions } from '../../ui/InAppConfirmModal';
-import ToggleSwitch from '../../ui/ToggleSwitch';
+import { Toggle } from '@/ui';
 
 type Props = {
     builtinPromptEntries: 内置提示词条目结构[];
@@ -13,14 +12,14 @@ type Props = {
     onSaveWorldbooks: (books: 世界书结构[]) => Promise<void> | void;
     onSaveWorldbookPresetGroups: (groups: 世界书预设组结构[]) => Promise<void> | void;
     onClose: () => void;
-    requestConfirm?: (options: ConfirmOptions) => Promise<boolean>;
+    requestConfirm?: (options: { title?: string; message: string; confirmText?: string; cancelText?: string; danger?: boolean }) => Promise<boolean>;
 };
 
-const inputClass = 'w-full rounded-lg border border-wuxia-gold/20 bg-black/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-wuxia-gold/50';
+const inputClass = 'w-full rounded-lg border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/50';
 const textareaClass = `${inputClass} min-h-[120px] resize-y`;
 const largeTextareaClass = `${inputClass} min-h-[360px] resize-y`;
-const fieldLabelClass = 'mb-1 text-[11px] font-serif uppercase tracking-[0.2em] text-wuxia-gold/70';
-const sectionToggleClass = 'flex w-full items-center justify-between rounded-xl border border-wuxia-gold/10 bg-black/20 px-3 py-2 text-left transition-colors hover:border-wuxia-gold/25';
+const fieldLabelClass = 'mb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-ui-accent/70';
+const sectionToggleClass = 'flex w-full items-center justify-between rounded-xl border border-ui-accent/10 bg-ui-base/20 px-3 py-2 text-left transition-colors hover:border-ui-accent/25';
 
 const 下载JSON文件 = (filename: string, payload: unknown) => {
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -60,14 +59,14 @@ const 勾选胶囊: React.FC<{
         onClick={() => onChange(!checked)}
         className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition-colors ${
             checked
-                ? 'border-wuxia-gold/40 bg-wuxia-gold/12 text-wuxia-gold'
-                : 'border-wuxia-gold/10 bg-black/30 text-gray-300 hover:border-wuxia-gold/25'
+                ? 'border-ui-accent/40 bg-ui-accent/12 text-ui-accent'
+                : 'border-ui-accent/10 bg-ui-base/30 text-ui-text-secondary hover:border-ui-accent/25'
         } ${className}`}
     >
         <span className={`flex h-4 w-4 items-center justify-center rounded border text-[10px] ${
             checked
-                ? 'border-wuxia-gold/70 bg-wuxia-gold/20 text-wuxia-gold'
-                : 'border-gray-600 bg-black/40 text-transparent'
+                ? 'border-ui-accent/70 bg-ui-accent/20 text-ui-accent'
+                : 'border-gray-600 bg-ui-base/40 text-transparent'
         }`}>
             ✓
         </span>
@@ -80,10 +79,10 @@ const WorldbookManagerModal: React.FC<Props> = ({ builtinPromptEntries, worldboo
     const [builtinDraft, setBuiltinDraft] = React.useState(() => 规范化内置提示词列表(builtinPromptEntries));
     const [bookDraft, setBookDraft] = React.useState(() => 规范化世界书列表(worldbooks));
     const [groupDraft, setGroupDraft] = React.useState(() => 规范化世界书预设组列表(worldbookPresetGroups));
-    const [selectedBuiltinId, setSelectedBuiltinId] = React.useState('');
-    const [selectedBookId, setSelectedBookId] = React.useState('');
-    const [selectedEntryId, setSelectedEntryId] = React.useState('');
-    const [selectedGroupId, setSelectedGroupId] = React.useState('');
+    const [selectedBuiltinId, setSelectedBuiltinId] = React.useState(() => 规范化内置提示词列表(builtinPromptEntries)[0]?.id || '');
+    const [selectedBookId, setSelectedBookId] = React.useState(() => 规范化世界书列表(worldbooks)[0]?.id || '');
+    const [selectedEntryId, setSelectedEntryId] = React.useState(() => 规范化世界书列表(worldbooks)[0]?.条目[0]?.id || '');
+    const [selectedGroupId, setSelectedGroupId] = React.useState(() => 规范化世界书预设组列表(worldbookPresetGroups)[0]?.id || '');
     const [selectedPackBookIds, setSelectedPackBookIds] = React.useState<string[]>([]);
     const [newEntryShape, setNewEntryShape] = React.useState<世界书条目形态>('normal');
     const [expandedBookSections, setExpandedBookSections] = React.useState<Record<string, boolean>>({});
@@ -93,19 +92,10 @@ const WorldbookManagerModal: React.FC<Props> = ({ builtinPromptEntries, worldboo
     const worldbookImportRef = React.useRef<HTMLInputElement | null>(null);
     const groupImportRef = React.useRef<HTMLInputElement | null>(null);
 
-    React.useEffect(() => setBuiltinDraft(规范化内置提示词列表(builtinPromptEntries)), [builtinPromptEntries]);
-    React.useEffect(() => setBookDraft(规范化世界书列表(worldbooks)), [worldbooks]);
-    React.useEffect(() => setGroupDraft(规范化世界书预设组列表(worldbookPresetGroups)), [worldbookPresetGroups]);
-
     const selectedBuiltin = builtinDraft.find((item) => item.id === selectedBuiltinId) || builtinDraft[0] || null;
     const selectedBook = bookDraft.find((item) => item.id === selectedBookId) || bookDraft[0] || null;
     const selectedEntry = selectedBook?.条目.find((item) => item.id === selectedEntryId) || selectedBook?.条目[0] || null;
     const selectedGroup = groupDraft.find((item) => item.id === selectedGroupId) || groupDraft[0] || null;
-
-    React.useEffect(() => { if (!selectedBuiltin && builtinDraft[0]) setSelectedBuiltinId(builtinDraft[0].id); }, [builtinDraft, selectedBuiltin]);
-    React.useEffect(() => { if (!selectedBook && bookDraft[0]) setSelectedBookId(bookDraft[0].id); }, [bookDraft, selectedBook]);
-    React.useEffect(() => { if (!selectedEntry && selectedBook?.条目[0]) setSelectedEntryId(selectedBook.条目[0].id); }, [selectedBook, selectedEntry]);
-    React.useEffect(() => { if (!selectedGroup && groupDraft[0]) setSelectedGroupId(groupDraft[0].id); }, [groupDraft, selectedGroup]);
 
     const saveAll = async () => {
         if (busy) return;
@@ -168,67 +158,67 @@ const WorldbookManagerModal: React.FC<Props> = ({ builtinPromptEntries, worldboo
     };
 
     return (
-        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-black/80 p-4">
-            <div className="flex h-[90vh] w-full max-w-[1600px] flex-col overflow-hidden rounded-3xl border border-wuxia-gold/25 bg-[#070707] shadow-2xl">
-                <div className="flex items-center justify-between border-b border-wuxia-gold/10 px-6 py-4">
+        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-ui-base/80 p-4">
+            <div className="flex h-[90vh] w-full max-w-[1600px] flex-col overflow-hidden rounded-3xl border border-ui-accent/25 bg-[#070707] shadow-2xl">
+                <div className="flex items-center justify-between border-b border-ui-accent/10 px-6 py-4">
                     <div>
-                        <h2 className="text-xl font-serif text-wuxia-gold">提示词与附加世界书管理</h2>
-                        <div className="mt-1 text-xs text-gray-500">内置提示词接管与附加世界书注入已拆分。</div>
+                        <h2 className="text-xl font-sans text-ui-accent">提示词与附加世界书管理</h2>
+                        <div className="mt-1 text-xs text-ui-text-muted">内置提示词接管与附加世界书注入已拆分。</div>
                     </div>
                     <div className="flex items-center gap-2">
-                        <button type="button" onClick={() => setTab('builtin')} className={`rounded-lg px-4 py-2 text-sm ${tab === 'builtin' ? 'bg-wuxia-gold/15 text-wuxia-gold' : 'text-gray-400'}`}>内置提示词</button>
-                        <button type="button" onClick={() => setTab('extra')} className={`rounded-lg px-4 py-2 text-sm ${tab === 'extra' ? 'bg-wuxia-gold/15 text-wuxia-gold' : 'text-gray-400'}`}>附加世界书</button>
-                        <button type="button" onClick={() => { void saveAll(); }} className="rounded-lg border border-wuxia-gold/35 bg-wuxia-gold/10 px-4 py-2 text-sm text-wuxia-gold">{busy ? '保存中...' : '保存全部'}</button>
-                        <button type="button" onClick={onClose} className="rounded-lg border border-wuxia-gold/15 px-4 py-2 text-sm text-gray-300">关闭</button>
+                        <button type="button" onClick={() => setTab('builtin')} className={`rounded-lg px-4 py-2 text-sm ${tab === 'builtin' ? 'bg-ui-accent/15 text-ui-accent' : 'text-ui-text-muted'}`}>内置提示词</button>
+                        <button type="button" onClick={() => setTab('extra')} className={`rounded-lg px-4 py-2 text-sm ${tab === 'extra' ? 'bg-ui-accent/15 text-ui-accent' : 'text-ui-text-muted'}`}>附加世界书</button>
+                        <button type="button" onClick={() => { void saveAll(); }} className="rounded-lg border border-ui-accent/35 bg-ui-accent/10 px-4 py-2 text-sm text-ui-accent">{busy ? '保存中...' : '保存全部'}</button>
+                        <button type="button" onClick={onClose} className="rounded-lg border border-ui-accent/15 px-4 py-2 text-sm text-ui-text-secondary">关闭</button>
                     </div>
                 </div>
                 <input ref={builtinImportRef} type="file" accept="application/json" className="hidden" onChange={(e) => { void handleImportBuiltin(e); }} />
                 <input ref={worldbookImportRef} type="file" accept="application/json" className="hidden" onChange={(e) => { void handleImportWorldbooks(e); }} />
                 <input ref={groupImportRef} type="file" accept="application/json" className="hidden" onChange={(e) => { void handleImportGroups(e); }} />
-                {message && <div className="border-b border-wuxia-gold/10 bg-wuxia-gold/5 px-6 py-2 text-sm text-wuxia-gold/90">{message}</div>}
+                {message && <div className="border-b border-ui-accent/10 bg-ui-accent/5 px-6 py-2 text-sm text-ui-accent/90">{message}</div>}
                 <div className="min-h-0 flex-1 overflow-hidden p-4">
                     {tab === 'builtin' ? (
                         <div className="grid h-full gap-4 xl:grid-cols-[320px_minmax(0,1fr)]">
-                            <div className="min-h-0 overflow-auto rounded-2xl border border-wuxia-gold/15 bg-black/35 p-3">
+                            <div className="min-h-0 overflow-auto rounded-2xl border border-ui-accent/15 bg-ui-base/35 p-3">
                                 <div className="mb-3 flex items-center justify-between">
-                                    <div className="text-base font-serif text-wuxia-gold">固定接管条目</div>
+                                    <div className="text-base font-sans text-ui-accent">固定接管条目</div>
                                     <div className="flex items-center gap-2">
-                                        <button type="button" onClick={() => 下载JSON文件('builtin-prompts.json', 构建内置提示词导出数据(builtinDraft))} className="rounded-lg border border-wuxia-gold/20 px-3 py-1.5 text-xs text-gray-300">导出</button>
-                                        <button type="button" onClick={() => builtinImportRef.current?.click()} className="rounded-lg border border-wuxia-gold/20 px-3 py-1.5 text-xs text-gray-300">导入</button>
+                                        <button type="button" onClick={() => 下载JSON文件('builtin-prompts.json', 构建内置提示词导出数据(builtinDraft))} className="rounded-lg border border-ui-accent/20 px-3 py-1.5 text-xs text-ui-text-secondary">导出</button>
+                                        <button type="button" onClick={() => builtinImportRef.current?.click()} className="rounded-lg border border-ui-accent/20 px-3 py-1.5 text-xs text-ui-text-secondary">导入</button>
                                     </div>
                                 </div>
                                 <div className="space-y-4">
                                     {内置提示词分类顺序.map((category) => {
                                         const entries = builtinDraft.filter((entry) => entry.分类 === category);
                                         if (entries.length === 0) return null;
-                                        return <div key={category}><div className="mb-1 text-sm font-serif text-wuxia-gold">{category}</div><div className="mb-2 text-[11px] text-gray-500">{内置分类说明(category)}</div><div className="space-y-2">{entries.map((entry) => <button key={entry.id} type="button" onClick={() => setSelectedBuiltinId(entry.id)} className={`w-full rounded-xl border p-3 text-left ${selectedBuiltin?.id === entry.id ? 'border-wuxia-gold/60 bg-wuxia-gold/10' : 'border-wuxia-gold/10 bg-black/30'}`}><div className={`text-sm font-serif ${selectedBuiltin?.id === entry.id ? 'text-wuxia-gold' : 'text-gray-200'}`}>{entry.标题}</div><div className="mt-1 text-[10px] text-gray-500">{entry.启用 !== false ? '接管启用' : '接管关闭'}</div></button>)}</div></div>;
+                                        return <div key={category}><div className="mb-1 text-sm font-sans text-ui-accent">{category}</div><div className="mb-2 text-[11px] text-ui-text-muted">{内置分类说明(category)}</div><div className="space-y-2">{entries.map((entry) => <button key={entry.id} type="button" onClick={() => setSelectedBuiltinId(entry.id)} className={`w-full rounded-xl border p-3 text-left ${selectedBuiltin?.id === entry.id ? 'border-ui-accent/60 bg-ui-accent/10' : 'border-ui-accent/10 bg-ui-base/30'}`}><div className={`text-sm font-sans ${selectedBuiltin?.id === entry.id ? 'text-ui-accent' : 'text-gray-200'}`}>{entry.标题}</div><div className="mt-1 text-[10px] text-ui-text-muted">{entry.启用 !== false ? '接管启用' : '接管关闭'}</div></button>)}</div></div>;
                                     })}
                                 </div>
                             </div>
-                            <div className="min-h-0 overflow-auto rounded-2xl border border-wuxia-gold/15 bg-black/35 p-4">
+                            <div className="min-h-0 overflow-auto rounded-2xl border border-ui-accent/15 bg-ui-base/35 p-4">
                                 {selectedBuiltin ? <>
-                                    <div className="flex items-center justify-between gap-3"><div><div className="text-lg font-serif text-wuxia-gold">{selectedBuiltin.标题}</div><div className="mt-1 text-xs text-gray-500">{selectedBuiltin.槽位ID}</div></div><div className="flex items-center gap-3 text-sm text-gray-300"><span>启用接管</span><ToggleSwitch checked={selectedBuiltin.启用 !== false} onChange={(next) => setBuiltinDraft((prev) => 规范化内置提示词列表(prev.map((entry) => entry.id === selectedBuiltin.id ? { ...entry, 启用: next, 更新时间: Date.now() } : entry)))} ariaLabel={`切换${selectedBuiltin.标题}接管状态`} /></div></div>
-                                    <div className="my-4 rounded-2xl border border-wuxia-gold/10 bg-black/30 px-4 py-3 text-sm text-gray-400">默认关闭接管。开启后也只会替换该槽位的提示词内容，不会改动独立 API 的消息角色、上下文顺序或本回合即时上下文骨架。</div>
+                                    <div className="flex items-center justify-between gap-3"><div><div className="text-lg font-sans text-ui-accent">{selectedBuiltin.标题}</div><div className="mt-1 text-xs text-ui-text-muted">{selectedBuiltin.槽位ID}</div></div><div className="flex items-center gap-3 text-sm text-ui-text-secondary"><span>启用接管</span><Toggle checked={selectedBuiltin.启用 !== false} onChange={(next) => setBuiltinDraft((prev) => 规范化内置提示词列表(prev.map((entry) => entry.id === selectedBuiltin.id ? { ...entry, 启用: next, 更新时间: Date.now() } : entry)))} /></div></div>
+                                    <div className="my-4 rounded-2xl border border-ui-accent/10 bg-ui-base/30 px-4 py-3 text-sm text-ui-text-muted">默认关闭接管。开启后也只会替换该槽位的提示词内容，不会改动独立 API 的消息角色、上下文顺序或本回合即时上下文骨架。</div>
                                     <textarea className={largeTextareaClass} value={selectedBuiltin.内容} onChange={(e) => setBuiltinDraft((prev) => 规范化内置提示词列表(prev.map((entry) => entry.id === selectedBuiltin.id ? { ...entry, 内容: e.target.value, 更新时间: Date.now() } : entry)))} />
-                                </> : <div className="text-sm text-gray-500">当前没有可编辑的内置提示词。</div>}
+                                </> : <div className="text-sm text-ui-text-muted">当前没有可编辑的内置提示词。</div>}
                             </div>
                         </div>
                     ) : (
                         <div className="grid h-full gap-4 xl:grid-cols-[340px_minmax(0,1fr)]">
-                            <div className="min-h-0 overflow-auto rounded-2xl border border-wuxia-gold/15 bg-black/35 p-3 space-y-4">
-                                <div><div className="mb-3 flex items-center justify-between"><div><div className="text-base font-serif text-wuxia-gold">附加世界书</div><div className="text-xs text-gray-500">这里只做追加注入，不再承载内置提示词。</div></div><div className="flex items-center gap-2"><button type="button" onClick={() => { const nextBook = 创建空世界书(); setBookDraft((prev) => [nextBook, ...prev]); setSelectedBookId(nextBook.id); setSelectedEntryId(nextBook.条目[0]?.id || ''); }} className="rounded-lg border border-wuxia-gold/30 px-3 py-1.5 text-xs text-wuxia-gold">新建</button><button type="button" onClick={() => 下载JSON文件('extra-worldbooks.json', 构建世界书导出数据(bookDraft))} className="rounded-lg border border-wuxia-gold/20 px-3 py-1.5 text-xs text-gray-300">导出</button><button type="button" onClick={() => worldbookImportRef.current?.click()} className="rounded-lg border border-wuxia-gold/20 px-3 py-1.5 text-xs text-gray-300">导入</button></div></div><div className="space-y-2">{bookDraft.map((book) => <div key={book.id} className={`rounded-xl border p-3 ${selectedBook?.id === book.id ? 'border-wuxia-gold/60 bg-wuxia-gold/10' : 'border-wuxia-gold/10 bg-black/30'}`}><div className="flex items-start justify-between gap-3"><button type="button" onClick={() => setSelectedBookId(book.id)} className="flex-1 text-left"><div className={`font-serif ${selectedBook?.id === book.id ? 'text-wuxia-gold' : 'text-gray-200'}`}>{book.标题}</div><div className="mt-1 text-[11px] text-gray-500">{book.描述 || '无描述'}</div></button><勾选胶囊 checked={selectedPackBookIds.includes(book.id)} onChange={() => setSelectedPackBookIds((prev) => prev.includes(book.id) ? prev.filter((id) => id !== book.id) : [...prev, book.id])} label="打包" /></div></div>)}</div></div>
-                                <div className="rounded-2xl border border-wuxia-gold/10 bg-black/30 p-3"><div className="mb-3 flex items-center justify-between"><div><div className="text-sm font-serif text-wuxia-gold">附加世界书预设组</div><div className="text-[11px] text-gray-500">只保存附加世界书启用状态。</div></div><div className="flex items-center gap-2"><button type="button" onClick={() => { const nextGroup = 创建空世界书预设组(bookDraft.filter((book) => selectedPackBookIds.includes(book.id))); setGroupDraft((prev) => [nextGroup, ...prev]); setSelectedGroupId(nextGroup.id); }} className="rounded-lg border border-wuxia-gold/30 px-3 py-1.5 text-xs text-wuxia-gold">建组</button><button type="button" onClick={() => 下载JSON文件('extra-worldbook-preset-groups.json', 构建世界书预设组导出数据(groupDraft))} className="rounded-lg border border-wuxia-gold/20 px-3 py-1.5 text-xs text-gray-300">导出</button><button type="button" onClick={() => groupImportRef.current?.click()} className="rounded-lg border border-wuxia-gold/20 px-3 py-1.5 text-xs text-gray-300">导入</button></div></div><div className="space-y-2">{groupDraft.map((group) => <button key={group.id} type="button" onClick={() => setSelectedGroupId(group.id)} className={`w-full rounded-xl border p-3 text-left ${selectedGroup?.id === group.id ? 'border-wuxia-gold/60 bg-wuxia-gold/10' : 'border-wuxia-gold/10 bg-black/30'}`}><div className={`font-serif ${selectedGroup?.id === group.id ? 'text-wuxia-gold' : 'text-gray-200'}`}>{group.名称}</div><div className="mt-1 text-[11px] text-gray-500">{group.描述 || '无描述'}</div></button>)}</div></div>
+                            <div className="min-h-0 overflow-auto rounded-2xl border border-ui-accent/15 bg-ui-base/35 p-3 space-y-4">
+                                <div><div className="mb-3 flex items-center justify-between"><div><div className="text-base font-sans text-ui-accent">附加世界书</div><div className="text-xs text-ui-text-muted">这里只做追加注入，不再承载内置提示词。</div></div><div className="flex items-center gap-2"><button type="button" onClick={() => { const nextBook = 创建空世界书(); setBookDraft((prev) => [nextBook, ...prev]); setSelectedBookId(nextBook.id); setSelectedEntryId(nextBook.条目[0]?.id || ''); }} className="rounded-lg border border-ui-accent/30 px-3 py-1.5 text-xs text-ui-accent">新建</button><button type="button" onClick={() => 下载JSON文件('extra-worldbooks.json', 构建世界书导出数据(bookDraft))} className="rounded-lg border border-ui-accent/20 px-3 py-1.5 text-xs text-ui-text-secondary">导出</button><button type="button" onClick={() => worldbookImportRef.current?.click()} className="rounded-lg border border-ui-accent/20 px-3 py-1.5 text-xs text-ui-text-secondary">导入</button></div></div><div className="space-y-2">{bookDraft.map((book) => <div key={book.id} className={`rounded-xl border p-3 ${selectedBook?.id === book.id ? 'border-ui-accent/60 bg-ui-accent/10' : 'border-ui-accent/10 bg-ui-base/30'}`}><div className="flex items-start justify-between gap-3"><button type="button" onClick={() => setSelectedBookId(book.id)} className="flex-1 text-left"><div className={`font-sans ${selectedBook?.id === book.id ? 'text-ui-accent' : 'text-gray-200'}`}>{book.标题}</div><div className="mt-1 text-[11px] text-ui-text-muted">{book.描述 || '无描述'}</div></button><勾选胶囊 checked={selectedPackBookIds.includes(book.id)} onChange={() => setSelectedPackBookIds((prev) => prev.includes(book.id) ? prev.filter((id) => id !== book.id) : [...prev, book.id])} label="打包" /></div></div>)}</div></div>
+                                <div className="rounded-2xl border border-ui-accent/10 bg-ui-base/30 p-3"><div className="mb-3 flex items-center justify-between"><div><div className="text-sm font-sans text-ui-accent">附加世界书预设组</div><div className="text-[11px] text-ui-text-muted">只保存附加世界书启用状态。</div></div><div className="flex items-center gap-2"><button type="button" onClick={() => { const nextGroup = 创建空世界书预设组(bookDraft.filter((book) => selectedPackBookIds.includes(book.id))); setGroupDraft((prev) => [nextGroup, ...prev]); setSelectedGroupId(nextGroup.id); }} className="rounded-lg border border-ui-accent/30 px-3 py-1.5 text-xs text-ui-accent">建组</button><button type="button" onClick={() => 下载JSON文件('extra-worldbook-preset-groups.json', 构建世界书预设组导出数据(groupDraft))} className="rounded-lg border border-ui-accent/20 px-3 py-1.5 text-xs text-ui-text-secondary">导出</button><button type="button" onClick={() => groupImportRef.current?.click()} className="rounded-lg border border-ui-accent/20 px-3 py-1.5 text-xs text-ui-text-secondary">导入</button></div></div><div className="space-y-2">{groupDraft.map((group) => <button key={group.id} type="button" onClick={() => setSelectedGroupId(group.id)} className={`w-full rounded-xl border p-3 text-left ${selectedGroup?.id === group.id ? 'border-ui-accent/60 bg-ui-accent/10' : 'border-ui-accent/10 bg-ui-base/30'}`}><div className={`font-sans ${selectedGroup?.id === group.id ? 'text-ui-accent' : 'text-gray-200'}`}>{group.名称}</div><div className="mt-1 text-[11px] text-ui-text-muted">{group.描述 || '无描述'}</div></button>)}</div></div>
                             </div>
-                            <div className="min-h-0 overflow-auto rounded-2xl border border-wuxia-gold/15 bg-black/35 p-4 space-y-4">
+                            <div className="min-h-0 overflow-auto rounded-2xl border border-ui-accent/15 bg-ui-base/35 p-4 space-y-4">
                                 {selectedBook && <>
-                                    <div className="rounded-2xl border border-wuxia-gold/10 bg-black/30 p-4 space-y-4">
+                                    <div className="rounded-2xl border border-ui-accent/10 bg-ui-base/30 p-4 space-y-4">
                                         <div className="flex flex-wrap items-center justify-between gap-3">
-                                            <div className="text-lg font-serif text-wuxia-gold">附加世界书编辑</div>
+                                            <div className="text-lg font-sans text-ui-accent">附加世界书编辑</div>
                                             <div className="flex flex-wrap items-center gap-2">
                                                 <select className={`${inputClass} min-w-[210px]`} value={newEntryShape} onChange={(e) => setNewEntryShape(e.target.value as 世界书条目形态)}>
                                                     {世界书条目形态选项.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                                                 </select>
-                                                <button type="button" onClick={() => 新增条目到当前世界书(newEntryShape)} className="rounded-lg border border-wuxia-gold/20 px-3 py-1.5 text-xs text-gray-300">新增条目</button>
+                                                <button type="button" onClick={() => 新增条目到当前世界书(newEntryShape)} className="rounded-lg border border-ui-accent/20 px-3 py-1.5 text-xs text-ui-text-secondary">新增条目</button>
                                                 <button type="button" onClick={async () => { if (!selectedEntry) return; if (!(await confirmDelete('删除附加条目', `确定删除“${selectedEntry.标题}”吗？`))) return; setBookDraft((prev) => prev.map((book) => book.id === selectedBook.id ? { ...book, 条目: book.条目.filter((entry) => entry.id !== selectedEntry.id), 更新时间: Date.now() } : book)); setSelectedEntryId(''); }} className="rounded-lg border border-red-900/40 px-3 py-1.5 text-xs text-red-300">删除条目</button>
                                                 <button type="button" onClick={async () => { if (!(await confirmDelete('删除附加世界书', `确定删除“${selectedBook.标题}”吗？`))) return; setBookDraft((prev) => prev.filter((book) => book.id !== selectedBook.id)); setSelectedBookId(''); setSelectedEntryId(''); }} className="rounded-lg border border-red-900/40 px-3 py-1.5 text-xs text-red-300">删除世界书</button>
                                             </div>
@@ -239,18 +229,18 @@ const WorldbookManagerModal: React.FC<Props> = ({ builtinPromptEntries, worldboo
                                                 <input className={inputClass} value={selectedBook.标题} onChange={(e) => setBookDraft((prev) => prev.map((book) => book.id === selectedBook.id ? { ...book, 标题: e.target.value, 更新时间: Date.now() } : book))} />
                                             </label>
                                             <div className="flex items-end">
-                                                <div className="flex items-center gap-3 rounded-xl border border-wuxia-gold/10 bg-black/20 px-3 py-2.5 text-sm text-gray-300">
+                                                <div className="flex items-center gap-3 rounded-xl border border-ui-accent/10 bg-ui-base/20 px-3 py-2.5 text-sm text-ui-text-secondary">
                                                     <span>启用这本附加世界书</span>
-                                                    <ToggleSwitch checked={selectedBook.启用 !== false} onChange={(next) => setBookDraft((prev) => prev.map((book) => book.id === selectedBook.id ? { ...book, 启用: next, 更新时间: Date.now() } : book))} ariaLabel={`切换附加世界书 ${selectedBook.标题 || '未命名'} 启用状态`} />
+                                                    <Toggle checked={selectedBook.启用 !== false} onChange={(next) => setBookDraft((prev) => prev.map((book) => book.id === selectedBook.id ? { ...book, 启用: next, 更新时间: Date.now() } : book))} />
                                                 </div>
                                             </div>
                                             <div className="md:col-span-2">
                                                 <button type="button" className={sectionToggleClass} onClick={() => 切换世界书区块展开(selectedBook.id, 'description')}>
                                                     <span>
-                                                        <span className="block text-xs font-serif uppercase tracking-[0.2em] text-wuxia-gold/70">世界书描述</span>
-                                                        <span className="mt-1 block text-xs text-gray-500">默认折叠，点击展开编辑。</span>
+                                                        <span className="block text-xs font-sans uppercase tracking-[0.2em] text-ui-accent/70">世界书描述</span>
+                                                        <span className="mt-1 block text-xs text-ui-text-muted">默认折叠，点击展开编辑。</span>
                                                     </span>
-                                                    <span className="text-xs text-gray-400">{世界书区块已展开(selectedBook.id, 'description') ? '收起' : '展开'}</span>
+                                                    <span className="text-xs text-ui-text-muted">{世界书区块已展开(selectedBook.id, 'description') ? '收起' : '展开'}</span>
                                                 </button>
                                                 {世界书区块已展开(selectedBook.id, 'description') && (
                                                     <textarea className={`${textareaClass} mt-2`} value={selectedBook.描述 || ''} onChange={(e) => setBookDraft((prev) => prev.map((book) => book.id === selectedBook.id ? { ...book, 描述: e.target.value, 更新时间: Date.now() } : book))} />
@@ -259,10 +249,10 @@ const WorldbookManagerModal: React.FC<Props> = ({ builtinPromptEntries, worldboo
                                             <div className="md:col-span-2">
                                                 <button type="button" className={sectionToggleClass} onClick={() => 切换世界书区块展开(selectedBook.id, 'outline')}>
                                                     <span>
-                                                        <span className="block text-xs font-serif uppercase tracking-[0.2em] text-wuxia-gold/70">常驻大纲</span>
-                                                        <span className="mt-1 block text-xs text-gray-500">默认折叠，点击展开编辑。</span>
+                                                        <span className="block text-xs font-sans uppercase tracking-[0.2em] text-ui-accent/70">常驻大纲</span>
+                                                        <span className="mt-1 block text-xs text-ui-text-muted">默认折叠，点击展开编辑。</span>
                                                     </span>
-                                                    <span className="text-xs text-gray-400">{世界书区块已展开(selectedBook.id, 'outline') ? '收起' : '展开'}</span>
+                                                    <span className="text-xs text-ui-text-muted">{世界书区块已展开(selectedBook.id, 'outline') ? '收起' : '展开'}</span>
                                                 </button>
                                                 {世界书区块已展开(selectedBook.id, 'outline') && (
                                                     <textarea className={`${textareaClass} mt-2`} value={selectedBook.常驻大纲 || ''} onChange={(e) => setBookDraft((prev) => prev.map((book) => book.id === selectedBook.id ? { ...book, 常驻大纲: e.target.value, 更新时间: Date.now() } : book))} />
@@ -272,9 +262,9 @@ const WorldbookManagerModal: React.FC<Props> = ({ builtinPromptEntries, worldboo
                                         <div className="grid gap-4 xl:grid-cols-[280px_minmax(0,1fr)]">
                                             <div className="space-y-2">
                                                 {selectedBook.条目.map((entry) => (
-                                                    <button key={entry.id} type="button" onClick={() => setSelectedEntryId(entry.id)} className={`w-full rounded-xl border p-3 text-left ${selectedEntry?.id === entry.id ? 'border-wuxia-gold/60 bg-wuxia-gold/10' : 'border-wuxia-gold/10 bg-black/30'}`}>
-                                                        <div className={`text-sm font-serif ${selectedEntry?.id === entry.id ? 'text-wuxia-gold' : 'text-gray-200'}`}>{entry.标题}</div>
-                                                        <div className="mt-1 text-[11px] text-gray-500">{获取条目形态标签(entry.条目形态)} · {获取条目类型标签(entry.类型)}</div>
+                                                    <button key={entry.id} type="button" onClick={() => setSelectedEntryId(entry.id)} className={`w-full rounded-xl border p-3 text-left ${selectedEntry?.id === entry.id ? 'border-ui-accent/60 bg-ui-accent/10' : 'border-ui-accent/10 bg-ui-base/30'}`}>
+                                                        <div className={`text-sm font-sans ${selectedEntry?.id === entry.id ? 'text-ui-accent' : 'text-gray-200'}`}>{entry.标题}</div>
+                                                        <div className="mt-1 text-[11px] text-ui-text-muted">{获取条目形态标签(entry.条目形态)} · {获取条目类型标签(entry.类型)}</div>
                                                     </button>
                                                 ))}
                                             </div>
@@ -325,7 +315,7 @@ const WorldbookManagerModal: React.FC<Props> = ({ builtinPromptEntries, worldboo
                                                     </label>
                                                 </div>
                                                 {selectedEntry.条目形态 === 'timeline_outline' && (
-                                                    <div className="rounded-xl border border-wuxia-gold/10 bg-black/20 px-3 py-2 text-[11px] text-gray-400">
+                                                    <div className="rounded-xl border border-ui-accent/10 bg-ui-base/20 px-3 py-2 text-[11px] text-ui-text-muted">
                                                         时间线大纲条目默认建议用于常驻时间线补充，默认会覆盖主剧情、开局、世界演变、变量生成、剧情规划、女主规划等流程；你仍可手动微调作用域。
                                                     </div>
                                                 )}
@@ -354,7 +344,7 @@ const WorldbookManagerModal: React.FC<Props> = ({ builtinPromptEntries, worldboo
                                                     <div className={fieldLabelClass}>关键词</div>
                                                     <input className={inputClass} value={(selectedEntry.关键词 || []).join(', ')} onChange={(e) => setBookDraft((prev) => prev.map((book) => book.id === selectedBook.id ? { ...book, 更新时间: Date.now(), 条目: book.条目.map((entry) => entry.id === selectedEntry.id ? 更新条目注入说明({ ...entry, 关键词: e.target.value.split(',').map((item) => item.trim()).filter(Boolean) }) : entry) } : book))} />
                                                 </label>
-                                                <div className="rounded-xl border border-wuxia-gold/10 bg-black/20 px-3 py-2 text-[11px] text-gray-500">{selectedEntry.注入说明 || 获取世界书条目注入说明(selectedEntry)}</div>
+                                                <div className="rounded-xl border border-ui-accent/10 bg-ui-base/20 px-3 py-2 text-[11px] text-ui-text-muted">{selectedEntry.注入说明 || 获取世界书条目注入说明(selectedEntry)}</div>
                                                 <label className="block">
                                                     <div className={fieldLabelClass}>条目内容</div>
                                                     <textarea className={largeTextareaClass} value={selectedEntry.内容} onChange={(e) => setBookDraft((prev) => prev.map((book) => book.id === selectedBook.id ? { ...book, 更新时间: Date.now(), 条目: book.条目.map((entry) => entry.id === selectedEntry.id ? 更新条目注入说明({ ...entry, 内容: e.target.value }) : entry) } : book))} />
@@ -363,7 +353,7 @@ const WorldbookManagerModal: React.FC<Props> = ({ builtinPromptEntries, worldboo
                                         </div>
                                     </div>
                                 </>}
-                                {selectedGroup && <div className="rounded-2xl border border-wuxia-gold/10 bg-black/30 p-4 space-y-4"><div className="flex flex-wrap items-center justify-between gap-3"><div className="text-lg font-serif text-wuxia-gold">附加世界书预设组编辑</div><div className="flex items-center gap-2"><button type="button" onClick={() => { setBookDraft((prev) => 应用世界书预设组到世界书列表(prev, selectedGroup)); setGroupDraft((prev) => prev.map((group) => ({ ...group, 启用: group.id === selectedGroup.id, 更新时间: Date.now() }))); }} className="rounded-lg border border-wuxia-gold/30 bg-wuxia-gold/10 px-3 py-2 text-xs text-wuxia-gold">启用预设组</button><button type="button" onClick={() => setGroupDraft((prev) => prev.map((group) => group.id === selectedGroup.id ? { ...group, 书籍快照: 规范化世界书列表(bookDraft.filter((book) => book.启用 !== false)), 更新时间: Date.now() } : group))} className="rounded-lg border border-wuxia-gold/20 px-3 py-2 text-xs text-gray-300">保存当前启用状态</button><button type="button" onClick={() => setGroupDraft((prev) => prev.map((group) => group.id === selectedGroup.id ? { ...group, 书籍快照: 规范化世界书列表(bookDraft.filter((book) => selectedPackBookIds.includes(book.id))), 更新时间: Date.now() } : group))} className="rounded-lg border border-wuxia-gold/20 px-3 py-2 text-xs text-gray-300">按所选重组</button><button type="button" onClick={async () => { if (!(await confirmDelete('删除附加世界书预设组', `确定删除“${selectedGroup.名称}”吗？`))) return; setGroupDraft((prev) => prev.filter((group) => group.id !== selectedGroup.id)); setSelectedGroupId(''); }} className="rounded-lg border border-red-900/40 px-3 py-2 text-xs text-red-300">删除预设组</button></div></div><input className={inputClass} value={selectedGroup.名称} onChange={(e) => setGroupDraft((prev) => prev.map((group) => group.id === selectedGroup.id ? { ...group, 名称: e.target.value, 更新时间: Date.now() } : group))} /><textarea className={textareaClass} value={selectedGroup.描述 || ''} onChange={(e) => setGroupDraft((prev) => prev.map((group) => group.id === selectedGroup.id ? { ...group, 描述: e.target.value, 更新时间: Date.now() } : group))} /><div className="space-y-2">{selectedGroup.书籍快照.map((book) => <div key={book.id} className="flex items-center justify-between gap-3 rounded-xl border border-wuxia-gold/10 bg-black/30 px-3 py-2 text-sm"><div><div className="text-gray-200">{book.标题}</div><div className="text-[10px] text-gray-500">条目 {book.条目.length}</div></div><button type="button" onClick={() => setGroupDraft((prev) => prev.map((group) => group.id === selectedGroup.id ? { ...group, 书籍快照: group.书籍快照.filter((item) => item.id !== book.id), 更新时间: Date.now() } : group))} className="rounded-lg border border-red-900/40 px-2 py-1 text-[10px] text-red-300">移除</button></div>)}</div></div>}
+                                {selectedGroup && <div className="rounded-2xl border border-ui-accent/10 bg-ui-base/30 p-4 space-y-4"><div className="flex flex-wrap items-center justify-between gap-3"><div className="text-lg font-sans text-ui-accent">附加世界书预设组编辑</div><div className="flex items-center gap-2"><button type="button" onClick={() => { setBookDraft((prev) => 应用世界书预设组到世界书列表(prev, selectedGroup)); setGroupDraft((prev) => prev.map((group) => ({ ...group, 启用: group.id === selectedGroup.id, 更新时间: Date.now() }))); }} className="rounded-lg border border-ui-accent/30 bg-ui-accent/10 px-3 py-2 text-xs text-ui-accent">启用预设组</button><button type="button" onClick={() => setGroupDraft((prev) => prev.map((group) => group.id === selectedGroup.id ? { ...group, 书籍快照: 规范化世界书列表(bookDraft.filter((book) => book.启用 !== false)), 更新时间: Date.now() } : group))} className="rounded-lg border border-ui-accent/20 px-3 py-2 text-xs text-ui-text-secondary">保存当前启用状态</button><button type="button" onClick={() => setGroupDraft((prev) => prev.map((group) => group.id === selectedGroup.id ? { ...group, 书籍快照: 规范化世界书列表(bookDraft.filter((book) => selectedPackBookIds.includes(book.id))), 更新时间: Date.now() } : group))} className="rounded-lg border border-ui-accent/20 px-3 py-2 text-xs text-ui-text-secondary">按所选重组</button><button type="button" onClick={async () => { if (!(await confirmDelete('删除附加世界书预设组', `确定删除“${selectedGroup.名称}”吗？`))) return; setGroupDraft((prev) => prev.filter((group) => group.id !== selectedGroup.id)); setSelectedGroupId(''); }} className="rounded-lg border border-red-900/40 px-3 py-2 text-xs text-red-300">删除预设组</button></div></div><input className={inputClass} value={selectedGroup.名称} onChange={(e) => setGroupDraft((prev) => prev.map((group) => group.id === selectedGroup.id ? { ...group, 名称: e.target.value, 更新时间: Date.now() } : group))} /><textarea className={textareaClass} value={selectedGroup.描述 || ''} onChange={(e) => setGroupDraft((prev) => prev.map((group) => group.id === selectedGroup.id ? { ...group, 描述: e.target.value, 更新时间: Date.now() } : group))} /><div className="space-y-2">{selectedGroup.书籍快照.map((book) => <div key={book.id} className="flex items-center justify-between gap-3 rounded-xl border border-ui-accent/10 bg-ui-base/30 px-3 py-2 text-sm"><div><div className="text-gray-200">{book.标题}</div><div className="text-[10px] text-ui-text-muted">条目 {book.条目.length}</div></div><button type="button" onClick={() => setGroupDraft((prev) => prev.map((group) => group.id === selectedGroup.id ? { ...group, 书籍快照: group.书籍快照.filter((item) => item.id !== book.id), 更新时间: Date.now() } : group))} className="rounded-lg border border-red-900/40 px-2 py-1 text-[10px] text-red-300">移除</button></div>)}</div></div>}
                             </div>
                         </div>
                     )}

@@ -175,7 +175,7 @@ export const 构建变量模型任务提示词 = (params: 变量任务提示词�
         ? '以下是第0回合完整变量规划（自然语言初始化说明稿）：'
         : '以下是本回合变量规划（自然语言变量说明稿）：';
     const openingRoundHint = useOpeningTaskContext
-        ? 构建开局变量生成承接提示(params.openingTaskContext)
+        ? 构建开局变量生成承接提示(params.openingTaskContext!)
         : (
             params.isOpeningRound === true
                 ? '【开局承接提示】\n- 当前是第0回合后的首轮变量生成；要把第1回合会读取的前台变量树逐域初始化到最小完整可用状态，不把它当普通补丁。'

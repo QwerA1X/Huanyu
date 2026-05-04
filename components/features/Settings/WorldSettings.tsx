@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { 节日结构 } from '../../../types';
-import GameButton from '../../ui/GameButton';
+import { Button } from '@/ui';
 
 interface Props {
     festivals: 节日结构[];
@@ -74,33 +74,33 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
 
     if (editingId && editForm) {
         return (
-            <div className="space-y-4 p-5 bg-black/40 border border-gray-700/50 backdrop-blur-sm animate-fadeIn">
-                <h3 className="text-wuxia-gold font-serif font-bold mb-2">编辑节日</h3>
+            <div className="space-y-4 p-5 bg-ui-base/40 border border-gray-700/50 backdrop-blur-sm animate-fadeIn">
+                <h3 className="text-ui-accent font-sans font-bold mb-2">编辑节日</h3>
                 
                 <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">
-                        <label className="text-xs text-gray-400">节日名称</label>
+                        <label className="text-xs text-ui-text-muted">节日名称</label>
                         <input 
-                            className="w-full bg-black/30 border border-gray-600/50 p-2 text-paper-white focus:border-wuxia-gold outline-none"
+                            className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-ui-text-primary focus:border-ui-accent outline-none"
                             value={editForm.名称}
                             onChange={e => setEditForm({...editForm, 名称: e.target.value})}
                         />
                     </div>
                     <div className="flex gap-2">
                          <div className="space-y-1 flex-1">
-                            <label className="text-xs text-gray-400">月</label>
+                            <label className="text-xs text-ui-text-muted">月</label>
                             <input 
                                 type="number" min="1" max="13"
-                                className="w-full bg-black/30 border border-gray-600/50 p-2 text-wuxia-gold font-mono focus:border-wuxia-gold outline-none"
+                                className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-ui-accent font-mono focus:border-ui-accent outline-none"
                                 value={editForm.月}
                                 onChange={e => setEditForm({...editForm, 月: parseInt(e.target.value) || 1})}
                             />
                         </div>
                         <div className="space-y-1 flex-1">
-                            <label className="text-xs text-gray-400">日</label>
+                            <label className="text-xs text-ui-text-muted">日</label>
                             <input 
                                 type="number" min="1" max="30"
-                                className="w-full bg-black/30 border border-gray-600/50 p-2 text-wuxia-gold font-mono focus:border-wuxia-gold outline-none"
+                                className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-ui-accent font-mono focus:border-ui-accent outline-none"
                                 value={editForm.日}
                                 onChange={e => setEditForm({...editForm, 日: parseInt(e.target.value) || 1})}
                             />
@@ -109,18 +109,18 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
                 </div>
 
                 <div className="space-y-1">
-                    <label className="text-xs text-gray-400">节日描述</label>
+                    <label className="text-xs text-ui-text-muted">节日描述</label>
                     <textarea 
-                        className="w-full h-20 bg-black/30 border border-gray-600/50 p-2 text-xs text-gray-300 focus:border-wuxia-gold outline-none custom-scrollbar resize-none"
+                        className="w-full h-20 bg-ui-base/30 border border-gray-600/50 p-2 text-xs text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar resize-none"
                         value={editForm.描述}
                         onChange={e => setEditForm({...editForm, 描述: e.target.value})}
                     />
                 </div>
 
                 <div className="space-y-1">
-                    <label className="text-xs text-gray-400">特殊效果 (仅记录)</label>
+                    <label className="text-xs text-ui-text-muted">特殊效果 (仅记录)</label>
                     <input 
-                        className="w-full bg-black/30 border border-gray-600/50 p-2 text-xs text-wuxia-red/80 focus:border-wuxia-red outline-none"
+                        className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-xs text-ui-danger/80 focus:border-ui-danger outline-none"
                         value={editForm.效果}
                         onChange={e => setEditForm({...editForm, 效果: e.target.value})}
                         placeholder="例如：特定怪物出现，或者NPC对话改变"
@@ -128,8 +128,8 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
                 </div>
 
                  <div className="flex gap-2 justify-end pt-2">
-                    <GameButton onClick={() => { setEditingId(null); setEditForm(null); }} variant="secondary" className="px-4 py-2 text-xs">取消</GameButton>
-                    <GameButton onClick={handleSave} variant="primary" className="px-4 py-2 text-xs">保存</GameButton>
+                    <Button onClick={() => { setEditingId(null); setEditForm(null); }} variant="secondary" className="px-4 py-2 text-xs">取消</Button>
+                    <Button onClick={handleSave} variant="primary" className="px-4 py-2 text-xs">保存</Button>
                 </div>
             </div>
         );
@@ -141,36 +141,36 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
                 <div className={`text-xs px-3 py-2 border rounded ${
                     notice.type === 'success'
                         ? 'border-green-500/40 bg-green-900/20 text-green-300'
-                        : 'border-wuxia-red/40 bg-red-900/20 text-red-300'
+                        : 'border-ui-danger/40 bg-red-900/20 text-red-300'
                 }`}>
                     {notice.text}
                 </div>
             )}
             <div className="flex justify-between items-center">
-                 <h3 className="text-wuxia-gold font-serif font-bold text-lg">世界节日设定</h3>
-                 <GameButton onClick={handleAddNew} variant="primary" className="text-xs px-3 py-2">新增节日</GameButton>
+                 <h3 className="text-ui-accent font-sans font-bold text-lg">世界节日设定</h3>
+                 <Button onClick={handleAddNew} variant="primary" className="text-xs px-3 py-2">新增节日</Button>
             </div>
 
             <div className="space-y-2 max-h-[500px] overflow-y-auto custom-scrollbar pr-2">
                 {festivals.map(f => (
-                    <div key={f.id} className="relative bg-black/30 border border-gray-800 p-4 hover:border-wuxia-gold/30 transition-colors group">
+                    <div key={f.id} className="relative bg-ui-base/30 border border-ui-border p-4 hover:border-ui-accent/30 transition-colors group">
                         <div className="flex justify-between items-start mb-2">
                             <div className="flex items-center gap-3">
-                                <span className="text-wuxia-gold font-bold font-serif text-lg">{f.名称}</span>
-                                <span className="text-xs font-mono bg-wuxia-gold/10 text-wuxia-gold px-2 py-0.5 rounded border border-wuxia-gold/20">
+                                <span className="text-ui-accent font-bold font-sans text-lg">{f.名称}</span>
+                                <span className="text-xs font-mono bg-ui-accent/10 text-ui-accent px-2 py-0.5 rounded border border-ui-accent/20">
                                     {f.月}月{f.日}日
                                 </span>
                             </div>
                             <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <button onClick={() => handleEdit(f)} className="text-xs text-wuxia-cyan hover:underline">编辑</button>
-                                <button onClick={() => handleDelete(f.id)} className="text-xs text-wuxia-red hover:underline">删除</button>
+                                <button onClick={() => handleEdit(f)} className="text-xs text-ui-info hover:underline">编辑</button>
+                                <button onClick={() => handleDelete(f.id)} className="text-xs text-ui-danger hover:underline">删除</button>
                             </div>
                         </div>
                         
-                        <p className="text-xs text-gray-400 mb-2 leading-relaxed">{f.描述}</p>
+                        <p className="text-xs text-ui-text-muted mb-2 leading-relaxed">{f.描述}</p>
                         
                         {f.效果 && f.效果 !== '无' && (
-                            <div className="text-[10px] text-wuxia-red/70 flex items-center gap-1 mt-2 border-t border-gray-800 pt-2">
+                            <div className="text-[10px] text-ui-danger/70 flex items-center gap-1 mt-2 border-t border-ui-border pt-2">
                                 <span className="uppercase font-bold tracking-wider">Effect:</span>
                                 <span>{f.效果}</span>
                             </div>
@@ -179,13 +179,13 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
                 ))}
 
                 {festivals.length === 0 && (
-                    <div className="text-center text-gray-600 py-10 font-serif">
+                    <div className="text-center text-gray-600 py-10 font-sans">
                         暂无节日，世界一片寂静。
                     </div>
                 )}
             </div>
             
-             <p className="text-[10px] text-gray-500 italic mt-4">
+             <p className="text-[10px] text-ui-text-muted italic mt-4">
                 * 设置的节日将根据游戏内日期自动同步至顶部状态栏。
             </p>
         </div>

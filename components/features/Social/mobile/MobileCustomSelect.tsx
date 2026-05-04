@@ -49,8 +49,8 @@ const MobileCustomSelect: React.FC<Props> = ({
         : 'pl-3 pr-8 py-2.5 text-sm';
 
     const variantClasses = variant === 'pink'
-        ? 'border-pink-900/30 bg-black/50 text-pink-100/90 focus:border-pink-300'
-        : 'border-wuxia-gold/20 bg-black/50 text-wuxia-gold/90 focus:border-wuxia-gold/50';
+        ? 'border-pink-900/30 bg-ui-base/50 text-pink-100/90 focus:border-pink-300'
+        : 'border-ui-accent/20 bg-ui-base/50 text-ui-accent/90 focus:border-ui-accent/50';
 
     return (
         <div ref={containerRef} className="relative">
@@ -58,20 +58,20 @@ const MobileCustomSelect: React.FC<Props> = ({
                 type="button"
                 onClick={() => !disabled && setIsOpen(!isOpen)}
                 disabled={disabled}
-                className={`w-full rounded border ${baseClasses} ${variantClasses} outline-none transition-all font-serif text-left flex items-center justify-between ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:border-opacity-60'}`}
+                className={`w-full rounded border ${baseClasses} ${variantClasses} outline-none transition-all font-sans text-left flex items-center justify-between ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:border-opacity-60'}`}
             >
                 <span className={selectedOption ? '' : 'opacity-50'}>
                     {selectedOption?.label || placeholder}
                 </span>
-                <span className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''} ${variant === 'pink' ? 'text-pink-200/40' : 'text-wuxia-gold/40'}`}>
+                <span className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''} ${variant === 'pink' ? 'text-pink-200/40' : 'text-ui-accent/40'}`}>
                     ▼
                 </span>
             </button>
 
             {isOpen && (
-                <div className={`absolute z-50 w-full mt-1 rounded border shadow-lg max-h-60 overflow-y-auto custom-scrollbar ${variant === 'pink' ? 'border-pink-900/50 bg-black/95' : 'border-wuxia-gold/30 bg-black/95'}`}>
+                <div className={`absolute z-50 w-full mt-1 rounded border shadow-lg max-h-60 overflow-y-auto custom-scrollbar ${variant === 'pink' ? 'border-pink-900/50 bg-ui-base/95' : 'border-ui-accent/30 bg-ui-base/95'}`}>
                     {options.length === 0 ? (
-                        <div className={`px-3 py-2 text-xs ${variant === 'pink' ? 'text-pink-200/50' : 'text-wuxia-gold/50'}`}>
+                        <div className={`px-3 py-2 text-xs ${variant === 'pink' ? 'text-pink-200/50' : 'text-ui-accent/50'}`}>
                             暂无选项
                         </div>
                     ) : (
@@ -81,11 +81,11 @@ const MobileCustomSelect: React.FC<Props> = ({
                                 type="button"
                                 onClick={() => !option.disabled && handleSelect(option.value)}
                                 disabled={option.disabled}
-                                className={`w-full px-3 py-2.5 text-left text-xs font-serif transition-colors flex items-center justify-between ${option.disabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-white/5'} ${value === option.value ? (variant === 'pink' ? 'bg-pink-900/30 text-pink-100' : 'bg-wuxia-gold/10 text-wuxia-gold') : (variant === 'pink' ? 'text-pink-100/80' : 'text-gray-300')}`}
+                                className={`w-full px-3 py-2.5 text-left text-xs font-sans transition-colors flex items-center justify-between ${option.disabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-white/5'} ${value === option.value ? (variant === 'pink' ? 'bg-pink-900/30 text-pink-100' : 'bg-ui-accent/10 text-ui-accent') : (variant === 'pink' ? 'text-pink-100/80' : 'text-ui-text-secondary')}`}
                             >
                                 <span>{option.label}</span>
                                 {value === option.value && (
-                                    <span className={variant === 'pink' ? 'text-pink-300' : 'text-wuxia-gold'}>✓</span>
+                                    <span className={variant === 'pink' ? 'text-pink-300' : 'text-ui-accent'}>✓</span>
                                 )}
                             </button>
                         ))

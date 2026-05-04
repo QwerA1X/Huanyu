@@ -190,9 +190,9 @@ export const 提取正文中的显式章节标题 = (content: string): string =>
         .slice(0, 10);
 
     for (let index = 0; index < lines.length; index += 1) {
-        const match = 识别TXT章节标题行(lines[index], {
-            上一行: index > 0 ? lines[index - 1] : '',
-            下一行: index < lines.length - 1 ? lines[index + 1] : ''
+        const match = 识别TXT章节标题行(lines[index]!, {
+            上一行: index > 0 ? lines[index - 1]! : '',
+            下一行: index < lines.length - 1 ? lines[index + 1]! : ''
         });
         if (match) {
             return match.标题;
@@ -208,7 +208,7 @@ export const 去掉正文开头重复章节标题 = (content: string, title: str
 
     const lines = normalizedContent.split('\n');
     if (lines.length <= 0) return normalizedContent;
-    const firstLine = 去掉外层标题装饰(lines[0]);
+    const firstLine = 去掉外层标题装饰(lines[0]!);
     if (firstLine !== normalizedTitle) return normalizedContent;
 
     return 规范化文本(lines.slice(1).join('\n'));

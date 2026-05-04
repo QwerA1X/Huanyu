@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { 游戏设置结构 } from '../../../types';
 import { 规范化游戏设置 } from '../../../utils/gameSettings';
-import GameButton from '../../ui/GameButton';
-import ToggleSwitch from '../../ui/ToggleSwitch';
+import { Button, Toggle } from '@/ui';
 
 interface Props {
     settings: 游戏设置结构;
@@ -56,42 +55,41 @@ const IndependentApiGptModeSettings: React.FC<Props> = ({ settings, onSave }) =>
 
     return (
         <div className="space-y-6 animate-fadeIn">
-            <div className="flex justify-between items-center border-b border-wuxia-gold/30 pb-3 mb-6">
+            <div className="flex justify-between items-center border-b border-ui-accent/30 pb-3 mb-6">
                 <div>
-                    <h3 className="text-wuxia-gold font-serif font-bold text-xl">独立 API GPT 模式</h3>
-                    <div className="mt-1 text-xs text-gray-400">
+                    <h3 className="text-ui-accent font-sans font-bold text-xl">独立 API GPT 模式</h3>
+                    <div className="mt-1 text-xs text-ui-text-muted">
                         这里单独控制各独立链路是否套用 GPT 模式。主剧情本体仍使用“游戏设定”中的 GPT 模式开关。
                     </div>
                 </div>
                 {showSuccess && <span className="text-green-400 text-xs font-bold animate-pulse">✔ 设定已保存</span>}
             </div>
 
-            <div className="rounded-md border border-wuxia-gold/20 bg-black/30 p-4 text-xs leading-6 text-gray-400">
+            <div className="rounded-md border border-ui-accent/20 bg-ui-base/30 p-4 text-xs leading-6 text-ui-text-muted">
                 开启后，该独立 API 会尽量把“当前真实任务内容”作为最终触发消息发送，减少固定“开始任务”触发语带来的额外包裹层。
             </div>
 
             <div className="space-y-3">
                 {功能项列表.map((item) => (
-                    <div key={item.key} className="space-y-3 rounded-md border border-wuxia-gold/20 bg-black/30 p-4">
+                    <div key={item.key} className="space-y-3 rounded-md border border-ui-accent/20 bg-ui-base/30 p-4">
                         <div className="flex items-center justify-between gap-4">
                             <div>
-                                <div className="text-sm text-wuxia-cyan font-bold">{item.title}</div>
-                                <div className="mt-1 text-xs text-gray-400">{item.description}</div>
+                                <div className="text-sm text-ui-info font-bold">{item.title}</div>
+                                <div className="mt-1 text-xs text-ui-text-muted">{item.description}</div>
                             </div>
-                            <ToggleSwitch
+                            <Toggle
                                 checked={form.独立APIGPT模式?.[item.key] === true}
                                 onChange={(next) => 更新单项开关(item.key, next)}
-                                ariaLabel={`切换${item.title}GPT模式`}
-                            />
+                                                           />
                         </div>
                     </div>
                 ))}
             </div>
 
-            <div className="pt-6 border-t border-wuxia-gold/20 mt-8 flex justify-end">
-                <GameButton onClick={handleSave} variant="primary" className="w-full md:w-auto px-8">
+            <div className="pt-6 border-t border-ui-accent/20 mt-8 flex justify-end">
+                <Button onClick={handleSave} variant="primary" className="w-full md:w-auto px-8">
                     保存设定
-                </GameButton>
+                </Button>
             </div>
         </div>
     );

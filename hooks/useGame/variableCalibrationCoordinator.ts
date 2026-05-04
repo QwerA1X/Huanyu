@@ -234,7 +234,7 @@ export const 创建变量校准协调器 = (deps: 变量生成工作流依赖) =
             commandTexts: 构建带索引命令文本(
                 calibration.variableCalibration.commands,
                 (Array.isArray((params.mergeTargetResponse || params.parsedResponse)?.tavern_commands)
-                    ? (params.mergeTargetResponse || params.parsedResponse).tavern_commands.length
+                    ? (params.mergeTargetResponse || params.parsedResponse as any)!.tavern_commands.length
                     : 0) + 1
             )
         });

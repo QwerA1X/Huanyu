@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { 游戏设置结构, 酒馆预设结构 } from '../../../types';
-import ToggleSwitch from '../../ui/ToggleSwitch';
-import GameButton from '../../ui/GameButton';
+import { Toggle, Button } from '@/ui';
 import { parseJsonWithRepair } from '../../../utils/jsonRepair';
 import { 酒馆提示词后处理选项 } from '../../../utils/gameSettings';
 import { 规范化酒馆预设, 获取酒馆预设角色ID列表, 获取酒馆预设顺序 } from '../../../utils/tavernPreset';
@@ -244,7 +243,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
         }
 
         const fallbackIndex = Math.min(currentIndex, nextList.length - 1);
-        const nextEntry = nextList[fallbackIndex];
+        const nextEntry = nextList[fallbackIndex]!;
         const nextConfig: 游戏设置结构 = {
             ...form,
             酒馆预设列表: nextList,
@@ -258,39 +257,38 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
 
     return (
         <div className="space-y-6 text-sm animate-fadeIn">
-            <div className="flex justify-between items-center border-b border-wuxia-gold/30 pb-3 mb-6">
-                <h3 className="text-wuxia-gold font-serif font-bold text-xl">酒馆预设</h3>
+            <div className="flex justify-between items-center border-b border-ui-accent/30 pb-3 mb-6">
+                <h3 className="text-ui-accent font-sans font-bold text-xl">酒馆预设</h3>
             </div>
 
-            <div className="rounded-md border border-wuxia-gold/20 bg-black/25 p-4 space-y-4">
-                <label className="flex items-center justify-between gap-3 text-xs text-gray-300">
+            <div className="rounded-md border border-ui-accent/20 bg-ui-base/25 p-4 space-y-4">
+                <label className="flex items-center justify-between gap-3 text-xs text-ui-text-secondary">
                     <span>启用酒馆预设模式</span>
-                    <ToggleSwitch
+                    <Toggle
                         checked={form.启用酒馆预设模式 === true}
                         onChange={(next) => {
                             const nextConfig = { ...form, 启用酒馆预设模式: next };
                             应用配置(nextConfig, { autoSave: true });
                         }}
-                        ariaLabel="切换酒馆预设模式"
-                    />
+                                           />
                 </label>
 
                 <div className="flex gap-2 flex-wrap">
-                    <GameButton
+                    <Button
                         onClick={() => fileInputRef.current?.click()}
                         variant="secondary"
                         className="px-4 py-2 text-xs"
                     >
                         导入酒馆预设
-                    </GameButton>
-                    <GameButton
+                    </Button>
+                    <Button
                         onClick={删除当前预设}
                         variant="secondary"
                         className="px-4 py-2 text-xs"
                         disabled={!selectedEntry}
                     >
                         删除当前预设
-                    </GameButton>
+                    </Button>
                     <input
                         ref={fileInputRef}
                         type="file"
@@ -302,11 +300,11 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                        <label className="text-xs text-gray-300">当前预设</label>
+                        <label className="text-xs text-ui-text-secondary">当前预设</label>
                         <select
                             value={selectedPresetId ?? ''}
                             onChange={(e) => 切换预设(e.target.value)}
-                            className="w-full bg-black/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-wuxia-gold text-xs"
+                            className="w-full bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent text-xs"
                         >
                             {presetList.length === 0 && <option value="">未导入</option>}
                             {presetList.map((item, index) => (
@@ -316,12 +314,12 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                     </div>
 
                     <div className="space-y-1">
-                        <label className="text-xs text-gray-300">预设名称</label>
+                        <label className="text-xs text-ui-text-secondary">预设名称</label>
                         <input
                             defaultValue={selectedEntry?.名称 || ''}
                             key={selectedEntry?.id || 'no-preset'}
                             onBlur={(e) => 更新当前条目名称(e.currentTarget.value)}
-                            className="w-full bg-black/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-wuxia-gold text-xs"
+                            className="w-full bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent text-xs"
                             placeholder="输入预设名称后失焦保存"
                             disabled={!selectedEntry}
                         />
@@ -330,9 +328,9 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
 
                 {characterIds.length > 0 && (
                     <div className="space-y-1">
-                        <label className="text-xs text-gray-300">预设角色槽位</label>
+                        <label className="text-xs text-ui-text-secondary">预设角色槽位</label>
                         <div className="flex items-center gap-2">
-                            <span className="text-[11px] text-gray-500">当前</span>
+                            <span className="text-[11px] text-ui-text-muted">当前</span>
                             <select
                                 value={selectedCharacterId ?? ''}
                                 onChange={(e) => {
@@ -343,7 +341,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         { autoSave: true, tip: '角色槽位已切换。' }
                                     );
                                 }}
-                                className="w-28 bg-black/50 border border-gray-700 px-2 py-1.5 text-white rounded-md outline-none focus:border-wuxia-gold text-xs"
+                                className="w-28 bg-ui-base/50 border border-gray-700 px-2 py-1.5 text-white rounded-md outline-none focus:border-ui-accent text-xs"
                             >
                                 {characterIds.map((id) => (
                                     <option key={id} value={id}>{id}</option>
@@ -354,7 +352,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                 )}
 
                 <div className="space-y-1">
-                    <label className="text-xs text-gray-300">角色卡角色描述（用于 {'{{char}}'} / &lt;charname&gt;）</label>
+                    <label className="text-xs text-ui-text-secondary">角色卡角色描述（用于 {'{{char}}'} / &lt;charname&gt;）</label>
                     <textarea
                         value={typeof form.酒馆角色卡描述 === 'string' ? form.酒馆角色卡描述 : ''}
                         onChange={(e) => {
@@ -369,13 +367,13 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                             };
                             应用配置(nextConfig, { autoSave: true, tip: '角色卡角色描述已保存。' });
                         }}
-                        className="w-full h-20 bg-black/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-wuxia-gold text-xs leading-relaxed resize-y custom-scrollbar"
+                        className="w-full h-20 bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent text-xs leading-relaxed resize-y custom-scrollbar"
                         placeholder="默认留空"
                     />
                 </div>
 
                 <div className="space-y-1">
-                    <label className="text-xs text-gray-300">提示词后处理方式</label>
+                    <label className="text-xs text-ui-text-secondary">提示词后处理方式</label>
                     <select
                         value={form.酒馆提示词后处理 || '未选择'}
                         onChange={(e) => {
@@ -389,33 +387,32 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 tip: `已切换酒馆提示词后处理：${nextValue}`
                             });
                         }}
-                        className="w-full bg-black/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-wuxia-gold text-xs"
+                        className="w-full bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent text-xs"
                     >
                         {酒馆提示词后处理选项.map((item) => (
                             <option key={item.value} value={item.value}>{item.label}</option>
                         ))}
                     </select>
-                    <div className="text-[11px] text-gray-500">
+                    <div className="text-[11px] text-ui-text-muted">
                         {(酒馆提示词后处理选项.find((item) => item.value === (form.酒馆提示词后处理 || '未选择'))?.description) || '保持默认处理。'}
                     </div>
                 </div>
 
-                {message && <div className="text-xs text-wuxia-cyan">{message}</div>}
+                {message && <div className="text-xs text-ui-info">{message}</div>}
             </div>
 
             {preset && selectedOrder && (
-                <div className="rounded-md border border-wuxia-gold/20 bg-black/25 p-4 space-y-4">
+                <div className="rounded-md border border-ui-accent/20 bg-ui-base/25 p-4 space-y-4">
                     <div className="flex items-center justify-between gap-3">
-                        <div className="text-xs text-gray-300">
+                        <div className="text-xs text-ui-text-secondary">
                             当前顺序项：{selectedOrder.order.length}，启用：{selectedOrder.order.filter((item) => item.enabled === true).length}
                         </div>
-                        <label className="flex items-center gap-2 text-xs text-gray-300">
+                        <label className="flex items-center gap-2 text-xs text-ui-text-secondary">
                             <span>仅看启用</span>
-                            <ToggleSwitch
+                            <Toggle
                                 checked={showOnlyEnabled}
                                 onChange={setShowOnlyEnabled}
-                                ariaLabel="仅看启用项"
-                            />
+                                                           />
                         </label>
                     </div>
 
@@ -431,28 +428,27 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                             const isExpanded = expandedItemKey === itemKey;
 
                             return (
-                                <div key={itemKey} className="rounded-md border border-gray-700/70 bg-black/40 p-3 space-y-2">
+                                <div key={itemKey} className="rounded-md border border-gray-700/70 bg-ui-base/40 p-3 space-y-2">
                                     <div className="flex items-center justify-between gap-3">
                                         <button
                                             type="button"
                                             onClick={() => setExpandedItemKey((prev) => (prev === itemKey ? null : itemKey))}
                                             className="min-w-0 flex-1 text-left"
                                         >
-                                            <div className="text-xs text-wuxia-cyan truncate">{displayName}</div>
-                                            <div className="text-[11px] text-gray-500 truncate">顺序 #{orderIndex + 1}</div>
+                                            <div className="text-xs text-ui-info truncate">{displayName}</div>
+                                            <div className="text-[11px] text-ui-text-muted truncate">顺序 #{orderIndex + 1}</div>
                                         </button>
-                                        <label className="flex items-center gap-2 text-xs text-gray-300">
+                                        <label className="flex items-center gap-2 text-xs text-ui-text-secondary">
                                             <span>启用</span>
-                                            <ToggleSwitch
+                                            <Toggle
                                                 checked={slot.enabled === true}
                                                 onChange={(next) => 修改顺序项启用(slot.identifier, next)}
-                                                ariaLabel={`切换 ${slot.identifier} 启用状态`}
-                                            />
+                                                                                           />
                                         </label>
                                         <button
                                             type="button"
                                             onClick={() => setExpandedItemKey((prev) => (prev === itemKey ? null : itemKey))}
-                                            className="text-gray-400 hover:text-wuxia-gold transition-colors"
+                                            className="text-ui-text-muted hover:text-ui-accent transition-colors"
                                             aria-label={isExpanded ? '收起编辑区' : '展开编辑区'}
                                         >
                                             <svg
@@ -469,14 +465,14 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     </div>
 
                                     {isExpanded && !prompt && (
-                                        <div className="text-[11px] text-gray-500">该顺序项未匹配到 prompts 内容，可能是内置占位符。</div>
+                                        <div className="text-[11px] text-ui-text-muted">该顺序项未匹配到 prompts 内容，可能是内置占位符。</div>
                                     )}
 
                                     {isExpanded && prompt && (
                                         <>
                                             <div className="space-y-1">
-                                                <label className="text-xs text-gray-300">角色</label>
-                                                <div className="inline-flex items-center rounded-md border border-gray-700 bg-black/50 p-1 gap-1">
+                                                <label className="text-xs text-ui-text-secondary">角色</label>
+                                                <div className="inline-flex items-center rounded-md border border-gray-700 bg-ui-base/50 p-1 gap-1">
                                                     {(['system', 'user', 'assistant'] as const).map((roleOption) => {
                                                         const active = role === roleOption;
                                                         return (
@@ -486,8 +482,8 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                                                                 onClick={() => 修改提示词字段(slot.identifier, { role: roleOption })}
                                                                 className={`px-2 py-1 rounded text-[11px] leading-none transition-colors ${
                                                                     active
-                                                                        ? 'bg-wuxia-gold/20 text-wuxia-gold border border-wuxia-gold/40'
-                                                                        : 'text-gray-300 border border-transparent hover:bg-white/5'
+                                                                        ? 'bg-ui-accent/20 text-ui-accent border border-ui-accent/40'
+                                                                        : 'text-ui-text-secondary border border-transparent hover:bg-white/5'
                                                                 }`}
                                                             >
                                                                 {roleOption}
@@ -497,11 +493,11 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                                                 </div>
                                             </div>
                                             <div className="space-y-1">
-                                                <label className="text-xs text-gray-300">内容</label>
+                                                <label className="text-xs text-ui-text-secondary">内容</label>
                                                 <textarea
                                                     value={content}
                                                     onChange={(e) => 修改提示词字段(slot.identifier, { content: e.target.value })}
-                                                    className="w-full h-28 bg-black/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-wuxia-gold text-xs leading-relaxed resize-y custom-scrollbar"
+                                                    className="w-full h-28 bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent text-xs leading-relaxed resize-y custom-scrollbar"
                                                 />
                                             </div>
                                             {isBuiltinWorldOrHistory && (
@@ -517,14 +513,14 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                     </div>
 
                     <div className="pt-2 border-t border-gray-700/60">
-                        <GameButton
+                        <Button
                             onClick={保存本地改动}
                             variant="primary"
                             className="w-full"
                             disabled={!dirty}
                         >
                             {dirty ? '保存预设改动' : '无未保存改动'}
-                        </GameButton>
+                        </Button>
                     </div>
                 </div>
             )}

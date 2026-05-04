@@ -63,10 +63,10 @@ const MobileBattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
  
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[210] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="w-full max-w-[620px] h-[86vh] rounded-2xl border border-wuxia-gold/30 bg-ink-black/95 shadow-[0_0_65px_rgba(0,0,0,0.88)] overflow-hidden flex flex-col">
+            <div className="w-full max-w-[620px] h-[86vh] rounded-2xl border border-ui-accent/30 bg-ui-base/95 shadow-[0_0_65px_rgba(0,0,0,0.88)] overflow-hidden flex flex-col">
                 <div className="h-12 shrink-0 px-4 border-b border-gray-800/60 bg-black/45 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <h3 className="text-wuxia-gold font-serif font-bold text-base tracking-[0.24em]">战斗</h3>
+                        <h3 className="text-ui-accent font-sans font-bold text-base tracking-[0.24em]">战斗</h3>
                         <span className={`text-[10px] px-2 py-0.5 rounded-full border ${
                             battle?.是否战斗中
                                 ? 'border-red-700/70 text-red-300 bg-red-900/20'
@@ -77,7 +77,7 @@ const MobileBattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                     </div>
                     <button
                         onClick={onClose}
-                        className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-wuxia-red hover:border-wuxia-red transition-all"
+                        className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-ui-danger hover:border-ui-danger transition-all"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -86,13 +86,13 @@ const MobileBattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                 </div>
 
                 <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4 space-y-4 bg-ink-wash/5">
-                    <div className="rounded-xl border border-wuxia-gold/25 bg-black/35 p-3">
+                    <div className="rounded-xl border border-ui-accent/25 bg-black/35 p-3">
                         <div className="flex items-center justify-between mb-2">
                             <div>
                                 <div className="text-[10px] text-gray-500 tracking-[0.18em]">PLAYER</div>
-                                <div className="text-sm text-gray-100 font-serif">{character.姓名 || '无名侠客'}</div>
+                                <div className="text-sm text-gray-100 font-sans">{character.姓名 || '无名侠客'}</div>
                             </div>
-                            <div className="text-[10px] text-wuxia-gold/80">{玩家境界展示 || '未定境界'}</div>
+                            <div className="text-[10px] text-ui-accent/80">{玩家境界展示 || '未定境界'}</div>
                         </div>
                         <div className="space-y-2">
                             <条形值 label="总气血" current={玩家总血量当前} max={玩家总血量上限} color="bg-gradient-to-r from-red-700 to-red-400" />
@@ -118,7 +118,7 @@ const MobileBattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                                         <div key={`${enemy?.名字 || 'enemy'}-${idx}`} className="rounded-lg border border-red-900/35 bg-red-950/10 p-3">
                                             <div className="flex items-start justify-between">
                                                 <div>
-                                                    <div className="text-sm text-gray-100 font-serif">{enemy?.名字 || `敌方${idx + 1}`}</div>
+                                                    <div className="text-sm text-gray-100 font-sans">{enemy?.名字 || `敌方${idx + 1}`}</div>
                                                     <div className="text-[10px] text-gray-500 mt-0.5">{enemy?.境界 || '未知境界'}</div>
                                                 </div>
                                                 <div className="text-right text-[10px] font-mono">

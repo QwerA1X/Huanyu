@@ -11,9 +11,7 @@ import {
     小说拆分树节点结构,
     小说拆分注入目标类型
 } from '../../../types';
-import GameButton from '../../ui/GameButton';
-import ToggleSwitch from '../../ui/ToggleSwitch';
-import InlineSelect from '../../ui/InlineSelect';
+import { Button, Toggle, Select } from '@/ui';
 import { 规范化接口设置 } from '../../../utils/apiConfig';
 import {
     读取小说拆分任务列表,
@@ -176,8 +174,8 @@ const 合并同名登场角色文本列表 = (items: string[]): string[] => {
         if (!名字) return;
         const existingIndex = indexMap.get(名字);
         if (typeof existingIndex === 'number') {
-            if (身份 && !ordered[existingIndex].身份列表.includes(身份)) {
-                ordered[existingIndex].身份列表.push(身份);
+            if (身份 && !ordered[existingIndex]!.身份列表.includes(身份)) {
+                ordered[existingIndex]!.身份列表.push(身份);
             }
             return;
         }
@@ -194,8 +192,8 @@ const 合并同名登场角色文本列表 = (items: string[]): string[] => {
         .map((item) => (item.身份列表.length > 0 ? `${item.名字}(${item.身份列表.join(' / ')})` : item.名字));
 };
 
-const 输入框样式 = 'w-full border border-gray-700 bg-black/50 p-2 text-white rounded-md outline-none focus:border-emerald-400';
-const 文本域样式 = 'w-full border border-gray-700 bg-black/50 p-3 text-white rounded-md outline-none focus:border-emerald-400 resize-y';
+const 输入框样式 = 'w-full border border-gray-700 bg-ui-base/50 p-2 text-white rounded-md outline-none focus:border-emerald-400';
+const 文本域样式 = 'w-full border border-gray-700 bg-ui-base/50 p-3 text-white rounded-md outline-none focus:border-emerald-400 resize-y';
 const 格式化逐行列表文本 = (items: string[]): string => (
     (Array.isArray(items) ? items : [])
         .map((item) => 标准化列表项文本(String(item || '')))
@@ -314,8 +312,8 @@ const 结构化列表文本域: React.FC<{
     placeholder?: string;
 }> = ({ label, value, onChange, rows = 4, helper, placeholder }) => (
     <div className="space-y-1">
-        <label className="text-xs text-gray-300">{label}</label>
-        {helper && <div className="text-[11px] text-gray-500">{helper}</div>}
+        <label className="text-xs text-ui-text-secondary">{label}</label>
+        {helper && <div className="text-[11px] text-ui-text-muted">{helper}</div>}
         <textarea
             value={格式化逐行列表文本(value)}
             onChange={(e) => onChange(解析索引列表文本(e.target.value))}
@@ -334,8 +332,8 @@ const 结构化文本输入: React.FC<{
     placeholder?: string;
 }> = ({ label, value, onChange, helper, placeholder }) => (
     <div className="space-y-1">
-        <label className="text-xs text-gray-300">{label}</label>
-        {helper && <div className="text-[11px] text-gray-500">{helper}</div>}
+        <label className="text-xs text-ui-text-secondary">{label}</label>
+        {helper && <div className="text-[11px] text-ui-text-muted">{helper}</div>}
         <input
             type="text"
             value={value}
@@ -352,11 +350,11 @@ const 结构化条目卡片: React.FC<{
     onDelete: () => void;
     children: React.ReactNode;
 }> = ({ title, subtitle, onDelete, children }) => (
-    <div className="rounded border border-gray-800 bg-black/35 p-4 space-y-4">
+    <div className="rounded border border-ui-border bg-ui-base/35 p-4 space-y-4">
         <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
                 <div className="text-sm font-medium text-gray-100 break-all">{title}</div>
-                {subtitle && <div className="mt-1 text-[11px] text-gray-500">{subtitle}</div>}
+                {subtitle && <div className="mt-1 text-[11px] text-ui-text-muted">{subtitle}</div>}
             </div>
             <button
                 type="button"
@@ -402,20 +400,20 @@ const 注入树节点预览: React.FC<{
 
     return (
         <div className="space-y-2" style={{ marginLeft: depth > 0 ? 12 : 0 }}>
-            <div className="rounded border border-emerald-500/15 bg-black/40 p-3 shadow-[0_0_0_1px_rgba(16,185,129,0.03)]">
+            <div className="rounded border border-emerald-500/15 bg-ui-base/40 p-3 shadow-[0_0_0_1px_rgba(16,185,129,0.03)]">
                 <div className="flex flex-wrap items-center gap-2">
                     <div className="text-sm font-medium text-gray-100 break-all">{node.标题 || '未命名节点'}</div>
                     <span className="inline-flex items-center rounded border border-emerald-500/20 bg-emerald-950/20 px-2 py-0.5 text-[10px] text-emerald-200">
                         {树节点类型文本映射[node.类型] || node.类型}
                     </span>
                     {relatedCount > 0 && (
-                        <span className="inline-flex items-center rounded border border-gray-700 bg-black/30 px-2 py-0.5 text-[10px] text-gray-300">
+                        <span className="inline-flex items-center rounded border border-gray-700 bg-ui-base/30 px-2 py-0.5 text-[10px] text-ui-text-secondary">
                             关联分段 {relatedCount}
                         </span>
                     )}
                 </div>
                 {body && (
-                    <div className="mt-2 rounded border border-gray-800 bg-black/35 px-3 py-2 text-[11px] leading-relaxed whitespace-pre-wrap text-emerald-100">
+                    <div className="mt-2 rounded border border-ui-border bg-ui-base/35 px-3 py-2 text-[11px] leading-relaxed whitespace-pre-wrap text-emerald-100">
                         {body}
                     </div>
                 )}
@@ -807,7 +805,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
             case '待处理':
                 return 'border-amber-500/30 bg-amber-950/15 text-amber-200';
             default:
-                return 'border-gray-700 bg-black/30 text-gray-400';
+                return 'border-gray-700 bg-ui-base/30 text-ui-text-muted';
         }
     };
 
@@ -824,13 +822,13 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
             .split(/[｜|]/)
             .map((item) => item.trim())
             .filter(Boolean);
-        const 主标题 = parts.length > 0 ? parts[parts.length - 1] : normalizedTitle;
+        const 主标题 = parts.length > 0 ? parts[parts.length - 1]! : normalizedTitle;
         const 前缀标签 = parts.length > 1 ? parts.slice(0, -1).join('｜') : '';
         const match = 主标题.match(/^(第[0-9零一二三四五六七八九十百千万两〇○]+[章节回卷部篇册季集辑节话幕])\s*(.*)$/u);
         if (match) {
             return {
-                标签: [前缀标签, match[1].trim()].filter(Boolean).join('｜'),
-                标题: match[2].trim() || match[1].trim()
+                标签: [前缀标签, match[1]!.trim()].filter(Boolean).join('｜'),
+                标题: match[2]!.trim() || match[1]!.trim()
             };
         }
 
@@ -1019,21 +1017,21 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 }
             }
             const reusableTasks = tasks
-                .filter((item) => item.数据集ID === targetDataset.id && item.状态 !== 'cancelled')
+                .filter((item) => item.数据集ID === targetDataset!.id && item.状态 !== 'cancelled')
                 .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
             if (reusableTasks.length > 0) {
-                await 重置数据集任务断点(targetDataset.id, targetDataset.分段列表.length);
+                await 重置数据集任务断点(targetDataset!.id, targetDataset!.分段列表.length);
             } else {
                 await 写入小说拆分任务(创建小说拆分任务({
-                    数据集ID: targetDataset.id,
-                    名称: `${targetDataset.作品名} 拆分任务`,
-                    分段模式: targetDataset.分段模式,
-                    每批章数: targetDataset.每批章数,
+                    数据集ID: targetDataset!.id,
+                    名称: `${targetDataset!.作品名} 拆分任务`,
+                    分段模式: targetDataset!.分段模式,
+                    每批章数: targetDataset!.每批章数,
                     单次处理批量: form.功能模型占位.小说拆分单次处理批量,
                     自动重试次数: form.功能模型占位.小说拆分自动重试次数,
                     后台运行: form.功能模型占位.小说拆分后台运行,
                     自动续跑: form.功能模型占位.小说拆分自动续跑,
-                    总分段数: targetDataset.分段列表.length
+                    总分段数: targetDataset!.分段列表.length
                 }));
             }
             const 当前调度状态 = 小说拆分后台调度服务.getState();
@@ -1425,7 +1423,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
             const result = await 导入小说拆分分享数据(file, { includeRawText });
             await refreshBoard();
             if (result.importedDatasetIds.length > 0) {
-                setSelectedDatasetId(result.importedDatasetIds[0]);
+                setSelectedDatasetId(result.importedDatasetIds[0]!);
             }
             设置状态消息(`已导入分解 ZIP：数据集 ${result.datasetCount} 个，任务 ${result.taskCount} 个，快照 ${result.snapshotCount} 个。${includeRawText ? '已同时导入原文。' : '本次未导入原文。'}`);
         } catch (error: any) {
@@ -1560,10 +1558,10 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 className="hidden"
             />
 
-            <div className="shrink-0 w-full md:w-40 lg:w-48 border-b md:border-b-0 md:border-r border-gray-800/60 bg-black/40 p-3 overflow-y-auto custom-scrollbar flex flex-row md:flex-col gap-1.5">
+            <div className="shrink-0 w-full md:w-40 lg:w-48 border-b md:border-b-0 md:border-r border-ui-border/60 bg-ui-base/40 p-3 overflow-y-auto custom-scrollbar flex flex-row md:flex-col gap-1.5">
                 <div className="hidden md:block mb-4 px-2">
-                    <h3 className="text-wuxia-gold font-serif font-bold text-base">小说分解</h3>
-                    <div className="mt-1 text-[10px] text-gray-500 leading-tight">工作台与全局设置</div>
+                    <h3 className="text-ui-accent font-sans font-bold text-base">小说分解</h3>
+                    <div className="mt-1 text-[10px] text-ui-text-muted leading-tight">工作台与全局设置</div>
                 </div>
                 <div className="flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
                     {mobileTabs.map((tab) => (
@@ -1573,8 +1571,8 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                             onClick={() => setMobileTab(tab.id)}
                             className={`text-left rounded-lg px-3 py-2.5 text-xs transition-colors whitespace-nowrap ${
                                 mobileTab === tab.id
-                                    ? 'bg-wuxia-gold/10 text-wuxia-gold border border-wuxia-gold/20 font-medium'
-                                    : 'border border-transparent text-gray-400 hover:bg-black/40 hover:text-gray-200'
+                                    ? 'bg-ui-accent/10 text-ui-accent border border-ui-accent/20 font-medium'
+                                    : 'border border-transparent text-ui-text-muted hover:bg-ui-base/40 hover:text-gray-200'
                             }`}
                         >
                             {tab.label}
@@ -1583,25 +1581,25 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 </div>
             </div>
 
-            <div className="flex-1 min-w-0 h-full overflow-y-auto custom-scrollbar p-4 md:p-6 lg:p-8 space-y-6 relative bg-black/20">
+            <div className="flex-1 min-w-0 h-full overflow-y-auto custom-scrollbar p-4 md:p-6 lg:p-8 space-y-6 relative bg-ui-base/20">
             {mobileTab === 'import' && (
                 <div className="space-y-6 max-w-5xl mx-auto">
                     <div className="rounded-xl border border-white/5 bg-gradient-to-b from-black/40 to-black/20 backdrop-blur-md p-6 shadow-xl space-y-6">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-4">
                             <div>
-                                <h4 className="text-lg font-serif font-semibold text-wuxia-gold tracking-wide">快速导入</h4>
-                                <div className="mt-1.5 text-xs text-gray-400/80 leading-relaxed max-w-2xl">
+                                <h4 className="text-lg font-sans font-semibold text-ui-accent tracking-wide">快速导入</h4>
+                                <div className="mt-1.5 text-xs text-ui-text-muted/80 leading-relaxed max-w-2xl">
                                     推荐先直接导入小说 TXT、EPUB 或分解 ZIP。TXT / EPUB 会先创建数据集，方便你检查章节、删除目录页后再手动开始任务；分解 ZIP 会导入已拆好的结构结果，并可选择是否同时带入原文。
                                 </div>
                             </div>
-                            <div className="shrink-0 flex items-center gap-3 bg-black/30 rounded-lg px-4 py-2 border border-white/5">
+                            <div className="shrink-0 flex items-center gap-3 bg-ui-base/30 rounded-lg px-4 py-2 border border-white/5">
                                 <div className="text-center">
-                                    <div className="text-[10px] text-gray-500 uppercase tracking-wider">数据集</div>
+                                    <div className="text-[10px] text-ui-text-muted uppercase tracking-wider">数据集</div>
                                     <div className="text-sm font-bold text-gray-200">{datasetsCount}</div>
                                 </div>
                                 <div className="w-px h-6 bg-white/10"></div>
                                 <div className="text-center">
-                                    <div className="text-[10px] text-gray-500 uppercase tracking-wider">任务</div>
+                                    <div className="text-[10px] text-ui-text-muted uppercase tracking-wider">任务</div>
                                     <div className="text-sm font-bold text-gray-200">{tasks.length}</div>
                                 </div>
                             </div>
@@ -1610,140 +1608,140 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                             <button
                                 onClick={() => importTxtInputRef.current?.click()}
-                                className="group relative flex flex-col items-center justify-center p-5 rounded-xl border border-white/5 bg-black/30 hover:bg-wuxia-gold/5 hover:border-wuxia-gold/30 transition-all duration-300"
+                                className="group relative flex flex-col items-center justify-center p-5 rounded-xl border border-white/5 bg-ui-base/30 hover:bg-ui-accent/5 hover:border-ui-accent/30 transition-all duration-300"
                             >
-                                <div className="w-10 h-10 rounded-full bg-black/50 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform border border-white/5 group-hover:border-wuxia-gold/20 text-gray-300 group-hover:text-wuxia-gold">
+                                <div className="w-10 h-10 rounded-full bg-ui-base/50 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform border border-white/5 group-hover:border-ui-accent/20 text-ui-text-secondary group-hover:text-ui-accent">
                                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                                 </div>
-                                <span className="text-sm font-medium text-gray-300 group-hover:text-wuxia-gold">导入 TXT</span>
+                                <span className="text-sm font-medium text-ui-text-secondary group-hover:text-ui-accent">导入 TXT</span>
                             </button>
                             <button
                                 onClick={() => importEpubInputRef.current?.click()}
-                                className="group relative flex flex-col items-center justify-center p-5 rounded-xl border border-white/5 bg-black/30 hover:bg-wuxia-gold/5 hover:border-wuxia-gold/30 transition-all duration-300"
+                                className="group relative flex flex-col items-center justify-center p-5 rounded-xl border border-white/5 bg-ui-base/30 hover:bg-ui-accent/5 hover:border-ui-accent/30 transition-all duration-300"
                             >
-                                <div className="w-10 h-10 rounded-full bg-black/50 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform border border-white/5 group-hover:border-wuxia-gold/20 text-gray-300 group-hover:text-wuxia-gold">
+                                <div className="w-10 h-10 rounded-full bg-ui-base/50 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform border border-white/5 group-hover:border-ui-accent/20 text-ui-text-secondary group-hover:text-ui-accent">
                                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
                                 </div>
-                                <span className="text-sm font-medium text-gray-300 group-hover:text-wuxia-gold">导入 EPUB</span>
+                                <span className="text-sm font-medium text-ui-text-secondary group-hover:text-ui-accent">导入 EPUB</span>
                             </button>
                             <button
                                 onClick={() => importJsonInputRef.current?.click()}
-                                className="group relative flex flex-col items-center justify-center p-5 rounded-xl border border-white/5 bg-black/30 hover:bg-wuxia-gold/5 hover:border-wuxia-gold/30 transition-all duration-300"
+                                className="group relative flex flex-col items-center justify-center p-5 rounded-xl border border-white/5 bg-ui-base/30 hover:bg-ui-accent/5 hover:border-ui-accent/30 transition-all duration-300"
                             >
-                                <div className="w-10 h-10 rounded-full bg-black/50 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform border border-white/5 group-hover:border-wuxia-gold/20 text-gray-300 group-hover:text-wuxia-gold">
+                                <div className="w-10 h-10 rounded-full bg-ui-base/50 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform border border-white/5 group-hover:border-ui-accent/20 text-ui-text-secondary group-hover:text-ui-accent">
                                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
                                 </div>
-                                <span className="text-sm font-medium text-gray-300 group-hover:text-wuxia-gold">导入分解 ZIP</span>
+                                <span className="text-sm font-medium text-ui-text-secondary group-hover:text-ui-accent">导入分解 ZIP</span>
                             </button>
                             <button
                                 onClick={() => void handleCreateEmptyDataset()}
-                                className="group relative flex flex-col items-center justify-center p-5 rounded-xl border border-dashed border-white/10 bg-black/10 hover:bg-white/5 hover:border-white/30 transition-all duration-300"
+                                className="group relative flex flex-col items-center justify-center p-5 rounded-xl border border-dashed border-white/10 bg-ui-base/10 hover:bg-white/5 hover:border-white/30 transition-all duration-300"
                             >
-                                <div className="w-10 h-10 rounded-full bg-black/30 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform border border-white/5 group-hover:border-white/20 text-gray-400 group-hover:text-gray-200">
+                                <div className="w-10 h-10 rounded-full bg-ui-base/30 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform border border-white/5 group-hover:border-white/20 text-ui-text-muted group-hover:text-gray-200">
                                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" /></svg>
                                 </div>
-                                <span className="text-sm font-medium text-gray-400 group-hover:text-gray-200">新建空白集</span>
+                                <span className="text-sm font-medium text-ui-text-muted group-hover:text-gray-200">新建空白集</span>
                             </button>
                         </div>
                     </div>
 
-                    <div className="rounded-xl border border-white/5 bg-black/30 backdrop-blur-md shadow-lg overflow-hidden transition-all duration-300">
+                    <div className="rounded-xl border border-white/5 bg-ui-base/30 backdrop-blur-md shadow-lg overflow-hidden transition-all duration-300">
                         <div
                             className="flex items-center justify-between p-5 cursor-pointer hover:bg-white/5 transition-colors"
                             onClick={() => setShowStrategySection((prev) => !prev)}
                         >
                             <div>
-                                <h4 className="text-base font-serif font-semibold text-gray-200 flex items-center gap-2">
-                                    <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                <h4 className="text-base font-sans font-semibold text-gray-200 flex items-center gap-2">
+                                    <svg className="w-4 h-4 text-ui-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                                     任务与注入策略
                                 </h4>
-                                <div className="mt-1 text-xs text-gray-500">
+                                <div className="mt-1 text-xs text-ui-text-muted">
                                     调整批量拆分、后台续跑或全局注入策略。
                                 </div>
                             </div>
-                            <div className={`p-2 rounded-full bg-black/30 border border-white/5 transition-transform duration-300 ${showStrategySection ? 'rotate-180' : ''}`}>
-                                <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                            <div className={`p-2 rounded-full bg-ui-base/30 border border-white/5 transition-transform duration-300 ${showStrategySection ? 'rotate-180' : ''}`}>
+                                <svg className="w-4 h-4 text-ui-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                             </div>
                         </div>
 
                         {showStrategySection && (
-                            <div className="p-6 border-t border-white/5 bg-black/20 space-y-8 animate-fadeIn">
+                            <div className="p-6 border-t border-white/5 bg-ui-base/20 space-y-8 animate-fadeIn">
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                     <div className="space-y-2">
-                                        <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">按 N 章分组</label>
+                                        <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">按 N 章分组</label>
                                         <div className="relative">
                                             <input
                                                 type="number"
                                                 min={1}
                                                 value={form.功能模型占位.小说拆分按N章分组}
                                                 onChange={(e) => updatePlaceholder('小说拆分按N章分组', Math.max(1, Number(e.target.value) || 1))}
-                                                className="w-full border border-white/10 bg-black/40 px-4 py-2.5 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all font-mono"
+                                                className="w-full border border-white/10 bg-ui-base/40 px-4 py-2.5 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all font-mono"
                                             />
                                         </div>
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">单次处理批量</label>
+                                        <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">单次处理批量</label>
                                         <div className="relative">
                                             <input
                                                 type="number"
                                                 min={1}
                                                 value={form.功能模型占位.小说拆分单次处理批量}
                                                 onChange={(e) => updatePlaceholder('小说拆分单次处理批量', Math.max(1, Number(e.target.value) || 1))}
-                                                className="w-full border border-white/10 bg-black/40 px-4 py-2.5 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all font-mono"
+                                                className="w-full border border-white/10 bg-ui-base/40 px-4 py-2.5 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all font-mono"
                                             />
                                         </div>
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">自动重试次数</label>
+                                        <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">自动重试次数</label>
                                         <div className="relative">
                                             <input
                                                 type="number"
                                                 min={0}
                                                 value={form.功能模型占位.小说拆分自动重试次数}
                                                 onChange={(e) => updatePlaceholder('小说拆分自动重试次数', Math.max(0, Number(e.target.value) || 0))}
-                                                className="w-full border border-white/10 bg-black/40 px-4 py-2.5 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all font-mono"
+                                                className="w-full border border-white/10 bg-ui-base/40 px-4 py-2.5 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all font-mono"
                                             />
                                         </div>
                                     </div>
                                 </div>
 
                                 <div className="pt-6 border-t border-white/5">
-                                    <div className="mb-4 text-xs font-medium text-gray-400 uppercase tracking-wider">后台与注入控制</div>
+                                    <div className="mb-4 text-xs font-medium text-ui-text-muted uppercase tracking-wider">后台与注入控制</div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-                                        <label className="flex items-center justify-between p-3 rounded-lg bg-black/20 hover:bg-black/40 border border-transparent hover:border-white/5 transition-colors cursor-pointer group">
+                                        <label className="flex items-center justify-between p-3 rounded-lg bg-ui-base/20 hover:bg-ui-base/40 border border-transparent hover:border-white/5 transition-colors cursor-pointer group">
                                             <div className="flex items-center gap-3">
-                                                <div className="p-1.5 rounded-md bg-white/5 group-hover:text-wuxia-gold transition-colors text-gray-400"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg></div>
-                                                <span className="text-sm text-gray-300">后台自动拆分</span>
+                                                <div className="p-1.5 rounded-md bg-white/5 group-hover:text-ui-accent transition-colors text-ui-text-muted"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg></div>
+                                                <span className="text-sm text-ui-text-secondary">后台自动拆分</span>
                                             </div>
-                                            <ToggleSwitch checked={Boolean(form.功能模型占位.小说拆分后台运行)} onChange={(checked) => updatePlaceholder('小说拆分后台运行', checked)} ariaLabel="切换后台拆分" />
+                                            <Toggle checked={Boolean(form.功能模型占位.小说拆分后台运行)} onChange={(checked) => updatePlaceholder('小说拆分后台运行', checked)} />
                                         </label>
-                                        <label className="flex items-center justify-between p-3 rounded-lg bg-black/20 hover:bg-black/40 border border-transparent hover:border-white/5 transition-colors cursor-pointer group">
+                                        <label className="flex items-center justify-between p-3 rounded-lg bg-ui-base/20 hover:bg-ui-base/40 border border-transparent hover:border-white/5 transition-colors cursor-pointer group">
                                             <div className="flex items-center gap-3">
-                                                <div className="p-1.5 rounded-md bg-white/5 group-hover:text-wuxia-gold transition-colors text-gray-400"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg></div>
-                                                <span className="text-sm text-gray-300">自动从断点续跑</span>
+                                                <div className="p-1.5 rounded-md bg-white/5 group-hover:text-ui-accent transition-colors text-ui-text-muted"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg></div>
+                                                <span className="text-sm text-ui-text-secondary">自动从断点续跑</span>
                                             </div>
-                                            <ToggleSwitch checked={Boolean(form.功能模型占位.小说拆分自动续跑)} onChange={(checked) => updatePlaceholder('小说拆分自动续跑', checked)} ariaLabel="切换自动续跑" />
+                                            <Toggle checked={Boolean(form.功能模型占位.小说拆分自动续跑)} onChange={(checked) => updatePlaceholder('小说拆分自动续跑', checked)} />
                                         </label>
-                                        <label className="flex items-center justify-between p-3 rounded-lg bg-black/20 hover:bg-black/40 border border-transparent hover:border-white/5 transition-colors cursor-pointer group">
+                                        <label className="flex items-center justify-between p-3 rounded-lg bg-ui-base/20 hover:bg-ui-base/40 border border-transparent hover:border-white/5 transition-colors cursor-pointer group">
                                             <div className="flex items-center gap-3">
-                                                <div className="p-1.5 rounded-md bg-white/5 group-hover:text-blue-400 transition-colors text-gray-400"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></div>
-                                                <span className="text-sm text-gray-300">主剧情三章滑窗注入</span>
+                                                <div className="p-1.5 rounded-md bg-white/5 group-hover:text-blue-400 transition-colors text-ui-text-muted"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></div>
+                                                <span className="text-sm text-ui-text-secondary">主剧情三章滑窗注入</span>
                                             </div>
-                                            <ToggleSwitch checked={Boolean(form.功能模型占位.小说拆分主剧情注入)} onChange={(checked) => updatePlaceholder('小说拆分主剧情注入', checked)} ariaLabel="切换主剧情注入" />
+                                            <Toggle checked={Boolean(form.功能模型占位.小说拆分主剧情注入)} onChange={(checked) => updatePlaceholder('小说拆分主剧情注入', checked)} />
                                         </label>
-                                        <label className="flex items-center justify-between p-3 rounded-lg bg-black/20 hover:bg-black/40 border border-transparent hover:border-white/5 transition-colors cursor-pointer group">
+                                        <label className="flex items-center justify-between p-3 rounded-lg bg-ui-base/20 hover:bg-ui-base/40 border border-transparent hover:border-white/5 transition-colors cursor-pointer group">
                                             <div className="flex items-center gap-3">
-                                                <div className="p-1.5 rounded-md bg-white/5 group-hover:text-purple-400 transition-colors text-gray-400"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg></div>
-                                                <span className="text-sm text-gray-300">规划分析当前章注入</span>
+                                                <div className="p-1.5 rounded-md bg-white/5 group-hover:text-purple-400 transition-colors text-ui-text-muted"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg></div>
+                                                <span className="text-sm text-ui-text-secondary">规划分析当前章注入</span>
                                             </div>
-                                            <ToggleSwitch checked={Boolean(form.功能模型占位.小说拆分规划分析注入)} onChange={(checked) => updatePlaceholder('小说拆分规划分析注入', checked)} ariaLabel="切换规划分析注入" />
+                                            <Toggle checked={Boolean(form.功能模型占位.小说拆分规划分析注入)} onChange={(checked) => updatePlaceholder('小说拆分规划分析注入', checked)} />
                                         </label>
-                                        <label className="flex items-center justify-between p-3 rounded-lg bg-black/20 hover:bg-black/40 border border-transparent hover:border-white/5 transition-colors cursor-pointer group">
+                                        <label className="flex items-center justify-between p-3 rounded-lg bg-ui-base/20 hover:bg-ui-base/40 border border-transparent hover:border-white/5 transition-colors cursor-pointer group">
                                             <div className="flex items-center gap-3">
-                                                <div className="p-1.5 rounded-md bg-white/5 group-hover:text-emerald-400 transition-colors text-gray-400"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
-                                                <span className="text-sm text-gray-300">世界演变当前章注入</span>
+                                                <div className="p-1.5 rounded-md bg-white/5 group-hover:text-emerald-400 transition-colors text-ui-text-muted"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+                                                <span className="text-sm text-ui-text-secondary">世界演变当前章注入</span>
                                             </div>
-                                            <ToggleSwitch checked={Boolean(form.功能模型占位.小说拆分世界演变注入)} onChange={(checked) => updatePlaceholder('小说拆分世界演变注入', checked)} ariaLabel="切换世界演变注入" />
+                                            <Toggle checked={Boolean(form.功能模型占位.小说拆分世界演变注入)} onChange={(checked) => updatePlaceholder('小说拆分世界演变注入', checked)} />
                                         </label>
                                     </div>
                                 </div>
@@ -1758,14 +1756,14 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 <div className="rounded-xl border border-white/5 bg-gradient-to-b from-black/40 to-black/20 backdrop-blur-md p-6 shadow-xl space-y-6">
                     <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 border-b border-white/5 pb-6">
                         <div className="flex-1">
-                            <h4 className="text-lg font-serif font-semibold text-wuxia-gold tracking-wide">小说库与注入来源</h4>
-                            <div className="mt-1.5 text-xs text-gray-400/80 leading-relaxed max-w-2xl">
+                            <h4 className="text-lg font-sans font-semibold text-ui-accent tracking-wide">小说库与注入来源</h4>
+                            <div className="mt-1.5 text-xs text-ui-text-muted/80 leading-relaxed max-w-2xl">
                                 这里管理所有的分解数据集，可在此切换正在用于游戏的主剧情注入小说。
                             </div>
                         </div>
                         <div className="w-full lg:w-80 shrink-0">
-                            <div className="text-xs text-gray-500 mb-2 font-medium">选择数据集</div>
-                            <InlineSelect
+                            <div className="text-xs text-ui-text-muted mb-2 font-medium">选择数据集</div>
+                            <Select
                                 value={selectedDataset?.id || ''}
                                 options={datasetList.map((dataset) => ({
                                     value: dataset.id,
@@ -1774,45 +1772,44 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                 onChange={(value) => setSelectedDatasetId(value)}
                                 placeholder={datasetList.length > 0 ? '选择数据集' : '暂无数据集'}
                                 disabled={datasetList.length <= 0}
-                                buttonClassName="bg-black/40 border-white/10 py-3 rounded-lg hover:border-wuxia-gold/30 hover:bg-black/60 transition-all text-gray-200"
-                            />
+                                                           />
                         </div>
                     </div>
 
                     {!selectedDataset ? (
-                        <div className="flex flex-col items-center justify-center py-12 px-4 text-center rounded-xl border border-dashed border-white/10 bg-black/20">
+                        <div className="flex flex-col items-center justify-center py-12 px-4 text-center rounded-xl border border-dashed border-white/10 bg-ui-base/20">
                             <svg className="w-12 h-12 text-gray-600 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-                            <div className="text-sm font-medium text-gray-400">目前还没有数据集</div>
-                            <div className="mt-1 text-xs text-gray-500">请先使用“导入与配置”面板导入 TXT、EPUB 或分享 ZIP。</div>
+                            <div className="text-sm font-medium text-ui-text-muted">目前还没有数据集</div>
+                            <div className="mt-1 text-xs text-ui-text-muted">请先使用“导入与配置”面板导入 TXT、EPUB 或分享 ZIP。</div>
                         </div>
                     ) : (
                         <div className="space-y-6">
                             <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
-                                <div className="rounded-lg border border-white/5 bg-black/30 p-4 hover:bg-white/5 transition-colors">
-                                    <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">当前作品</div>
+                                <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4 hover:bg-white/5 transition-colors">
+                                    <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">当前作品</div>
                                     <div className="text-sm font-bold text-gray-200 truncate" title={selectedDataset.作品名 || selectedDataset.标题}>{selectedDataset.作品名 || selectedDataset.标题}</div>
                                 </div>
-                                <div className="rounded-lg border border-white/5 bg-black/30 p-4 hover:bg-white/5 transition-colors relative overflow-hidden group">
-                                    <div className={`absolute inset-0 opacity-10 transition-opacity ${selectedDataset.激活注入 ? 'bg-wuxia-gold group-hover:opacity-20' : 'bg-transparent'}`}></div>
+                                <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4 hover:bg-white/5 transition-colors relative overflow-hidden group">
+                                    <div className={`absolute inset-0 opacity-10 transition-opacity ${selectedDataset.激活注入 ? 'bg-ui-accent group-hover:opacity-20' : 'bg-transparent'}`}></div>
                                     <div className="relative">
-                                        <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">注入状态</div>
-                                        <div className={`text-sm font-bold ${selectedDataset.激活注入 ? 'text-wuxia-gold' : 'text-gray-400'}`}>{selectedDataset.激活注入 ? '★ 当前注入中' : '未激活'}</div>
+                                        <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">注入状态</div>
+                                        <div className={`text-sm font-bold ${selectedDataset.激活注入 ? 'text-ui-accent' : 'text-ui-text-muted'}`}>{selectedDataset.激活注入 ? '★ 当前注入中' : '未激活'}</div>
                                     </div>
                                 </div>
-                                <div className="rounded-lg border border-white/5 bg-black/30 p-4 hover:bg-white/5 transition-colors">
-                                    <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">数据来源</div>
+                                <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4 hover:bg-white/5 transition-colors">
+                                    <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">数据来源</div>
                                     <div className="text-sm font-bold text-gray-200">{来源类型文本映射[selectedDataset.来源类型] || selectedDataset.来源类型}</div>
                                 </div>
-                                <div className="rounded-lg border border-white/5 bg-black/30 p-4 hover:bg-white/5 transition-colors">
-                                    <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">章节 / 分段</div>
+                                <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4 hover:bg-white/5 transition-colors">
+                                    <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">章节 / 分段</div>
                                     <div className="text-sm font-bold text-gray-200"><span className="text-blue-400">{selectedDataset.总章节数}</span> / <span className="text-emerald-400">{selectedDataset.分段列表.length}</span></div>
                                 </div>
-                                <div className="rounded-lg border border-white/5 bg-black/30 p-4 hover:bg-white/5 transition-colors">
-                                    <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">原文长度</div>
+                                <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4 hover:bg-white/5 transition-colors">
+                                    <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">原文长度</div>
                                     <div className="text-sm font-bold text-gray-200">{(selectedDataset.原始文本长度 || 0).toLocaleString()}</div>
                                 </div>
-                                <div className="rounded-lg border border-white/5 bg-black/30 p-4 hover:bg-white/5 transition-colors">
-                                    <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">关联任务</div>
+                                <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4 hover:bg-white/5 transition-colors">
+                                    <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">关联任务</div>
                                     <div className="text-sm font-bold text-gray-200">{selectedDatasetTasks.length}</div>
                                 </div>
                             </div>
@@ -1820,7 +1817,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                             <div className="flex flex-wrap items-center gap-3 pt-2">
                                 <button
                                     onClick={() => void handleSetActiveDataset()}
-                                    className={`px-6 py-2.5 rounded-lg text-xs font-medium transition-all ${selectedDataset.激活注入 ? 'bg-wuxia-gold/20 text-wuxia-gold border border-wuxia-gold/30 cursor-default' : 'bg-wuxia-gold/80 text-black hover:bg-wuxia-gold border border-wuxia-gold'}`}
+                                    className={`px-6 py-2.5 rounded-lg text-xs font-medium transition-all ${selectedDataset.激活注入 ? 'bg-ui-accent/20 text-ui-accent border border-ui-accent/30 cursor-default' : 'bg-ui-accent/80 text-black hover:bg-ui-accent border border-ui-accent'}`}
                                     disabled={selectedDataset.激活注入}
                                 >
                                     {selectedDataset.激活注入 ? '已是当前注入目标' : '设为当前注入'}
@@ -1833,7 +1830,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                 </button>
                                 <button
                                     onClick={() => void handleExportSelectedDataset()}
-                                    className="px-5 py-2.5 rounded-lg text-xs font-medium border border-white/10 bg-black/40 text-gray-300 hover:bg-white/10 hover:text-white transition-all"
+                                    className="px-5 py-2.5 rounded-lg text-xs font-medium border border-white/10 bg-ui-base/40 text-ui-text-secondary hover:bg-white/10 hover:text-white transition-all"
                                 >
                                     导出分享 ZIP
                                 </button>
@@ -1856,15 +1853,15 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 <div className="rounded-xl border border-white/5 bg-gradient-to-b from-black/40 to-black/20 backdrop-blur-md p-6 shadow-xl shrink-0">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <h4 className="text-lg font-serif font-semibold text-wuxia-gold tracking-wide">章节浏览与筛选</h4>
-                            <div className="mt-1.5 text-xs text-gray-400/80 leading-relaxed max-w-2xl">
+                            <h4 className="text-lg font-sans font-semibold text-ui-accent tracking-wide">章节浏览与筛选</h4>
+                            <div className="mt-1.5 text-xs text-ui-text-muted/80 leading-relaxed max-w-2xl">
                                 管理当前数据集的拆章结果，支持批量勾选删除无需注入的目录或番外。
                             </div>
                         </div>
                         <div className="flex items-center gap-3">
                             <button
                                 onClick={() => setShowChapterSection((prev) => !prev)}
-                                className="px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-black/40 text-gray-300 hover:bg-white/10 hover:text-white transition-all flex items-center gap-2"
+                                className="px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-ui-base/40 text-ui-text-secondary hover:bg-white/10 hover:text-white transition-all flex items-center gap-2"
                             >
                                 {showChapterSection ? '收起列表' : '展开列表'}
                                 <svg className={`w-3.5 h-3.5 transition-transform ${showChapterSection ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
@@ -1874,55 +1871,55 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 </div>
 
                 {!showChapterSection ? (
-                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-black/20">
+                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-ui-base/20">
                         <div className="text-center">
-                            <div className="text-sm font-medium text-gray-400">列表已折叠</div>
-                            <div className="mt-1 text-xs text-gray-500">点击上方按钮展开以查看或筛选章节。</div>
+                            <div className="text-sm font-medium text-ui-text-muted">列表已折叠</div>
+                            <div className="mt-1 text-xs text-ui-text-muted">点击上方按钮展开以查看或筛选章节。</div>
                         </div>
                     </div>
                 ) : !selectedDataset ? (
-                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-black/20">
+                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-ui-base/20">
                         <div className="text-center">
-                            <div className="text-sm font-medium text-gray-400">未选择数据集</div>
-                            <div className="mt-1 text-xs text-gray-500">请先在“数据集”页选择要操作的列表。</div>
+                            <div className="text-sm font-medium text-ui-text-muted">未选择数据集</div>
+                            <div className="mt-1 text-xs text-ui-text-muted">请先在“数据集”页选择要操作的列表。</div>
                         </div>
                     </div>
                 ) : (
                     <div className="flex-1 flex flex-col min-h-0 space-y-4">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 shrink-0">
-                            <div className="rounded-lg border border-white/5 bg-black/30 p-4">
-                                <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">可浏览章节</div>
+                            <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4">
+                                <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">可浏览章节</div>
                                 <div className="text-lg font-bold text-gray-200">{previewChapters.length}</div>
                             </div>
-                            <div className="rounded-lg border border-white/5 bg-black/30 p-4">
+                            <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4">
                                 <div className="text-[10px] text-emerald-500/80 uppercase tracking-wider mb-1">已完成章节</div>
                                 <div className="text-lg font-bold text-emerald-400">{chapterProgressSummary.completed}</div>
                             </div>
-                            <div className="rounded-lg border border-white/5 bg-black/30 p-4">
+                            <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4">
                                 <div className="text-[10px] text-blue-500/80 uppercase tracking-wider mb-1">处理中/待处理</div>
                                 <div className="text-lg font-bold text-blue-400">{chapterProgressSummary.running + chapterProgressSummary.pending}</div>
                             </div>
-                            <div className="rounded-lg border border-white/5 bg-black/30 p-4">
+                            <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4">
                                 <div className="text-[10px] text-red-500/80 uppercase tracking-wider mb-1">失败章节</div>
                                 <div className="text-lg font-bold text-red-400">{chapterProgressSummary.failed}</div>
                             </div>
                         </div>
 
-                        <div className="rounded-lg border border-white/5 bg-black/30 p-4 shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div className="text-xs text-gray-400">
-                                当前已勾选 <span className="text-wuxia-gold font-bold px-1">{selectedChapterIds.length}</span> / {previewChapters.length} 章。
+                        <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4 shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div className="text-xs text-ui-text-muted">
+                                当前已勾选 <span className="text-ui-accent font-bold px-1">{selectedChapterIds.length}</span> / {previewChapters.length} 章。
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 <button
                                     onClick={handleToggleSelectAllChapters}
-                                    className="px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-black/40 text-gray-300 hover:bg-white/10 hover:text-white transition-all"
+                                    className="px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-ui-base/40 text-ui-text-secondary hover:bg-white/10 hover:text-white transition-all"
                                     disabled={previewChapters.length <= 0}
                                 >
                                     {已全选章节 ? '取消全选' : '全选章节'}
                                 </button>
                                 <button
                                     onClick={() => void handleDeleteSelectedChapters()}
-                                    className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${selectedChapterIds.length > 0 ? 'border-red-500/50 bg-red-500/10 text-red-400 hover:bg-red-500/20' : 'border-white/5 bg-black/20 text-gray-600 cursor-not-allowed'}`}
+                                    className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${selectedChapterIds.length > 0 ? 'border-red-500/50 bg-red-500/10 text-red-400 hover:bg-red-500/20' : 'border-white/5 bg-ui-base/20 text-gray-600 cursor-not-allowed'}`}
                                     disabled={selectedChapterIds.length <= 0}
                                 >
                                     删除已选 ({selectedChapterIds.length})
@@ -1931,14 +1928,14 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                         </div>
 
                         {previewChapters.length <= 0 ? (
-                            <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-black/20">
+                            <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-ui-base/20">
                                 <div className="text-center">
-                                    <div className="text-sm font-medium text-gray-400">暂无可浏览章节</div>
-                                    <div className="mt-1 text-xs text-gray-500">当前数据集无有效章节数据。</div>
+                                    <div className="text-sm font-medium text-ui-text-muted">暂无可浏览章节</div>
+                                    <div className="mt-1 text-xs text-ui-text-muted">当前数据集无有效章节数据。</div>
                                 </div>
                             </div>
                         ) : (
-                            <div className="flex-1 rounded-xl border border-white/5 bg-black/30 overflow-hidden flex flex-col relative">
+                            <div className="flex-1 rounded-xl border border-white/5 bg-ui-base/30 overflow-hidden flex flex-col relative">
                                 <div className="absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-black/50 to-transparent z-10 pointer-events-none"></div>
                                 <div className="flex-1 overflow-y-auto custom-scrollbar">
                                     {chapterProgressList.map(({ chapter, segment, status }) => {
@@ -1948,7 +1945,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                             <div key={chapter.id} className="border-b border-white/5 last:border-b-0 hover:bg-white/5 transition-colors group">
                                                 <label className="flex items-start gap-4 px-6 py-4 cursor-pointer">
                                                     <div className="pt-1 shrink-0">
-                                                        <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${checked ? 'bg-wuxia-gold border-wuxia-gold text-black' : 'border-gray-600 bg-black/50 group-hover:border-wuxia-gold/50'}`}>
+                                                        <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${checked ? 'bg-ui-accent border-ui-accent text-black' : 'border-gray-600 bg-ui-base/50 group-hover:border-ui-accent/50'}`}>
                                                             {checked && <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}
                                                         </div>
                                                         <input
@@ -1960,18 +1957,18 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                                     </div>
                                                     <div className="min-w-0 flex-1">
                                                         <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
-                                                            <span className="text-[11px] font-medium text-gray-500 bg-black/40 px-2 py-0.5 rounded border border-white/5">{chapterDisplay.标签}</span>
+                                                            <span className="text-[11px] font-medium text-ui-text-muted bg-ui-base/40 px-2 py-0.5 rounded border border-white/5">{chapterDisplay.标签}</span>
                                                             <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-medium border ${获取章节进度样式(status)}`}>
                                                                 {获取章节进度文本(status)}
                                                             </span>
-                                                            <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-medium border ${segment?.启用注入 === false ? 'border-gray-700 bg-black/50 text-gray-400' : 'border-blue-500/30 bg-blue-500/10 text-blue-300'}`}>
+                                                            <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-medium border ${segment?.启用注入 === false ? 'border-gray-700 bg-ui-base/50 text-ui-text-muted' : 'border-blue-500/30 bg-blue-500/10 text-blue-300'}`}>
                                                                 {segment ? (segment.启用注入 === false ? '注入关' : '注入开') : '未分段'}
                                                             </span>
                                                         </div>
-                                                        <div className="text-sm font-medium text-gray-200 group-hover:text-wuxia-gold transition-colors truncate">
+                                                        <div className="text-sm font-medium text-gray-200 group-hover:text-ui-accent transition-colors truncate">
                                                             {chapterDisplay.标题}
                                                         </div>
-                                                        <div className="mt-2 flex flex-wrap items-center gap-4 text-[11px] text-gray-500">
+                                                        <div className="mt-2 flex flex-wrap items-center gap-4 text-[11px] text-ui-text-muted">
                                                             <div className="flex items-center gap-1.5">
                                                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                                                                 <span>{chapter.字数 || chapter.内容.length || 0} 字</span>
@@ -2001,15 +1998,15 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 <div className="rounded-xl border border-white/5 bg-gradient-to-b from-black/40 to-black/20 backdrop-blur-md p-6 shadow-xl shrink-0">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <h4 className="text-lg font-serif font-semibold text-wuxia-gold tracking-wide">分段条目双栏校对</h4>
-                            <div className="mt-1.5 text-xs text-gray-400/80 leading-relaxed max-w-2xl">
+                            <h4 className="text-lg font-sans font-semibold text-ui-accent tracking-wide">分段条目双栏校对</h4>
+                            <div className="mt-1.5 text-xs text-ui-text-muted/80 leading-relaxed max-w-2xl">
                                 手工校对分段概括、事实约束、关键事件与角色推进，并支持临时关闭注入或打回重做。
                             </div>
                         </div>
                         <div className="flex items-center gap-3">
                             <button
                                 onClick={() => setShowSegmentSection((prev) => !prev)}
-                                className="px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-black/40 text-gray-300 hover:bg-white/10 hover:text-white transition-all flex items-center gap-2"
+                                className="px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-ui-base/40 text-ui-text-secondary hover:bg-white/10 hover:text-white transition-all flex items-center gap-2"
                             >
                                 {showSegmentSection ? '退出全屏' : '双栏模式'}
                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
@@ -2019,55 +2016,55 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 </div>
 
                 {!showSegmentSection ? (
-                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-black/20">
+                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-ui-base/20">
                         <div className="text-center">
-                            <div className="text-sm font-medium text-gray-400">面板已折叠</div>
-                            <div className="mt-1 text-xs text-gray-500">点击上方按钮进入双栏模式进行深度校对。</div>
+                            <div className="text-sm font-medium text-ui-text-muted">面板已折叠</div>
+                            <div className="mt-1 text-xs text-ui-text-muted">点击上方按钮进入双栏模式进行深度校对。</div>
                         </div>
                     </div>
                 ) : !selectedDataset ? (
-                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-black/20">
+                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-ui-base/20">
                         <div className="text-center">
-                            <div className="text-sm font-medium text-gray-400">未选择数据集</div>
-                            <div className="mt-1 text-xs text-gray-500">后台完成拆分后，这里会出现可编辑的分段条目。</div>
+                            <div className="text-sm font-medium text-ui-text-muted">未选择数据集</div>
+                            <div className="mt-1 text-xs text-ui-text-muted">后台完成拆分后，这里会出现可编辑的分段条目。</div>
                         </div>
                     </div>
                 ) : selectedDataset.分段列表.length <= 0 ? (
-                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-black/20">
+                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-ui-base/20">
                         <div className="text-center">
-                            <div className="text-sm font-medium text-gray-400">暂无分段</div>
-                            <div className="mt-1 text-xs text-gray-500">请先在任务管理中启动拆分，系统会自动生成分段。</div>
+                            <div className="text-sm font-medium text-ui-text-muted">暂无分段</div>
+                            <div className="mt-1 text-xs text-ui-text-muted">请先在任务管理中启动拆分，系统会自动生成分段。</div>
                         </div>
                     </div>
                 ) : (
                     <div className="flex-1 flex min-h-0 gap-6">
-                        <div className="w-80 shrink-0 flex flex-col rounded-xl border border-white/5 bg-black/30 overflow-hidden">
-                            <div className="p-4 border-b border-white/5 bg-black/40">
-                                <div className="text-xs font-medium text-gray-300">全部分段目录</div>
-                                <div className="mt-1 text-[10px] text-gray-500">共 {selectedDataset.分段列表.length} 个分段</div>
+                        <div className="w-80 shrink-0 flex flex-col rounded-xl border border-white/5 bg-ui-base/30 overflow-hidden">
+                            <div className="p-4 border-b border-white/5 bg-ui-base/40">
+                                <div className="text-xs font-medium text-ui-text-secondary">全部分段目录</div>
+                                <div className="mt-1 text-[10px] text-ui-text-muted">共 {selectedDataset.分段列表.length} 个分段</div>
                             </div>
                             <div className="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2">
                                 {selectedDataset.分段列表.map((segment, index) => (
                                     <button
                                         key={segment.id}
                                         onClick={() => setSelectedSegmentId(segment.id)}
-                                        className={`w-full text-left rounded-lg p-3 transition-all ${selectedSegment?.id === segment.id ? 'border border-wuxia-gold/30 bg-wuxia-gold/10' : 'border border-transparent bg-black/20 hover:bg-white/5 hover:border-white/10'}`}
+                                        className={`w-full text-left rounded-lg p-3 transition-all ${selectedSegment?.id === segment.id ? 'border border-ui-accent/30 bg-ui-accent/10' : 'border border-transparent bg-ui-base/20 hover:bg-white/5 hover:border-white/10'}`}
                                     >
                                         <div className="flex items-start justify-between gap-2 mb-2">
-                                            <div className={`text-sm font-medium truncate ${selectedSegment?.id === segment.id ? 'text-wuxia-gold' : 'text-gray-200'}`}>
+                                            <div className={`text-sm font-medium truncate ${selectedSegment?.id === segment.id ? 'text-ui-accent' : 'text-gray-200'}`}>
                                                 {segment.标题 || `分段 ${index + 1}`}
                                             </div>
-                                            <div className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded ${segment.启用注入 === false ? 'bg-gray-800 text-gray-400' : 'bg-emerald-950/50 text-emerald-400'}`}>
+                                            <div className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded ${segment.启用注入 === false ? 'bg-ui-elevated text-ui-text-muted' : 'bg-emerald-950/50 text-emerald-400'}`}>
                                                 {segment.启用注入 === false ? '注入关' : '注入开'}
                                             </div>
                                         </div>
-                                        <div className="text-[11px] text-gray-500 mb-2">
+                                        <div className="text-[11px] text-ui-text-muted mb-2">
                                             第 {segment.起始章序号} - {segment.结束章序号} 章
                                         </div>
-                                        <div className="text-[11px] text-gray-400 line-clamp-2 leading-relaxed">
+                                        <div className="text-[11px] text-ui-text-muted line-clamp-2 leading-relaxed">
                                             {segment.本组概括 || segment.原文摘要 || '暂无概括'}
                                         </div>
-                                        <div className="mt-3 flex items-center justify-between text-[10px] text-gray-500">
+                                        <div className="mt-3 flex items-center justify-between text-[10px] text-ui-text-muted">
                                             <span className={`px-1.5 py-0.5 rounded border ${
                                                 segment.处理状态 === '已完成' ? 'border-emerald-500/20 text-emerald-400' :
                                                 segment.处理状态 === '处理中' ? 'border-blue-500/20 text-blue-400' :
@@ -2086,17 +2083,17 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                             </div>
                         </div>
 
-                        <div className="flex-1 flex flex-col min-w-0 rounded-xl border border-white/5 bg-black/30 overflow-hidden relative">
+                        <div className="flex-1 flex flex-col min-w-0 rounded-xl border border-white/5 bg-ui-base/30 overflow-hidden relative">
                             {!selectedSegment ? (
                                 <div className="flex-1 flex items-center justify-center">
-                                    <div className="text-gray-500 text-sm">请在左侧选择一个分段进行校对</div>
+                                    <div className="text-ui-text-muted text-sm">请在左侧选择一个分段进行校对</div>
                                 </div>
                             ) : (
                                 <>
-                                    <div className="shrink-0 p-4 border-b border-white/5 bg-black/40 flex flex-wrap items-center justify-between gap-4">
+                                    <div className="shrink-0 p-4 border-b border-white/5 bg-ui-base/40 flex flex-wrap items-center justify-between gap-4">
                                         <div className="flex items-center gap-4">
                                             <div className="flex flex-col">
-                                                <span className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">分段状态</span>
+                                                <span className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">分段状态</span>
                                                 <span className={`text-sm font-bold ${
                                                     selectedSegment.处理状态 === '已完成' ? 'text-emerald-400' :
                                                     selectedSegment.处理状态 === '失败' ? 'text-red-400' : 'text-blue-400'
@@ -2104,19 +2101,19 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                             </div>
                                             <div className="w-px h-8 bg-white/10"></div>
                                             <div className="flex flex-col">
-                                                <span className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">注入开关</span>
+                                                <span className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">注入开关</span>
                                                 <span className="text-sm font-bold text-gray-200">{selectedSegment.启用注入 === false ? '已关闭' : '开启中'}</span>
                                             </div>
                                             <div className="w-px h-8 bg-white/10"></div>
                                             <div className="flex flex-col">
-                                                <span className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">分段字数</span>
+                                                <span className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">分段字数</span>
                                                 <span className="text-sm font-bold text-gray-200">{selectedSegment.字数 || 0}</span>
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-2">
                                             <button
                                                 onClick={() => void handleToggleSegmentInjection(selectedSegment.id)}
-                                                className={`px-3 py-1.5 rounded text-xs font-medium border transition-colors ${selectedSegment.启用注入 === false ? 'border-wuxia-gold/30 text-wuxia-gold hover:bg-wuxia-gold/10' : 'border-gray-600 text-gray-400 hover:text-white hover:border-gray-400'}`}
+                                                className={`px-3 py-1.5 rounded text-xs font-medium border transition-colors ${selectedSegment.启用注入 === false ? 'border-ui-accent/30 text-ui-accent hover:bg-ui-accent/10' : 'border-gray-600 text-ui-text-muted hover:text-white hover:border-gray-400'}`}
                                             >
                                                 {selectedSegment.启用注入 === false ? '重新启用注入' : '临时关闭注入'}
                                             </button>
@@ -2141,77 +2138,77 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                     <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-8 pb-24">
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <div className="space-y-2">
-                                                <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">分段标题</label>
+                                                <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">分段标题</label>
                                                 <input
                                                     type="text"
                                                     value={segmentDraft.标题}
                                                     onChange={(e) => setSegmentDraft((prev) => ({ ...prev, 标题: e.target.value }))}
-                                                    className="w-full border border-white/10 bg-black/40 px-4 py-2.5 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all"
+                                                    className="w-full border border-white/10 bg-ui-base/40 px-4 py-2.5 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all"
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">时间线 (起点 - 终点)</label>
+                                                <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">时间线 (起点 - 终点)</label>
                                                 <div className="flex items-center gap-2">
                                                     <input
                                                         type="text"
                                                         value={segmentDraft.时间线起点}
                                                         onChange={(e) => setSegmentDraft((prev) => ({ ...prev, 时间线起点: e.target.value }))}
                                                         placeholder="YYYY:MM:DD:HH:MM"
-                                                        className="flex-1 border border-white/10 bg-black/40 px-3 py-2.5 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all font-mono text-xs"
+                                                        className="flex-1 border border-white/10 bg-ui-base/40 px-3 py-2.5 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all font-mono text-xs"
                                                     />
-                                                    <span className="text-gray-500">-</span>
+                                                    <span className="text-ui-text-muted">-</span>
                                                     <input
                                                         type="text"
                                                         value={segmentDraft.时间线终点}
                                                         onChange={(e) => setSegmentDraft((prev) => ({ ...prev, 时间线终点: e.target.value }))}
                                                         placeholder="YYYY:MM:DD:HH:MM"
-                                                        className="flex-1 border border-white/10 bg-black/40 px-3 py-2.5 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all font-mono text-xs"
+                                                        className="flex-1 border border-white/10 bg-ui-base/40 px-3 py-2.5 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all font-mono text-xs"
                                                     />
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">本组概括 (上帝视角)</label>
+                                            <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">本组概括 (上帝视角)</label>
                                             <textarea
                                                 value={segmentDraft.本组概括文本}
                                                 onChange={(e) => setSegmentDraft((prev) => ({ ...prev, 本组概括文本: e.target.value }))}
                                                 rows={4}
-                                                className="w-full border border-white/10 bg-black/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all leading-relaxed resize-y"
+                                                className="w-full border border-white/10 bg-ui-base/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all leading-relaxed resize-y"
                                             />
                                         </div>
 
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <div className="space-y-2">
-                                                <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">开局已成立事实</label>
+                                                <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">开局已成立事实</label>
                                                 <textarea
                                                     value={segmentDraft.开局已成立事实文本}
                                                     onChange={(e) => setSegmentDraft((prev) => ({ ...prev, 开局已成立事实文本: e.target.value }))}
                                                     rows={5}
-                                                    className="w-full border border-white/10 bg-black/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all leading-relaxed resize-y font-mono text-xs"
+                                                    className="w-full border border-white/10 bg-ui-base/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all leading-relaxed resize-y font-mono text-xs"
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">前组延续事实</label>
+                                                <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">前组延续事实</label>
                                                 <textarea
                                                     value={segmentDraft.前组延续事实文本}
                                                     onChange={(e) => setSegmentDraft((prev) => ({ ...prev, 前组延续事实文本: e.target.value }))}
                                                     rows={5}
-                                                    className="w-full border border-white/10 bg-black/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all leading-relaxed resize-y font-mono text-xs"
+                                                    className="w-full border border-white/10 bg-ui-base/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all leading-relaxed resize-y font-mono text-xs"
                                                 />
                                             </div>
                                         </div>
 
                                         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-                                            <div className="rounded-xl border border-white/5 bg-black/20 p-5 space-y-5">
+                                            <div className="rounded-xl border border-white/5 bg-ui-base/20 p-5 space-y-5">
                                                 <div className="flex items-center justify-between">
                                                     <div>
-                                                        <h5 className="text-sm font-medium text-wuxia-gold">原著硬约束</h5>
-                                                        <div className="mt-1 text-[10px] text-gray-500">本组结束后仍不能越过的原著边界</div>
+                                                        <h5 className="text-sm font-medium text-ui-accent">原著硬约束</h5>
+                                                        <div className="mt-1 text-[10px] text-ui-text-muted">本组结束后仍不能越过的原著边界</div>
                                                     </div>
                                                     <button
                                                         onClick={() => 新增可见信息条目('原著硬约束')}
-                                                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 transition-colors"
+                                                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-ui-text-secondary transition-colors"
                                                         title="新增硬约束"
                                                     >
                                                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
@@ -2220,7 +2217,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
 
                                                 <div className="space-y-4">
                                                     {segmentDraft.原著硬约束.map((item, index) => (
-                                                        <div key={`原著硬约束_${index}`} className="group relative rounded-lg border border-white/5 bg-black/40 p-4 hover:border-white/10 transition-colors">
+                                                        <div key={`原著硬约束_${index}`} className="group relative rounded-lg border border-white/5 bg-ui-base/40 p-4 hover:border-white/10 transition-colors">
                                                             <button
                                                                 onClick={() => 删除可见信息条目('原著硬约束', index)}
                                                                 className="absolute top-3 right-3 p-1.5 rounded-md bg-red-500/10 text-red-400 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500/20"
@@ -2229,32 +2226,32 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                                             </button>
                                                             <div className="space-y-4">
                                                                 <div className="pr-8">
-                                                                    <label className="text-[10px] text-gray-500 mb-1 block">约束内容</label>
+                                                                    <label className="text-[10px] text-ui-text-muted mb-1 block">约束内容</label>
                                                                     <input
                                                                         type="text"
                                                                         value={item.内容}
                                                                         onChange={(e) => 更新可见信息条目字段('原著硬约束', index, '内容', e.target.value)}
-                                                                        className="w-full bg-transparent border-b border-white/10 px-0 py-1 text-sm text-gray-200 focus:border-wuxia-gold outline-none transition-colors"
+                                                                        className="w-full bg-transparent border-b border-white/10 px-0 py-1 text-sm text-gray-200 focus:border-ui-accent outline-none transition-colors"
                                                                         placeholder="输入约束事实..."
                                                                     />
                                                                 </div>
                                                                 <div className="grid grid-cols-2 gap-3">
                                                                     <div>
-                                                                        <label className="text-[10px] text-gray-500 mb-1 block">谁知道</label>
+                                                                        <label className="text-[10px] text-ui-text-muted mb-1 block">谁知道</label>
                                                                         <textarea
                                                                             value={格式化逐行列表文本(item.信息可见性?.谁知道 || [])}
                                                                             onChange={(e) => 更新可见信息条目可见性字段('原著硬约束', index, '谁知道', 解析索引列表文本(e.target.value))}
                                                                             rows={2}
-                                                                            className="w-full bg-black/30 border border-white/5 rounded px-2 py-1.5 text-xs text-gray-300 focus:border-wuxia-gold/50 outline-none resize-none"
+                                                                            className="w-full bg-ui-base/30 border border-white/5 rounded px-2 py-1.5 text-xs text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-none"
                                                                         />
                                                                     </div>
                                                                     <div>
-                                                                        <label className="text-[10px] text-gray-500 mb-1 block">谁不知道</label>
+                                                                        <label className="text-[10px] text-ui-text-muted mb-1 block">谁不知道</label>
                                                                         <textarea
                                                                             value={格式化逐行列表文本(item.信息可见性?.谁不知道 || [])}
                                                                             onChange={(e) => 更新可见信息条目可见性字段('原著硬约束', index, '谁不知道', 解析索引列表文本(e.target.value))}
                                                                             rows={2}
-                                                                            className="w-full bg-black/30 border border-white/5 rounded px-2 py-1.5 text-xs text-gray-300 focus:border-wuxia-gold/50 outline-none resize-none"
+                                                                            className="w-full bg-ui-base/30 border border-white/5 rounded px-2 py-1.5 text-xs text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-none"
                                                                         />
                                                                     </div>
                                                                 </div>
@@ -2263,9 +2260,9 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                                                         type="checkbox"
                                                                         checked={item.信息可见性?.是否仅读者视角可见 === true}
                                                                         onChange={(e) => 更新可见信息条目可见性字段('原著硬约束', index, '是否仅读者视角可见', e.target.checked)}
-                                                                        className="w-3.5 h-3.5 rounded bg-black/50 border-white/20 text-wuxia-gold focus:ring-wuxia-gold/30"
+                                                                        className="w-3.5 h-3.5 rounded bg-ui-base/50 border-white/20 text-ui-accent focus:ring-ui-accent/30"
                                                                     />
-                                                                    <span className="text-xs text-gray-400 cursor-pointer">仅读者/系统可知 (暗线)</span>
+                                                                    <span className="text-xs text-ui-text-muted cursor-pointer">仅读者/系统可知 (暗线)</span>
                                                                 </label>
                                                             </div>
                                                         </div>
@@ -2273,15 +2270,15 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                                 </div>
                                             </div>
 
-                                            <div className="rounded-xl border border-white/5 bg-black/20 p-5 space-y-5">
+                                            <div className="rounded-xl border border-white/5 bg-ui-base/20 p-5 space-y-5">
                                                 <div className="flex items-center justify-between">
                                                     <div>
-                                                        <h5 className="text-sm font-medium text-wuxia-gold">可提前铺垫</h5>
-                                                        <div className="mt-1 text-[10px] text-gray-500">可提前酝酿但未正式爆发的前摇线索</div>
+                                                        <h5 className="text-sm font-medium text-ui-accent">可提前铺垫</h5>
+                                                        <div className="mt-1 text-[10px] text-ui-text-muted">可提前酝酿但未正式爆发的前摇线索</div>
                                                     </div>
                                                     <button
                                                         onClick={() => 新增可见信息条目('可提前铺垫')}
-                                                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 transition-colors"
+                                                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-ui-text-secondary transition-colors"
                                                         title="新增铺垫"
                                                     >
                                                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
@@ -2290,7 +2287,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
 
                                                 <div className="space-y-4">
                                                     {segmentDraft.可提前铺垫.map((item, index) => (
-                                                        <div key={`可提前铺垫_${index}`} className="group relative rounded-lg border border-white/5 bg-black/40 p-4 hover:border-white/10 transition-colors">
+                                                        <div key={`可提前铺垫_${index}`} className="group relative rounded-lg border border-white/5 bg-ui-base/40 p-4 hover:border-white/10 transition-colors">
                                                             <button
                                                                 onClick={() => 删除可见信息条目('可提前铺垫', index)}
                                                                 className="absolute top-3 right-3 p-1.5 rounded-md bg-red-500/10 text-red-400 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500/20"
@@ -2299,32 +2296,32 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                                             </button>
                                                             <div className="space-y-4">
                                                                 <div className="pr-8">
-                                                                    <label className="text-[10px] text-gray-500 mb-1 block">铺垫内容</label>
+                                                                    <label className="text-[10px] text-ui-text-muted mb-1 block">铺垫内容</label>
                                                                     <input
                                                                         type="text"
                                                                         value={item.内容}
                                                                         onChange={(e) => 更新可见信息条目字段('可提前铺垫', index, '内容', e.target.value)}
-                                                                        className="w-full bg-transparent border-b border-white/10 px-0 py-1 text-sm text-gray-200 focus:border-wuxia-gold outline-none transition-colors"
+                                                                        className="w-full bg-transparent border-b border-white/10 px-0 py-1 text-sm text-gray-200 focus:border-ui-accent outline-none transition-colors"
                                                                         placeholder="输入铺垫线索..."
                                                                     />
                                                                 </div>
                                                                 <div className="grid grid-cols-2 gap-3">
                                                                     <div>
-                                                                        <label className="text-[10px] text-gray-500 mb-1 block">谁知道</label>
+                                                                        <label className="text-[10px] text-ui-text-muted mb-1 block">谁知道</label>
                                                                         <textarea
                                                                             value={格式化逐行列表文本(item.信息可见性?.谁知道 || [])}
                                                                             onChange={(e) => 更新可见信息条目可见性字段('可提前铺垫', index, '谁知道', 解析索引列表文本(e.target.value))}
                                                                             rows={2}
-                                                                            className="w-full bg-black/30 border border-white/5 rounded px-2 py-1.5 text-xs text-gray-300 focus:border-wuxia-gold/50 outline-none resize-none"
+                                                                            className="w-full bg-ui-base/30 border border-white/5 rounded px-2 py-1.5 text-xs text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-none"
                                                                         />
                                                                     </div>
                                                                     <div>
-                                                                        <label className="text-[10px] text-gray-500 mb-1 block">谁不知道</label>
+                                                                        <label className="text-[10px] text-ui-text-muted mb-1 block">谁不知道</label>
                                                                         <textarea
                                                                             value={格式化逐行列表文本(item.信息可见性?.谁不知道 || [])}
                                                                             onChange={(e) => 更新可见信息条目可见性字段('可提前铺垫', index, '谁不知道', 解析索引列表文本(e.target.value))}
                                                                             rows={2}
-                                                                            className="w-full bg-black/30 border border-white/5 rounded px-2 py-1.5 text-xs text-gray-300 focus:border-wuxia-gold/50 outline-none resize-none"
+                                                                            className="w-full bg-ui-base/30 border border-white/5 rounded px-2 py-1.5 text-xs text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-none"
                                                                         />
                                                                     </div>
                                                                 </div>
@@ -2333,9 +2330,9 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                                                         type="checkbox"
                                                                         checked={item.信息可见性?.是否仅读者视角可见 === true}
                                                                         onChange={(e) => 更新可见信息条目可见性字段('可提前铺垫', index, '是否仅读者视角可见', e.target.checked)}
-                                                                        className="w-3.5 h-3.5 rounded bg-black/50 border-white/20 text-wuxia-gold focus:ring-wuxia-gold/30"
+                                                                        className="w-3.5 h-3.5 rounded bg-ui-base/50 border-white/20 text-ui-accent focus:ring-ui-accent/30"
                                                                     />
-                                                                    <span className="text-xs text-gray-400 cursor-pointer">仅读者/系统可知 (暗线)</span>
+                                                                    <span className="text-xs text-ui-text-muted cursor-pointer">仅读者/系统可知 (暗线)</span>
                                                                 </label>
                                                             </div>
                                                         </div>
@@ -2346,44 +2343,44 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
 
                                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                             <div className="space-y-2">
-                                                <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">本组结束状态</label>
+                                                <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">本组结束状态</label>
                                                 <textarea
                                                     value={segmentDraft.本组结束状态文本}
                                                     onChange={(e) => setSegmentDraft((prev) => ({ ...prev, 本组结束状态文本: e.target.value }))}
                                                     rows={5}
-                                                    className="w-full border border-white/10 bg-black/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all leading-relaxed resize-y font-mono text-xs"
+                                                    className="w-full border border-white/10 bg-ui-base/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all leading-relaxed resize-y font-mono text-xs"
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">给下一组参考</label>
+                                                <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">给下一组参考</label>
                                                 <textarea
                                                     value={segmentDraft.给下一组参考文本}
                                                     onChange={(e) => setSegmentDraft((prev) => ({ ...prev, 给下一组参考文本: e.target.value }))}
                                                     rows={5}
-                                                    className="w-full border border-white/10 bg-black/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all leading-relaxed resize-y font-mono text-xs"
+                                                    className="w-full border border-white/10 bg-ui-base/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all leading-relaxed resize-y font-mono text-xs"
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">登场角色</label>
+                                                <label className="text-xs font-medium text-ui-text-muted uppercase tracking-wider">登场角色</label>
                                                 <textarea
                                                     value={segmentDraft.登场角色文本}
                                                     onChange={(e) => setSegmentDraft((prev) => ({ ...prev, 登场角色文本: e.target.value }))}
                                                     rows={5}
                                                     placeholder="名字(身份)"
-                                                    className="w-full border border-white/10 bg-black/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-wuxia-gold/50 focus:ring-1 focus:ring-wuxia-gold/20 transition-all leading-relaxed resize-y font-mono text-xs"
+                                                    className="w-full border border-white/10 bg-ui-base/40 px-4 py-3 text-gray-200 rounded-lg outline-none focus:border-ui-accent/50 focus:ring-1 focus:ring-ui-accent/20 transition-all leading-relaxed resize-y font-mono text-xs"
                                                 />
                                             </div>
                                         </div>
 
-                                        <div className="rounded-xl border border-white/5 bg-black/20 p-6 space-y-6">
+                                        <div className="rounded-xl border border-white/5 bg-ui-base/20 p-6 space-y-6">
                                             <div className="flex items-center justify-between border-b border-white/5 pb-4">
                                                 <div>
-                                                    <h5 className="text-base font-serif font-semibold text-wuxia-gold">关键事件定义</h5>
-                                                    <div className="mt-1 text-xs text-gray-500">维护本组可执行的事件门槛、前后条件及影响沉淀。</div>
+                                                    <h5 className="text-base font-sans font-semibold text-ui-accent">关键事件定义</h5>
+                                                    <div className="mt-1 text-xs text-ui-text-muted">维护本组可执行的事件门槛、前后条件及影响沉淀。</div>
                                                 </div>
                                                 <button
                                                     onClick={() => 新增结构化列表项('关键事件', 创建空关键事件)}
-                                                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-wuxia-gold/30 bg-wuxia-gold/10 text-wuxia-gold text-xs hover:bg-wuxia-gold/20 transition-colors"
+                                                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-ui-accent/30 bg-ui-accent/10 text-ui-accent text-xs hover:bg-ui-accent/20 transition-colors"
                                                 >
                                                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
                                                     新增事件
@@ -2391,7 +2388,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                             </div>
 
                                             {segmentDraft.关键事件.map((item, index) => (
-                                                <div key={`关键事件_${index}`} className="rounded-lg border border-white/10 bg-black/40 overflow-hidden relative group">
+                                                <div key={`关键事件_${index}`} className="rounded-lg border border-white/10 bg-ui-base/40 overflow-hidden relative group">
                                                     <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
                                                         <button
                                                             onClick={() => 删除结构化列表项('关键事件', index)}
@@ -2406,127 +2403,127 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                                                 type="text"
                                                                 value={item.事件名}
                                                                 onChange={(e) => 更新结构化列表字段('关键事件', index, '事件名', e.target.value)}
-                                                                className="w-full bg-transparent border-b border-transparent hover:border-white/10 focus:border-wuxia-gold px-0 py-1 text-lg font-serif text-gray-100 placeholder-gray-600 outline-none transition-colors"
+                                                                className="w-full bg-transparent border-b border-transparent hover:border-white/10 focus:border-ui-accent px-0 py-1 text-lg font-sans text-gray-100 placeholder-gray-600 outline-none transition-colors"
                                                                 placeholder="未命名事件..."
                                                             />
                                                         </div>
 
                                                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">开始时间</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">开始时间</label>
                                                                 <input
                                                                     type="text"
                                                                     value={item.开始时间}
                                                                     onChange={(e) => 更新结构化列表字段('关键事件', index, '开始时间', e.target.value)}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">结束时间</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">结束时间</label>
                                                                 <input
                                                                     type="text"
                                                                     value={item.结束时间}
                                                                     onChange={(e) => 更新结构化列表字段('关键事件', index, '结束时间', e.target.value)}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">最早开始</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">最早开始</label>
                                                                 <input
                                                                     type="text"
                                                                     value={item.最早开始时间}
                                                                     onChange={(e) => 更新结构化列表字段('关键事件', index, '最早开始时间', e.target.value)}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">最迟开始</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">最迟开始</label>
                                                                 <input
                                                                     type="text"
                                                                     value={item.最迟开始时间}
                                                                     onChange={(e) => 更新结构化列表字段('关键事件', index, '最迟开始时间', e.target.value)}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none"
                                                                 />
                                                             </div>
                                                         </div>
 
                                                         <div>
-                                                            <label className="text-[10px] text-gray-500 mb-1 block">事件说明</label>
+                                                            <label className="text-[10px] text-ui-text-muted mb-1 block">事件说明</label>
                                                             <textarea
                                                                 value={item.事件说明}
                                                                 onChange={(e) => 更新结构化列表字段('关键事件', index, '事件说明', e.target.value)}
                                                                 rows={2}
-                                                                className="w-full bg-black/30 border border-white/5 rounded px-3 py-2 text-xs text-gray-300 focus:border-wuxia-gold/50 outline-none resize-y"
+                                                                className="w-full bg-ui-base/30 border border-white/5 rounded px-3 py-2 text-xs text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-y"
                                                             />
                                                         </div>
 
                                                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">前置条件</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">前置条件</label>
                                                                 <textarea
                                                                     value={格式化逐行列表文本(item.前置条件)}
                                                                     onChange={(e) => 更新结构化列表字段('关键事件', index, '前置条件', 解析索引列表文本(e.target.value))}
                                                                     rows={3}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none resize-y"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-y"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">触发条件</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">触发条件</label>
                                                                 <textarea
                                                                     value={格式化逐行列表文本(item.触发条件)}
                                                                     onChange={(e) => 更新结构化列表字段('关键事件', index, '触发条件', 解析索引列表文本(e.target.value))}
                                                                     rows={3}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none resize-y"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-y"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">阻断条件</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">阻断条件</label>
                                                                 <textarea
                                                                     value={格式化逐行列表文本(item.阻断条件)}
                                                                     onChange={(e) => 更新结构化列表字段('关键事件', index, '阻断条件', 解析索引列表文本(e.target.value))}
                                                                     rows={3}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none resize-y"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-y"
                                                                 />
                                                             </div>
                                                         </div>
 
                                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">事件结果</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">事件结果</label>
                                                                 <textarea
                                                                     value={格式化逐行列表文本(item.事件结果)}
                                                                     onChange={(e) => 更新结构化列表字段('关键事件', index, '事件结果', 解析索引列表文本(e.target.value))}
                                                                     rows={3}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none resize-y"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-y"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">对下一组影响</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">对下一组影响</label>
                                                                 <textarea
                                                                     value={格式化逐行列表文本(item.对下一组影响)}
                                                                     onChange={(e) => 更新结构化列表字段('关键事件', index, '对下一组影响', 解析索引列表文本(e.target.value))}
                                                                     rows={3}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none resize-y"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-3 py-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-y"
                                                                 />
                                                             </div>
                                                         </div>
 
-                                                        <div className="bg-black/20 rounded border border-white/5 p-3">
-                                                            <div className="text-[10px] text-gray-500 mb-2">事件可见范围设定</div>
+                                                        <div className="bg-ui-base/20 rounded border border-white/5 p-3">
+                                                            <div className="text-[10px] text-ui-text-muted mb-2">事件可见范围设定</div>
                                                             <div className="grid grid-cols-2 gap-3 mb-2">
                                                                 <input
                                                                     type="text"
                                                                     value={item.信息可见性?.谁知道?.join('，') || ''}
                                                                     onChange={(e) => 更新结构化列表可见性字段('关键事件', index, '谁知道', e.target.value.split(/[，,]/).map(s => s.trim()).filter(Boolean))}
                                                                     placeholder="谁知道 (逗号分隔)"
-                                                                    className="w-full bg-transparent border-b border-white/10 px-1 py-1 text-xs text-gray-300 focus:border-wuxia-gold outline-none"
+                                                                    className="w-full bg-transparent border-b border-white/10 px-1 py-1 text-xs text-ui-text-secondary focus:border-ui-accent outline-none"
                                                                 />
                                                                 <input
                                                                     type="text"
                                                                     value={item.信息可见性?.谁不知道?.join('，') || ''}
                                                                     onChange={(e) => 更新结构化列表可见性字段('关键事件', index, '谁不知道', e.target.value.split(/[，,]/).map(s => s.trim()).filter(Boolean))}
                                                                     placeholder="谁不知道 (逗号分隔)"
-                                                                    className="w-full bg-transparent border-b border-white/10 px-1 py-1 text-xs text-gray-300 focus:border-wuxia-gold outline-none"
+                                                                    className="w-full bg-transparent border-b border-white/10 px-1 py-1 text-xs text-ui-text-secondary focus:border-ui-accent outline-none"
                                                                 />
                                                             </div>
                                                             <label className="flex items-center gap-2">
@@ -2534,9 +2531,9 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                                                     type="checkbox"
                                                                     checked={item.信息可见性?.是否仅读者视角可见 === true}
                                                                     onChange={(e) => 更新结构化列表可见性字段('关键事件', index, '是否仅读者视角可见', e.target.checked)}
-                                                                    className="w-3 h-3 rounded bg-black/50 border-white/20 text-wuxia-gold focus:ring-wuxia-gold/30"
+                                                                    className="w-3 h-3 rounded bg-ui-base/50 border-white/20 text-ui-accent focus:ring-ui-accent/30"
                                                                 />
-                                                                <span className="text-[10px] text-gray-400">仅读者/系统可知</span>
+                                                                <span className="text-[10px] text-ui-text-muted">仅读者/系统可知</span>
                                                             </label>
                                                         </div>
                                                     </div>
@@ -2544,15 +2541,15 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                             ))}
                                         </div>
 
-                                        <div className="rounded-xl border border-white/5 bg-black/20 p-6 space-y-6">
+                                        <div className="rounded-xl border border-white/5 bg-ui-base/20 p-6 space-y-6">
                                             <div className="flex items-center justify-between border-b border-white/5 pb-4">
                                                 <div>
-                                                    <h5 className="text-base font-serif font-semibold text-wuxia-gold">角色状态推进</h5>
-                                                    <div className="mt-1 text-xs text-gray-500">记录本组内角色在前后状态上的变化和影响承接。</div>
+                                                    <h5 className="text-base font-sans font-semibold text-ui-accent">角色状态推进</h5>
+                                                    <div className="mt-1 text-xs text-ui-text-muted">记录本组内角色在前后状态上的变化和影响承接。</div>
                                                 </div>
                                                 <button
                                                     onClick={() => 新增结构化列表项('角色推进', 创建空角色推进)}
-                                                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-wuxia-gold/30 bg-wuxia-gold/10 text-wuxia-gold text-xs hover:bg-wuxia-gold/20 transition-colors"
+                                                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-ui-accent/30 bg-ui-accent/10 text-ui-accent text-xs hover:bg-ui-accent/20 transition-colors"
                                                 >
                                                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                                                     新增角色推进
@@ -2560,7 +2557,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                             </div>
 
                                             {segmentDraft.角色推进.map((item, index) => (
-                                                <div key={`角色推进_${index}`} className="rounded-lg border border-white/10 bg-black/40 p-4 relative group">
+                                                <div key={`角色推进_${index}`} className="rounded-lg border border-white/10 bg-ui-base/40 p-4 relative group">
                                                     <button
                                                         onClick={() => 删除结构化列表项('角色推进', index)}
                                                         className="absolute top-3 right-3 p-1.5 rounded-md bg-red-500/10 text-red-400 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500/20"
@@ -2573,45 +2570,45 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                                                 type="text"
                                                                 value={item.角色名}
                                                                 onChange={(e) => 更新结构化列表字段('角色推进', index, '角色名', e.target.value)}
-                                                                className="w-48 bg-transparent border-b border-white/10 px-0 py-1 text-sm font-bold text-wuxia-gold focus:border-wuxia-gold outline-none transition-colors"
+                                                                className="w-48 bg-transparent border-b border-white/10 px-0 py-1 text-sm font-bold text-ui-accent focus:border-ui-accent outline-none transition-colors"
                                                                 placeholder="输入角色名..."
                                                             />
                                                         </div>
                                                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">组前状态</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">组前状态</label>
                                                                 <textarea
                                                                     value={格式化逐行列表文本(item.本组前状态)}
                                                                     onChange={(e) => 更新结构化列表字段('角色推进', index, '本组前状态', 解析索引列表文本(e.target.value))}
                                                                     rows={3}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-2 py-1.5 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none resize-none"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-2 py-1.5 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-none"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">本组变化</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">本组变化</label>
                                                                 <textarea
                                                                     value={格式化逐行列表文本(item.本组变化)}
                                                                     onChange={(e) => 更新结构化列表字段('角色推进', index, '本组变化', 解析索引列表文本(e.target.value))}
                                                                     rows={3}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-2 py-1.5 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none resize-none"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-2 py-1.5 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-none"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">组后状态</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">组后状态</label>
                                                                 <textarea
                                                                     value={格式化逐行列表文本(item.本组后状态)}
                                                                     onChange={(e) => 更新结构化列表字段('角色推进', index, '本组后状态', 解析索引列表文本(e.target.value))}
                                                                     rows={3}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-2 py-1.5 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none resize-none"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-2 py-1.5 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-none"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <label className="text-[10px] text-gray-500 mb-1 block">下组影响</label>
+                                                                <label className="text-[10px] text-ui-text-muted mb-1 block">下组影响</label>
                                                                 <textarea
                                                                     value={格式化逐行列表文本(item.对下一组影响)}
                                                                     onChange={(e) => 更新结构化列表字段('角色推进', index, '对下一组影响', 解析索引列表文本(e.target.value))}
                                                                     rows={3}
-                                                                    className="w-full bg-black/30 border border-white/5 rounded px-2 py-1.5 text-xs font-mono text-gray-300 focus:border-wuxia-gold/50 outline-none resize-none"
+                                                                    className="w-full bg-ui-base/30 border border-white/5 rounded px-2 py-1.5 text-xs font-mono text-ui-text-secondary focus:border-ui-accent/50 outline-none resize-none"
                                                                 />
                                                             </div>
                                                         </div>
@@ -2625,7 +2622,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                         <div className="flex justify-end pointer-events-auto">
                                             <button
                                                 onClick={() => void handleSaveSegmentEdit()}
-                                                className="px-8 py-3 rounded-xl bg-wuxia-gold text-black font-bold shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:bg-yellow-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                                                className="px-8 py-3 rounded-xl bg-ui-accent text-black font-bold shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:bg-yellow-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all transform hover:-translate-y-0.5 active:translate-y-0"
                                             >
                                                 保存当前分段更改
                                             </button>
@@ -2644,15 +2641,15 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 <div className="rounded-xl border border-white/5 bg-gradient-to-b from-black/40 to-black/20 backdrop-blur-md p-6 shadow-xl space-y-6">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/5 pb-6">
                         <div className="flex-1">
-                            <h4 className="text-lg font-serif font-semibold text-wuxia-gold tracking-wide">任务管理器</h4>
-                            <div className="mt-1.5 text-xs text-gray-400/80 leading-relaxed max-w-2xl">
+                            <h4 className="text-lg font-sans font-semibold text-ui-accent tracking-wide">任务管理器</h4>
+                            <div className="mt-1.5 text-xs text-ui-text-muted/80 leading-relaxed max-w-2xl">
                                 管理拆分任务与后台扫描，监控任务进度、阶段状态与实时日志。
                             </div>
                         </div>
                         <div className="flex flex-wrap items-center gap-3">
                             <button
                                 onClick={() => void handleStartTaskForDataset()}
-                                className="px-4 py-2 rounded-lg text-xs font-medium border border-wuxia-gold/30 bg-wuxia-gold/10 text-wuxia-gold hover:bg-wuxia-gold/20 transition-all disabled:opacity-50"
+                                className="px-4 py-2 rounded-lg text-xs font-medium border border-ui-accent/30 bg-ui-accent/10 text-ui-accent hover:bg-ui-accent/20 transition-all disabled:opacity-50"
                                 disabled={loadingBoard || !selectedDataset}
                             >
                                 {selectedDatasetTasks.length > 0 ? '重新开始任务' : '开始任务'}
@@ -2677,13 +2674,13 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                     clearTaskBoardMessage();
                                     void 小说拆分后台调度服务.tick().then(() => void refreshBoard());
                                 }}
-                                className="px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-black/40 text-gray-300 hover:bg-white/10 hover:text-white transition-all"
+                                className="px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-ui-base/40 text-ui-text-secondary hover:bg-white/10 hover:text-white transition-all"
                             >
                                 立即推进
                             </button>
                             <button
                                 onClick={() => void refreshBoard()}
-                                className="p-2 rounded-lg border border-white/10 bg-black/40 text-gray-300 hover:bg-white/10 hover:text-white transition-all disabled:opacity-50"
+                                className="p-2 rounded-lg border border-white/10 bg-ui-base/40 text-ui-text-secondary hover:bg-white/10 hover:text-white transition-all disabled:opacity-50"
                                 disabled={loadingBoard}
                                 title="刷新面板"
                             >
@@ -2693,28 +2690,28 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                     </div>
 
                     <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
-                        <div className="rounded-lg border border-white/5 bg-black/30 p-4">
-                            <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">数据集</div>
+                        <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4">
+                            <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">数据集</div>
                             <div className="text-lg font-bold text-gray-200">{datasetsCount}</div>
                         </div>
-                        <div className="rounded-lg border border-white/5 bg-black/30 p-4">
-                            <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">总任务</div>
+                        <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4">
+                            <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">总任务</div>
                             <div className="text-lg font-bold text-gray-200">{tasks.length}</div>
                         </div>
-                        <div className="rounded-lg border border-white/5 bg-black/30 p-4">
-                            <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">扫描中/挂起</div>
-                            <div className="text-lg font-bold text-gray-200"><span className="text-wuxia-gold">{runningTaskCount}</span> / {resumableTaskCount}</div>
+                        <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4">
+                            <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">扫描中/挂起</div>
+                            <div className="text-lg font-bold text-gray-200"><span className="text-ui-accent">{runningTaskCount}</span> / {resumableTaskCount}</div>
                         </div>
-                        <div className="rounded-lg border border-white/5 bg-black/30 p-4">
-                            <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">调度器状态</div>
-                            <div className={`text-sm font-bold mt-1 ${schedulerState.running ? 'text-emerald-400' : 'text-gray-400'}`}>{schedulerState.running ? (schedulerState.busy ? '● 扫描处理中' : '● 运行监控中') : '○ 已停止'}</div>
+                        <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4">
+                            <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">调度器状态</div>
+                            <div className={`text-sm font-bold mt-1 ${schedulerState.running ? 'text-emerald-400' : 'text-ui-text-muted'}`}>{schedulerState.running ? (schedulerState.busy ? '● 扫描处理中' : '● 运行监控中') : '○ 已停止'}</div>
                         </div>
-                        <div className="rounded-lg border border-white/5 bg-black/30 p-4">
-                            <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">大模型执行器</div>
+                        <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4">
+                            <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">大模型执行器</div>
                             <div className={`text-sm font-bold mt-1 ${schedulerState.executorReady ? 'text-emerald-400' : 'text-amber-400'}`}>{schedulerState.executorReady ? '已接入' : '未就绪'}</div>
                         </div>
-                        <div className="rounded-lg border border-white/5 bg-black/30 p-4">
-                            <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">轮询频率</div>
+                        <div className="rounded-lg border border-white/5 bg-ui-base/30 p-4">
+                            <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">轮询频率</div>
                             <div className="text-sm font-bold mt-1 text-gray-200">{Math.max(1, Math.floor((schedulerState.intervalMs || 0) / 1000))} s/次</div>
                         </div>
                     </div>
@@ -2723,43 +2720,43 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
                     <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                            <h5 className="text-sm font-medium text-gray-300 px-1">任务队列</h5>
+                            <h5 className="text-sm font-medium text-ui-text-secondary px-1">任务队列</h5>
                         </div>
                         {tasks.length === 0 ? (
-                            <div className="rounded-xl border border-dashed border-white/10 bg-black/20 p-8 text-center">
-                                <div className="text-sm font-medium text-gray-400 mb-1">当前无任务</div>
-                                <div className="text-xs text-gray-500">导入小说并开始拆分后，将在此显示任务进度。</div>
+                            <div className="rounded-xl border border-dashed border-white/10 bg-ui-base/20 p-8 text-center">
+                                <div className="text-sm font-medium text-ui-text-muted mb-1">当前无任务</div>
+                                <div className="text-xs text-ui-text-muted">导入小说并开始拆分后，将在此显示任务进度。</div>
                             </div>
                         ) : (
                             <div className="space-y-3">
                                 {tasks.slice(0, 8).map((task) => (
-                                    <div key={task.id} className={`rounded-xl border bg-black/30 p-5 transition-all ${task.状态 === 'running' ? 'border-wuxia-gold/30 shadow-[0_0_15px_rgba(212,175,55,0.05)]' : 'border-white/5 hover:border-white/10'}`}>
+                                    <div key={task.id} className={`rounded-xl border bg-ui-base/30 p-5 transition-all ${task.状态 === 'running' ? 'border-ui-accent/30 shadow-[0_0_15px_rgba(212,175,55,0.05)]' : 'border-white/5 hover:border-white/10'}`}>
                                         <div className="flex items-start justify-between gap-4 mb-3">
                                             <div className="min-w-0">
                                                 <div className="text-sm font-medium text-gray-200 truncate">{task.名称}</div>
-                                                <div className="text-[10px] text-gray-500 mt-0.5 truncate" title={task.id}>ID: {task.id}</div>
+                                                <div className="text-[10px] text-ui-text-muted mt-0.5 truncate" title={task.id}>ID: {task.id}</div>
                                             </div>
                                             <div className={`shrink-0 px-2 py-1 rounded text-[10px] font-medium border ${
                                                 task.状态 === 'running' ? 'bg-blue-500/10 border-blue-500/30 text-blue-400' :
                                                 task.状态 === 'completed' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' :
                                                 task.状态 === 'failed' ? 'bg-red-500/10 border-red-500/30 text-red-400' :
                                                 task.状态 === 'paused' ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' :
-                                                'bg-gray-500/10 border-gray-500/30 text-gray-400'
+                                                'bg-gray-500/10 border-gray-500/30 text-ui-text-muted'
                                             }`}>
                                                 {获取小说拆分任务状态文本(task.状态)}
                                             </div>
                                         </div>
 
-                                        <div className="text-[11px] text-gray-400 mb-3 line-clamp-2">
+                                        <div className="text-[11px] text-ui-text-muted mb-3 line-clamp-2">
                                             {获取小说拆分任务摘要(task)}
                                         </div>
 
                                         <div className="mb-3">
-                                            <div className="flex justify-between text-[10px] text-gray-500 mb-1.5">
+                                            <div className="flex justify-between text-[10px] text-ui-text-muted mb-1.5">
                                                 <span>进度 {(task.进度.百分比 || 0).toFixed(1)}%</span>
                                                 <span>{task.进度.已完成分段数} / {task.进度.总分段数} 段</span>
                                             </div>
-                                            <div className="h-1.5 rounded-full bg-black/50 overflow-hidden border border-white/5">
+                                            <div className="h-1.5 rounded-full bg-ui-base/50 overflow-hidden border border-white/5">
                                                 <div
                                                     className={`h-full transition-all duration-500 ${
                                                         task.状态 === 'failed' ? 'bg-red-500' :
@@ -2772,19 +2769,19 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                         </div>
 
                                         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/5">
-                                            <div className="flex items-center gap-4 text-[10px] text-gray-500">
+                                            <div className="flex items-center gap-4 text-[10px] text-ui-text-muted">
                                                 <span>批 {task.单次处理批量}</span>
                                                 <span>{task.后台运行 ? '后台开' : '后台关'}</span>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 {(task.状态 === 'running' || task.状态 === 'queued') && (
-                                                    <button onClick={() => void handleChangeTaskStatus(task.id, 'paused')} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-[10px] text-gray-300 hover:bg-white/5 transition-colors">暂停</button>
+                                                    <button onClick={() => void handleChangeTaskStatus(task.id, 'paused')} className="px-2.5 py-1 rounded bg-ui-base/40 border border-white/10 text-[10px] text-ui-text-secondary hover:bg-white/5 transition-colors">暂停</button>
                                                 )}
                                                 {(task.状态 === 'paused' || task.状态 === 'failed') && (
                                                     <button onClick={() => void handleChangeTaskStatus(task.id, 'queued')} className="px-2.5 py-1 rounded bg-blue-950/30 border border-blue-500/30 text-[10px] text-blue-300 hover:bg-blue-900/50 transition-colors">继续</button>
                                                 )}
                                                 {task.状态 !== 'completed' && task.状态 !== 'cancelled' && (
-                                                    <button onClick={() => void handleChangeTaskStatus(task.id, 'cancelled')} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-[10px] text-gray-300 hover:bg-white/5 transition-colors">取消</button>
+                                                    <button onClick={() => void handleChangeTaskStatus(task.id, 'cancelled')} className="px-2.5 py-1 rounded bg-ui-base/40 border border-white/10 text-[10px] text-ui-text-secondary hover:bg-white/5 transition-colors">取消</button>
                                                 )}
                                                 <button onClick={() => void handleDeleteTask(task.id)} className="px-2.5 py-1 rounded bg-red-950/20 border border-red-900/30 text-[10px] text-red-400 hover:bg-red-900/40 transition-colors">删除</button>
                                             </div>
@@ -2803,31 +2800,31 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
 
                     <div className="space-y-4 flex flex-col">
                         <div className="flex items-center justify-between">
-                            <h5 className="text-sm font-medium text-gray-300 px-1">调度监控</h5>
+                            <h5 className="text-sm font-medium text-ui-text-secondary px-1">调度监控</h5>
                             <button
                                 onClick={() => setShowLiveMonitor((prev) => !prev)}
-                                className="text-xs text-wuxia-gold hover:underline"
+                                className="text-xs text-ui-accent hover:underline"
                             >
                                 {showLiveMonitor ? '收起流式面板' : '展开流式面板'}
                             </button>
                         </div>
                         
-                        <div className="rounded-xl border border-white/5 bg-black/30 p-4 space-y-3">
-                            <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-2">当前状态</div>
-                            <div className="text-xs text-gray-300 truncate" title={schedulerState.currentTaskName || '无活动任务'}>
-                                <span className="text-gray-500 mr-2">任务</span> {schedulerState.currentTaskName || '—'}
+                        <div className="rounded-xl border border-white/5 bg-ui-base/30 p-4 space-y-3">
+                            <div className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-2">当前状态</div>
+                            <div className="text-xs text-ui-text-secondary truncate" title={schedulerState.currentTaskName || '无活动任务'}>
+                                <span className="text-ui-text-muted mr-2">任务</span> {schedulerState.currentTaskName || '—'}
                             </div>
-                            <div className="text-xs text-gray-300">
-                                <span className="text-gray-500 mr-2">阶段</span> {schedulerState.currentStageText || '等待中'}
+                            <div className="text-xs text-ui-text-secondary">
+                                <span className="text-ui-text-muted mr-2">阶段</span> {schedulerState.currentStageText || '等待中'}
                             </div>
-                            <div className="text-xs text-gray-300">
-                                <span className="text-gray-500 mr-2">扫描</span> {formatTime(schedulerState.lastTickAt)}
+                            <div className="text-xs text-ui-text-secondary">
+                                <span className="text-ui-text-muted mr-2">扫描</span> {formatTime(schedulerState.lastTickAt)}
                             </div>
                         </div>
 
                         {showLiveMonitor && (
                             <div className="flex flex-col md:flex-row gap-4 h-[360px] shrink-0">
-                                <div className="flex-1 flex flex-col rounded-xl border border-cyan-500/20 bg-black/40 overflow-hidden relative h-full">
+                                <div className="flex-1 flex flex-col rounded-xl border border-cyan-500/20 bg-ui-base/40 overflow-hidden relative h-full">
                                     <div className="px-3 py-2 bg-cyan-950/30 border-b border-cyan-500/20 flex justify-between items-center absolute top-0 left-0 right-0 z-10 backdrop-blur-sm">
                                         <span className="text-[10px] font-medium text-cyan-300 uppercase tracking-wider">模型流式输出</span>
                                         <span className="flex h-2 w-2 relative">
@@ -2842,9 +2839,9 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                         {schedulerState.liveStreamText || '>> 等待模型响应...'}
                                     </pre>
                                 </div>
-                                <div className="flex-1 md:max-w-md flex flex-col rounded-xl border border-white/5 bg-black/30 overflow-hidden h-full">
-                                    <div className="px-3 py-2 bg-black/40 border-b border-white/5">
-                                        <span className="text-[10px] font-medium text-gray-400 uppercase tracking-wider">最近日志</span>
+                                <div className="flex-1 md:max-w-md flex flex-col rounded-xl border border-white/5 bg-ui-base/30 overflow-hidden h-full">
+                                    <div className="px-3 py-2 bg-ui-base/40 border-b border-white/5">
+                                        <span className="text-[10px] font-medium text-ui-text-muted uppercase tracking-wider">最近日志</span>
                                     </div>
                                     <div ref={实时日志区域Ref} className="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2">
                                         {(schedulerState.recentLogs || []).length === 0 ? (
@@ -2852,11 +2849,11 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                         ) : (
                                             schedulerState.recentLogs.map((log) => (
                                                 <div key={log.id} className="text-[10px] leading-relaxed border-b border-white/5 pb-2 last:border-0 last:pb-0">
-                                                    <div className="flex justify-between text-gray-500 mb-0.5">
+                                                    <div className="flex justify-between text-ui-text-muted mb-0.5">
                                                         <span>{formatTime(log.timestamp).split(' ')[1]}</span>
                                                         <span className={log.level === 'error' ? 'text-red-400' : log.level === 'success' ? 'text-emerald-400' : 'text-blue-400'}>{log.level}</span>
                                                     </div>
-                                                    <div className="text-gray-300">{log.text}</div>
+                                                    <div className="text-ui-text-secondary">{log.text}</div>
                                                 </div>
                                             ))
                                         )}
@@ -2868,10 +2865,10 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 </div>
 
                 {selectedDataset && (
-                    <div className="rounded-xl border border-white/5 bg-black/20 p-5 mt-6">
+                    <div className="rounded-xl border border-white/5 bg-ui-base/20 p-5 mt-6">
                         <div className="flex items-center justify-between mb-4">
-                            <h5 className="text-sm font-medium text-gray-300">当前数据集处理进度纵览</h5>
-                            <div className="text-[10px] text-gray-500 bg-black/40 px-2 py-1 rounded">共 {chapterProgressSummary.total} 章</div>
+                            <h5 className="text-sm font-medium text-ui-text-secondary">当前数据集处理进度纵览</h5>
+                            <div className="text-[10px] text-ui-text-muted bg-ui-base/40 px-2 py-1 rounded">共 {chapterProgressSummary.total} 章</div>
                         </div>
                         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-64 overflow-y-auto custom-scrollbar pr-2">
                             {chapterProgressList.map(({ chapter, status }) => (
@@ -2880,7 +2877,7 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                     status === '处理中' ? 'bg-blue-950/20 border-blue-500/20 text-blue-400' :
                                     status === '失败' ? 'bg-red-950/20 border-red-500/20 text-red-400' :
                                     status === '待处理' ? 'bg-amber-950/20 border-amber-500/20 text-amber-400' :
-                                    'bg-black/30 border-white/5 text-gray-500'
+                                    'bg-ui-base/30 border-white/5 text-ui-text-muted'
                                 }`} title={chapter.标题}>
                                     <div className="text-[10px] font-medium truncate">{拆分章节标题显示(chapter.标题 || '', chapter.序号).标签}</div>
                                     <div className="text-[10px] opacity-70 mt-0.5">{status}</div>
@@ -2897,15 +2894,15 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                 <div className="rounded-xl border border-white/5 bg-gradient-to-b from-black/40 to-black/20 backdrop-blur-md p-6 shadow-xl shrink-0">
                     <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 border-b border-white/5 pb-6">
                         <div className="flex-1">
-                            <h4 className="text-lg font-serif font-semibold text-wuxia-gold tracking-wide">注入快照查看</h4>
-                            <div className="mt-1.5 text-xs text-gray-400/80 leading-relaxed max-w-2xl space-y-1">
+                            <h4 className="text-lg font-sans font-semibold text-ui-accent tracking-wide">注入快照查看</h4>
+                            <div className="mt-1.5 text-xs text-ui-text-muted/80 leading-relaxed max-w-2xl space-y-1">
                                 <p>展示当前数据集生成的三套树状注入文本，分别对应主剧情、规划分析与世界演变链路。</p>
-                                <p className="text-gray-500">主剧情保留概括，规划分析承接门控信息，世界演变承接状态变化。此处展示完整快照；运行时按链路注入上限裁剪。</p>
+                                <p className="text-ui-text-muted">主剧情保留概括，规划分析承接门控信息，世界演变承接状态变化。此处展示完整快照；运行时按链路注入上限裁剪。</p>
                             </div>
                         </div>
                         <div className="w-full lg:w-80 shrink-0">
-                            <div className="text-xs text-gray-500 mb-2 font-medium">选择数据集</div>
-                            <InlineSelect
+                            <div className="text-xs text-ui-text-muted mb-2 font-medium">选择数据集</div>
+                            <Select
                                 value={selectedDataset?.id || ''}
                                 options={datasetList.map((dataset) => ({
                                     value: dataset.id,
@@ -2914,24 +2911,23 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                 onChange={(value) => setSelectedDatasetId(value)}
                                 placeholder={datasetList.length > 0 ? '选择数据集' : '暂无数据集'}
                                 disabled={datasetList.length <= 0}
-                                buttonClassName="bg-black/40 border-white/10 py-3 rounded-lg hover:border-wuxia-gold/30 hover:bg-black/60 transition-all text-gray-200"
-                            />
+                                                           />
                         </div>
                     </div>
                 </div>
 
                 {!selectedDataset ? (
-                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-black/20">
+                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-ui-base/20">
                         <div className="text-center">
-                            <div className="text-sm font-medium text-gray-400">未选择数据集</div>
-                            <div className="mt-1 text-xs text-gray-500">导入或创建数据集后，后台拆分完成时会在这里生成树状快照。</div>
+                            <div className="text-sm font-medium text-ui-text-muted">未选择数据集</div>
+                            <div className="mt-1 text-xs text-ui-text-muted">导入或创建数据集后，后台拆分完成时会在这里生成树状快照。</div>
                         </div>
                     </div>
                 ) : selectedSnapshots.length === 0 ? (
-                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-black/20">
+                    <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-white/10 bg-ui-base/20">
                         <div className="text-center">
-                            <div className="text-sm font-medium text-gray-400">暂无快照数据</div>
-                            <div className="mt-1 text-xs text-gray-500">数据集“{selectedDataset.作品名 || selectedDataset.标题}”还未生成快照。请先启动任务。</div>
+                            <div className="text-sm font-medium text-ui-text-muted">暂无快照数据</div>
+                            <div className="mt-1 text-xs text-ui-text-muted">数据集“{selectedDataset.作品名 || selectedDataset.标题}”还未生成快照。请先启动任务。</div>
                         </div>
                     </div>
                 ) : (
@@ -2948,15 +2944,15 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                             };
 
                             return (
-                                <div key={snapshotTreeKey} className="rounded-xl border border-white/5 bg-black/30 overflow-hidden shadow-lg">
-                                    <div className="p-5 border-b border-white/5 bg-black/40 flex flex-wrap items-center justify-between gap-4">
+                                <div key={snapshotTreeKey} className="rounded-xl border border-white/5 bg-ui-base/30 overflow-hidden shadow-lg">
+                                    <div className="p-5 border-b border-white/5 bg-ui-base/40 flex flex-wrap items-center justify-between gap-4">
                                         <div className="flex items-center gap-4">
-                                            <div className={`p-2.5 rounded-lg bg-black/50 border border-white/5`}>
+                                            <div className={`p-2.5 rounded-lg bg-ui-base/50 border border-white/5`}>
                                                 {getIconForLink(snapshot.目标链路)}
                                             </div>
                                             <div>
                                                 <div className="text-base font-bold text-gray-100">{snapshot.标题}</div>
-                                                <div className="mt-1 text-xs text-gray-500 flex items-center gap-3">
+                                                <div className="mt-1 text-xs text-ui-text-muted flex items-center gap-3">
                                                     <span>{注入目标文本映射[snapshot.目标链路]}链路</span>
                                                     <span className="w-1 h-1 rounded-full bg-gray-700"></span>
                                                     <span>条目数 {snapshot.条目数}</span>
@@ -2971,10 +2967,10 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
 
                                     <div className="p-5 space-y-4">
                                         <div className="flex items-center justify-between">
-                                            <div className="text-sm font-medium text-wuxia-gold">树状上下文视图</div>
+                                            <div className="text-sm font-medium text-ui-accent">树状上下文视图</div>
                                             <button
                                                 onClick={() => 切换快照树展开(snapshotTreeKey)}
-                                                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-black/40 text-gray-300 hover:bg-white/10 hover:text-white transition-all flex items-center gap-2"
+                                                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-ui-base/40 text-ui-text-secondary hover:bg-white/10 hover:text-white transition-all flex items-center gap-2"
                                             >
                                                 {treeExpanded ? '收起树视图' : '展开树视图'}
                                                 <svg className={`w-3 h-3 transition-transform ${treeExpanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
@@ -2982,32 +2978,32 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
                                         </div>
 
                                         {!treeExpanded ? (
-                                            <div className="rounded-lg border border-dashed border-white/10 bg-black/20 p-6 text-center">
-                                                <div className="text-sm text-gray-400">视图已折叠</div>
-                                                <div className="mt-1 text-xs text-gray-500">点击上方按钮展开以查看当前链路的注入树结构。</div>
+                                            <div className="rounded-lg border border-dashed border-white/10 bg-ui-base/20 p-6 text-center">
+                                                <div className="text-sm text-ui-text-muted">视图已折叠</div>
+                                                <div className="mt-1 text-xs text-ui-text-muted">点击上方按钮展开以查看当前链路的注入树结构。</div>
                                             </div>
                                         ) : treeNodes.length > 0 ? (
-                                            <div className="max-h-[500px] overflow-y-auto custom-scrollbar rounded-lg border border-white/5 bg-black/40 p-4">
+                                            <div className="max-h-[500px] overflow-y-auto custom-scrollbar rounded-lg border border-white/5 bg-ui-base/40 p-4">
                                                 {treeNodes.map((node) => (
                                                     <注入树节点预览 key={node.id} node={node} />
                                                 ))}
                                             </div>
                                         ) : (
-                                            <div className="rounded-lg border border-dashed border-white/10 bg-black/20 p-6 text-center">
-                                                <div className="text-sm text-gray-400">无树状数据</div>
-                                                <div className="mt-1 text-xs text-gray-500">当前链路暂无可渲染的节点数据，可能需要刷新或重新聚合。</div>
+                                            <div className="rounded-lg border border-dashed border-white/10 bg-ui-base/20 p-6 text-center">
+                                                <div className="text-sm text-ui-text-muted">无树状数据</div>
+                                                <div className="mt-1 text-xs text-ui-text-muted">当前链路暂无可渲染的节点数据，可能需要刷新或重新聚合。</div>
                                             </div>
                                         )}
 
-                                        <details className="group rounded-lg border border-white/5 bg-black/30 overflow-hidden">
-                                            <summary className="cursor-pointer list-none px-4 py-3 text-xs font-medium text-gray-300 flex items-center justify-between hover:bg-white/5 transition-colors">
+                                        <details className="group rounded-lg border border-white/5 bg-ui-base/30 overflow-hidden">
+                                            <summary className="cursor-pointer list-none px-4 py-3 text-xs font-medium text-ui-text-secondary flex items-center justify-between hover:bg-white/5 transition-colors">
                                                 <span className="flex items-center gap-2">
-                                                    <svg className="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                                                    <svg className="w-4 h-4 text-ui-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
                                                     查看原始文本快照
                                                 </span>
-                                                <svg className="w-3.5 h-3.5 text-gray-500 transform group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                                                <svg className="w-3.5 h-3.5 text-ui-text-muted transform group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                                             </summary>
-                                            <div className="border-t border-white/5 bg-black/50 p-4">
+                                            <div className="border-t border-white/5 bg-ui-base/50 p-4">
                                                 <pre className="text-[11px] leading-relaxed font-mono whitespace-pre-wrap text-emerald-100 max-h-64 overflow-y-auto custom-scrollbar">
                                                     {snapshot.文本 || '暂无内容'}
                                                 </pre>
@@ -3025,9 +3021,9 @@ const NovelDecompositionSettings: React.FC<Props> = ({ settings, onSave, request
             {message && <p className="text-xs text-emerald-300 animate-pulse">{message}</p>}
 
             <div className="pt-6 border-t border-emerald-500/20 mt-8">
-                <GameButton onClick={handleSave} variant="primary" className="w-full">
+                <Button onClick={handleSave} variant="primary" className="w-full">
                     {showSuccess ? '✔ 配置已保存' : '保存设置'}
-                </GameButton>
+                </Button>
             </div>
             </div>
         </div>

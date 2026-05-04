@@ -172,13 +172,13 @@ class 小说拆分后台调度器 {
                 return this.getState();
             }
 
-            const task = resumableTasks[0];
+            const task = resumableTasks[0]!;
             const dataset = datasets.find((item) => item.id === task.数据集ID);
             this.state.currentTaskId = task.id;
             this.state.currentTaskName = task.名称;
 
             if (!this.executor) {
-                this.state.lastResultText = `已扫描到任务“${task.名称}”，等待拆分执行器接入`;
+                this.state.lastResultText = `已扫描到任务”${task.名称}”，等待拆分执行器接入`;
                 this.state.currentStageText = '等待拆分执行器接入';
                 return this.getState();
             }
@@ -189,7 +189,7 @@ class 小说拆分后台调度器 {
 
             const result = await this.executor({
                 task,
-                dataset
+                dataset: dataset!
             });
 
             if (result.type === 'completed') {

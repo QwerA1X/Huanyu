@@ -1,8 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { 可用视觉区域, 区域文字样式结构, 字体资源结构, 视觉设置结构, 可用UI文字令牌, UI文字样式结构 } from '../../../types';
 import { use图片资源回源预取 } from '../../../hooks/useImageAssetPrefetch';
-import GameButton from '../../ui/GameButton';
-import InlineSelect from '../../ui/InlineSelect';
+import { Button, Select } from '@/ui';
 import { 获取图片资源文本地址, 是否图片资源引用 } from '../../../utils/imageAssets';
 import {
     视觉区域列表,
@@ -40,7 +39,7 @@ const 计算相对亮度 = (color: string) => {
         const channel = value / 255;
         return channel <= 0.03928 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
     });
-    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    return 0.2126 * channels[0]! + 0.7152 * channels[1]! + 0.0722 * channels[2]!;
 };
 
 const 构建预览背景样式 = (fontColor: string) => {
@@ -69,13 +68,13 @@ const FrontSlider: React.FC<{
 }> = ({ label, description, min, max, step, value, suffix = '', onChange }) => {
     const ratio = ((value - min) / (max - min || 1)) * 100;
     return (
-        <div className="rounded-xl border border-gray-800/80 bg-black/25 p-4">
+        <div className="rounded-xl border border-ui-border/80 bg-ui-base/25 p-4">
             <div className="mb-3 flex items-start justify-between gap-4">
                 <div>
                     <div className="text-sm font-semibold text-gray-200">{label}</div>
-                    {description && <div className="mt-1 text-[11px] leading-relaxed text-gray-500">{description}</div>}
+                    {description && <div className="mt-1 text-[11px] leading-relaxed text-ui-text-muted">{description}</div>}
                 </div>
-                <div className="min-w-[72px] rounded-md border border-wuxia-gold/30 bg-wuxia-gold/10 px-2.5 py-1 text-center font-mono text-xs text-wuxia-gold">
+                <div className="min-w-[72px] rounded-md border border-ui-accent/30 bg-ui-accent/10 px-2.5 py-1 text-center font-mono text-xs text-ui-accent">
                     {Number.isInteger(value) ? value : value.toFixed(1)}{suffix}
                 </div>
             </div>
@@ -83,13 +82,13 @@ const FrontSlider: React.FC<{
                 <button
                     type="button"
                     onClick={() => onChange(Math.max(min, Number((value - step).toFixed(2))))}
-                    className="flex h-8 w-8 items-center justify-center rounded-md border border-gray-700 text-gray-300 transition-colors hover:border-wuxia-gold hover:text-wuxia-gold"
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-gray-700 text-ui-text-secondary transition-colors hover:border-ui-accent hover:text-ui-accent"
                 >
                     -
                 </button>
                 <div className="flex-1">
-                    <div className="h-2 overflow-hidden rounded-full border border-gray-800 bg-gray-900">
-                        <div className="h-full bg-gradient-to-r from-wuxia-gold/60 to-wuxia-cyan/60" style={{ width: `${Math.max(0, Math.min(100, ratio))}%` }} />
+                    <div className="h-2 overflow-hidden rounded-full border border-ui-border bg-ui-base">
+                        <div className="h-full bg-gradient-to-r from-ui-accent/60 to-ui-info/60" style={{ width: `${Math.max(0, Math.min(100, ratio))}%` }} />
                     </div>
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                         {Array.from({ length: Math.floor((max - min) / step) + 1 }).slice(0, 7).map((_, idx, arr) => {
@@ -99,7 +98,7 @@ const FrontSlider: React.FC<{
                                     key={`${label}-${tickValue}`}
                                     type="button"
                                     onClick={() => onChange(tickValue)}
-                                    className={`rounded border px-2 py-1 text-[10px] transition-colors ${Math.abs(value - tickValue) < 0.05 ? 'border-wuxia-gold bg-wuxia-gold/10 text-wuxia-gold' : 'border-gray-800 text-gray-500 hover:border-gray-600 hover:text-gray-300'}`}
+                                    className={`rounded border px-2 py-1 text-[10px] transition-colors ${Math.abs(value - tickValue) < 0.05 ? 'border-ui-accent bg-ui-accent/10 text-ui-accent' : 'border-ui-border text-ui-text-muted hover:border-gray-600 hover:text-ui-text-secondary'}`}
                                 >
                                     {Number.isInteger(tickValue) ? tickValue : tickValue.toFixed(1)}
                                 </button>
@@ -110,7 +109,7 @@ const FrontSlider: React.FC<{
                 <button
                     type="button"
                     onClick={() => onChange(Math.min(max, Number((value + step).toFixed(2))))}
-                    className="flex h-8 w-8 items-center justify-center rounded-md border border-gray-700 text-gray-300 transition-colors hover:border-wuxia-gold hover:text-wuxia-gold"
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-gray-700 text-ui-text-secondary transition-colors hover:border-ui-accent hover:text-ui-accent"
                 >
                     +
                 </button>
@@ -126,14 +125,14 @@ const SegmentedButtons: React.FC<{
     onChange: (value: string) => void;
 }> = ({ label, options, value, onChange }) => (
     <div className="space-y-2">
-        <div className="text-xs text-gray-400">{label}</div>
+        <div className="text-xs text-ui-text-muted">{label}</div>
         <div className="grid grid-cols-2 gap-2">
             {options.map(option => (
                 <button
                     key={option.value}
                     type="button"
                     onClick={() => onChange(option.value)}
-                    className={`relative z-10 rounded-lg border px-3 py-2 text-sm transition-all ${value === option.value ? 'border-wuxia-gold bg-wuxia-gold/10 text-wuxia-gold shadow-[0_0_12px_rgba(230,200,110,0.08)]' : 'border-gray-800 bg-black/30 text-gray-300 hover:border-gray-600'}`}
+                    className={`relative z-10 rounded-lg border px-3 py-2 text-sm transition-all ${value === option.value ? 'border-ui-accent bg-ui-accent/10 text-ui-accent shadow-[0_0_12px_rgba(230,200,110,0.08)]' : 'border-ui-border bg-ui-base/30 text-ui-text-secondary hover:border-gray-600'}`}
                 >
                     {option.label}
                 </button>
@@ -144,7 +143,7 @@ const SegmentedButtons: React.FC<{
 
 const ColorPickerPanel: React.FC<{ value: string; onChange: (value: string) => void }> = ({ value, onChange }) => {
     const [draft, setDraft] = useState(value);
-    React.useEffect(() => setDraft(value), [value]);
+    // useEffect sync removed: parent resets state via key prop
 
     const 提交颜色 = () => {
         const normalized = draft.trim();
@@ -153,7 +152,7 @@ const ColorPickerPanel: React.FC<{ value: string; onChange: (value: string) => v
 
     return (
         <div className="space-y-3">
-            <div className="text-xs text-gray-400">字体颜色</div>
+            <div className="text-xs text-ui-text-muted">字体颜色</div>
             <div className="flex flex-wrap gap-2">
                 {色板预设.map(color => (
                     <button
@@ -168,8 +167,8 @@ const ColorPickerPanel: React.FC<{ value: string; onChange: (value: string) => v
             </div>
             <div className="flex items-center gap-2">
                 <div className="h-10 w-10 rounded-lg border border-gray-700" style={{ backgroundColor: value }} />
-                <div className="flex-1 rounded-lg border border-gray-800 bg-black/30 px-3 py-2">
-                    <div className="mb-1 text-[10px] text-gray-500">HEX</div>
+                <div className="flex-1 rounded-lg border border-ui-border bg-ui-base/30 px-3 py-2">
+                    <div className="mb-1 text-[10px] text-ui-text-muted">HEX</div>
                     <div className="flex items-center gap-2">
                         <input
                             value={draft}
@@ -178,7 +177,7 @@ const ColorPickerPanel: React.FC<{ value: string; onChange: (value: string) => v
                             className="w-full bg-transparent text-sm text-gray-200 outline-none"
                             placeholder="#E6C86E"
                         />
-                        <button type="button" onClick={提交颜色} className="rounded border border-wuxia-gold/40 px-2 py-1 text-[11px] text-wuxia-gold">
+                        <button type="button" onClick={提交颜色} className="rounded border border-ui-accent/40 px-2 py-1 text-[11px] text-ui-accent">
                             应用
                         </button>
                     </div>
@@ -189,12 +188,12 @@ const ColorPickerPanel: React.FC<{ value: string; onChange: (value: string) => v
 };
 
 const SectionCard: React.FC<React.PropsWithChildren<{ title?: string; description?: string; actions?: React.ReactNode }>> = ({ title, description, actions, children }) => (
-    <div className="rounded-2xl border border-gray-800/80 bg-black/25 p-4 md:p-5">
+    <div className="rounded-2xl border border-ui-border/80 bg-ui-base/25 p-4 md:p-5">
         {(title || actions) && (
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                    {title && <h4 className="font-bold text-paper-white">{title}</h4>}
-                    {description && <p className="mt-1 text-xs leading-relaxed text-gray-500">{description}</p>}
+                    {title && <h4 className="font-bold text-ui-text-primary">{title}</h4>}
+                    {description && <p className="mt-1 text-xs leading-relaxed text-ui-text-muted">{description}</p>}
                 </div>
                 {actions}
             </div>
@@ -331,7 +330,7 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
             if (nextAreaStyles[area]?.字体ID === fontId) {
                 nextAreaStyles[area] = {
                     ...nextAreaStyles[area],
-                    字体ID: 默认系统字体列表[0].id,
+                    字体ID: 默认系统字体列表[0]!.id,
                     启用自定义: true,
                     字形: nextAreaStyles[area]?.字形 || 'normal'
                 };
@@ -341,7 +340,7 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
             if (nextUiStyles[token]?.字体ID === fontId) {
                 nextUiStyles[token] = {
                     ...nextUiStyles[token],
-                    字体ID: 默认系统字体列表[0].id,
+                    字体ID: 默认系统字体列表[0]!.id,
                     启用自定义: true,
                     字形: nextUiStyles[token]?.字形 || 'normal'
                 };
@@ -387,19 +386,19 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
             <input ref={backgroundFileInputRef} type="file" accept="image/*" className="hidden" onChange={handleBackgroundFileUpload} />
             <input ref={fontFileInputRef} type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" className="hidden" onChange={handleFontImport} />
 
-            <div className="shrink-0 border-b border-wuxia-gold/30 pb-3">
+            <div className="shrink-0 border-b border-ui-accent/30 pb-3">
                 <div className="flex items-center justify-between gap-4">
                     <div>
-                        <h3 className="text-lg font-bold font-serif text-wuxia-gold">视觉与显示</h3>
+                        <h3 className="text-lg font-bold font-sans text-ui-accent">视觉与显示</h3>
                     </div>
                     {showSuccess && <span className="text-xs font-bold text-green-400 animate-pulse">✔ 配置已保存</span>}
                 </div>
             </div>
 
-            <div className="shrink-0 rounded-2xl border border-wuxia-gold/30 bg-[linear-gradient(180deg,rgba(10,10,10,0.96),rgba(18,14,10,0.98))] p-3 shadow-[0_12px_30px_rgba(0,0,0,0.45)] backdrop-blur-md">
+            <div className="shrink-0 rounded-2xl border border-ui-accent/30 bg-[linear-gradient(180deg,rgba(10,10,10,0.96),rgba(18,14,10,0.98))] p-3 shadow-[0_12px_30px_rgba(0,0,0,0.45)] backdrop-blur-md">
                 <div className="mb-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="font-semibold text-wuxia-gold">预览区域 · {区域标签映射[activeArea]}</div>
-                    <div className="text-[11px] text-gray-500">当前字体：{当前字体?.名称 || '未选择'}</div>
+                    <div className="font-semibold text-ui-accent">预览区域 · {区域标签映射[activeArea]}</div>
+                    <div className="text-[11px] text-ui-text-muted">当前字体：{当前字体?.名称 || '未选择'}</div>
                 </div>
                 <div
                     className="min-h-[40px] whitespace-pre-wrap rounded-xl border px-3 py-2"
@@ -418,53 +417,53 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                 </div>
             </div>
 
-            <div className="relative min-h-0 flex-1 overflow-hidden rounded-2xl border border-gray-800/80 bg-black/20">
+            <div className="relative min-h-0 flex-1 overflow-hidden rounded-2xl border border-ui-border/80 bg-ui-base/20">
                 <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-10 bg-gradient-to-b from-[#0b0b0c] via-[#0b0b0c]/92 to-transparent" />
                 <div className="h-full overflow-y-auto px-1 pb-2 pt-4 custom-scrollbar">
                     <div className="space-y-5 px-3 pb-3 md:px-4">
                         <SectionCard
                             title="区域字体与颜色控制"
                             description="一个功能接一个功能，全部纵向排列。先选区域，再按顺序修改字体、字形、颜色、字号、行高与导入字体。"
-                            actions={<GameButton onClick={() => fontFileInputRef.current?.click()} variant="secondary" className="px-4 py-2 text-xs">导入字体</GameButton>}
+                            actions={<Button onClick={() => fontFileInputRef.current?.click()} variant="secondary" className="px-4 py-2 text-xs">导入字体</Button>}
                         >
                             <div className="space-y-4">
                                 <div>
-                                    <div className="mb-2 text-xs text-gray-400">选择编辑区域</div>
+                                    <div className="mb-2 text-xs text-ui-text-muted">选择编辑区域</div>
                                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                         {视觉区域列表.map(item => (
                                             <button
                                                 key={item.key}
                                                 type="button"
                                                 onClick={() => setActiveArea(item.key)}
-                                                className={`rounded-xl border px-3 py-3 text-left transition-all ${activeArea === item.key ? 'border-wuxia-gold bg-wuxia-gold/10 shadow-[0_0_20px_rgba(230,200,110,0.08)]' : 'border-gray-800 bg-black/25 hover:border-gray-600'}`}
+                                                className={`rounded-xl border px-3 py-3 text-left transition-all ${activeArea === item.key ? 'border-ui-accent bg-ui-accent/10 shadow-[0_0_20px_rgba(230,200,110,0.08)]' : 'border-ui-border bg-ui-base/25 hover:border-gray-600'}`}
                                             >
                                                 <div className="text-sm font-semibold text-gray-200">{item.label}</div>
-                                                <div className="mt-1 text-[11px] leading-relaxed text-gray-500">{item.description}</div>
+                                                <div className="mt-1 text-[11px] leading-relaxed text-ui-text-muted">{item.description}</div>
                                             </button>
                                         ))}
                                     </div>
                                 </div>
 
-                                <div className="rounded-xl border border-wuxia-gold/20 bg-[linear-gradient(145deg,rgba(10,10,10,0.85),rgba(22,18,12,0.92))] p-4">
+                                <div className="rounded-xl border border-ui-accent/20 bg-[linear-gradient(145deg,rgba(10,10,10,0.85),rgba(22,18,12,0.92))] p-4">
                                     <div className="mb-4 flex items-center justify-between gap-4">
                                         <div>
-                                            <div className="font-semibold text-wuxia-gold">当前编辑：{区域标签映射[activeArea]}</div>
-                                            <div className="mt-1 text-[11px] text-gray-500">每个设置块独立纵向排列，避免左右并排带来的阅读和点击干扰。</div>
+                                            <div className="font-semibold text-ui-accent">当前编辑：{区域标签映射[activeArea]}</div>
+                                            <div className="mt-1 text-[11px] text-ui-text-muted">每个设置块独立纵向排列，避免左右并排带来的阅读和点击干扰。</div>
                                         </div>
                                         <button
                                             type="button"
                                             onClick={切换自定义开关}
-                                            className={`relative inline-flex h-7 w-14 items-center rounded-full border transition-all ${自定义已启用 ? 'border-wuxia-cyan bg-wuxia-cyan/20' : 'border-gray-700 bg-black/40'}`}
+                                            className={`relative inline-flex h-7 w-14 items-center rounded-full border transition-all ${自定义已启用 ? 'border-ui-info bg-ui-info/20' : 'border-gray-700 bg-ui-base/40'}`}
                                             aria-pressed={自定义已启用}
                                         >
-                                            <span className={`inline-block h-5 w-5 transform rounded-full bg-paper-white shadow transition-transform ${自定义已启用 ? 'translate-x-8' : 'translate-x-1'}`} />
+                                            <span className={`inline-block h-5 w-5 transform rounded-full bg-ui-text-primary shadow transition-transform ${自定义已启用 ? 'translate-x-8' : 'translate-x-1'}`} />
                                         </button>
                                     </div>
 
                                     <div className="space-y-4">
                                         <div>
-                                            <div className="mb-2 text-xs text-gray-400">字体选择</div>
-                                            <InlineSelect value={activeAreaStyle.字体ID} options={字体选项} onChange={(value) => 更新区域样式(activeArea, { 字体ID: value })} placeholder="选择字体" />
+                                            <div className="mb-2 text-xs text-ui-text-muted">字体选择</div>
+                                            <Select value={activeAreaStyle.字体ID} options={字体选项} onChange={(value) => 更新区域样式(activeArea, { 字体ID: value })} placeholder="选择字体" />
                                         </div>
 
                                         <SegmentedButtons
@@ -474,7 +473,7 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                                             onChange={(value) => 更新区域样式(activeArea, { 字形: value as 'normal' | 'italic' })}
                                         />
 
-                                        <ColorPickerPanel value={activeAreaStyle.字体颜色} onChange={(value) => 更新区域样式(activeArea, { 字体颜色: value })} />
+                                        <ColorPickerPanel key={activeAreaStyle.字体颜色} value={activeAreaStyle.字体颜色} onChange={(value) => 更新区域样式(activeArea, { 字体颜色: value })} />
 
                                         <FrontSlider
                                             label="字号"
@@ -507,13 +506,13 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                         >
                             <div className="space-y-2">
                                 {(normalizedSettings.字体资源列表 || []).filter(item => item.来源 === 'upload').length === 0 ? (
-                                    <div className="rounded-lg border border-dashed border-gray-800 px-4 py-4 text-center text-sm text-gray-500">当前没有导入字体，可通过上方“导入字体”按钮加载本地字体文件。</div>
+                                    <div className="rounded-lg border border-dashed border-ui-border px-4 py-4 text-center text-sm text-ui-text-muted">当前没有导入字体，可通过上方“导入字体”按钮加载本地字体文件。</div>
                                 ) : (
                                     (normalizedSettings.字体资源列表 || []).filter(item => item.来源 === 'upload').map(item => (
-                                        <div key={item.id} className="flex items-center justify-between gap-3 rounded-lg border border-gray-800 bg-black/25 px-3 py-3">
+                                        <div key={item.id} className="flex items-center justify-between gap-3 rounded-lg border border-ui-border bg-ui-base/25 px-3 py-3">
                                             <div>
                                                 <div className="text-sm text-gray-200">{item.名称}</div>
-                                                <div className="mt-1 text-[11px] text-gray-500">{item.文件名 || item.id}</div>
+                                                <div className="mt-1 text-[11px] text-ui-text-muted">{item.文件名 || item.id}</div>
                                             </div>
                                             <button type="button" onClick={() => removeImportedFont(item.id)} className="rounded border border-red-900/60 bg-red-900/10 px-3 py-1.5 text-xs text-red-400">
                                                 移除
@@ -551,13 +550,13 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                             description="流式传输时默认隐藏前置思考内容，仅保留“正在思考”提示；关闭后继续显示完整思考内容。"
                         >
                             <div className="flex items-start justify-between gap-4">
-                                <div className="max-w-[520px] text-xs leading-relaxed text-gray-500">该项仅影响思考内容在流式输出中的可见方式，不影响正文结果。</div>
+                                <div className="max-w-[520px] text-xs leading-relaxed text-ui-text-muted">该项仅影响思考内容在流式输出中的可见方式，不影响正文结果。</div>
                                 <button
                                     type="button"
                                     onClick={() => handleSave({ ...normalizedSettings, AI思考流式折叠: normalizedSettings.AI思考流式折叠 === false })}
-                                    className={`relative inline-flex h-7 w-14 items-center rounded-full border transition-all ${normalizedSettings.AI思考流式折叠 !== false ? 'border-wuxia-cyan bg-wuxia-cyan/20' : 'border-gray-700 bg-black/40'}`}
+                                    className={`relative inline-flex h-7 w-14 items-center rounded-full border transition-all ${normalizedSettings.AI思考流式折叠 !== false ? 'border-ui-info bg-ui-info/20' : 'border-gray-700 bg-ui-base/40'}`}
                                 >
-                                    <span className={`inline-block h-5 w-5 transform rounded-full bg-paper-white shadow transition-transform ${normalizedSettings.AI思考流式折叠 !== false ? 'translate-x-8' : 'translate-x-1'}`} />
+                                    <span className={`inline-block h-5 w-5 transform rounded-full bg-ui-text-primary shadow transition-transform ${normalizedSettings.AI思考流式折叠 !== false ? 'translate-x-8' : 'translate-x-1'}`} />
                                 </button>
                             </div>
                         </SectionCard>
@@ -573,18 +572,18 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                                             key={item.key}
                                             type="button"
                                             onClick={() => setActiveUiToken(item.key)}
-                                            className={`rounded-xl border px-3 py-3 text-left transition-all ${activeUiToken === item.key ? 'border-wuxia-gold bg-wuxia-gold/10 shadow-[0_0_20px_rgba(230,200,110,0.08)]' : 'border-gray-800 bg-black/25 hover:border-gray-600'}`}
+                                            className={`rounded-xl border px-3 py-3 text-left transition-all ${activeUiToken === item.key ? 'border-ui-accent bg-ui-accent/10 shadow-[0_0_20px_rgba(230,200,110,0.08)]' : 'border-ui-border bg-ui-base/25 hover:border-gray-600'}`}
                                         >
                                             <div className="text-sm font-semibold text-gray-200">{item.label}</div>
-                                            <div className="mt-1 text-[11px] leading-relaxed text-gray-500">{item.description}</div>
+                                            <div className="mt-1 text-[11px] leading-relaxed text-ui-text-muted">{item.description}</div>
                                         </button>
                                     ))}
                                 </div>
-                                <div className="rounded-xl border border-wuxia-gold/20 bg-[linear-gradient(145deg,rgba(10,10,10,0.85),rgba(22,18,12,0.92))] p-4">
+                                <div className="rounded-xl border border-ui-accent/20 bg-[linear-gradient(145deg,rgba(10,10,10,0.85),rgba(22,18,12,0.92))] p-4">
                                     <div className="mb-3 flex items-center justify-between gap-3">
                                         <div>
-                                            <div className="font-semibold text-wuxia-gold">当前编辑：{UI令牌标签映射[activeUiToken]}</div>
-                                            <div className="mt-1 text-[11px] text-gray-500">当前字体：{当前UI字体?.名称 || '未选择'}</div>
+                                            <div className="font-semibold text-ui-accent">当前编辑：{UI令牌标签映射[activeUiToken]}</div>
+                                            <div className="mt-1 text-[11px] text-ui-text-muted">当前字体：{当前UI字体?.名称 || '未选择'}</div>
                                         </div>
                                     </div>
                                     <div
@@ -602,8 +601,8 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     </div>
                                     <div className="space-y-4">
                                         <div>
-                                            <div className="mb-2 text-xs text-gray-400">字体选择</div>
-                                            <InlineSelect value={activeUiStyle.字体ID} options={字体选项} onChange={(value) => 更新UI文字样式(activeUiToken, { 字体ID: value })} placeholder="选择字体" />
+                                            <div className="mb-2 text-xs text-ui-text-muted">字体选择</div>
+                                            <Select value={activeUiStyle.字体ID} options={字体选项} onChange={(value) => 更新UI文字样式(activeUiToken, { 字体ID: value })} placeholder="选择字体" />
                                         </div>
                                         <SegmentedButtons
                                             label="字形样式"
@@ -611,7 +610,7 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                                             options={[{ label: '正体', value: 'normal' }, { label: '斜体', value: 'italic' }]}
                                             onChange={(value) => 更新UI文字样式(activeUiToken, { 字形: value as 'normal' | 'italic' })}
                                         />
-                                        <ColorPickerPanel value={activeUiStyle.字体颜色} onChange={(value) => 更新UI文字样式(activeUiToken, { 字体颜色: value })} />
+                                        <ColorPickerPanel key={activeUiStyle.字体颜色} value={activeUiStyle.字体颜色} onChange={(value) => 更新UI文字样式(activeUiToken, { 字体颜色: value })} />
                                         <FrontSlider label="字号" min={10} max={36} step={1} value={Number(activeUiStyle.字号) || 14} suffix="px" onChange={(value) => 更新UI文字样式(activeUiToken, { 字号: value })} />
                                         <FrontSlider label="行高" min={1.1} max={2.2} step={0.1} value={Number(activeUiStyle.行高) || 1.5} onChange={(value) => 更新UI文字样式(activeUiToken, { 行高: value })} />
                                     </div>
@@ -624,13 +623,13 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                             description="控制游戏底部“世界大事 / 版本号”整条栏位是否显示。开启关闭显示后，将直接隐藏整个底部栏。"
                         >
                             <div className="flex items-start justify-between gap-4">
-                                <div className="max-w-[520px] text-xs leading-relaxed text-gray-500">默认显示。关闭后，桌面端底部状态栏和移动端底部世界大事栏都会一起隐藏。</div>
+                                <div className="max-w-[520px] text-xs leading-relaxed text-ui-text-muted">默认显示。关闭后，桌面端底部状态栏和移动端底部世界大事栏都会一起隐藏。</div>
                                 <button
                                     type="button"
                                     onClick={() => handleSave({ ...normalizedSettings, 底部滚动关闭显示: normalizedSettings.底部滚动关闭显示 !== true })}
-                                    className={`relative inline-flex h-7 w-14 items-center rounded-full border transition-all ${normalizedSettings.底部滚动关闭显示 === true ? 'border-gray-700 bg-black/40' : 'border-wuxia-cyan bg-wuxia-cyan/20'}`}
+                                    className={`relative inline-flex h-7 w-14 items-center rounded-full border transition-all ${normalizedSettings.底部滚动关闭显示 === true ? 'border-gray-700 bg-ui-base/40' : 'border-ui-info bg-ui-info/20'}`}
                                 >
-                                    <span className={`inline-block h-5 w-5 transform rounded-full bg-paper-white shadow transition-transform ${normalizedSettings.底部滚动关闭显示 === true ? 'translate-x-1' : 'translate-x-8'}`} />
+                                    <span className={`inline-block h-5 w-5 transform rounded-full bg-ui-text-primary shadow transition-transform ${normalizedSettings.底部滚动关闭显示 === true ? 'translate-x-1' : 'translate-x-8'}`} />
                                 </button>
                             </div>
                         </SectionCard>
@@ -640,28 +639,28 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 <button
                                     type="button"
                                     onClick={() => toggleTimeFormat('传统')}
-                                    className={`relative overflow-hidden border p-4 text-left transition-all duration-300 ${normalizedSettings.时间显示格式 === '传统' ? 'border-wuxia-gold bg-wuxia-gold/10' : 'border-gray-700 bg-black/40 hover:border-gray-500'}`}
+                                    className={`relative overflow-hidden border p-4 text-left transition-all duration-300 ${normalizedSettings.时间显示格式 === '传统' ? 'border-ui-accent bg-ui-accent/10' : 'border-gray-700 bg-ui-base/40 hover:border-gray-500'}`}
                                 >
-                                    <div className="mb-1 text-xl font-serif text-wuxia-gold">巳时</div>
-                                    <div className="text-xs text-gray-400">传统天干地支</div>
-                                    {normalizedSettings.时间显示格式 === '传统' && <div className="absolute right-0 top-0 h-3 w-3 bg-wuxia-gold" />}
+                                    <div className="mb-1 text-xl font-sans text-ui-accent">巳时</div>
+                                    <div className="text-xs text-ui-text-muted">传统天干地支</div>
+                                    {normalizedSettings.时间显示格式 === '传统' && <div className="absolute right-0 top-0 h-3 w-3 bg-ui-accent" />}
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => toggleTimeFormat('数字')}
-                                    className={`relative overflow-hidden border p-4 text-left transition-all duration-300 ${normalizedSettings.时间显示格式 === '数字' ? 'border-wuxia-gold bg-wuxia-gold/10' : 'border-gray-700 bg-black/40 hover:border-gray-500'}`}
+                                    className={`relative overflow-hidden border p-4 text-left transition-all duration-300 ${normalizedSettings.时间显示格式 === '数字' ? 'border-ui-accent bg-ui-accent/10' : 'border-gray-700 bg-ui-base/40 hover:border-gray-500'}`}
                                 >
-                                    <div className="mb-1 text-xl font-serif text-wuxia-gold">09:00</div>
-                                    <div className="text-xs text-gray-400">现代数字时钟</div>
-                                    {normalizedSettings.时间显示格式 === '数字' && <div className="absolute right-0 top-0 h-3 w-3 bg-wuxia-gold" />}
+                                    <div className="mb-1 text-xl font-sans text-ui-accent">09:00</div>
+                                    <div className="text-xs text-ui-text-muted">现代数字时钟</div>
+                                    {normalizedSettings.时间显示格式 === '数字' && <div className="absolute right-0 top-0 h-3 w-3 bg-ui-accent" />}
                                 </button>
                             </div>
                         </SectionCard>
 
                         <SectionCard title="自定义背景" description="背景图片将显示在水墨噪点之下。建议使用深色调图片以保证文字清晰度。">
                             <div className="space-y-4">
-                                <div className="rounded-xl border border-gray-800 bg-black/25 px-3 py-3">
-                                    <div className="mb-1 text-[11px] text-gray-500">图片链接 (URL)</div>
+                                <div className="rounded-xl border border-ui-border bg-ui-base/25 px-3 py-3">
+                                    <div className="mb-1 text-[11px] text-ui-text-muted">图片链接 (URL)</div>
                                     <input
                                         value={背景图片输入值}
                                         onChange={(e) => handleBackgroundUrlChange(e.target.value)}
@@ -669,14 +668,14 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         className="w-full bg-transparent text-sm text-gray-200 outline-none"
                                     />
                                     {背景图片资源化 && (
-                                        <div className="mt-2 text-[11px] text-gray-500">
+                                        <div className="mt-2 text-[11px] text-ui-text-muted">
                                             当前使用应用内图片资源。如需改回外链，请直接输入新的 URL。
                                         </div>
                                     )}
                                 </div>
                                 {背景图片预览地址 && (
-                                    <div className="overflow-hidden rounded-xl border border-gray-800 bg-black/25">
-                                        <div className="flex items-center justify-between border-b border-gray-800 px-3 py-2 text-[11px] text-gray-500">
+                                    <div className="overflow-hidden rounded-xl border border-ui-border bg-ui-base/25">
+                                        <div className="flex items-center justify-between border-b border-ui-border px-3 py-2 text-[11px] text-ui-text-muted">
                                             <span>当前背景预览</span>
                                             <span>{背景图片资源化 ? '应用内资源' : '外链图片'}</span>
                                         </div>
@@ -684,8 +683,8 @@ const VisualSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     </div>
                                 )}
                                 <div className="flex flex-col gap-3 sm:flex-row">
-                                    <GameButton onClick={() => backgroundFileInputRef.current?.click()} variant="secondary" className="flex-1 text-xs">上传本地图片</GameButton>
-                                    {normalizedSettings.背景图片 && <GameButton onClick={clearBackground} variant="danger" className="text-xs sm:px-4">清除</GameButton>}
+                                    <Button onClick={() => backgroundFileInputRef.current?.click()} variant="secondary" className="flex-1 text-xs">上传本地图片</Button>
+                                    {normalizedSettings.背景图片 && <Button onClick={clearBackground} variant="danger" className="text-xs sm:px-4">清除</Button>}
                                 </div>
                             </div>
                         </SectionCard>

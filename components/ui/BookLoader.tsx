@@ -21,7 +21,7 @@ const BookLoader: React.FC<BookLoaderProps> = ({ text = "推演天机...", class
                     ))}
                 </ul>
             </div>
-            {text && <span className="loader-text font-serif italic animate-pulse">{text}</span>}
+            {text && <span className="loader-text font-sans italic animate-pulse">{text}</span>}
         </div>
     );
 };

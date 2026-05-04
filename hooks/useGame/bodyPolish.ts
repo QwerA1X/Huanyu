@@ -79,7 +79,7 @@ const 解析正文日志文本 = (bodyText: string): 正文日志结构 => {
         if (!line) continue;
         const match = line.match(/^【\s*([^】]+?)\s*】\s*(.*)$/);
         if (match) {
-            const sender = 规范化正文发送者(match[1]);
+            const sender = 规范化正文发送者(match[1]!);
             const text = (match[2] || '').trim();
             current = { sender, text };
             logs.push(current);

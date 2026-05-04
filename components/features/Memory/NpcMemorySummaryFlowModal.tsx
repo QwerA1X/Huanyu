@@ -44,17 +44,17 @@ const NpcMemorySummaryFlowModal: React.FC<Props> = ({
     if (!open || !task) return null;
 
     return (
-        <div className="fixed inset-0 z-[232] bg-black/75 backdrop-blur-sm hidden md:flex items-center justify-center p-3">
-            <div className="w-full max-w-3xl rounded-2xl border border-wuxia-gold/30 bg-ink-black/95 shadow-[0_20px_60px_rgba(0,0,0,0.7)] overflow-hidden">
-                <div className="px-4 py-3 border-b border-gray-800/80 bg-black/40 flex items-center justify-between">
-                    <div className="text-wuxia-gold font-serif font-bold tracking-widest text-sm md:text-base">
+        <div className="fixed inset-0 z-[232] bg-ui-base/75 backdrop-blur-sm hidden md:flex items-center justify-center p-3">
+            <div className="w-full max-w-3xl rounded-2xl border border-ui-accent/30 bg-ui-base/95 shadow-[0_20px_60px_rgba(0,0,0,0.7)] overflow-hidden">
+                <div className="px-4 py-3 border-b border-ui-border/80 bg-ui-base/40 flex items-center justify-between">
+                    <div className="text-ui-accent font-sans font-bold tracking-widest text-sm md:text-base">
                         NPC记忆总结流程
                     </div>
                     {stage !== 'processing' && (
                         <button
                             type="button"
                             onClick={onCancel}
-                            className="px-2 py-1 text-[11px] rounded border border-gray-700 text-gray-400 hover:text-white"
+                            className="px-2 py-1 text-[11px] rounded border border-gray-700 text-ui-text-muted hover:text-white"
                         >
                             关闭
                         </button>
@@ -62,7 +62,7 @@ const NpcMemorySummaryFlowModal: React.FC<Props> = ({
                 </div>
 
                 <div className="p-4 md:p-5 space-y-4">
-                    <div className="text-xs text-gray-400 leading-relaxed">
+                    <div className="text-xs text-ui-text-muted leading-relaxed">
                         当前任务：{task.npcName}，索引 {task.起始索引} - {task.结束索引}，共 {task.批次条数} 条，时间范围 {task.起始时间} - {task.结束时间}。
                         {task.触发方式 === 'manual' ? ' 本次为手动触发。' : ' 本次为自动触发。'}
                         {' '}总结后将保留较新的 {task.预留原始条数} 条原始记忆。
@@ -71,21 +71,21 @@ const NpcMemorySummaryFlowModal: React.FC<Props> = ({
 
                     {stage === 'remind' && (
                         <div className="space-y-4">
-                            <div className="rounded-lg border border-wuxia-cyan/30 bg-wuxia-cyan/5 p-3 text-sm text-gray-200 leading-relaxed">
+                            <div className="rounded-lg border border-ui-info/30 bg-ui-info/5 p-3 text-sm text-gray-200 leading-relaxed">
                                 检测到 NPC 原始记忆达到总结条件，需要先压缩旧记忆，再继续保留较新的即时记忆。
                             </div>
                             <div className="flex justify-end gap-2">
                                 <button
                                     type="button"
                                     onClick={onCancel}
-                                    className="px-4 py-2 text-xs rounded border border-gray-700 text-gray-300 hover:bg-white/5"
+                                    className="px-4 py-2 text-xs rounded border border-gray-700 text-ui-text-secondary hover:bg-white/5"
                                 >
                                     稍后处理
                                 </button>
                                 <button
                                     type="button"
                                     onClick={onStart}
-                                    className="px-4 py-2 text-xs rounded border border-wuxia-gold/50 text-wuxia-gold hover:bg-wuxia-gold/10"
+                                    className="px-4 py-2 text-xs rounded border border-ui-accent/50 text-ui-accent hover:bg-ui-accent/10"
                                 >
                                     确认并开始总结
                                 </button>
@@ -95,9 +95,9 @@ const NpcMemorySummaryFlowModal: React.FC<Props> = ({
 
                     {stage === 'processing' && (
                         <div className="py-8 flex flex-col items-center justify-center gap-3">
-                            <div className="w-9 h-9 border-2 border-wuxia-gold/40 border-t-wuxia-gold rounded-full animate-spin" />
-                            <div className="text-sm text-gray-300">正在生成 NPC 总结记忆，请稍候...</div>
-                            <div className="text-[11px] text-gray-500">完成后将进入确认与修改阶段</div>
+                            <div className="w-9 h-9 border-2 border-ui-accent/40 border-t-ui-accent rounded-full animate-spin" />
+                            <div className="text-sm text-ui-text-secondary">正在生成 NPC 总结记忆，请稍候...</div>
+                            <div className="text-[11px] text-ui-text-muted">完成后将进入确认与修改阶段</div>
                         </div>
                     )}
 
@@ -112,7 +112,7 @@ const NpcMemorySummaryFlowModal: React.FC<Props> = ({
                             <textarea
                                 value={draft}
                                 onChange={(e) => onDraftChange(e.target.value)}
-                                className="w-full h-56 md:h-64 bg-black/70 border border-gray-700 rounded-lg p-3 text-xs text-gray-200 leading-relaxed font-mono resize-none outline-none focus:border-wuxia-gold/50 no-scrollbar"
+                                className="w-full h-56 md:h-64 bg-ui-base/70 border border-gray-700 rounded-lg p-3 text-xs text-gray-200 leading-relaxed font-mono resize-none outline-none focus:border-ui-accent/50 no-scrollbar"
                                 placeholder="这里是 NPC 总结记忆结果。你可以直接修改，然后点击“确认写入”。"
                             />
 
@@ -120,21 +120,21 @@ const NpcMemorySummaryFlowModal: React.FC<Props> = ({
                                 <button
                                     type="button"
                                     onClick={onBack}
-                                    className="px-3 py-2 text-xs rounded border border-gray-700 text-gray-300 hover:bg-white/5"
+                                    className="px-3 py-2 text-xs rounded border border-gray-700 text-ui-text-secondary hover:bg-white/5"
                                 >
                                     返回提醒
                                 </button>
                                 <button
                                     type="button"
                                     onClick={onStart}
-                                    className="px-3 py-2 text-xs rounded border border-wuxia-cyan/50 text-wuxia-cyan hover:bg-wuxia-cyan/10"
+                                    className="px-3 py-2 text-xs rounded border border-ui-info/50 text-ui-info hover:bg-ui-info/10"
                                 >
                                     重新生成
                                 </button>
                                 <button
                                     type="button"
                                     onClick={onApply}
-                                    className="px-3 py-2 text-xs rounded border border-wuxia-gold/50 text-wuxia-gold hover:bg-wuxia-gold/10"
+                                    className="px-3 py-2 text-xs rounded border border-ui-accent/50 text-ui-accent hover:bg-ui-accent/10"
                                 >
                                     确认写入
                                 </button>

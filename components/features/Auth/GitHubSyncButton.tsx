@@ -77,8 +77,8 @@ export const GitHubSyncButton: React.FC = () => {
 
     if (isLoggingIn || (isSyncing && !showPanel)) {
         return (
-            <div className="absolute right-24 md:right-28 top-4 z-20 border border-wuxia-gold/40 bg-black/50 px-3 py-1 text-xs md:text-sm font-serif tracking-wider text-wuxia-gold opacity-80 flex items-center justify-center">
-                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-wuxia-gold" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <div className="absolute right-24 md:right-28 top-4 z-20 border border-ui-accent/40 bg-ui-base/50 px-3 py-1 text-xs md:text-sm font-sans tracking-wider text-ui-accent opacity-80 flex items-center justify-center">
+                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-ui-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
@@ -92,7 +92,7 @@ export const GitHubSyncButton: React.FC = () => {
             <button
                 type="button"
                 onClick={login}
-                className="absolute right-24 md:right-28 top-4 z-20 flex items-center gap-2 border border-wuxia-gold/40 bg-black/50 px-3 py-1 text-xs md:text-sm font-serif tracking-[0.2em] text-wuxia-gold hover:bg-black/70 hover:text-white hover:border-wuxia-gold/80 transition-all duration-300"
+                className="absolute right-24 md:right-28 top-4 z-20 flex items-center gap-2 border border-ui-accent/40 bg-ui-base/50 px-3 py-1 text-xs md:text-sm font-sans tracking-[0.2em] text-ui-accent hover:bg-ui-base/70 hover:text-white hover:border-ui-accent/80 transition-all duration-300"
                 style={{
                     fontFamily: 'var(--ui-按钮-font-family, inherit)',
                     fontSize: 'var(--ui-按钮-font-size, 14px)',
@@ -164,7 +164,7 @@ export const GitHubSyncButton: React.FC = () => {
             <button
                 type="button"
                 onClick={() => setShowPanel(true)}
-                className="absolute right-24 md:right-28 top-4 z-20 flex items-center gap-2 border border-emerald-500/40 bg-black/50 px-3 py-1 text-xs md:text-sm font-serif tracking-[0.2em] text-emerald-400 hover:bg-black/70 hover:text-emerald-300 hover:border-emerald-500/80 transition-all duration-300"
+                className="absolute right-24 md:right-28 top-4 z-20 flex items-center gap-2 border border-emerald-500/40 bg-ui-base/50 px-3 py-1 text-xs md:text-sm font-sans tracking-[0.2em] text-emerald-400 hover:bg-ui-base/70 hover:text-emerald-300 hover:border-emerald-500/80 transition-all duration-300"
                 style={{
                     fontFamily: 'var(--ui-按钮-font-family, inherit)',
                     fontSize: 'var(--ui-按钮-font-size, 14px)',
@@ -179,65 +179,65 @@ export const GitHubSyncButton: React.FC = () => {
             </button>
 
             {showPanel && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn transition-all">
-                    <div className="bg-gradient-to-b from-[#0a0a0a] to-[#040404] border border-wuxia-gold/30 rounded-lg shadow-[0_0_50px_rgba(0,0,0,0.9),_inset_0_0_20px_rgba(212,175,55,0.05)] w-full max-w-[380px] p-7 relative flex flex-col gap-6 transform transition-all duration-300 scale-100">
-                        <div className="absolute top-0 left-0 w-8 h-8 border-t-[3px] border-l-[3px] border-wuxia-gold/60 rounded-tl-lg shadow-[-2px_-2px_10px_rgba(212,175,55,0.2)]"></div>
-                        <div className="absolute top-0 right-0 w-8 h-8 border-t-[3px] border-r-[3px] border-wuxia-gold/60 rounded-tr-lg shadow-[2px_-2px_10px_rgba(212,175,55,0.2)]"></div>
-                        <div className="absolute bottom-0 left-0 w-8 h-8 border-b-[3px] border-l-[3px] border-wuxia-gold/60 rounded-bl-lg shadow-[-2px_2px_10px_rgba(212,175,55,0.2)]"></div>
-                        <div className="absolute bottom-0 right-0 w-8 h-8 border-b-[3px] border-r-[3px] border-wuxia-gold/60 rounded-br-lg shadow-[2px_2px_10px_rgba(212,175,55,0.2)]"></div>
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ui-base/70 backdrop-blur-md animate-fadeIn transition-all">
+                    <div className="bg-gradient-to-b from-[#0a0a0a] to-[#040404] border border-ui-accent/30 rounded-lg shadow-[0_0_50px_rgba(0,0,0,0.9),_inset_0_0_20px_rgba(212,175,55,0.05)] w-full max-w-[380px] p-7 relative flex flex-col gap-6 transform transition-all duration-300 scale-100">
+                        <div className="absolute top-0 left-0 w-8 h-8 border-t-[3px] border-l-[3px] border-ui-accent/60 rounded-tl-lg shadow-[-2px_-2px_10px_rgba(212,175,55,0.2)]"></div>
+                        <div className="absolute top-0 right-0 w-8 h-8 border-t-[3px] border-r-[3px] border-ui-accent/60 rounded-tr-lg shadow-[2px_-2px_10px_rgba(212,175,55,0.2)]"></div>
+                        <div className="absolute bottom-0 left-0 w-8 h-8 border-b-[3px] border-l-[3px] border-ui-accent/60 rounded-bl-lg shadow-[-2px_2px_10px_rgba(212,175,55,0.2)]"></div>
+                        <div className="absolute bottom-0 right-0 w-8 h-8 border-b-[3px] border-r-[3px] border-ui-accent/60 rounded-br-lg shadow-[2px_2px_10px_rgba(212,175,55,0.2)]"></div>
 
                         <div className="absolute inset-0 z-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
-                            <svg viewBox="0 0 24 24" fill="currentColor" className="w-48 h-48 text-wuxia-gold">
+                            <svg viewBox="0 0 24 24" fill="currentColor" className="w-48 h-48 text-ui-accent">
                                 <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                             </svg>
                         </div>
 
-                        <div className="flex justify-between items-center border-b border-wuxia-gold/20 pb-4 relative z-10">
+                        <div className="flex justify-between items-center border-b border-ui-accent/20 pb-4 relative z-10">
                             <div className="flex items-center gap-3">
-                                <div className="p-1.5 rounded-full bg-wuxia-gold/10 border border-wuxia-gold/20 shadow-[0_0_10px_rgba(212,175,55,0.2)]">
-                                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-wuxia-gold">
+                                <div className="p-1.5 rounded-full bg-ui-accent/10 border border-ui-accent/20 shadow-[0_0_10px_rgba(212,175,55,0.2)]">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-ui-accent">
                                         <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                                     </svg>
                                 </div>
-                                <h2 className="text-[1.1rem] font-serif text-wuxia-gold font-bold tracking-[0.25em] drop-shadow-md">
+                                <h2 className="text-[1.1rem] font-sans text-ui-accent font-bold tracking-[0.25em] drop-shadow-md">
                                     私有云存仓库
                                 </h2>
                             </div>
-                            <button onClick={() => setShowPanel(false)} className="text-gray-400 hover:text-wuxia-gold transition-colors pb-1" title="关闭面板">
+                            <button onClick={() => setShowPanel(false)} className="text-ui-text-muted hover:text-ui-accent transition-colors pb-1" title="关闭面板">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                                 </svg>
                             </button>
                         </div>
 
-                        <div className="flex flex-col gap-4 text-[13px] text-gray-300 font-serif px-1 relative z-10">
-                            <div className="flex justify-between items-end pb-2 border-b border-gray-800/80 group hover:border-wuxia-gold/30 transition-colors">
-                                <span className="text-gray-400">设备授权状态</span>
+                        <div className="flex flex-col gap-4 text-[13px] text-ui-text-secondary font-sans px-1 relative z-10">
+                            <div className="flex justify-between items-end pb-2 border-b border-ui-border/80 group hover:border-ui-accent/30 transition-colors">
+                                <span className="text-ui-text-muted">设备授权状态</span>
                                 <div className="flex items-center gap-2">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_5px_rgba(52,211,153,0.8)]"></span>
                                     <span className="text-emerald-400 font-bold tracking-widest drop-shadow-sm">已绑定 GitHub</span>
                                 </div>
                             </div>
-                            <div className="flex justify-between items-end pb-2 border-b border-gray-800/80 group hover:border-wuxia-gold/30 transition-colors">
-                                <span className="text-gray-400">被绑定的目标仓库</span>
+                            <div className="flex justify-between items-end pb-2 border-b border-ui-border/80 group hover:border-ui-accent/30 transition-colors">
+                                <span className="text-ui-text-muted">被绑定的目标仓库</span>
                                 <div className="flex items-center gap-2 text-right">
                                     <span className="font-mono text-xs">{repoName || '尚未指定'}</span>
                                     {repoName && (
-                                        <button onClick={handleChangeRepo} className="text-wuxia-gold/60 hover:text-wuxia-gold underline decoration-wuxia-gold/30 underline-offset-2 hover:decoration-wuxia-gold text-xs transition-colors">
+                                        <button onClick={handleChangeRepo} className="text-ui-accent/60 hover:text-ui-accent underline decoration-ui-accent/30 underline-offset-2 hover:decoration-ui-accent text-xs transition-colors">
                                             修改
                                         </button>
                                     )}
                                 </div>
                             </div>
-                            <div className="flex justify-between items-end pb-2 border-b border-gray-800/80 group hover:border-wuxia-gold/30 transition-colors">
-                                <span className="text-gray-400">远端仓库同步记录</span>
-                                <span className={`font-mono tracking-wider text-right ${syncData?.exists ? 'text-wuxia-gold drop-shadow-sm' : 'text-gray-600'}`}>
+                            <div className="flex justify-between items-end pb-2 border-b border-ui-border/80 group hover:border-ui-accent/30 transition-colors">
+                                <span className="text-ui-text-muted">远端仓库同步记录</span>
+                                <span className={`font-mono tracking-wider text-right ${syncData?.exists ? 'text-ui-accent drop-shadow-sm' : 'text-gray-600'}`}>
                                     {isLoadingMeta ? '查询中...' : syncData?.exists ? formatTime(syncData.updatedAt) : '空空如也'}
                                 </span>
                             </div>
                             {syncData?.url && (
-                                <div className="text-xs text-wuxia-gold/50 text-right mt-[-6px] pr-1">
-                                    <a href={syncData.url} target="_blank" rel="noreferrer" className="hover:text-wuxia-gold transition-colors underline decoration-wuxia-gold/30 underline-offset-2 hover:decoration-wuxia-gold">
+                                <div className="text-xs text-ui-accent/50 text-right mt-[-6px] pr-1">
+                                    <a href={syncData.url} target="_blank" rel="noreferrer" className="hover:text-ui-accent transition-colors underline decoration-ui-accent/30 underline-offset-2 hover:decoration-ui-accent">
                                         前往 GitHub Release 查看云端附件 ↗
                                     </a>
                                 </div>
@@ -246,22 +246,22 @@ export const GitHubSyncButton: React.FC = () => {
 
                         <div className="mt-2 flex flex-col gap-3 relative z-10">
                             {isSyncing ? (
-                                <div className="py-5 px-4 flex flex-col gap-3 text-wuxia-gold text-sm font-serif tracking-widest border border-wuxia-gold/30 bg-wuxia-gold/5 rounded-md shadow-inner">
+                                <div className="py-5 px-4 flex flex-col gap-3 text-ui-accent text-sm font-sans tracking-widest border border-ui-accent/30 bg-ui-accent/5 rounded-md shadow-inner">
                                     <div className="flex items-center justify-center gap-3">
-                                        <svg className="animate-spin h-6 w-6 text-wuxia-gold drop-shadow-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <svg className="animate-spin h-6 w-6 text-ui-accent drop-shadow-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                             <circle className="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                             <path className="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                         </svg>
                                         <span>{progress?.message || '深度云端备份处理中...'}</span>
                                     </div>
-                                    <div className="text-[12px] tracking-normal text-wuxia-gold/80 flex justify-between">
+                                    <div className="text-[12px] tracking-normal text-ui-accent/80 flex justify-between">
                                         <span>{progress?.direction === 'upload' ? '上传任务' : progress?.direction === 'download' ? '下载任务' : '同步任务'} · {getStageText(progress)}</span>
                                         <span>{progress?.partCount ? `分卷 ${progress.partIndex}/${progress.partCount}` : '准备中'}</span>
                                     </div>
-                                    <div className="w-full h-2 rounded-full bg-black/50 overflow-hidden border border-wuxia-gold/10">
-                                        <div className="h-full bg-gradient-to-r from-wuxia-gold/40 via-wuxia-gold to-wuxia-gold/50 transition-all duration-300" style={{ width: `${progressPercent}%` }} />
+                                    <div className="w-full h-2 rounded-full bg-ui-base/50 overflow-hidden border border-ui-accent/10">
+                                        <div className="h-full bg-gradient-to-r from-ui-accent/40 via-ui-accent to-ui-accent/50 transition-all duration-300" style={{ width: `${progressPercent}%` }} />
                                     </div>
-                                    <div className="text-[12px] tracking-normal text-wuxia-gold/80 grid grid-cols-2 gap-2">
+                                    <div className="text-[12px] tracking-normal text-ui-accent/80 grid grid-cols-2 gap-2">
                                         <span>进度：{progressPercent.toFixed(1)}%</span>
                                         <span className="text-right">速度：{formatSpeed(progress?.speedBytesPerSecond || 0)}</span>
                                         <span>已传：{formatBytes(progress?.transferredBytes || 0)}</span>
@@ -279,7 +279,7 @@ export const GitHubSyncButton: React.FC = () => {
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4 text-emerald-400 drop-shadow">
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M12 19.5v-15m0 0l-6.75 6.75M12 4.5l6.75 6.75" />
                                         </svg>
-                                        <span className="text-emerald-100 font-serif tracking-[0.2em] text-[13px] font-semibold drop-shadow-sm flex items-center pt-0.5">
+                                        <span className="text-emerald-100 font-sans tracking-[0.2em] text-[13px] font-semibold drop-shadow-sm flex items-center pt-0.5">
                                             分卷上传云端（带进度/速度）
                                         </span>
                                     </button>
@@ -288,9 +288,9 @@ export const GitHubSyncButton: React.FC = () => {
                                         type="button"
                                         onClick={handleDownload}
                                         disabled={!syncData?.exists}
-                                        className={`w-full py-3 relative rounded flex items-center justify-center gap-2 transition-all duration-300 shadow-sm text-sm border font-serif tracking-[0.2em] 
+                                        className={`w-full py-3 relative rounded flex items-center justify-center gap-2 transition-all duration-300 shadow-sm text-sm border font-sans tracking-[0.2em] 
                                             ${!syncData?.exists
-                                                ? 'bg-[#111] border-gray-800/80 text-gray-700 cursor-not-allowed'
+                                                ? 'bg-[#111] border-ui-border/80 text-gray-700 cursor-not-allowed'
                                                 : 'bg-gradient-to-r from-sky-950 via-sky-900 to-sky-950 border-sky-700/60 text-sky-100 hover:border-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.15)] cursor-pointer group'}`}
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={`w-4 h-4 ${syncData?.exists ? 'text-sky-400 drop-shadow' : 'text-gray-700'}`}>
@@ -304,7 +304,7 @@ export const GitHubSyncButton: React.FC = () => {
                             )}
                         </div>
 
-                        <div className="pt-4 mt-2 border-t border-wuxia-gold/10 flex justify-center relative z-10">
+                        <div className="pt-4 mt-2 border-t border-ui-accent/10 flex justify-center relative z-10">
                             <button
                                 type="button"
                                 onClick={() => {

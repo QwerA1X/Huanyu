@@ -33,7 +33,7 @@ const 资源条: React.FC<{
     return (
         <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-                <div className="flex items-center gap-1.5 text-wuxia-gold/80 font-serif tracking-widest">
+                <div className="flex items-center gap-1.5 text-ui-accent/80 font-sans tracking-widest">
                     {icon && <span className="opacity-80">{icon}</span>}
                     {label}
                 </div>
@@ -75,7 +75,7 @@ const BattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-sm z-[210] flex items-center justify-center p-4 animate-fadeIn">
-            <div className="bg-ink-black/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-wuxia-gold/20 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-wuxia-gold/10 relative overflow-hidden">
+            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-ui-accent/20 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-ui-accent/10 relative overflow-hidden">
                 
                 {/* 装饰类背景层 */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
@@ -84,17 +84,17 @@ const BattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                 </div>
 
                 {/* 顶栏 */}
-                <div className="h-14 shrink-0 border-b border-wuxia-gold/10 bg-gradient-to-r from-black/80 to-black/40 flex items-center justify-between px-6 relative z-50">
+                <div className="h-14 shrink-0 border-b border-ui-accent/10 bg-gradient-to-r from-black/80 to-black/40 flex items-center justify-between px-6 relative z-50">
                     <div className="flex items-center gap-3">
-                        <div className={`w-2 h-2 rounded-full animate-pulse shadow-[0_0_10px_rgba(255,0,0,0.8)] ${battle?.是否战斗中 ? 'bg-red-500' : 'bg-wuxia-gold'}`}></div>
-                        <h3 className="text-wuxia-gold font-serif font-bold text-xl tracking-[0.4em] drop-shadow-md">
+                        <div className={`w-2 h-2 rounded-full animate-pulse shadow-[0_0_10px_rgba(255,0,0,0.8)] ${battle?.是否战斗中 ? 'bg-red-500' : 'bg-ui-accent'}`}></div>
+                        <h3 className="text-ui-accent font-sans font-bold text-xl tracking-[0.4em] drop-shadow-md">
                             战斗局势
-                            <span className="text-[10px] text-wuxia-gold/50 ml-2 font-mono tracking-widest border border-wuxia-gold/20 px-2 py-0.5 rounded-full">COMBAT</span>
+                            <span className="text-[10px] text-ui-accent/50 ml-2 font-mono tracking-widest border border-ui-accent/20 px-2 py-0.5 rounded-full">COMBAT</span>
                         </h3>
                     </div>
 
                     <div className="flex items-center gap-6">
-                        <span className={`text-xs px-4 py-1.5 rounded-full border tracking-widest font-serif shadow-inner ${
+                        <span className={`text-xs px-4 py-1.5 rounded-full border tracking-widest font-sans shadow-inner ${
                             battle?.是否战斗中
                                 ? 'border-red-900/50 text-red-300 bg-red-950/40 shadow-[0_0_10px_rgba(220,38,38,0.2)]'
                                 : 'border-emerald-900/50 text-emerald-300 bg-emerald-950/40 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
@@ -118,7 +118,7 @@ const BattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                     {/* 敌方单位列表（全宽版） */}
                     <div className="flex-1 p-6 overflow-y-auto custom-scrollbar relative">
                         {敌方列表.length === 0 ? (
-                            <div className="h-full rounded-2xl border border-dashed border-wuxia-gold/20 bg-black/20 flex flex-col items-center justify-center text-wuxia-gold/40 gap-4 font-serif">
+                            <div className="h-full rounded-2xl border border-dashed border-ui-accent/20 bg-black/20 flex flex-col items-center justify-center text-ui-accent/40 gap-4 font-sans">
                                 <IconYinYang size={64} className="opacity-30 drop-shadow-lg" />
                                 <span className="text-xl tracking-widest">四海升平，并无强压</span>
                             </div>
@@ -140,16 +140,16 @@ const BattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                                                 : 'border-red-900/30 bg-gradient-to-br from-red-950/20 to-black hover:border-red-700/50 hover:shadow-[0_0_20px_rgba(220,38,38,0.1)]'
                                         }`}>
                                             {/* 背景血迹装饰 */}
-                                            {!已失能 && <div className="absolute -right-4 -top-4 text-7xl text-red-500 opacity-[0.03] rotate-12 pointer-events-none font-serif">杀</div>}
+                                            {!已失能 && <div className="absolute -right-4 -top-4 text-7xl text-red-500 opacity-[0.03] rotate-12 pointer-events-none font-sans">杀</div>}
                                             
                                             <div className="flex items-start justify-between gap-4 relative z-10">
                                                 <div className="flex-1 min-w-0">
-                                                    <div className="text-lg text-red-100 font-serif font-bold flex items-center gap-2 truncate drop-shadow-sm">
+                                                    <div className="text-lg text-red-100 font-sans font-bold flex items-center gap-2 truncate drop-shadow-sm">
                                                         <IconSwords size={16} className={已失能 ? 'text-gray-500' : 'text-red-400'} />
                                                         {enemy?.名字 || `无名游卒 ${idx + 1}`}
                                                     </div>
                                                     <div className="text-[11px] text-red-300/70 mt-1.5 flex items-center gap-2">
-                                                        <span className="border border-red-900/50 bg-red-950/50 px-2 py-0.5 rounded font-serif shadow-sm tracking-wider">
+                                                        <span className="border border-red-900/50 bg-red-950/50 px-2 py-0.5 rounded font-sans shadow-sm tracking-wider">
                                                             {enemy?.境界 || '未明修身'}
                                                         </span>
                                                         {已失能 && <span className="text-gray-400 border border-gray-700 bg-gray-900 px-2 py-0.5 rounded tracking-widest">失能/败北</span>}
@@ -178,13 +178,13 @@ const BattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                                             </div>
 
                                             <div className="mt-4 pt-3 border-t border-white/5 relative z-10">
-                                                <div className="text-[10px] text-red-500/70 tracking-[0.2em] font-serif mb-2 flex items-center gap-1.5">
+                                                <div className="text-[10px] text-red-500/70 tracking-[0.2em] font-sans mb-2 flex items-center gap-1.5">
                                                     <span className="w-1 h-3 bg-red-900/80 rounded-full"></span> 功法路数
                                                 </div>
                                                 <div className="flex flex-wrap gap-1.5">
                                                     {Array.isArray(enemy?.技能) && enemy.技能.length > 0 ? (
                                                         enemy.技能.map((skill) => (
-                                                            <span key={skill} className="text-[10px] px-2 py-0.5 rounded border border-red-900/30 bg-red-950/20 text-gray-300 shadow-sm font-serif">
+                                                            <span key={skill} className="text-[10px] px-2 py-0.5 rounded border border-red-900/30 bg-red-950/20 text-gray-300 shadow-sm font-sans">
                                                                 {skill}
                                                             </span>
                                                         ))

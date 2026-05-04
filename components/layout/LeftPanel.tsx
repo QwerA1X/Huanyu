@@ -20,10 +20,10 @@ const WuxiaProgressBar: React.FC<{
 }> = ({ pct, baseColor, height = '6px', showGlow = true }) => {
     // 定义颜色的变体以模拟质感
     const style = {
-        '--wuxia-base': baseColor,
-        '--wuxia-light': `color-mix(in sRGB, ${baseColor} 40%, #fff)`,
-        '--wuxia-dark': `color-mix(in sRGB, ${baseColor} 80%, #000)`,
-        '--wuxia-glow': `color-mix(in sRGB, ${baseColor} 50%, transparent)`,
+        '--progress-base': baseColor,
+        '--progress-light': `color-mix(in sRGB, ${baseColor} 40%, #fff)`,
+        '--progress-dark': `color-mix(in sRGB, ${baseColor} 80%, #000)`,
+        '--progress-glow': `color-mix(in sRGB, ${baseColor} 50%, transparent)`,
     } as React.CSSProperties;
 
   return (
@@ -33,7 +33,7 @@ const WuxiaProgressBar: React.FC<{
     >
         {/* 背景暗纹 */}
         <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ 
-            backgroundImage: 'radial-gradient(circle at 2px 2px, var(--wuxia-light) 1px, transparent 0)',
+            backgroundImage: 'radial-gradient(circle at 2px 2px, var(--progress-light) 1px, transparent 0)',
             backgroundSize: '8px 8px'
         }}></div>
         
@@ -42,13 +42,13 @@ const WuxiaProgressBar: React.FC<{
             className="h-full transition-all duration-700 ease-out relative"
             style={{ 
                 width: `${pct}%`,
-                background: `linear-gradient(90deg, var(--wuxia-dark), var(--wuxia-base), var(--wuxia-light))`,
-                boxShadow: showGlow ? `0 0 10px var(--wuxia-glow)` : 'none'
+                background: `linear-gradient(90deg, var(--progress-dark), var(--progress-base), var(--progress-light))`,
+                boxShadow: showGlow ? `0 0 10px var(--progress-glow)` : 'none'
             }}
         >
             {/* 流光效果 */}
             <div className="absolute inset-0 w-full h-full overflow-hidden">
-                <div className="absolute inset-0 animate-wuxia-flow" style={{
+                <div className="absolute inset-0 animate-fadeIn" style={{
                     background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
                     transform: 'skewX(-45deg) translateX(-100%)',
                 }}></div>
@@ -68,7 +68,7 @@ const FlatBar: React.FC<{ label: string; current: number; max: number; type: 'st
     if (type === 'inner') baseColor = '#4f46e5'; // indigo-600
     if (type === 'water') baseColor = '#2563eb'; // blue-600
     if (type === 'load') baseColor = '#6b7280'; // gray-500
-    if (type === 'exp') baseColor = '#d4af37'; // wuxia-gold (近似值)
+    if (type === 'exp') baseColor = '#d4af37'; // ui-accent (近似值)
     
     const pct = Math.min((current / (max || 1)) * 100, 100);
     const areaStyle = 构建区域文字样式(visualConfig, '左侧栏');
@@ -78,8 +78,8 @@ const FlatBar: React.FC<{ label: string; current: number; max: number; type: 'st
     return (
         <div className="mb-2 group last:mb-0">
             <div className="flex justify-between items-end mb-1 px-0.5">
-                <span className="tracking-widest group-hover:text-wuxia-gold transition-colors font-medium flex items-center gap-1" style={{ ...areaStyle, fontSize: `${标题字号}px`, lineHeight: 1.2 }}>
-                    <span className="w-1 h-1 rounded-full bg-wuxia-gold/40"></span>
+                <span className="tracking-widest group-hover:text-ui-accent transition-colors font-medium flex items-center gap-1" style={{ ...areaStyle, fontSize: `${标题字号}px`, lineHeight: 1.2 }}>
+                    <span className="w-1 h-1 rounded-full bg-ui-accent/40"></span>
                     {label}
                 </span>
                 <span className="font-mono group-hover:text-gray-300 opacity-80" style={{ color: areaStyle.color, fontSize: `${数值字号}px` }}>{current}/{max}</span>
@@ -91,7 +91,7 @@ const FlatBar: React.FC<{ label: string; current: number; max: number; type: 'st
 
 const MiniBodyPart: React.FC<{ name: string; current: number; max: number; status: string; visualConfig?: 视觉设置结构 }> = ({ name, current, max, visualConfig }) => {
     const pct = (current / (max || 1)) * 100;
-    const color = '#b91c1c'; // wuxia-red (red-700)
+    const color = '#b91c1c'; // ui-danger (red-700)
     const areaStyle = 构建区域文字样式(visualConfig, '左侧栏');
     const 名称字号 = Math.max(10, Math.round((Number(areaStyle.fontSize) || 13) * 0.77));
     const 数值字号 = Math.max(9, Math.round((Number(areaStyle.fontSize) || 13) * 0.7));
@@ -102,7 +102,7 @@ const MiniBodyPart: React.FC<{ name: string; current: number; max: number; statu
             <div className="flex-1 self-center">
                 <WuxiaProgressBar pct={pct} baseColor={color} height="4px" showGlow={false} />
             </div>
-            <span className="font-mono w-[30px] text-right leading-none scale-90 group-hover/part:text-wuxia-red transition-colors" style={{ color: 'rgba(156,163,175,0.8)', fontSize: `${数值字号}px` }}>{current}</span>
+            <span className="font-mono w-[30px] text-right leading-none scale-90 group-hover/part:text-ui-danger transition-colors" style={{ color: 'rgba(156,163,175,0.8)', fontSize: `${数值字号}px` }}>{current}</span>
         </div>
     );
 };
@@ -185,31 +185,31 @@ const LeftPanel: React.FC<Props> = ({ 角色, onOpenCharacter, onUploadAvatar, v
             <div className="mb-4 h-[152px] border-b border-gray-800/50 pb-4 shrink-0 flex flex-col items-center justify-center">
                 <div className="w-full flex items-center justify-between gap-3">
                     <div className="min-w-0 flex flex-col items-center justify-center flex-1">
-                        <div className="w-full text-wuxia-gold/70 italic text-center leading-tight whitespace-nowrap overflow-hidden text-ellipsis" style={{ fontSize: 缩放字号(0.7, 9) }}>{角色.称号 || '无称号'}</div>
+                        <div className="w-full text-ui-accent/70 italic text-center leading-tight whitespace-nowrap overflow-hidden text-ellipsis" style={{ fontSize: 缩放字号(0.7, 9) }}>{角色.称号 || '无称号'}</div>
                         <button
                             type="button"
                             onClick={onOpenCharacter}
-                            className="relative border border-wuxia-gold/40 px-3 py-3 bg-ink-black/50 shadow-[0_0_15px_rgba(230,200,110,0.05)] transition-all duration-300 hover:border-wuxia-gold hover:bg-black/70 hover:shadow-[0_0_20px_rgba(230,200,110,0.12)] focus:outline-none focus:ring-1 focus:ring-wuxia-gold/60 disabled:cursor-default disabled:hover:border-wuxia-gold/40 disabled:hover:bg-ink-black/50 disabled:hover:shadow-[0_0_15px_rgba(230,200,110,0.05)]"
+                            className="relative border border-ui-accent/40 px-3 py-3 bg-ui-base/50 shadow-[0_0_15px_rgba(230,200,110,0.05)] transition-all duration-300 hover:border-ui-accent hover:bg-black/70 hover:shadow-[0_0_20px_rgba(230,200,110,0.12)] focus:outline-none focus:ring-1 focus:ring-ui-accent/60 disabled:cursor-default disabled:hover:border-ui-accent/40 disabled:hover:bg-ui-base/50 disabled:hover:shadow-[0_0_15px_rgba(230,200,110,0.05)]"
                             title="查看角色档案"
                             disabled={!onOpenCharacter}
                         >
-                            <div className="absolute top-0 left-0 w-0.5 h-0.5 bg-wuxia-gold"></div>
-                            <div className="absolute top-0 right-0 w-0.5 h-0.5 bg-wuxia-gold"></div>
-                            <div className="absolute bottom-0 left-0 w-0.5 h-0.5 bg-wuxia-gold"></div>
-                            <div className="absolute bottom-0 right-0 w-0.5 h-0.5 bg-wuxia-gold"></div>
-                            <div className="text-wuxia-gold font-bold tracking-[0.3em] vertical-text text-center select-none drop-shadow-md min-h-[80px] flex items-center justify-center w-full leading-none" style={{ fontFamily: areaStyle.fontFamily, fontStyle: areaStyle.fontStyle, fontSize: 缩放字号(1.38, 18) }}>
+                            <div className="absolute top-0 left-0 w-0.5 h-0.5 bg-ui-accent"></div>
+                            <div className="absolute top-0 right-0 w-0.5 h-0.5 bg-ui-accent"></div>
+                            <div className="absolute bottom-0 left-0 w-0.5 h-0.5 bg-ui-accent"></div>
+                            <div className="absolute bottom-0 right-0 w-0.5 h-0.5 bg-ui-accent"></div>
+                            <div className="text-ui-accent font-medium text-lg tracking-[0.3em] vertical-text text-center select-none drop-shadow-md min-h-[80px] flex items-center justify-center w-full leading-none" style={{ fontFamily: areaStyle.fontFamily, fontStyle: areaStyle.fontStyle, fontSize: 缩放字号(1.38, 18) }}>
                                 {角色.姓名}
                             </div>
                         </button>
                         {启用修炼体系 && (
-                            <div className="mt-2 bg-wuxia-red/90 border border-red-800/50 text-white px-2 py-0.5 rounded-sm whitespace-nowrap shadow-sm scale-90" style={{ fontSize: 缩放字号(0.7, 9) }}>{角色.境界}</div>
+                            <div className="mt-2 bg-ui-danger/90 border border-red-800/50 text-white px-2 py-0.5 rounded-sm whitespace-nowrap shadow-sm scale-90" style={{ fontSize: 缩放字号(0.7, 9) }}>{角色.境界}</div>
                         )}
                     </div>
-                    <div className="mx-2 h-[122px] w-px shrink-0 self-center bg-gradient-to-b from-transparent via-wuxia-gold/55 to-transparent"></div>
+                    <div className="mx-2 h-[122px] w-px shrink-0 self-center bg-gradient-to-b from-transparent via-ui-accent/55 to-transparent"></div>
                     <button
                         type="button"
                         onClick={handleAvatarButtonClick}
-                        className="avatar-container-card -translate-x-[10%] shrink-0 self-center focus:outline-none focus:ring-1 focus:ring-wuxia-gold/50"
+                        className="avatar-container-card -translate-x-[10%] shrink-0 self-center focus:outline-none focus:ring-1 focus:ring-ui-accent/50"
                         title="点击上传头像"
                     >
                         <div className="avatar-card-blob"></div>
@@ -221,7 +221,7 @@ const LeftPanel: React.FC<Props> = ({ 角色, onOpenCharacter, onUploadAvatar, v
                                     className="h-full w-full object-cover rounded-[8px]"
                                 />
                             ) : (
-                                <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-white/5 to-black/50 text-wuxia-gold/70 rounded-[8px]">
+                                <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-white/5 to-black/50 text-ui-accent/70 rounded-[8px]">
                                     <div className="font-bold tracking-[0.16em] opacity-90" style={{ fontSize: 缩放字号(1.08, 14) }}>
                                         {(角色.姓名 || '侠').slice(0, 1)}
                                     </div>
@@ -255,7 +255,7 @@ const LeftPanel: React.FC<Props> = ({ 角色, onOpenCharacter, onUploadAvatar, v
 
             <div className="shrink-0 flex flex-col mb-2">
                 <div className="border border-gray-800 bg-white/5 p-2 flex flex-col relative group hover:border-gray-700 transition-colors">
-                    <h3 className="text-wuxia-gold/70 mb-2 uppercase tracking-[0.2em] text-center bg-black/80 -mt-4 mx-auto px-2 w-fit border border-gray-900 shadow-sm" style={{ fontSize: 缩放字号(0.77, 10) }}>身躯</h3>
+                    <h3 className="text-ui-accent/70 mb-2 uppercase tracking-[0.2em] text-center bg-black/80 -mt-4 mx-auto px-2 w-fit border border-gray-900 shadow-sm" style={{ fontSize: 缩放字号(0.77, 10) }}>身躯</h3>
                     <div className="flex-col pr-1 space-y-0.5">
                         {bodyParts.map((part) => (
                             <MiniBodyPart key={part.name} name={part.name} current={part.current} max={part.max} status={part.status} visualConfig={visualConfig} />
@@ -266,12 +266,12 @@ const LeftPanel: React.FC<Props> = ({ 角色, onOpenCharacter, onUploadAvatar, v
 
             {玩家BUFF列表.length > 0 && (
                 <div className="mb-3 shrink-0 border border-gray-800 bg-white/5 p-2">
-                    <h3 className="text-wuxia-cyan/80 mb-2 uppercase tracking-[0.2em] text-center" style={{ fontSize: 缩放字号(0.77, 10) }}>玩家BUFF</h3>
+                    <h3 className="text-ui-accent/80 mb-2 uppercase tracking-[0.2em] text-center" style={{ fontSize: 缩放字号(0.77, 10) }}>玩家BUFF</h3>
                     <div className="space-y-1.5">
                         {玩家BUFF列表.map((buff, i) => (
-                            <div key={`${buff.索引}-${i}`} className="border border-wuxia-cyan/20 bg-black/40 px-2 py-1">
+                            <div key={`${buff.索引}-${i}`} className="border border-ui-accent/20 bg-black/40 px-2 py-1">
                                 <div className="flex items-center justify-between gap-2" style={{ fontSize: 缩放字号(0.7, 9) }}>
-                                    <span className="text-wuxia-cyan truncate">{buff.名称 || `BUFF${i + 1}`}</span>
+                                    <span className="text-ui-accent truncate">{buff.名称 || `BUFF${i + 1}`}</span>
                                     <span className="text-gray-400 whitespace-nowrap" style={{ fontSize: 缩放字号(0.62, 8) }}>{buff.结束时间 || '常驻'}</span>
                                 </div>
                                 {buff.效果 && <div className="text-gray-300 mt-0.5 leading-tight" style={{ fontSize: 缩放字号(0.62, 8) }}>{buff.效果}</div>}
@@ -282,11 +282,11 @@ const LeftPanel: React.FC<Props> = ({ 角色, onOpenCharacter, onUploadAvatar, v
             )}
 
             <div className="shrink-0 pt-2 border-t border-gray-800/50 flex-1 overflow-y-auto no-scrollbar">
-                <h3 className="text-wuxia-gold/70 mb-2 uppercase tracking-[0.2em] text-center" style={{ fontSize: 缩放字号(0.77, 10) }}>行头</h3>
+                <h3 className="text-ui-accent/70 mb-2 uppercase tracking-[0.2em] text-center" style={{ fontSize: 缩放字号(0.77, 10) }}>行头</h3>
                 <div className="space-y-1">
                     {equipmentOrder.map((item) => (
-                        <div key={item.key} className="flex justify-between items-center group cursor-help border-b border-gray-800/30 pb-0.5 last:border-0 hover:bg-white/5 px-1" style={{ fontSize: 缩放字号(0.7, 9) }}>
-                            <span className="text-gray-500 group-hover:text-wuxia-gold transition-colors w-8">{item.label}</span>
+                        <div key={item.key} className="flex justify-between items-center group cursor-help border-b border-gray-800/30 pb-0.5 last:border-0 hover:bg-white/5 px-1 text-sm" style={{ fontSize: 缩放字号(0.7, 9) }}>
+                            <span className="text-gray-500 group-hover:text-ui-accent transition-colors w-8">{item.label}</span>
                             <span className="truncate text-right flex-1" title={getEquipName(item.key)} style={{ color: areaStyle.color }}>{getEquipName(item.key)}</span>
                         </div>
                     ))}
@@ -294,10 +294,10 @@ const LeftPanel: React.FC<Props> = ({ 角色, onOpenCharacter, onUploadAvatar, v
             </div>
 
             <div className="absolute bottom-1 left-0 w-full flex justify-center opacity-20 pointer-events-none">
-                <div className="w-1/2 h-px bg-gradient-to-r from-transparent via-wuxia-red to-transparent"></div>
+                <div className="w-1/2 h-px bg-gradient-to-r from-transparent via-ui-danger to-transparent"></div>
             </div>
         </div>
     );
 };
 
-export default LeftPanel;
+export default React.memo(LeftPanel);

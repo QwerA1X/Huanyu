@@ -1,0 +1,86 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+</style>
+
+<h2>统一文字层级系统</h2>
+<p class="subtitle">寰宇沙盘 标题独立使用 WenKai，其余全部走此体系</p>
+
+<!-- Display (exception) -->
+<div class="section">
+  <div class="label">Display · 例外</div>
+  <div style="font-family:'LXGW WenKai',cursive;font-weight:400;font-size:clamp(3rem,8vw,5rem);letter-spacing:0.04em;color:#E8E8EE;margin-bottom:4px">寰宇沙盘</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525B">LXGW WenKai · 400 · 仅首页标题使用</div>
+</div>
+
+<!-- Page Title -->
+<div class="section">
+  <div class="label">H1 · 页面标题</div>
+  <div style="font-family:'Noto Sans SC',sans-serif;font-weight:600;font-size:28px;letter-spacing:0.01em;color:#E8E8EE;margin-bottom:4px">设  定</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525B">Noto Sans SC · 600 Semibold · 28px · 0.04em tracking</div>
+</div>
+
+<!-- Section Header -->
+<div class="section">
+  <div class="label">H2 · 分组标题</div>
+  <div style="font-family:'Noto Sans SC',sans-serif;font-weight:500;font-size:18px;letter-spacing:0.04em;color:#C8C8D0;margin-bottom:4px;text-transform:uppercase">API CONFIGURATION</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525B">Noto Sans SC · 500 Medium · 18px · uppercase · 0.08em</div>
+</div>
+
+<!-- Body -->
+<div class="section">
+  <div class="label">正文 · Body</div>
+  <div style="font-family:'Noto Sans SC',sans-serif;font-weight:400;font-size:14px;line-height:1.65;color:#C8C8D0;max-width:360px;margin-bottom:4px">AI 将根据当前游戏状态生成下一段叙事。系统会综合考虑角色关系、环境状态、世界事件和历史记录来确保故事的连贯性。</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525B">Noto Sans SC · 400 Regular · 14px · line-height 1.65</div>
+</div>
+
+<!-- Caption / Secondary -->
+<div class="section">
+  <div class="label">辅助文本 · Caption</div>
+  <div style="font-family:'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;line-height:1.5;color:#71717A;margin-bottom:4px">最后保存时间：2026-05-04 02:14 · 第 247 回合</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525B">Noto Sans SC · 400 Regular · 12px · muted color</div>
+</div>
+
+<!-- Button -->
+<div class="section">
+  <div class="label">按钮 · Button</div>
+  <div style="display:flex;gap:12px;margin-bottom:4px">
+    <span style="font-family:'Noto Sans SC',sans-serif;font-weight:500;font-size:14px;letter-spacing:0.03em;color:#E8E8EE;background:#2C2C30;padding:10px 24px;border-radius:8px">新辟寰宇</span>
+    <span style="font-family:'Noto Sans SC',sans-serif;font-weight:500;font-size:14px;letter-spacing:0.03em;color:#A1A1AA;background:#1C1C20;padding:10px 24px;border-radius:8px;border:1px solid #3F3F46">复启寰宇</span>
+  </div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525B">Noto Sans SC · 500 Medium · 14px</div>
+</div>
+
+<!-- Monospace -->
+<div class="section">
+  <div class="label">等宽数据 · Monospace</div>
+  <div style="font-family:'JetBrains Mono','Fira Code',monospace;font-weight:400;font-size:12px;line-height:1.5;color:#8B8B96;margin-bottom:4px">VER 0.0.1 · turn:247 · tokens:14,832 · model:deepseek-v4</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525B">JetBrains Mono · 400 Regular · 12px</div>
+</div>
+
+<hr style="margin:32px 0;border-color:rgba(255,255,255,0.06)">
+
+<h2>CSS 变量映射</h2>
+<p class="subtitle">替换当前凌乱的 --ui-XX-font-* 自定义变量</p>
+
+<table style="width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12px">
+<tr style="color:#71717A;text-align:left">
+  <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.08)">CSS 变量</th>
+  <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.08)">值</th>
+  <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.08)">用途</th>
+</tr>
+<tr>
+  <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#E8E8EE">--ui-font-sans</td>
+  <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#A1A1AA">"Noto Sans SC", sans-serif</td>
+  <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#71717A">全局 UI 字体</td>
+</tr>
+<tr>
+  <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#E8E8EE">--ui-font-display</td>
+  <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#A1A1AA">"LXGW WenKai", cursive</td>
+  <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#71717A">仅首页标题</td>
+</tr>
+<tr>
+  <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#E8E8EE">--ui-font-mono</td>
+  <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#A1A1AA">"JetBrains Mono", monospace</td>
+  <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#71717A">数据/代码/版本号</td>
+</tr>
+</table>

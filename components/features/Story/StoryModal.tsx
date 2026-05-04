@@ -15,12 +15,12 @@ const 取数组 = (value: unknown): string[] => Array.isArray(value)
     : [];
 
 const 字段块: React.FC<{ 标题: string; 内容: string[]; empty?: string }> = ({ 标题, 内容, empty = '暂无内容' }) => (
-    <section className="rounded-2xl border border-gray-800 bg-black/35 p-4">
-        <div className="text-[11px] tracking-[0.3em] text-wuxia-gold/70 mb-3">{标题}</div>
+    <section className="rounded-2xl border border-ui-border bg-ui-base/35 p-4">
+        <div className="text-[11px] tracking-[0.3em] text-ui-accent/70 mb-3">{标题}</div>
         {内容.length > 0 ? (
             <div className="space-y-2">
                 {内容.map((item, idx) => (
-                    <div key={`${标题}-${idx}`} className="text-sm text-gray-300 leading-7 border-l border-gray-700 pl-3">
+                    <div key={`${标题}-${idx}`} className="text-sm text-ui-text-secondary leading-7 border-l border-gray-700 pl-3">
                         {item}
                     </div>
                 ))}
@@ -54,35 +54,35 @@ const StoryModal: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, o
 
     if (!当前章节) {
         return (
-            <div className="fixed inset-0 bg-black/90 z-[200] hidden md:flex items-center justify-center p-4">
-                <div className="w-full max-w-3xl rounded-3xl border border-wuxia-gold/20 bg-black/90 p-8 text-center">
-                    <div className="text-2xl font-serif tracking-[0.35em] text-wuxia-gold">江湖卷宗</div>
-                    <div className="mt-6 text-gray-500">当前没有可展示的剧情卷宗。</div>
-                    <button onClick={onClose} className="mt-6 rounded-full border border-gray-700 px-4 py-2 text-sm text-gray-300">关闭</button>
+            <div className="fixed inset-0 bg-ui-base/90 z-[200] hidden md:flex items-center justify-center p-4">
+                <div className="w-full max-w-3xl rounded-3xl border border-ui-accent/20 bg-ui-base/90 p-8 text-center">
+                    <div className="text-2xl font-sans tracking-[0.35em] text-ui-accent">江湖卷宗</div>
+                    <div className="mt-6 text-ui-text-muted">当前没有可展示的剧情卷宗。</div>
+                    <button onClick={onClose} className="mt-6 rounded-full border border-gray-700 px-4 py-2 text-sm text-ui-text-secondary">关闭</button>
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="fixed inset-0 bg-black/95 backdrop-blur-sm z-[200] hidden md:flex items-center justify-center p-4 animate-fadeIn">
-            <div className="w-full max-w-7xl h-[90vh] rounded-3xl border border-wuxia-gold/20 bg-ink-black/95 overflow-hidden flex flex-col">
-                <div className="shrink-0 border-b border-wuxia-gold/10 bg-black/50 px-6 py-4 flex items-center justify-between">
+        <div className="fixed inset-0 bg-ui-base/95 backdrop-blur-sm z-[200] hidden md:flex items-center justify-center p-4 animate-fadeIn">
+            <div className="w-full max-w-7xl h-[90vh] rounded-3xl border border-ui-accent/20 bg-ui-base/95 overflow-hidden flex flex-col">
+                <div className="shrink-0 border-b border-ui-accent/10 bg-ui-base/50 px-6 py-4 flex items-center justify-between">
                     <div>
-                        <div className="text-xl font-serif font-bold tracking-[0.35em] text-wuxia-gold">江湖卷宗</div>
-                        <div className="mt-2 text-xs text-gray-400">
+                        <div className="text-xl font-sans font-bold tracking-[0.35em] text-ui-accent">江湖卷宗</div>
+                        <div className="mt-2 text-xs text-ui-text-muted">
                             第 {当前章节.当前分解组} 组
                             <span className="mx-2 text-gray-600">|</span>
                             {isFandomMode ? '同人规划视图' : '原创规划视图'}
                         </div>
                     </div>
-                    <button onClick={onClose} className="h-9 w-9 rounded-full border border-gray-700 text-gray-400 hover:text-red-400 hover:border-red-400">×</button>
+                    <button onClick={onClose} className="h-9 w-9 rounded-full border border-gray-700 text-ui-text-muted hover:text-red-400 hover:border-red-400">×</button>
                 </div>
 
                 <div className="min-h-0 flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
-                    <section className="rounded-3xl border border-wuxia-gold/20 bg-gradient-to-br from-black/70 to-black/35 p-6">
-                        <div className="text-3xl font-serif font-bold text-wuxia-gold">{当前章节.标题}</div>
-                        <div className="mt-3 grid grid-cols-2 gap-4 text-sm text-gray-400">
+                    <section className="rounded-3xl border border-ui-accent/20 bg-gradient-to-br from-black/70 to-black/35 p-6">
+                        <div className="text-3xl font-sans font-bold text-ui-accent">{当前章节.标题}</div>
+                        <div className="mt-3 grid grid-cols-2 gap-4 text-sm text-ui-text-muted">
                             <div>当前分解组：第 {当前章节.当前分解组} 组</div>
                             <div>原著章节标题：{当前章节.原著章节标题 || '未记录'}</div>
                             <div>原著推进状态：{当前章节.原著推进状态 || '未记录'}</div>
@@ -119,58 +119,58 @@ const StoryModal: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, o
                     )}
 
                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-                        <section className="rounded-2xl border border-gray-800 bg-black/35 p-4">
+                        <section className="rounded-2xl border border-ui-border bg-ui-base/35 p-4">
                             <div className="text-[11px] tracking-[0.3em] text-cyan-300/70 mb-3">任务与事件</div>
                             <div className="space-y-3">
                                 {当前章任务.map((task: any, idx: number) => (
-                                    <div key={`task-${idx}`} className="rounded-xl border border-gray-800 bg-black/30 p-4">
+                                    <div key={`task-${idx}`} className="rounded-xl border border-ui-border bg-ui-base/30 p-4">
                                         <div className="flex items-center justify-between gap-3">
                                             <div className="text-sm text-gray-200 font-semibold">{task?.标题 || `任务 ${idx + 1}`}</div>
-                                            <div className="text-[10px] text-gray-400">{task?.当前状态 || '未定'}</div>
+                                            <div className="text-[10px] text-ui-text-muted">{task?.当前状态 || '未定'}</div>
                                         </div>
-                                        <div className="mt-2 text-xs text-gray-400 leading-6">{task?.任务说明 || '暂无说明'}</div>
-                                        <div className="mt-2 text-[10px] text-gray-500">计划执行：{task?.计划执行时间 || '未设定'}</div>
-                                        <div className="mt-1 text-[10px] text-gray-500">触发条件：{取数组(task?.触发条件).join('；') || '无'}</div>
+                                        <div className="mt-2 text-xs text-ui-text-muted leading-6">{task?.任务说明 || '暂无说明'}</div>
+                                        <div className="mt-2 text-[10px] text-ui-text-muted">计划执行：{task?.计划执行时间 || '未设定'}</div>
+                                        <div className="mt-1 text-[10px] text-ui-text-muted">触发条件：{取数组(task?.触发条件).join('；') || '无'}</div>
                                     </div>
                                 ))}
                                 {待触发事件.map((event: any, idx: number) => (
                                     <div key={`event-${idx}`} className="rounded-xl border border-cyan-900/20 bg-cyan-950/10 p-4">
                                         <div className="flex items-center justify-between gap-3">
                                             <div className="text-sm text-cyan-100 font-semibold">{event?.事件名 || `事件 ${idx + 1}`}</div>
-                                            <div className="text-[10px] text-gray-400">{event?.当前状态 || '待触发'}</div>
+                                            <div className="text-[10px] text-ui-text-muted">{event?.当前状态 || '待触发'}</div>
                                         </div>
-                                        <div className="mt-2 text-xs text-gray-400 leading-6">{event?.事件说明 || '暂无说明'}</div>
-                                        <div className="mt-2 text-[10px] text-gray-500">时间：{event?.计划触发时间 || '未设定'} / {event?.最晚触发时间 || '未设定'}</div>
+                                        <div className="mt-2 text-xs text-ui-text-muted leading-6">{event?.事件说明 || '暂无说明'}</div>
+                                        <div className="mt-2 text-[10px] text-ui-text-muted">时间：{event?.计划触发时间 || '未设定'} / {event?.最晚触发时间 || '未设定'}</div>
                                     </div>
                                 ))}
                                 {当前章任务.length === 0 && 待触发事件.length === 0 && <div className="text-xs text-gray-600 italic">暂无任务与待触发事件。</div>}
                             </div>
                         </section>
 
-                        <section className="rounded-2xl border border-gray-800 bg-black/35 p-4">
+                        <section className="rounded-2xl border border-ui-border bg-ui-base/35 p-4">
                             <div className="text-[11px] tracking-[0.3em] text-purple-300/70 mb-3">镜头与延续</div>
                             <div className="space-y-3">
                                 {镜头规划.map((shot: any, idx: number) => (
-                                    <div key={`shot-${idx}`} className="rounded-xl border border-gray-800 bg-black/30 p-4">
+                                    <div key={`shot-${idx}`} className="rounded-xl border border-ui-border bg-ui-base/30 p-4">
                                         <div className="flex items-center justify-between gap-3">
                                             <div className="text-sm text-gray-200 font-semibold">{shot?.镜头标题 || `镜头 ${idx + 1}`}</div>
-                                            <div className="text-[10px] text-gray-400">{shot?.当前状态 || '待触发'}</div>
+                                            <div className="text-[10px] text-ui-text-muted">{shot?.当前状态 || '待触发'}</div>
                                         </div>
-                                        <div className="mt-2 text-xs text-gray-400 leading-6">{shot?.镜头内容 || '暂无内容'}</div>
-                                        <div className="mt-2 text-[10px] text-gray-500">触发时间：{shot?.触发时间 || '未设定'}</div>
+                                        <div className="mt-2 text-xs text-ui-text-muted leading-6">{shot?.镜头内容 || '暂无内容'}</div>
+                                        <div className="mt-2 text-[10px] text-ui-text-muted">触发时间：{shot?.触发时间 || '未设定'}</div>
                                     </div>
                                 ))}
                                 {!isFandomMode && 跨章延续事项.map((item: any, idx: number) => (
                                     <div key={`carry-${idx}`} className="rounded-xl border border-amber-900/20 bg-amber-950/10 p-4">
                                         <div className="text-sm text-amber-100 font-semibold">{item?.标题 || `延续事项 ${idx + 1}`}</div>
-                                        <div className="mt-2 text-[10px] text-gray-500">延续到何时：{item?.延续到何时 || '未定'}</div>
-                                        <div className="mt-1 text-xs text-gray-400">{取数组(item?.后续接续条件).join('；') || '暂无接续条件'}</div>
+                                        <div className="mt-2 text-[10px] text-ui-text-muted">延续到何时：{item?.延续到何时 || '未定'}</div>
+                                        <div className="mt-1 text-xs text-ui-text-muted">{取数组(item?.后续接续条件).join('；') || '暂无接续条件'}</div>
                                     </div>
                                 ))}
                                 {isFandomMode && 分歧线.map((line: any, idx: number) => (
                                     <div key={`branch-${idx}`} className="rounded-xl border border-purple-900/20 bg-purple-950/10 p-4">
                                         <div className="text-sm text-purple-100 font-semibold">{line?.分歧线名 || `分歧线 ${idx + 1}`}</div>
-                                        <div className="mt-2 text-xs text-gray-400 leading-6">
+                                        <div className="mt-2 text-xs text-ui-text-muted leading-6">
                                             与原著不同：{取数组(line?.与原著不同之处).join('；') || '暂无'}
                                         </div>
                                     </div>
@@ -196,13 +196,13 @@ const StoryModal: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, o
                         onTouchCancel={清理长按}
                     >
                         {!revealNext && (
-                            <div className="absolute inset-0 rounded-3xl backdrop-blur-[8px] bg-black/70 flex flex-col items-center justify-center z-10">
-                                <div className="text-sm tracking-[0.35em] text-gray-400">天机不可泄露</div>
+                            <div className="absolute inset-0 rounded-3xl backdrop-blur-[8px] bg-ui-base/70 flex flex-col items-center justify-center z-10">
+                                <div className="text-sm tracking-[0.35em] text-ui-text-muted">天机不可泄露</div>
                                 <div className="mt-2 text-[10px] text-gray-600">长按查看下一章内容</div>
                             </div>
                         )}
                         <div className={revealNext ? 'opacity-100' : 'opacity-40 blur-[3px]'}>
-                            <div className="text-2xl font-serif font-bold text-red-300">{下一章预告?.标题 || '未卜先知'}</div>
+                            <div className="text-2xl font-sans font-bold text-red-300">{下一章预告?.标题 || '未卜先知'}</div>
                             <div className="mt-4 grid grid-cols-1 xl:grid-cols-3 gap-4">
                                 <字段块 标题="大纲" 内容={取数组(下一章预告?.大纲)} empty="暂无大纲" />
                                 <字段块 标题="进入条件" 内容={取数组(下一章预告?.进入条件)} empty="暂无进入条件" />
@@ -211,17 +211,17 @@ const StoryModal: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, o
                         </div>
                     </section>
 
-                    <section className="rounded-2xl border border-gray-800 bg-black/35 p-4">
-                        <div className="text-[11px] tracking-[0.3em] text-gray-400 mb-3">历史卷宗</div>
+                    <section className="rounded-2xl border border-ui-border bg-ui-base/35 p-4">
+                        <div className="text-[11px] tracking-[0.3em] text-ui-text-muted mb-3">历史卷宗</div>
                         {历史卷宗.length > 0 ? (
                             <div className="space-y-3">
                                 {[...历史卷宗].reverse().map((item, idx) => (
-                                    <div key={`arc-${idx}`} className="rounded-xl border border-gray-800 bg-black/30 p-4">
+                                    <div key={`arc-${idx}`} className="rounded-xl border border-ui-border bg-ui-base/30 p-4">
                                         <div className="flex items-center justify-between gap-3">
                                             <div className="text-sm text-gray-200 font-semibold">{item.标题}</div>
-                                            <div className="text-[10px] text-gray-500">{item.记录时间 || '未知时间'}</div>
+                                            <div className="text-[10px] text-ui-text-muted">{item.记录时间 || '未知时间'}</div>
                                         </div>
-                                        <div className="mt-2 text-xs text-gray-400 leading-6">{取数组(item.章节总结).join('；') || '暂无总结'}</div>
+                                        <div className="mt-2 text-xs text-ui-text-muted leading-6">{取数组(item.章节总结).join('；') || '暂无总结'}</div>
                                     </div>
                                 ))}
                             </div>

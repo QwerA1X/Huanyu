@@ -84,33 +84,33 @@ const MobileWorldModal: React.FC<Props> = ({
     };
 
     return (
-        <div className="fixed inset-0 z-[220] bg-black/95 backdrop-blur-md md:hidden">
+        <div className="fixed inset-0 z-[220] bg-ui-base/95 backdrop-blur-md md:hidden">
             <div className="flex h-full flex-col bg-gradient-to-b from-[#050505] via-black to-[#090909] text-gray-100">
-                <div className="shrink-0 border-b border-wuxia-gold/15 bg-black/70 px-4 pb-3 pt-[max(env(safe-area-inset-top),12px)]">
+                <div className="shrink-0 border-b border-ui-accent/15 bg-ui-base/70 px-4 pb-3 pt-[max(env(safe-area-inset-top),12px)]">
                     <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
-                            <div className="text-lg font-bold tracking-[0.18em] text-wuxia-gold">天下大势</div>
-                            <div className="mt-1 text-[11px] leading-5 text-gray-400">纵览群英万象与山川地理。</div>
+                            <div className="text-lg font-bold tracking-[0.18em] text-ui-accent">天下大势</div>
+                            <div className="mt-1 text-[11px] leading-5 text-ui-text-muted">纵览群英万象与山川地理。</div>
                             {worldEvolutionLastUpdatedAt && (
-                                <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full border border-wuxia-gold/20 bg-black/60 px-3 py-1 text-[10px] text-wuxia-gold/75">
+                                <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full border border-ui-accent/20 bg-ui-base/60 px-3 py-1 text-[10px] text-ui-accent/75">
                                     <span className="truncate">最近显化：{worldEvolutionLastUpdatedAt}</span>
                                 </div>
                             )}
                         </div>
-                        <button type="button" onClick={onClose} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-700 bg-black/60 text-gray-300">×</button>
+                        <button type="button" onClick={onClose} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-700 bg-ui-base/60 text-ui-text-secondary">×</button>
                     </div>
 
                     <div className="mt-4 grid grid-cols-3 gap-2">
-                        <div className="rounded-2xl border border-wuxia-gold/10 bg-white/[0.03] px-2 py-2 text-center">
-                            <div className="text-[10px] tracking-[0.2em] text-gray-500">待执行</div>
-                            <div className="mt-1 text-base font-bold text-wuxia-gold">{待执行事件.length}</div>
+                        <div className="rounded-2xl border border-ui-accent/10 bg-white/[0.03] px-2 py-2 text-center">
+                            <div className="text-[10px] tracking-[0.2em] text-ui-text-muted">待执行</div>
+                            <div className="mt-1 text-base font-bold text-ui-accent">{待执行事件.length}</div>
                         </div>
                         <div className="rounded-2xl border border-cyan-500/10 bg-white/[0.03] px-2 py-2 text-center">
-                            <div className="text-[10px] tracking-[0.2em] text-gray-500">进行中</div>
-                            <div className="mt-1 text-base font-bold text-wuxia-red">{进行中事件.length}</div>
+                            <div className="text-[10px] tracking-[0.2em] text-ui-text-muted">进行中</div>
+                            <div className="mt-1 text-base font-bold text-ui-danger">{进行中事件.length}</div>
                         </div>
                         <div className="rounded-2xl border border-gray-700 bg-white/[0.03] px-2 py-2 text-center">
-                            <div className="text-[10px] tracking-[0.2em] text-gray-500">史册</div>
+                            <div className="text-[10px] tracking-[0.2em] text-ui-text-muted">史册</div>
                             <div className="mt-1 text-base font-bold text-gray-200">{江湖史册.length}</div>
                         </div>
                     </div>
@@ -122,21 +122,21 @@ const MobileWorldModal: React.FC<Props> = ({
                             disabled={!worldEvolutionEnabled || worldEvolutionUpdating}
                             className={`flex-1 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all ${
                                 !worldEvolutionEnabled
-                                    ? 'cursor-not-allowed border-gray-800 bg-black/50 text-gray-500'
+                                    ? 'cursor-not-allowed border-ui-border bg-ui-base/50 text-ui-text-muted'
                                     : worldEvolutionUpdating
-                                        ? 'border-wuxia-gold/50 bg-wuxia-gold/10 text-wuxia-gold'
-                                        : 'border-wuxia-gold/35 bg-black/60 text-wuxia-gold'
+                                        ? 'border-ui-accent/50 bg-ui-accent/10 text-ui-accent'
+                                        : 'border-ui-accent/35 bg-ui-base/60 text-ui-accent'
                             }`}
                         >
                             {worldEvolutionUpdating ? '推演中…' : '拨弄天机'}
                         </button>
-                        <div className="min-w-0 flex-[1.2] rounded-2xl border border-gray-800 bg-black/40 px-3 py-3 text-[11px] leading-5 text-gray-400">
-                            <div className="truncate text-gray-300">{localNotice || worldEvolutionStatus || '系统静默'}</div>
+                        <div className="min-w-0 flex-[1.2] rounded-2xl border border-ui-border bg-ui-base/40 px-3 py-3 text-[11px] leading-5 text-ui-text-muted">
+                            <div className="truncate text-ui-text-secondary">{localNotice || worldEvolutionStatus || '系统静默'}</div>
                         </div>
                     </div>
                 </div>
 
-                <div className="shrink-0 border-b border-gray-800/80 bg-black/50 px-3 py-2">
+                <div className="shrink-0 border-b border-ui-border/80 bg-ui-base/50 px-3 py-2">
                     <div className="grid grid-cols-3 gap-2">
                         {[
                             { id: 'events' as const, label: '风云' },
@@ -148,7 +148,7 @@ const MobileWorldModal: React.FC<Props> = ({
                                 type="button"
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`rounded-2xl border px-2 py-2.5 text-sm transition-all text-center ${
-                                    activeTab === tab.id ? 'border-wuxia-gold/40 bg-wuxia-gold/10 text-wuxia-gold' : 'border-gray-800 bg-black/20 text-gray-400'
+                                    activeTab === tab.id ? 'border-ui-accent/40 bg-ui-accent/10 text-ui-accent' : 'border-ui-border bg-ui-base/20 text-ui-text-muted'
                                 }`}
                             >
                                 <div className="text-[11px] tracking-[0.18em]">{tab.label}</div>
@@ -170,7 +170,7 @@ const MobileWorldModal: React.FC<Props> = ({
                                 hasRawMessage ? 'border-cyan-500/30 bg-cyan-500/5' : 'border-cyan-950/40 bg-cyan-950/10'
                             }`}
                         >
-                            <div className="mb-2 text-sm font-semibold tracking-[0.16em] text-wuxia-cyan">天道演算</div>
+                            <div className="mb-2 text-sm font-semibold tracking-[0.16em] text-ui-info">天道演算</div>
                             <div className="space-y-2">
                                 {worldEvolutionLastSummary.slice(0, 4).map((line, idx) => (
                                     <div key={`mobile-world-summary-${idx}`} className="text-xs leading-5 text-cyan-100/85">{line}</div>
@@ -181,24 +181,24 @@ const MobileWorldModal: React.FC<Props> = ({
 
                     {activeTab === 'events' && (
                         <div className="space-y-3">
-                            <div className="px-2 pb-1 text-[11px] font-bold text-wuxia-gold tracking-widest">待执行事件</div>
+                            <div className="px-2 pb-1 text-[11px] font-bold text-ui-accent tracking-widest">待执行事件</div>
                             {待执行事件.map((evt, idx) => (
-                                <div key={`pending-${idx}`} className="rounded-3xl border border-wuxia-gold/15 bg-gradient-to-br from-black/80 to-black/45 p-4">
+                                <div key={`pending-${idx}`} className="rounded-3xl border border-ui-accent/15 bg-gradient-to-br from-black/80 to-black/45 p-4">
                                     <div className="flex justify-between items-start gap-2">
-                                        <div className="text-base font-bold text-wuxia-gold">{evt.事件名 || `待执行事件 ${idx + 1}`}</div>
-                                        <div className="text-[10px] text-gray-500 border border-gray-700 px-2 py-0.5 rounded-full whitespace-nowrap">{evt.当前状态 || '待执行'}</div>
+                                        <div className="text-base font-bold text-ui-accent">{evt.事件名 || `待执行事件 ${idx + 1}`}</div>
+                                        <div className="text-[10px] text-ui-text-muted border border-gray-700 px-2 py-0.5 rounded-full whitespace-nowrap">{evt.当前状态 || '待执行'}</div>
                                     </div>
-                                    <div className="mt-3 text-sm leading-7 text-gray-300">{evt.事件说明 || '暂无详情。'}</div>
+                                    <div className="mt-3 text-sm leading-7 text-ui-text-secondary">{evt.事件说明 || '暂无详情。'}</div>
                                     
-                                    <div className="mt-3 space-y-1 text-[10px] text-gray-400 bg-black/40 p-2 rounded-xl border border-gray-800/60">
-                                        <div><span className="text-gray-500">计划：</span>{格式化时间展示(evt.计划执行时间)}</div>
-                                        <div><span className="text-gray-500">时限：</span>{格式化时间展示(evt.最早执行时间)} 至 {格式化时间展示(evt.最晚执行时间)}</div>
+                                    <div className="mt-3 space-y-1 text-[10px] text-ui-text-muted bg-ui-base/40 p-2 rounded-xl border border-ui-border/60">
+                                        <div><span className="text-ui-text-muted">计划：</span>{格式化时间展示(evt.计划执行时间)}</div>
+                                        <div><span className="text-ui-text-muted">时限：</span>{格式化时间展示(evt.最早执行时间)} 至 {格式化时间展示(evt.最晚执行时间)}</div>
                                     </div>
 
                                     {(取数组(evt.前置条件).length > 0 || 取数组(evt.触发条件).length > 0) && (
-                                        <div className="mt-2 text-[10px] text-gray-400 space-y-1">
-                                            {取数组(evt.前置条件).length > 0 && <div><span className="text-gray-500">前置：</span>{取数组(evt.前置条件).join('；')}</div>}
-                                            {取数组(evt.触发条件).length > 0 && <div><span className="text-gray-500">触发：</span>{取数组(evt.触发条件).join('；')}</div>}
+                                        <div className="mt-2 text-[10px] text-ui-text-muted space-y-1">
+                                            {取数组(evt.前置条件).length > 0 && <div><span className="text-ui-text-muted">前置：</span>{取数组(evt.前置条件).join('；')}</div>}
+                                            {取数组(evt.触发条件).length > 0 && <div><span className="text-ui-text-muted">触发：</span>{取数组(evt.触发条件).join('；')}</div>}
                                         </div>
                                     )}
 
@@ -214,23 +214,23 @@ const MobileWorldModal: React.FC<Props> = ({
                                 </div>
                             ))}
 
-                            <div className="px-2 pt-4 pb-1 text-[11px] font-bold text-wuxia-red tracking-widest">进行中事件</div>
+                            <div className="px-2 pt-4 pb-1 text-[11px] font-bold text-ui-danger tracking-widest">进行中事件</div>
                             {进行中事件.map((evt, idx) => (
                                 <div key={`ongoing-${idx}`} className="rounded-3xl border border-red-500/15 bg-gradient-to-br from-black/80 to-red-950/10 p-4">
                                     <div className="flex justify-between items-start gap-2">
-                                        <div className="text-base font-bold text-wuxia-red">{evt.事件名 || `进行中事件 ${idx + 1}`}</div>
+                                        <div className="text-base font-bold text-ui-danger">{evt.事件名 || `进行中事件 ${idx + 1}`}</div>
                                         <div className="text-[10px] text-red-400 border border-red-900/50 bg-red-900/10 px-2 py-0.5 rounded-full whitespace-nowrap">{evt.类型 || '事件'}</div>
                                     </div>
-                                    <div className="mt-3 text-sm leading-7 text-gray-300">{evt.事件说明 || '暂无详情。'}</div>
+                                    <div className="mt-3 text-sm leading-7 text-ui-text-secondary">{evt.事件说明 || '暂无详情。'}</div>
                                     
-                                    <div className="mt-3 space-y-1 text-[10px] text-gray-400 bg-black/40 p-2 rounded-xl border border-red-900/20">
-                                        <div><span className="text-gray-500">开始：</span>{格式化时间展示(evt.开始时间)}</div>
-                                        <div><span className="text-gray-500">结束：</span>{格式化时间展示(evt.预计结束时间)}</div>
+                                    <div className="mt-3 space-y-1 text-[10px] text-ui-text-muted bg-ui-base/40 p-2 rounded-xl border border-red-900/20">
+                                        <div><span className="text-ui-text-muted">开始：</span>{格式化时间展示(evt.开始时间)}</div>
+                                        <div><span className="text-ui-text-muted">结束：</span>{格式化时间展示(evt.预计结束时间)}</div>
                                     </div>
 
                                     {取文本(evt.当前进展) && (
                                         <div className="mt-3 text-[11px] text-red-300/80 leading-5">
-                                            <span className="text-wuxia-red font-bold">进展：</span>{evt.当前进展}
+                                            <span className="text-ui-danger font-bold">进展：</span>{evt.当前进展}
                                         </div>
                                     )}
 
@@ -247,7 +247,7 @@ const MobileWorldModal: React.FC<Props> = ({
                             ))}
 
                             {待执行事件.length === 0 && 进行中事件.length === 0 && (
-                                <div className="rounded-3xl border border-dashed border-gray-800 bg-black/30 px-4 py-16 text-center text-sm text-gray-500">当前没有世界事件。</div>
+                                <div className="rounded-3xl border border-dashed border-ui-border bg-ui-base/30 px-4 py-16 text-center text-sm text-ui-text-muted">当前没有世界事件。</div>
                             )}
                         </div>
                     )}
@@ -257,41 +257,41 @@ const MobileWorldModal: React.FC<Props> = ({
                             {活跃NPC列表.length > 0 ? 活跃NPC列表.map((npc, idx) => (
                                 <div key={`npc-${idx}`} className="rounded-3xl border border-cyan-500/15 bg-gradient-to-br from-black/80 to-cyan-950/10 p-4">
                                     <div className="flex justify-between items-start">
-                                        <div className="text-base font-bold text-wuxia-cyan">{npc.姓名 || `NPC ${idx + 1}`}</div>
-                                        <div className="text-[10px] text-gray-300 border border-gray-700 rounded-full px-2 py-0.5">{npc.当前状态 || '未定'}</div>
+                                        <div className="text-base font-bold text-ui-info">{npc.姓名 || `NPC ${idx + 1}`}</div>
+                                        <div className="text-[10px] text-ui-text-secondary border border-gray-700 rounded-full px-2 py-0.5">{npc.当前状态 || '未定'}</div>
                                     </div>
                                     <div className="mt-2 flex flex-wrap gap-2 text-[10px]">
                                         <span className="bg-orange-900/20 text-orange-500/90 px-2 py-0.5 rounded border border-orange-900/20">{npc.所属势力 || '无门无派'}</span>
                                         <span className="bg-green-900/20 text-green-500/90 px-2 py-0.5 rounded border border-green-900/20 flex items-center gap-1"><IconMapPin size={10} />{npc.当前位置 || '未知地点'}</span>
                                     </div>
-                                    <div className="mt-3 rounded-2xl border border-cyan-900/30 bg-black/40 px-3 py-3 text-sm leading-7 text-cyan-50/90">
+                                    <div className="mt-3 rounded-2xl border border-cyan-900/30 bg-ui-base/40 px-3 py-3 text-sm leading-7 text-cyan-50/90">
                                         <span className="text-[10px] text-cyan-600 block mb-1 font-bold">当前行动：</span>
                                         {取文本(npc.当前行动) || '暂无行动描述。'}
                                     </div>
-                                    <div className="mt-3 space-y-2 text-[10px] text-gray-400">
-                                        <div className="rounded-xl border border-gray-800 bg-black/35 px-3 py-2">开始：{格式化时间展示(npc.行动开始时间)}</div>
-                                        <div className="rounded-xl border border-gray-800 bg-black/35 px-3 py-2">结束：{格式化时间展示(npc.行动结束时间)}</div>
+                                    <div className="mt-3 space-y-2 text-[10px] text-ui-text-muted">
+                                        <div className="rounded-xl border border-ui-border bg-ui-base/35 px-3 py-2">开始：{格式化时间展示(npc.行动开始时间)}</div>
+                                        <div className="rounded-xl border border-ui-border bg-ui-base/35 px-3 py-2">结束：{格式化时间展示(npc.行动结束时间)}</div>
                                     </div>
                                 </div>
                             )) : (
-                                <div className="rounded-3xl border border-dashed border-gray-800 bg-black/30 px-4 py-16 text-center text-sm text-gray-500">天机晦暗，不见群英行迹。</div>
+                                <div className="rounded-3xl border border-dashed border-ui-border bg-ui-base/30 px-4 py-16 text-center text-sm text-ui-text-muted">天机晦暗，不见群英行迹。</div>
                             )}
                         </div>
                     )}
 
                     {activeTab === 'overview' && (
                         <div className="space-y-3">
-                            <div className="px-2 pb-1 text-[11px] font-bold text-gray-300 tracking-widest">已结算事件</div>
+                            <div className="px-2 pb-1 text-[11px] font-bold text-ui-text-secondary tracking-widest">已结算事件</div>
                             {已结算事件.map((evt, idx) => (
-                                <div key={`settled-${idx}`} className="rounded-3xl border border-gray-800 bg-gradient-to-br from-black/80 to-black/45 p-4 relative">
-                                    {evt.是否进入史册 && <div className="absolute top-4 right-4 text-[9px] bg-wuxia-gold/20 text-wuxia-gold px-1.5 py-0.5 rounded border border-wuxia-gold/30">已入史册</div>}
+                                <div key={`settled-${idx}`} className="rounded-3xl border border-ui-border bg-gradient-to-br from-black/80 to-black/45 p-4 relative">
+                                    {evt.是否进入史册 && <div className="absolute top-4 right-4 text-[9px] bg-ui-accent/20 text-ui-accent px-1.5 py-0.5 rounded border border-ui-accent/30">已入史册</div>}
                                     <div className="text-base font-bold text-gray-100 pr-12">{evt.事件名 || `已结算事件 ${idx + 1}`}</div>
-                                    <div className="mt-2 text-[10px] text-gray-500">结算：{格式化时间展示(evt.结算时间)}</div>
-                                    <div className="mt-3 text-sm leading-7 text-gray-400">{evt.事件说明 || '暂无说明。'}</div>
+                                    <div className="mt-2 text-[10px] text-ui-text-muted">结算：{格式化时间展示(evt.结算时间)}</div>
+                                    <div className="mt-3 text-sm leading-7 text-ui-text-muted">{evt.事件说明 || '暂无说明。'}</div>
                                     
                                     <div className="mt-3 space-y-1 text-[10px]">
-                                        {取数组(evt.事件结果).length > 0 && <div><span className="text-gray-500">结果：</span><span className="text-gray-300">{取数组(evt.事件结果).join('；')}</span></div>}
-                                        {取数组(evt.长期影响).length > 0 && <div><span className="text-wuxia-gold/60">影响：</span><span className="text-wuxia-gold/80">{取数组(evt.长期影响).join('；')}</span></div>}
+                                        {取数组(evt.事件结果).length > 0 && <div><span className="text-ui-text-muted">结果：</span><span className="text-ui-text-secondary">{取数组(evt.事件结果).join('；')}</span></div>}
+                                        {取数组(evt.长期影响).length > 0 && <div><span className="text-ui-accent/60">影响：</span><span className="text-ui-accent/80">{取数组(evt.长期影响).join('；')}</span></div>}
                                     </div>
 
                                     {(取数组(evt.关联人物).length > 0 || 取数组(evt.关联地点).length > 0 || 取数组(evt.关联势力).length > 0 || 取数组(evt.关联分歧线).length > 0 || 取数字数组(evt.关联分解组).length > 0) && (
@@ -306,17 +306,17 @@ const MobileWorldModal: React.FC<Props> = ({
                                 </div>
                             ))}
 
-                            <div className="px-2 pt-4 pb-1 text-[11px] font-bold text-wuxia-gold tracking-widest">江湖史册</div>
+                            <div className="px-2 pt-4 pb-1 text-[11px] font-bold text-ui-accent tracking-widest">江湖史册</div>
                             {江湖史册.map((evt, idx) => (
-                                <div key={`chronicle-${idx}`} className="rounded-3xl border border-gray-800 bg-gradient-to-br from-black/80 to-black/45 p-4">
-                                    <div className="text-base font-bold text-wuxia-gold">{evt.标题 || `史册 ${idx + 1}`}</div>
-                                    <div className="mt-2 text-[10px] text-gray-500">归档：{格式化时间展示(evt.归档时间)}</div>
-                                    <div className="mt-3 text-sm leading-7 text-gray-300">
+                                <div key={`chronicle-${idx}`} className="rounded-3xl border border-ui-border bg-gradient-to-br from-black/80 to-black/45 p-4">
+                                    <div className="text-base font-bold text-ui-accent">{evt.标题 || `史册 ${idx + 1}`}</div>
+                                    <div className="mt-2 text-[10px] text-ui-text-muted">归档：{格式化时间展示(evt.归档时间)}</div>
+                                    <div className="mt-3 text-sm leading-7 text-ui-text-secondary">
                                         {取数组(evt.归档内容).map((c, i) => <p key={i} className="mb-1">{c}</p>)}
                                     </div>
                                     
                                     {取数组(evt.长期影响).length > 0 && (
-                                        <div className="mt-2 text-[10px] text-wuxia-gold/80 bg-wuxia-gold/5 p-2 rounded-xl border border-wuxia-gold/10">
+                                        <div className="mt-2 text-[10px] text-ui-accent/80 bg-ui-accent/5 p-2 rounded-xl border border-ui-accent/10">
                                             影响：{取数组(evt.长期影响).join('；')}
                                         </div>
                                     )}
@@ -337,11 +337,11 @@ const MobileWorldModal: React.FC<Props> = ({
                                 <div key={`world-shot-${idx}`} className="rounded-3xl border border-purple-900/20 bg-purple-950/10 p-4 relative">
                                     <div className="absolute top-4 right-4 text-[9px] text-purple-400 border border-purple-900/50 px-1.5 py-0.5 rounded-full">{shot.当前状态 || '待触发'}</div>
                                     <div className="text-base font-bold text-purple-200 pr-12">{shot.镜头标题 || `世界镜头 ${idx + 1}`}</div>
-                                    <div className="mt-2 text-[10px] text-gray-500">触发：{格式化时间展示(shot.触发时间)}</div>
+                                    <div className="mt-2 text-[10px] text-ui-text-muted">触发：{格式化时间展示(shot.触发时间)}</div>
                                     <div className="mt-3 text-sm leading-7 text-purple-100/80 bg-purple-900/10 p-3 rounded-2xl">{shot.镜头内容 || '暂无镜头内容。'}</div>
                                     
-                                    {取数组(shot.触发条件).length > 0 && <div className="mt-3 text-[10px] text-gray-400"><span className="text-gray-500">触发：</span>{取数组(shot.触发条件).join('；')}</div>}
-                                    {取数组(shot.沉淀内容).length > 0 && <div className="mt-1 text-[10px] text-gray-400"><span className="text-gray-500">沉淀：</span>{取数组(shot.沉淀内容).join('；')}</div>}
+                                    {取数组(shot.触发条件).length > 0 && <div className="mt-3 text-[10px] text-ui-text-muted"><span className="text-ui-text-muted">触发：</span>{取数组(shot.触发条件).join('；')}</div>}
+                                    {取数组(shot.沉淀内容).length > 0 && <div className="mt-1 text-[10px] text-ui-text-muted"><span className="text-ui-text-muted">沉淀：</span>{取数组(shot.沉淀内容).join('；')}</div>}
 
                                     {(取数组(shot.关联人物).length > 0 || 取数组(shot.关联地点).length > 0 || 取数组(shot.关联分歧线).length > 0 || 取数字数组(shot.关联分解组).length > 0) && (
                                         <div className="mt-3 flex flex-wrap gap-1.5 text-[10px]">
@@ -355,21 +355,21 @@ const MobileWorldModal: React.FC<Props> = ({
                             ))}
 
                             {已结算事件.length === 0 && 江湖史册.length === 0 && 世界镜头规划.length === 0 && (
-                                <div className="rounded-3xl border border-dashed border-gray-800 bg-black/30 px-4 py-16 text-center text-sm text-gray-500">尚无惊世骇俗之举留名史册。</div>
+                                <div className="rounded-3xl border border-dashed border-ui-border bg-ui-base/30 px-4 py-16 text-center text-sm text-ui-text-muted">尚无惊世骇俗之举留名史册。</div>
                             )}
                         </div>
                     )}
                 </div>
 
                 {showRawMessage && (
-                    <div className="absolute inset-0 z-[230] bg-black/95 px-3 py-[max(env(safe-area-inset-top),12px)]">
+                    <div className="absolute inset-0 z-[230] bg-ui-base/95 px-3 py-[max(env(safe-area-inset-top),12px)]">
                         <div className="flex h-full flex-col rounded-3xl border border-cyan-500/30 bg-[#060b0e] shadow-[0_0_40px_rgba(34,211,238,0.12)]">
                             <div className="flex items-center justify-between gap-3 border-b border-cyan-950/50 px-4 py-4">
                                 <div>
-                                    <div className="text-base font-bold tracking-[0.18em] text-wuxia-cyan">天道溯源</div>
+                                    <div className="text-base font-bold tracking-[0.18em] text-ui-info">天道溯源</div>
                                     <div className="mt-1 text-[11px] text-cyan-200/60">原始演化之息</div>
                                 </div>
-                                <button type="button" onClick={() => setShowRawMessage(false)} className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-700 bg-black/50 text-gray-300">×</button>
+                                <button type="button" onClick={() => setShowRawMessage(false)} className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-700 bg-ui-base/50 text-ui-text-secondary">×</button>
                             </div>
                             <div className="min-h-0 flex-1 overflow-auto px-4 py-4">
                                 <pre className="whitespace-pre-wrap break-words text-sm leading-7 text-cyan-50/85">{worldEvolutionLastRawText || '无可用原迹。'}</pre>

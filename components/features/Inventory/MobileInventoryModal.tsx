@@ -53,18 +53,18 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
 
 
     return (
-        <div className="fixed inset-0 bg-black/60 z-[200] flex items-center justify-center p-4 animate-fadeIn">
+        <div className="fixed inset-0 bg-ui-base/60 z-[200] flex items-center justify-center p-4 animate-fadeIn">
             {/* Mobile Card Container */}
-            <div className="bg-gray-900 border border-gray-700 w-full max-w-sm rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[85vh] relative">
+            <div className="bg-ui-base border border-gray-700 w-full max-w-sm rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[85vh] relative">
                 
                 {/* Header */}
-                <div className="shrink-0 h-12 flex items-center justify-between px-4 bg-black/40 border-b border-gray-800">
+                <div className="shrink-0 h-12 flex items-center justify-between px-4 bg-ui-base/40 border-b border-ui-border">
                     <span className="text-gray-200 font-bold tracking-wider">行囊</span>
                     <div className="flex items-center gap-3">
-                        <span className={`text-xs font-mono ${isOverloaded ? 'text-red-500' : 'text-gray-500'}`}>
+                        <span className={`text-xs font-mono ${isOverloaded ? 'text-red-500' : 'text-ui-text-muted'}`}>
                             {totalWeight}/{maxWeight}斤
                         </span>
-                        <button onClick={onClose} className="text-gray-400 hover:text-white p-1">
+                        <button onClick={onClose} className="text-ui-text-muted hover:text-white p-1">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                             </svg>
@@ -73,15 +73,15 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
                 </div>
 
                 {/* Category Scroll Area */}
-                <div className="shrink-0 flex items-center gap-2 overflow-x-auto no-scrollbar py-2 px-3 bg-black/20 border-b border-gray-800">
+                <div className="shrink-0 flex items-center gap-2 overflow-x-auto no-scrollbar py-2 px-3 bg-ui-base/20 border-b border-ui-border">
                      {categories.map(cat => (
                         <button
                             key={cat}
                             onClick={() => setActiveCategory(cat)}
                             className={`shrink-0 px-3 py-1 rounded-md text-xs font-bold transition-all border ${
                                 activeCategory === cat 
-                                ? 'bg-gray-800 text-gray-200 border-gray-600'
-                                : 'text-gray-500 border-transparent hover:text-gray-300'
+                                ? 'bg-ui-elevated text-gray-200 border-gray-600'
+                                : 'text-ui-text-muted border-transparent hover:text-ui-text-secondary'
                             }`}
                         >
                             {cat}
@@ -90,7 +90,7 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
                 </div>
 
                 {/* Item List (Compact) */}
-                <div className="flex-1 overflow-y-auto p-2 bg-black/10 space-y-2">
+                <div className="flex-1 overflow-y-auto p-2 bg-ui-base/10 space-y-2">
                     {displayItems.length > 0 ? (
                         displayItems.map((item) => {
                             const count = item.堆叠数量 || 1;
@@ -104,7 +104,7 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                     className={`relative p-2 rounded-lg border flex items-center gap-3 transition-all ${styles.border} ${styles.bg} active:scale-95`}
                                 >
                                     {/* Icon Box */}
-                                    <div className="w-10 h-10 shrink-0 bg-black/60 rounded flex items-center justify-center border border-gray-800">
+                                    <div className="w-10 h-10 shrink-0 bg-ui-base/60 rounded flex items-center justify-center border border-ui-border">
                                         {renderItemIcon(item.类型, `w-6 h-6 opacity-80 ${styles.text}`)}
                                     </div>
                                     
@@ -113,12 +113,12 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                         <div className="flex justify-between items-start">
                                             <div className={`text-xs truncate ${getRarityNameClass(item.品质)}`}>{item.名称}</div>
                                             {count > 1 && (
-                                                <span className="text-[10px] font-mono text-gray-400 bg-black/40 px-1 rounded">
+                                                <span className="text-[10px] font-mono text-ui-text-muted bg-ui-base/40 px-1 rounded">
                                                     x{count}
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="flex justify-between text-[10px] text-gray-500 mt-1">
+                                        <div className="flex justify-between text-[10px] text-ui-text-muted mt-1">
                                             <span className="flex gap-2">
                                                 <span className={`${getRarityStyles(item.品质).text} ${getRarityStyles(item.品质).glow}`}>{item.品质}</span>
                                                 {isEquipped && <span className="text-blue-500">已装备</span>}
@@ -130,7 +130,7 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
                             );
                         })
                     ) : (
-                        <div className="flex flex-col items-center justify-center h-full opacity-30 text-gray-500 gap-2 py-10">
+                        <div className="flex flex-col items-center justify-center h-full opacity-30 text-ui-text-muted gap-2 py-10">
                             <span className="text-3xl">🈳</span>
                             <span className="text-xs">分类下空无一物</span>
                         </div>
@@ -139,63 +139,63 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
 
                 {/* Mobile Detail Overlay */}
                 {selectedItem && (
-                    <div className="absolute inset-0 bg-gray-900/95 z-10 flex flex-col animate-slideInRight">
-                        <div className="shrink-0 h-10 flex items-center justify-between px-4 border-b border-gray-800 bg-black/20">
+                    <div className="absolute inset-0 bg-ui-base/95 z-10 flex flex-col animate-slideInRight">
+                        <div className="shrink-0 h-10 flex items-center justify-between px-4 border-b border-ui-border bg-ui-base/20">
                             <div className="flex items-center gap-2">
                                 <span className={`text-sm ${getRarityNameClass(selectedItem.品质)} truncate max-w-[180px]`}>
                                     {selectedItem.名称}
                                 </span>
                                 {selectedItem.当前装备部位 && <span className="text-[9px] bg-blue-900/30 text-blue-400 px-1 rounded">已装备</span>}
                             </div>
-                            <button onClick={() => setSelectedItem(null)} className="text-gray-400 text-xs px-2 py-1 rounded bg-gray-800">返回</button>
+                            <button onClick={() => setSelectedItem(null)} className="text-ui-text-muted text-xs px-2 py-1 rounded bg-ui-elevated">返回</button>
                         </div>
 
-                        <div className="flex-1 p-4 overflow-y-auto space-y-4 text-xs text-gray-300 bg-black/10">
-                            <p className="opacity-80 leading-relaxed bg-black/20 p-2 rounded">
+                        <div className="flex-1 p-4 overflow-y-auto space-y-4 text-xs text-ui-text-secondary bg-ui-base/10">
+                            <p className="opacity-80 leading-relaxed bg-ui-base/20 p-2 rounded">
                                 {selectedItem.描述}
                             </p>
 
-                            <div className="grid grid-cols-2 gap-2 bg-black/20 p-2 rounded border border-gray-800/50">
-                                <div className="flex justify-between"><span className="text-gray-500">类型</span><span>{selectedItem.类型}</span></div>
-                                <div className="flex justify-between"><span className="text-gray-500">品质</span><span className={`${getRarityStyles(selectedItem.品质).text} ${getRarityStyles(selectedItem.品质).glow}`}>{selectedItem.品质}</span></div>
-                                <div className="flex justify-between"><span className="text-gray-500">单件重量</span><span className="font-mono">{selectedItem.重量}</span></div>
-                                <div className="flex justify-between"><span className="text-gray-500">总价值</span><span className="font-mono text-amber-500/80">{selectedItem.价值 * (selectedItem.堆叠数量 || 1)}</span></div>
-                                <div className="flex justify-between"><span className="text-gray-500">耐久度</span><span className="font-mono">{selectedItem.当前耐久}/{selectedItem.最大耐久}</span></div>
-                                <div className="flex justify-between"><span className="text-gray-500">持有数量</span><span className="font-mono">{selectedItem.堆叠数量 || 1}</span></div>
+                            <div className="grid grid-cols-2 gap-2 bg-ui-base/20 p-2 rounded border border-ui-border/50">
+                                <div className="flex justify-between"><span className="text-ui-text-muted">类型</span><span>{selectedItem.类型}</span></div>
+                                <div className="flex justify-between"><span className="text-ui-text-muted">品质</span><span className={`${getRarityStyles(selectedItem.品质).text} ${getRarityStyles(selectedItem.品质).glow}`}>{selectedItem.品质}</span></div>
+                                <div className="flex justify-between"><span className="text-ui-text-muted">单件重量</span><span className="font-mono">{selectedItem.重量}</span></div>
+                                <div className="flex justify-between"><span className="text-ui-text-muted">总价值</span><span className="font-mono text-amber-500/80">{selectedItem.价值 * (selectedItem.堆叠数量 || 1)}</span></div>
+                                <div className="flex justify-between"><span className="text-ui-text-muted">耐久度</span><span className="font-mono">{selectedItem.当前耐久}/{selectedItem.最大耐久}</span></div>
+                                <div className="flex justify-between"><span className="text-ui-text-muted">持有数量</span><span className="font-mono">{selectedItem.堆叠数量 || 1}</span></div>
                             </div>
 
                             {['武器', '防具', '饰品'].includes(selectedItem.类型) && (
-                                <div className="bg-black/20 p-2 rounded space-y-1.5 border border-gray-800/50">
+                                <div className="bg-ui-base/20 p-2 rounded space-y-1.5 border border-ui-border/50">
                                     {selectedItem.类型 === '武器' && (
                                         <>
-                                            <div className="flex justify-between"><span className="text-gray-500">攻击力</span><span className="text-red-400 font-mono">{(selectedItem as any).最小攻击} - {(selectedItem as any).最大攻击}</span></div>
-                                            <div className="flex justify-between"><span className="text-gray-500">攻速修正</span><span className="font-mono">{(selectedItem as any).攻速修正}</span></div>
+                                            <div className="flex justify-between"><span className="text-ui-text-muted">攻击力</span><span className="text-red-400 font-mono">{(selectedItem as any).最小攻击} - {(selectedItem as any).最大攻击}</span></div>
+                                            <div className="flex justify-between"><span className="text-ui-text-muted">攻速修正</span><span className="font-mono">{(selectedItem as any).攻速修正}</span></div>
                                             {(selectedItem as any).格挡率 !== undefined && (
-                                                <div className="flex justify-between"><span className="text-gray-500">格挡率</span><span className="font-mono text-yellow-500">{(selectedItem as any).格挡率}%</span></div>
+                                                <div className="flex justify-between"><span className="text-ui-text-muted">格挡率</span><span className="font-mono text-yellow-500">{(selectedItem as any).格挡率}%</span></div>
                                             )}
                                             {(selectedItem as any).武器子类 && (
-                                                <div className="flex justify-between"><span className="text-gray-500">武器类型</span><span className="text-gray-400">{(selectedItem as any).武器子类}</span></div>
+                                                <div className="flex justify-between"><span className="text-ui-text-muted">武器类型</span><span className="text-ui-text-muted">{(selectedItem as any).武器子类}</span></div>
                                             )}
                                         </>
                                     )}
                                     {selectedItem.类型 === '防具' && (
                                         <>
-                                            <div className="flex justify-between"><span className="text-gray-500">物理防御</span><span className="text-blue-400 font-mono">{(selectedItem as any).物理防御}</span></div>
-                                            <div className="flex justify-between"><span className="text-gray-500">内功防御</span><span className="text-purple-400 font-mono">{(selectedItem as any).内功防御}</span></div>
-                                            <div className="flex justify-between"><span className="text-gray-500">护甲位置</span><span className="text-gray-400">{(selectedItem as any).装备位置}</span></div>
+                                            <div className="flex justify-between"><span className="text-ui-text-muted">物理防御</span><span className="text-blue-400 font-mono">{(selectedItem as any).物理防御}</span></div>
+                                            <div className="flex justify-between"><span className="text-ui-text-muted">内功防御</span><span className="text-purple-400 font-mono">{(selectedItem as any).内功防御}</span></div>
+                                            <div className="flex justify-between"><span className="text-ui-text-muted">护甲位置</span><span className="text-ui-text-muted">{(selectedItem as any).装备位置}</span></div>
                                         </>
                                     )}
                                     {selectedItem.类型 === '饰品' && (
-                                        <div className="flex justify-between"><span className="text-gray-500">佩戴位置</span><span className="text-gray-400">{(selectedItem as any).当前装备部位 || '任意'}</span></div>
+                                        <div className="flex justify-between"><span className="text-ui-text-muted">佩戴位置</span><span className="text-ui-text-muted">{(selectedItem as any).当前装备部位 || '任意'}</span></div>
                                     )}
                                 </div>
                             )}
 
                             {selectedItem.词条列表 && selectedItem.词条列表.length > 0 && (
                                 <div className="space-y-1.5">
-                                    <div className="text-gray-500 mb-1 border-b border-gray-800 pb-1">附加词条</div>
+                                    <div className="text-ui-text-muted mb-1 border-b border-ui-border pb-1">附加词条</div>
                                     {selectedItem.词条列表.map((m, i) => (
-                                        <div key={i} className="bg-gray-800/30 text-gray-300 px-2 py-1.5 rounded border border-gray-700/50 flex justify-between">
+                                        <div key={i} className="bg-ui-elevated/30 text-ui-text-secondary px-2 py-1.5 rounded border border-gray-700/50 flex justify-between">
                                             {typeof m === 'string' ? (
                                                 <span className="text-blue-300 font-bold">{m}</span>
                                             ) : (
@@ -211,9 +211,9 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
 
                             {selectedItem.类型 === '消耗品' && (selectedItem as any).使用效果 && (
                                 <div className="space-y-1.5">
-                                    <div className="text-gray-500 mb-1 border-b border-gray-800 pb-1">使用效果</div>
+                                    <div className="text-ui-text-muted mb-1 border-b border-ui-border pb-1">使用效果</div>
                                     {Array.isArray((selectedItem as any).使用效果) && (selectedItem as any).使用效果.map((eff: any, i: number) => (
-                                        <div key={i} className="bg-gray-800/30 text-gray-300 px-2 py-1.5 rounded border border-gray-700/50 flex justify-between items-center">
+                                        <div key={i} className="bg-ui-elevated/30 text-ui-text-secondary px-2 py-1.5 rounded border border-gray-700/50 flex justify-between items-center">
                                             {typeof eff === 'string' ? (
                                                 <span>{eff}</span>
                                             ) : (
@@ -225,7 +225,7 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
                                         </div>
                                     ))}
                                     {(selectedItem as any).毒性 > 0 && (
-                                        <div className="bg-red-900/20 text-gray-300 px-2 py-1.5 rounded border border-red-900/30 flex justify-between mt-2">
+                                        <div className="bg-red-900/20 text-ui-text-secondary px-2 py-1.5 rounded border border-red-900/30 flex justify-between mt-2">
                                             <span>蕴含毒性</span>
                                             <span className="text-red-500 font-mono">{(selectedItem as any).毒性}</span>
                                         </div>

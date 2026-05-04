@@ -508,7 +508,7 @@ export const 构建运行时提示词池 = (
     const selectedCotPrompt = 获取提示词源(
         promptPool,
         selectedCotPromptId,
-        COT_PROMPT_SOURCE_MAP[selectedCotPromptId]
+        COT_PROMPT_SOURCE_MAP[selectedCotPromptId]!
     );
 
     let effectivePromptPool = promptPool.filter((item) => !COT_PROMPT_IDS.has(item.id));
@@ -675,7 +675,7 @@ export const 构建酒馆预设消息链 = (params: {
     const 历史已包含最新输入 = (): boolean => {
         if (!latestInput) return false;
         for (let i = historyMessages.length - 1; i >= 0; i -= 1) {
-            const item = historyMessages[i];
+            const item = historyMessages[i]!;
             if (item.role !== 'user') continue;
             return (item.content || '').trim() === latestInput;
         }

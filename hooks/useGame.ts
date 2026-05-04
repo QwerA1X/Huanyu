@@ -813,7 +813,7 @@ export const useGame = () => {
             let playerInput = '';
             for (let j = i - 1; j >= 0; j -= 1) {
                 if (history[j]?.role === 'user') {
-                    playerInput = typeof history[j]?.content === 'string' ? history[j].content : '';
+                    playerInput = typeof history[j]?.content === 'string' ? history[j]!.content : '';
                     break;
                 }
             }
@@ -1554,7 +1554,7 @@ export const useGame = () => {
         获取接口配置: () => apiConfig,
         规范化环境信息,
         深拷贝,
-        环境时间转标准串,
+        环境时间转标准串: (env: any) => 环境时间转标准串(env) ?? '',
         构建完整地点文本,
         修炼体系已启用: 读取修炼体系开关,
         提取NPC生图基础数据: (npc) => 提取NPC生图基础数据(npc, {
@@ -2094,14 +2094,14 @@ export const useGame = () => {
             规范化环境信息,
             规范化世界状态,
             规范化剧情状态,
-            processResponseCommands,
-            setWorldEvents,
-            set世界演变更新中,
-            set世界演变状态文本,
-            set世界演变最近更新时间,
-            set世界演变最近摘要,
-            set世界演变最近原始消息,
-            追加系统消息
+            processResponseCommands: processResponseCommands as any,
+            setWorldEvents: setWorldEvents as any,
+            set世界演变更新中: set世界演变更新中 as any,
+            set世界演变状态文本: set世界演变状态文本 as any,
+            set世界演变最近更新时间: set世界演变最近更新时间 as any,
+            set世界演变最近摘要: set世界演变最近摘要 as any,
+            set世界演变最近原始消息: set世界演变最近原始消息 as any,
+            追加系统消息: 追加系统消息 as any
         }
     );
 
@@ -2137,8 +2137,8 @@ export const useGame = () => {
         去重文本数组,
         收集女主规划时间触发原因,
         收集女主正文命中原因,
-        收集剧情规划时间触发原因,
-        收集剧情正文命中原因,
+        收集剧情规划时间触发原因: 收集剧情规划时间触发原因 as any,
+        收集剧情正文命中原因: 收集剧情正文命中原因 as any,
         提取响应完整正文文本,
         设置剧情,
         设置剧情规划,
@@ -2211,18 +2211,18 @@ export const useGame = () => {
         场景图片档案Ref,
         scrollRef,
         获取最新快照: () => 回合快照栈Ref.current[回合快照栈Ref.current.length - 1] || null,
-        回档到快照,
+        回档到快照: 回档到快照 as any,
         弹出重Roll快照,
         删除最近自动存档并重置状态,
         深拷贝,
-        环境时间转标准串,
+        环境时间转标准串: (env: any) => 环境时间转标准串(env) ?? '',
         获取开局配置: () => 开局配置,
         规范化记忆配置,
         规范化记忆系统,
         规范化社交列表: 规范化社交列表安全,
         规范化视觉设置,
         规范化场景图片档案,
-        normalizeCanonicalGameTime,
+        normalizeCanonicalGameTime: (input: any) => normalizeCanonicalGameTime(input) ?? '',
         构建即时记忆条目,
         构建短期记忆条目,
         写入四段记忆,
@@ -2233,7 +2233,7 @@ export const useGame = () => {
         parseStoryRawText: textAIService.parseStoryRawText,
         执行正文润色,
         规范化游戏设置,
-        processResponseCommands,
+        processResponseCommands: processResponseCommands as any,
         按世界演变分流净化响应,
         世界演变功能已开启,
         执行重解析变量生成: (params) => 执行重解析变量生成委托(params),
@@ -2418,17 +2418,17 @@ export const useGame = () => {
                 设置历史记录,
                 应用并同步记忆系统,
                 构建系统提示词,
-                processResponseCommands,
+                processResponseCommands: processResponseCommands as any,
                 performAutoSave,
                 执行正文润色,
-                执行世界演变更新,
+                执行世界演变更新: 执行世界演变更新 as any,
                 触发新增NPC自动生图,
                 触发场景自动生图,
                 应用常驻壁纸为背景,
                 提取新增NPC列表,
-                推入重Roll快照,
+                推入重Roll快照: 推入重Roll快照 as any,
                 弹出重Roll快照: () => 弹出重Roll快照() || undefined,
-                回档到快照,
+                回档到快照: 回档到快照 as any,
                 深拷贝,
                 按回合窗口裁剪历史,
                 规范化环境信息,
@@ -2653,7 +2653,7 @@ export const useGame = () => {
         设置历史记录,
         设置最近开局配置,
         清空重Roll快照,
-        推入重Roll快照,
+        推入重Roll快照: 推入重Roll快照 as any,
         重置自动存档状态,
         设置角色,
         设置环境,
@@ -2693,7 +2693,7 @@ export const useGame = () => {
         深拷贝,
         performAutoSave,
         构建系统提示词,
-        processResponseCommands,
+        processResponseCommands: processResponseCommands as any,
         规范化环境信息,
         规范化剧情状态,
         规范化剧情规划状态,
@@ -2730,7 +2730,7 @@ export const useGame = () => {
         removeNpc
     } = 创建手动NPC工作流({
         获取环境: () => 环境,
-        环境时间转标准串,
+        环境时间转标准串: (env: any) => 环境时间转标准串(env) ?? '',
         规范化社交列表: 规范化社交列表安全,
         设置社交,
         执行社交自动存档: (socialSnapshot) => {
@@ -2775,7 +2775,7 @@ export const useGame = () => {
         规范化同人女主剧情规划状态,
         规范化门派状态,
         规范化记忆系统,
-        环境时间转标准串,
+        环境时间转标准串: (env: any) => 环境时间转标准串(env) ?? '',
         获取开局配置: () => 开局配置,
         设置角色,
         设置环境,

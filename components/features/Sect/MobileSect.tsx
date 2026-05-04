@@ -19,7 +19,7 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
     const getMissionStatusColor = (status: string) => {
         switch (status) {
             case '可接取': return 'text-green-400 border-green-500/50';
-            case '进行中': return 'text-wuxia-gold border-wuxia-gold/50';
+            case '进行中': return 'text-ui-accent border-ui-accent/50';
             case '已完成': return 'text-gray-400 border-gray-600';
             case '已过期': return 'text-red-500 border-red-500';
             default: return 'text-gray-500 border-gray-600';
@@ -35,20 +35,20 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ink-black/95 border border-wuxia-gold/30 w-full max-w-[620px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[620px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
                 <div className="h-12 shrink-0 border-b border-gray-800/60 bg-black/40 flex items-center justify-between px-4">
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-wuxia-gold/10 border border-wuxia-gold/50 rounded-full flex items-center justify-center text-base font-serif font-bold text-wuxia-gold">
+                        <div className="w-8 h-8 bg-ui-accent/10 border border-ui-accent/50 rounded-full flex items-center justify-center text-base font-sans font-bold text-ui-accent">
                             {sectData.名称[0]}
                         </div>
                         <div>
-                            <div className="text-wuxia-gold font-serif font-bold text-base">{sectData.名称}</div>
+                            <div className="text-ui-accent font-sans font-bold text-base">{sectData.名称}</div>
                             <div className="text-[9px] text-gray-500 font-mono">{sectData.玩家职位}</div>
                         </div>
                     </div>
                     <button
                         onClick={onClose}
-                        className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-wuxia-red hover:border-wuxia-red transition-all"
+                        className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-ui-danger hover:border-ui-danger transition-all"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -69,7 +69,7 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                 onClick={() => setActiveTab(tab.id as Tab)}
                                 className={`px-3 py-1.5 text-[11px] rounded-full border transition-colors ${
                                     activeTab === tab.id
-                                        ? 'border-wuxia-gold bg-wuxia-gold/10 text-wuxia-gold'
+                                        ? 'border-ui-accent bg-ui-accent/10 text-ui-accent'
                                         : 'border-gray-800 text-gray-400 bg-black/20'
                                 }`}
                             >
@@ -90,13 +90,13 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                 </div>
                                 <div className="mt-3 flex items-center justify-between">
                                     <div className="text-[10px] text-gray-500">贡献点</div>
-                                    <div className="text-wuxia-gold font-mono font-bold">{sectData.玩家贡献}</div>
+                                    <div className="text-ui-accent font-mono font-bold">{sectData.玩家贡献}</div>
                                 </div>
                             </div>
 
                             <div className="bg-black/40 border border-gray-800 rounded-xl p-4">
-                                <div className="text-[10px] text-wuxia-gold/70 tracking-[0.3em] mb-2">宗门宗旨</div>
-                                <p className="text-sm text-gray-300 font-serif leading-relaxed">“{sectData.简介}”</p>
+                                <div className="text-[10px] text-ui-accent/70 tracking-[0.3em] mb-2">宗门宗旨</div>
+                                <p className="text-sm text-gray-300 font-sans leading-relaxed">“{sectData.简介}”</p>
                                 <div className="mt-3 flex flex-wrap gap-2">
                                     {sectData.门规.map((rule, i) => (
                                         <span key={i} className="text-[10px] bg-red-950/30 text-red-300 border border-red-900/50 px-2 py-1 rounded">
@@ -107,7 +107,7 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                             </div>
 
                             <div className="bg-black/40 border border-gray-800 rounded-xl p-4">
-                                <div className="text-[10px] text-wuxia-gold/70 tracking-[0.3em] mb-2">晋升之路</div>
+                                <div className="text-[10px] text-ui-accent/70 tracking-[0.3em] mb-2">晋升之路</div>
                                 <div className="space-y-2">
                                     {Object.entries(职位等级排序)
                                         .sort((a, b) => a[1] - b[1])
@@ -119,13 +119,13 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                             return (
                                                 <div key={rank} className="flex items-center gap-3 text-[11px]">
                                                     <div className={`w-6 h-6 rounded-full flex items-center justify-center font-mono text-[10px] border ${
-                                                        isCurrent ? 'bg-wuxia-gold text-black border-wuxia-gold' :
+                                                        isCurrent ? 'bg-ui-accent text-black border-ui-accent' :
                                                         isPassed ? 'bg-gray-700 text-gray-400 border-gray-600' : 'border-gray-600 text-gray-500'
                                                     }`}>
                                                         {lvl}
                                                     </div>
-                                                    <span className={isCurrent ? 'text-wuxia-gold' : 'text-gray-400'}>{rank}</span>
-                                                    {isCurrent && <span className="text-[9px] text-wuxia-gold border border-wuxia-gold px-2 rounded">当前</span>}
+                                                    <span className={isCurrent ? 'text-ui-accent' : 'text-gray-400'}>{rank}</span>
+                                                    {isCurrent && <span className="text-[9px] text-ui-accent border border-ui-accent px-2 rounded">当前</span>}
                                                 </div>
                                             );
                                         })}
@@ -142,7 +142,7 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                         key={f}
                                         onClick={() => setMissionFilter(f as any)}
                                         className={`px-3 py-1.5 text-[11px] rounded-full border transition-all ${
-                                            missionFilter === f ? 'bg-wuxia-gold/15 border-wuxia-gold text-wuxia-gold' : 'border-gray-800 text-gray-500'
+                                            missionFilter === f ? 'bg-ui-accent/15 border-ui-accent text-ui-accent' : 'border-gray-800 text-gray-500'
                                         }`}
                                     >
                                         {f === 'all' ? '全部' : f === 'available' ? '可接取' : '进行中'}
@@ -170,9 +170,9 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                                 <span className={isExpired ? 'text-red-400' : ''}>截止 {mission.截止日期}</span>
                                             </div>
                                             <div className="mt-3 flex items-center justify-between text-[11px]">
-                                                <span className="text-wuxia-gold font-mono">+{mission.奖励贡献} 贡献</span>
+                                                <span className="text-ui-accent font-mono">+{mission.奖励贡献} 贡献</span>
                                                 {mission.当前状态 === '可接取' && !isExpired && (
-                                                    <button className="px-3 py-1 text-[10px] rounded border border-wuxia-gold text-wuxia-gold hover:bg-wuxia-gold/10">
+                                                    <button className="px-3 py-1 text-[10px] rounded border border-ui-accent text-ui-accent hover:bg-ui-accent/10">
                                                         接取任务
                                                     </button>
                                                 )}
@@ -191,7 +191,7 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                     <div className="text-sm text-gray-200 font-bold">{good.物品名称}</div>
                                     <div className="text-[10px] text-gray-500">要求 {good.要求职位}</div>
                                     <div className="flex items-center justify-between text-[10px]">
-                                        <span className="text-wuxia-gold font-mono">{good.兑换价格} 贡献</span>
+                                        <span className="text-ui-accent font-mono">{good.兑换价格} 贡献</span>
                                         <span className="text-gray-500">库存 {good.库存}</span>
                                     </div>
                                 </div>
@@ -211,7 +211,7 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                     <div className="flex-1">
                                         <div className="flex items-center justify-between">
                                             <span className="text-gray-200 font-bold">{mem.姓名}</span>
-                                            <span className="text-[9px] text-wuxia-gold bg-wuxia-gold/10 px-2 py-0.5 rounded border border-wuxia-gold/20">{mem.身份}</span>
+                                            <span className="text-[9px] text-ui-accent bg-ui-accent/10 px-2 py-0.5 rounded border border-ui-accent/20">{mem.身份}</span>
                                         </div>
                                         <div className="text-[10px] text-gray-500 mt-1">{mem.性别} · {mem.年龄}岁 · {mem.境界}</div>
                                         <p className="text-[11px] text-gray-400 mt-2">“{mem.简介}”</p>

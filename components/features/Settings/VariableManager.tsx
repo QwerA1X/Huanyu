@@ -9,10 +9,10 @@ interface Props {
     onApplyCommand: (command: TavernCommand) => void;
 }
 
-const 区块样式 = 'rounded-2xl border border-gray-800/80 bg-black/25 p-4 md:p-5';
-const 输入框样式 = 'w-full rounded-xl border border-gray-700/80 bg-black/40 px-3 py-2 text-sm text-gray-200 outline-none transition-colors focus:border-wuxia-gold/50';
-const 按钮样式 = 'rounded-lg border border-wuxia-gold/50 bg-wuxia-gold/10 px-3 py-2 text-xs text-wuxia-gold transition-colors hover:bg-wuxia-gold/20';
-const 次级按钮样式 = 'rounded-lg border border-gray-700/80 px-3 py-2 text-xs text-gray-300 transition-colors hover:border-wuxia-gold/40 hover:text-wuxia-gold';
+const 区块样式 = 'rounded-2xl border border-ui-border/80 bg-ui-base/25 p-4 md:p-5';
+const 输入框样式 = 'w-full rounded-xl border border-gray-700/80 bg-ui-base/40 px-3 py-2 text-sm text-gray-200 outline-none transition-colors focus:border-ui-accent/50';
+const 按钮样式 = 'rounded-lg border border-ui-accent/50 bg-ui-accent/10 px-3 py-2 text-xs text-ui-accent transition-colors hover:bg-ui-accent/20';
+const 次级按钮样式 = 'rounded-lg border border-gray-700/80 px-3 py-2 text-xs text-ui-text-secondary transition-colors hover:border-ui-accent/40 hover:text-ui-accent';
 
 const 分区列表: Array<{ key: 变量根键; label: string; description: string }> = [
     { key: '角色', label: '角色', description: '主角角色档案、属性、装备和状态。' },
@@ -51,8 +51,8 @@ const 树节点编辑器: React.FC<{
     if (!isArray && !isObject) {
         if (typeof value === 'boolean') {
             return (
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-gray-800/70 bg-black/20 px-3 py-2">
-                    <div className="text-sm text-gray-300">{label}</div>
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-ui-border/70 bg-ui-base/20 px-3 py-2">
+                    <div className="text-sm text-ui-text-secondary">{label}</div>
                     <div className="flex items-center gap-2">
                         <input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} />
                         {onDelete && <button type="button" onClick={onDelete} className={次级按钮样式}>删除</button>}
@@ -61,9 +61,9 @@ const 树节点编辑器: React.FC<{
             );
         }
         return (
-            <div className="flex flex-col gap-2 rounded-xl border border-gray-800/70 bg-black/20 p-3">
+            <div className="flex flex-col gap-2 rounded-xl border border-ui-border/70 bg-ui-base/20 p-3">
                 <div className="flex items-center justify-between gap-3">
-                    <div className="text-sm text-gray-300">{label}</div>
+                    <div className="text-sm text-ui-text-secondary">{label}</div>
                     {onDelete && <button type="button" onClick={onDelete} className={次级按钮样式}>删除</button>}
                 </div>
                 <input
@@ -102,7 +102,7 @@ const 树节点编辑器: React.FC<{
     };
 
     return (
-        <details open={depth < 1} className="rounded-xl border border-gray-800/70 bg-black/20 p-3">
+        <details open={depth < 1} className="rounded-xl border border-ui-border/70 bg-ui-base/20 p-3">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm text-gray-200">
                 <span>{title}</span>
                 <span className="flex items-center gap-2">
@@ -206,8 +206,8 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
     return (
         <div className="space-y-4">
             <div className={区块样式}>
-                <div className="text-lg font-bold text-paper-white">存档变量管理</div>
-                <div className="mt-1 text-sm text-gray-500">面向当前会话的变量可视化编辑。结构树适合修正现有字段，高级命令适合路径级补丁与复杂数组操作。</div>
+                <div className="text-lg font-bold text-ui-text-primary">存档变量管理</div>
+                <div className="mt-1 text-sm text-ui-text-muted">面向当前会话的变量可视化编辑。结构树适合修正现有字段，高级命令适合路径级补丁与复杂数组操作。</div>
             </div>
 
             <div className="grid gap-4 xl:grid-cols-[280px_minmax(0,1fr)]">
@@ -220,12 +220,12 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
                                 onClick={() => setActiveSection(section.key)}
                                 className={`w-full rounded-xl border px-3 py-3 text-left transition-colors ${
                                     activeSection === section.key
-                                        ? 'border-wuxia-gold/60 bg-wuxia-gold/10'
-                                        : 'border-gray-800/80 bg-black/20 hover:border-gray-600'
+                                        ? 'border-ui-accent/60 bg-ui-accent/10'
+                                        : 'border-ui-border/80 bg-ui-base/20 hover:border-gray-600'
                                 }`}
                             >
-                                <div className="text-sm font-bold text-paper-white">{section.label}</div>
-                                <div className="mt-1 text-xs text-gray-500">{section.description}</div>
+                                <div className="text-sm font-bold text-ui-text-primary">{section.label}</div>
+                                <div className="mt-1 text-xs text-ui-text-muted">{section.description}</div>
                             </button>
                         ))}
                     </div>
@@ -235,8 +235,8 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
                     <div className={区块样式}>
                         <div className="mb-3 flex items-center justify-between gap-3">
                             <div>
-                                <div className="text-sm font-bold text-paper-white">{activeSection}</div>
-                                <div className="mt-1 text-xs text-gray-500">{分区列表.find((item) => item.key === activeSection)?.description}</div>
+                                <div className="text-sm font-bold text-ui-text-primary">{activeSection}</div>
+                                <div className="mt-1 text-xs text-ui-text-muted">{分区列表.find((item) => item.key === activeSection)?.description}</div>
                             </div>
                             <button type="button" onClick={() => updateActiveDraft(深拷贝(runtimeState[activeSection]))} className={次级按钮样式}>
                                 重置本分区
@@ -250,8 +250,8 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
                     <div className={区块样式}>
                         <div className="mb-3 flex items-center justify-between gap-3">
                             <div>
-                                <div className="text-sm font-bold text-paper-white">原始 JSON 草稿</div>
-                                <div className="mt-1 text-xs text-gray-500">新增复杂对象、批量修订数组或整体替换时，直接编辑此分区 JSON 更快。</div>
+                                <div className="text-sm font-bold text-ui-text-primary">原始 JSON 草稿</div>
+                                <div className="mt-1 text-xs text-ui-text-muted">新增复杂对象、批量修订数组或整体替换时，直接编辑此分区 JSON 更快。</div>
                             </div>
                             <button type="button" onClick={handleSaveSection} className={按钮样式}>
                                 保存本分区
@@ -267,12 +267,12 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
 
                     <div className={区块样式}>
                         <div className="mb-3">
-                            <div className="text-sm font-bold text-paper-white">高级路径修订</div>
-                            <div className="mt-1 text-xs text-gray-500">适合路径级 `set/add/push/delete`。示例：`社交[0].记忆`、`剧情.关键剧情变量组`、`记忆系统.短期记忆`。</div>
+                            <div className="text-sm font-bold text-ui-text-primary">高级路径修订</div>
+                            <div className="mt-1 text-xs text-ui-text-muted">适合路径级 `set/add/push/delete`。示例：`社交[0].记忆`、`剧情.关键剧情变量组`、`记忆系统.短期记忆`。</div>
                         </div>
                         <div className="grid gap-3 md:grid-cols-[160px_minmax(0,1fr)]">
                             <label className="space-y-2">
-                                <div className="text-xs text-gray-500">动作</div>
+                                <div className="text-xs text-ui-text-muted">动作</div>
                                 <select value={commandAction} onChange={(e) => setCommandAction(e.target.value as TavernCommand['action'])} className={输入框样式}>
                                     <option value="set">set</option>
                                     <option value="add">add</option>
@@ -281,12 +281,12 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
                                 </select>
                             </label>
                             <label className="space-y-2">
-                                <div className="text-xs text-gray-500">路径</div>
+                                <div className="text-xs text-ui-text-muted">路径</div>
                                 <input value={commandKey} onChange={(e) => setCommandKey(e.target.value)} className={输入框样式} />
                             </label>
                         </div>
                         <div className="mt-3 space-y-2">
-                            <div className="text-xs text-gray-500">JSON 值</div>
+                            <div className="text-xs text-ui-text-muted">JSON 值</div>
                             <textarea
                                 value={commandValue}
                                 onChange={(e) => setCommandValue(e.target.value)}

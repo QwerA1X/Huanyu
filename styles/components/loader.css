@@ -1,10 +1,10 @@
-/* From Uiverse.io by Nawsome - Adapted for WuXia Theme */ 
+/* From Uiverse.io by Nawsome - Adapted for modern UI theme */
 .wuxia-book-loader {
-  --background: linear-gradient(135deg, rgb(var(--c-wuxia-gold-dark)), rgb(var(--c-wuxia-gold)));
-  --shadow: rgba(var(--c-wuxia-gold), 0.15);
-  --text: rgb(var(--c-wuxia-gold));
-  --page: rgba(var(--c-paper-white), 0.5);
-  --page-fold: rgba(var(--c-paper-white), 0.7);
+  --background: linear-gradient(135deg, rgb(var(--ui-accent-muted)), rgb(var(--ui-accent)));
+  --shadow: rgba(var(--ui-accent), 0.15);
+  --text: rgb(var(--ui-accent));
+  --page: rgba(var(--ui-text-primary), 0.5);
+  --page-fold: rgba(var(--ui-text-primary), 0.7);
   --duration: 3s;
   width: 160px;
   height: 110px;

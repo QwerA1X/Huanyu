@@ -176,8 +176,8 @@ const 应用强制JSON消息修正 = (
     const systemIndex = cloned.findIndex(msg => msg.role === 'system');
     if (systemIndex >= 0) {
         cloned[systemIndex] = {
-            ...cloned[systemIndex],
-            content: `${cloned[systemIndex].content}\n\nRespond in JSON format.`.trim()
+            ...cloned[systemIndex]!,
+            content: `${cloned[systemIndex]!.content}\n\nRespond in JSON format.`.trim()
         };
     } else {
         cloned.unshift({ role: 'system', content: 'Respond in JSON format.' });

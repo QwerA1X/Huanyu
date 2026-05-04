@@ -26,7 +26,7 @@ const MobileFileUploader: React.FC<Props> = ({
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const files = event.target.files;
         if (files && files.length > 0) {
-            onFileSelect(files[0]);
+            onFileSelect(files[0]!);
         }
         // 重置 input 以便可以选择同一文件
         event.target.value = '';

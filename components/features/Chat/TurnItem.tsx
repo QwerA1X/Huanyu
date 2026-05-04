@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { GameResponse, NPC结构, 视觉设置结构 } from '../../../types';
 import { NarratorRenderer, CharacterRenderer, JudgmentRenderer } from './MessageRenderers';
-import GameButton from '../../ui/GameButton';
+import { Button } from '@/ui';
 import { 构建区域文字样式 } from '../../../utils/visualSettings';
 
 interface Props {
@@ -252,14 +252,14 @@ const TurnItem: React.FC<Props> = ({
 
     if (isEditing) {
         return (
-            <div className="w-full bg-black/80 border border-wuxia-gold p-4 my-4 relative z-50">
-                <h4 className="text-wuxia-gold mb-2 font-mono text-xs">{canEditRaw ? '/// DEBUG: EDIT RESPONSE RAW TEXT ///' : '/// DEBUG: VIEW RESPONSE RAW TEXT ///'}</h4>
-                <textarea className={`w-full h-96 bg-gray-900 text-green-400 font-mono text-xs p-4 outline-none border resize-y ${canEditRaw ? 'border-gray-700' : 'border-gray-800 opacity-90'}`} value={editValue} onChange={(e) => setEditValue(e.target.value)} readOnly={!canEditRaw} />
+            <div className="w-full bg-ui-base/80 border border-ui-accent p-4 my-4 relative z-50">
+                <h4 className="text-ui-accent mb-2 font-mono text-xs">{canEditRaw ? '/// DEBUG: EDIT RESPONSE RAW TEXT ///' : '/// DEBUG: VIEW RESPONSE RAW TEXT ///'}</h4>
+                <textarea className={`w-full h-96 bg-ui-base text-green-400 font-mono text-xs p-4 outline-none border resize-y ${canEditRaw ? 'border-gray-700' : 'border-ui-border opacity-90'}`} value={editValue} onChange={(e) => setEditValue(e.target.value)} readOnly={!canEditRaw} />
                 {!canEditRaw && <div className="text-amber-300 text-xs mt-2">较早回合仅支持查看原文；只有最新回合支持编辑并重新解析。</div>}
                 {parseError && <div className="text-red-500 text-xs mt-2">Error: {parseError}</div>}
                 <div className="flex justify-end gap-2 mt-2">
-                    <GameButton variant="secondary" onClick={() => setIsEditing(false)} className="py-1 px-3 text-xs">关闭</GameButton>
-                    {canEditRaw && <GameButton variant="primary" onClick={() => { void handleSave(); }} className="py-1 px-3 text-xs" disabled={isSavingEdit}>{isSavingEdit ? '重解析中...' : '保存并重解析'}</GameButton>}
+                    <Button variant="secondary" onClick={() => setIsEditing(false)} className="py-1 px-3 text-xs">关闭</Button>
+                    {canEditRaw && <Button variant="primary" onClick={() => { void handleSave(); }} className="py-1 px-3 text-xs" disabled={isSavingEdit}>{isSavingEdit ? '重解析中...' : '保存并重解析'}</Button>}
                 </div>
             </div>
         );
@@ -282,7 +282,7 @@ const TurnItem: React.FC<Props> = ({
                         <button 
                             onClick={() => { void handleManualPolish(); }} 
                             disabled={isPolishing} 
-                            className={`p-1 sm:p-1.5 rounded-lg border transition-all shrink-0 ${isPolishing ? 'border-amber-500/70 text-amber-200 bg-amber-500/15' : 'border-white/10 text-gray-400 hover:text-amber-300 hover:border-amber-500/50 hover:bg-white/5'}`} 
+                            className={`p-1 sm:p-1.5 rounded-lg border transition-all shrink-0 ${isPolishing ? 'border-amber-500/70 text-amber-200 bg-amber-500/15' : 'border-white/10 text-ui-text-muted hover:text-amber-300 hover:border-amber-500/50 hover:bg-white/5'}`} 
                             title={isPolishing ? '正在优化正文...' : '手动优化正文'}
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${isPolishing ? 'animate-spin' : ''}`}>
@@ -294,7 +294,7 @@ const TurnItem: React.FC<Props> = ({
                     {thinkingBlocks.length > 0 ? (
                         <button 
                             onClick={() => setShowThinking(!showThinking)} 
-                            className={`p-1 sm:p-1.5 rounded-lg border transition-all shrink-0 ${showThinking ? 'bg-wuxia-cyan/30 border-wuxia-cyan/60 text-wuxia-cyan' : 'border-white/10 text-gray-400 hover:text-wuxia-cyan hover:border-wuxia-cyan/50 hover:bg-white/5'}`} 
+                            className={`p-1 sm:p-1.5 rounded-lg border transition-all shrink-0 ${showThinking ? 'bg-ui-info/30 border-ui-info/60 text-ui-info' : 'border-white/10 text-ui-text-muted hover:text-ui-info hover:border-ui-info/50 hover:bg-white/5'}`} 
                             title={collapseThinkingStream ? '查看已折叠的AI思考' : '查看AI思考'}
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-3 h-3 sm:w-3.5 sm:h-3.5">
@@ -307,13 +307,13 @@ const TurnItem: React.FC<Props> = ({
                 {/* 中间核心标题区域：提高透明度 */}
                 <div className="shrink-0 flex flex-col items-center min-w-0 max-w-[46vw] sm:max-w-none">
                     {可切换原文优化视图 ? (
-                        <button type="button" onClick={handleToggleBodyView} className="bg-black/40 border border-wuxia-gold/15 px-2.5 sm:px-5 py-1 sm:py-1.5 rounded-lg backdrop-blur-sm shadow-md min-w-[96px] sm:min-w-[136px] max-w-full text-center transition-all hover:border-wuxia-gold/40 hover:bg-black/60 hover:scale-[1.02] group/turnbtn active:scale-95" title={`点击切换到${showOriginalBody ? '优化' : '原文'}视图`}>
-                            <span className="text-[10px] sm:text-[11px] text-wuxia-gold/80 font-serif font-bold tracking-[0.14em] sm:tracking-[0.3em] uppercase block text-center drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] truncate">{turnDisplay}</span>
+                        <button type="button" onClick={handleToggleBodyView} className="bg-ui-base/40 border border-ui-accent/15 px-2.5 sm:px-5 py-1 sm:py-1.5 rounded-lg backdrop-blur-sm shadow-md min-w-[96px] sm:min-w-[136px] max-w-full text-center transition-all hover:border-ui-accent/40 hover:bg-ui-base/60 hover:scale-[1.02] group/turnbtn active:scale-95" title={`点击切换到${showOriginalBody ? '优化' : '原文'}视图`}>
+                            <span className="text-[10px] sm:text-[11px] text-ui-accent/80 font-sans font-bold tracking-[0.14em] sm:tracking-[0.3em] uppercase block text-center drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] truncate">{turnDisplay}</span>
                             <span className="text-[7px] sm:text-[8px] text-amber-300/40 tracking-[0.04em] sm:tracking-[0.1em] block mt-0.5 group-hover/turnbtn:text-amber-300/80 transition-colors uppercase leading-none font-sans truncate">{`${优化标识文本} · ${当前正文来源提示}`}</span>
                         </button>
                     ) : (
-                        <div className="bg-black/40 border border-wuxia-gold/15 px-2.5 sm:px-5 py-1 sm:py-1.5 rounded-lg backdrop-blur-sm shadow-md min-w-[96px] sm:min-w-[136px] max-w-full text-center">
-                            <span className="text-[10px] sm:text-[11px] text-wuxia-gold/80 font-serif font-bold tracking-[0.14em] sm:tracking-[0.3em] uppercase block text-center drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] truncate">{turnDisplay}</span>
+                        <div className="bg-ui-base/40 border border-ui-accent/15 px-2.5 sm:px-5 py-1 sm:py-1.5 rounded-lg backdrop-blur-sm shadow-md min-w-[96px] sm:min-w-[136px] max-w-full text-center">
+                            <span className="text-[10px] sm:text-[11px] text-ui-accent/80 font-sans font-bold tracking-[0.14em] sm:tracking-[0.3em] uppercase block text-center drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] truncate">{turnDisplay}</span>
                             {已优化正文 && <span className="text-[7px] sm:text-[8px] text-amber-300/40 tracking-[0.06em] sm:tracking-[0.15em] block mt-0.5 uppercase leading-none font-sans truncate">{优化标识文本}</span>}
                         </div>
                     )}
@@ -348,7 +348,7 @@ const TurnItem: React.FC<Props> = ({
                     )}
                     <button 
                         onClick={() => { setParseError(null); setEditValue(formatRawJson(rawJson)); setIsEditing(true); }} 
-                        className="p-1 sm:p-1.5 rounded-lg border border-white/10 text-gray-400 hover:text-wuxia-gold hover:border-wuxia-gold/50 hover:bg-white/10 transition-all shrink-0" 
+                        className="p-1 sm:p-1.5 rounded-lg border border-white/10 text-ui-text-muted hover:text-ui-accent hover:border-ui-accent/50 hover:bg-white/10 transition-all shrink-0" 
                         title={canEditRaw ? '查看/编辑原文' : '查看原文'}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-3 h-3 sm:w-3.5 sm:h-3.5">
@@ -359,7 +359,7 @@ const TurnItem: React.FC<Props> = ({
                 </div>
                 {(hasInputTokens || hasDuration || hasOutputTokens) && (
                     <div className="mt-1.5 flex justify-center">
-                        <div className="inline-flex items-center gap-1.5 sm:gap-2.5 px-1.5 sm:px-2.5 py-0.5 rounded-full bg-black/40 border border-white/5 shadow-sm scale-[0.8] sm:scale-90 origin-top max-w-full">
+                        <div className="inline-flex items-center gap-1.5 sm:gap-2.5 px-1.5 sm:px-2.5 py-0.5 rounded-full bg-ui-base/40 border border-white/5 shadow-sm scale-[0.8] sm:scale-90 origin-top max-w-full">
                             <div className="flex items-center gap-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-2.5 h-2.5 text-violet-300 opacity-60">
                                     <path fillRule="evenodd" d="M10 18a.75.75 0 0 1-.75-.75V7.56L6.53 10.28a.75.75 0 1 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 1 1-1.06 1.06l-2.72-2.72v9.69A.75.75 0 0 1 10 18Z" clipRule="evenodd" />
@@ -368,10 +368,10 @@ const TurnItem: React.FC<Props> = ({
                             </div>
                             <div className="w-px h-2 bg-white/5"></div>
                             <div className="flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-2.5 h-2.5 text-wuxia-cyan opacity-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-2.5 h-2.5 text-ui-info opacity-50">
                                     <path fillRule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 0 0 0-1.5h-3.25V5Z" clipRule="evenodd" />
                                 </svg>
-                                <span className="text-[9px] font-mono text-wuxia-cyan/80 font-bold">{hasDuration ? Math.floor(responseDurationSec!) : 0}s</span>
+                                <span className="text-[9px] font-mono text-ui-info/80 font-bold">{hasDuration ? Math.floor(responseDurationSec!) : 0}s</span>
                             </div>
                             <div className="w-px h-2 bg-white/5"></div>
                             <div className="flex items-center gap-1">
@@ -388,7 +388,7 @@ const TurnItem: React.FC<Props> = ({
             {/* 展开面板区域：居中展开，不使用绝对定位，避免移动端溢出并保证清晰度 */}
             <div className="px-4 space-y-4 mb-6">
                 {showCommandChanges && isLatest && commands.length > 0 && (
-                    <div className="mx-auto w-[min(100%,720px)] p-4 bg-[#121417] border-y border-emerald-500/30 text-xs text-gray-300 font-mono leading-relaxed shadow-xl animate-in fade-in slide-in-from-top-2 duration-300 relative overflow-hidden">
+                    <div className="mx-auto w-[min(100%,720px)] p-4 bg-[#121417] border-y border-emerald-500/30 text-xs text-ui-text-secondary font-mono leading-relaxed shadow-xl animate-in fade-in slide-in-from-top-2 duration-300 relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-1.5 h-full bg-emerald-500/40"></div>
                         <div className="flex items-center justify-between gap-3 mb-4 pb-2 border-b border-white/5">
                             <div className="flex flex-col">
@@ -399,9 +399,9 @@ const TurnItem: React.FC<Props> = ({
                                     COUNT: {commands.length} | SET:{commandStats.set} ADD:{commandStats.add} PUSH:{commandStats.push} DEL:{commandStats.delete}
                                 </div>
                             </div>
-                            <div className="flex items-center gap-1 bg-black/40 p-1 rounded-md border border-white/5">
-                                <button onClick={() => setCommandViewMode('compact')} className={`px-2 py-0.5 text-[9px] rounded transition-all ${commandViewMode === 'compact' ? 'bg-emerald-500/30 text-emerald-100 border border-emerald-500/40' : 'text-gray-600 hover:text-gray-400'}`}>简约</button>
-                                <button onClick={() => setCommandViewMode('full')} className={`px-2 py-0.5 text-[9px] rounded transition-all ${commandViewMode === 'full' ? 'bg-emerald-500/30 text-emerald-100 border border-emerald-500/40' : 'text-gray-600 hover:text-gray-400'}`}>详情</button>
+                            <div className="flex items-center gap-1 bg-ui-base/40 p-1 rounded-md border border-white/5">
+                                <button onClick={() => setCommandViewMode('compact')} className={`px-2 py-0.5 text-[9px] rounded transition-all ${commandViewMode === 'compact' ? 'bg-emerald-500/30 text-emerald-100 border border-emerald-500/40' : 'text-gray-600 hover:text-ui-text-muted'}`}>简约</button>
+                                <button onClick={() => setCommandViewMode('full')} className={`px-2 py-0.5 text-[9px] rounded transition-all ${commandViewMode === 'full' ? 'bg-emerald-500/30 text-emerald-100 border border-emerald-500/40' : 'text-gray-600 hover:text-ui-text-muted'}`}>详情</button>
                             </div>
                         </div>
                         <div className="max-h-[50vh] overflow-y-auto custom-scrollbar-thin space-y-2 pr-1">
@@ -411,7 +411,7 @@ const TurnItem: React.FC<Props> = ({
                                 const needPre = 是否使用预格式化(cmd?.value);
                                 const isCompact = commandViewMode === 'compact';
                                 return (
-                                    <div key={`${cmd.action}-${cmd.key}-${idx}`} className={`rounded border transition-all ${isCompact ? 'border-white/5 bg-black/20 hover:bg-black/40' : 'border-emerald-500/10 bg-black/40'}`}>
+                                    <div key={`${cmd.action}-${cmd.key}-${idx}`} className={`rounded border transition-all ${isCompact ? 'border-white/5 bg-ui-base/20 hover:bg-ui-base/40' : 'border-emerald-500/10 bg-ui-base/40'}`}>
                                         <div className="flex items-center justify-between p-2 flex-wrap gap-2">
                                             <div className="flex items-center gap-2">
                                                 <span className={`inline-flex px-1.5 py-0.5 rounded text-[9px] font-black tracking-tighter uppercase ${命令样式映射[cmd.action]}`}>{命令标签映射[cmd.action]}</span>
@@ -426,7 +426,7 @@ const TurnItem: React.FC<Props> = ({
                                         </div>
                                         {!isCompact && cmd.action !== 'delete' && (
                                             <div className="px-2 pb-2">
-                                                <pre className="rounded bg-black/60 border border-white/5 p-2 text-[10px] leading-relaxed text-emerald-100/90 whitespace-pre-wrap break-words">{valueText}</pre>
+                                                <pre className="rounded bg-ui-base/60 border border-white/5 p-2 text-[10px] leading-relaxed text-emerald-100/90 whitespace-pre-wrap break-words">{valueText}</pre>
                                             </div>
                                         )}
                                         {cmd.action === 'delete' && (
@@ -442,7 +442,7 @@ const TurnItem: React.FC<Props> = ({
                 )}
 
                 {showCalibrationDetails && hasCalibrationRecord && (
-                    <div className="mx-auto w-[min(100%,720px)] p-4 bg-[#0f1216] border-y border-sky-500/30 text-xs text-gray-300 leading-relaxed shadow-xl animate-in fade-in slide-in-from-top-2 duration-300 relative overflow-hidden">
+                    <div className="mx-auto w-[min(100%,720px)] p-4 bg-[#0f1216] border-y border-sky-500/30 text-xs text-ui-text-secondary leading-relaxed shadow-xl animate-in fade-in slide-in-from-top-2 duration-300 relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-1.5 h-full bg-sky-500/40"></div>
                         <div className="flex items-center justify-between gap-3 mb-4 pb-2 border-b border-white/5">
                             <div className="flex flex-col">
@@ -453,7 +453,7 @@ const TurnItem: React.FC<Props> = ({
                                     {response.variable_calibration_model ? `ENGINE: ${response.variable_calibration_model}` : 'UNKNOWN ENGINE'}
                                 </div>
                             </div>
-                            <button onClick={() => setShowCalibrationDetails(false)} className="px-2 py-0.5 text-[9px] rounded border border-white/10 text-gray-500 hover:text-white transition-all uppercase">CLOSE</button>
+                            <button onClick={() => setShowCalibrationDetails(false)} className="px-2 py-0.5 text-[9px] rounded border border-white/10 text-ui-text-muted hover:text-white transition-all uppercase">CLOSE</button>
                         </div>
                         <div className="max-h-[50vh] overflow-y-auto custom-scrollbar-thin pr-1">
                             {calibrationReports.length > 0 && (
@@ -461,7 +461,7 @@ const TurnItem: React.FC<Props> = ({
                                     <div className="text-[9px] font-black text-sky-400/50 mb-2 uppercase tracking-widest border-b border-sky-500/10 pb-1">Summary</div>
                                     <div className="space-y-2">
                                         {calibrationReports.map((report, index) => (
-                                            <div key={`report-${index}`} className="p-3 bg-black/40 border border-sky-500/10 text-[11px] text-gray-200">
+                                            <div key={`report-${index}`} className="p-3 bg-ui-base/40 border border-sky-500/10 text-[11px] text-gray-200">
                                                 {report}
                                             </div>
                                         ))}
@@ -475,14 +475,14 @@ const TurnItem: React.FC<Props> = ({
                                     </div>
                                     <div className="space-y-2.5 font-mono">
                                         {calibrationCommands.map((cmd, idx) => (
-                                            <div key={`cal-${cmd.action}-${cmd.key}-${idx}`} className="rounded border border-sky-500/10 bg-black/40 p-2">
+                                            <div key={`cal-${cmd.action}-${cmd.key}-${idx}`} className="rounded border border-sky-500/10 bg-ui-base/40 p-2">
                                                 <div className="flex items-center justify-between mb-1.5">
                                                     <div className="flex items-center gap-2">
                                                         <span className={`inline-flex px-1 py-0.5 rounded text-[8px] font-black tracking-tighter uppercase ${命令样式映射[cmd.action]}`}>{命令标签映射[cmd.action]}</span>
                                                         <span className="font-mono text-[11px] text-sky-100/90 font-bold">{cmd.key}</span>
                                                     </div>
                                                 </div>
-                                                <pre className="rounded bg-black/60 border border-white/5 p-2 text-[10px] leading-relaxed text-sky-100/70 whitespace-pre-wrap break-words italic">{生成简约值文本(cmd?.value)}</pre>
+                                                <pre className="rounded bg-ui-base/60 border border-white/5 p-2 text-[10px] leading-relaxed text-sky-100/70 whitespace-pre-wrap break-words italic">{生成简约值文本(cmd?.value)}</pre>
                                             </div>
                                         ))}
                                     </div>
@@ -498,16 +498,16 @@ const TurnItem: React.FC<Props> = ({
             {polishError && <div className="mb-4 text-center text-[11px] text-amber-300/90">{polishError}</div>}
 
             {showThinking && preThinkingBlocks.length > 0 && (
-                <div className="mb-6 mx-4 p-4 bg-gray-900/80 border-t border-b border-wuxia-cyan/30 text-xs text-gray-300 font-mono leading-relaxed whitespace-pre-wrap shadow-inner relative">
-                    <div className="absolute top-0 left-0 w-1 h-full bg-wuxia-cyan/50"></div>
-                    <span className="text-wuxia-cyan/70 block mb-2 font-bold text-[10px] tracking-widest">【AI前置思考】</span>
-                    <div className="space-y-4">{preThinkingBlocks.map(block => <div key={block.key}><span className="text-wuxia-cyan/80 block mb-1">{`· ${block.label}`}</span><div>{block.value}</div></div>)}</div>
+                <div className="mb-6 mx-4 p-4 bg-ui-base/80 border-t border-b border-ui-info/30 text-xs text-ui-text-secondary font-mono leading-relaxed whitespace-pre-wrap shadow-inner relative">
+                    <div className="absolute top-0 left-0 w-1 h-full bg-ui-info/50"></div>
+                    <span className="text-ui-info/70 block mb-2 font-bold text-[10px] tracking-widest">【AI前置思考】</span>
+                    <div className="space-y-4">{preThinkingBlocks.map(block => <div key={block.key}><span className="text-ui-info/80 block mb-1">{`· ${block.label}`}</span><div>{block.value}</div></div>)}</div>
                 </div>
             )}
 
             <div className="mt-2 space-y-2">
                 {displayLogs.map((log, idx) => {
-                    const matchedJudgeBlock = 判定日志索引映射[idx] >= 0 ? judgeBlocks[判定日志索引映射[idx]] : undefined;
+                    const matchedJudgeBlock = 判定日志索引映射[idx]! >= 0 ? judgeBlocks[判定日志索引映射[idx]!] : undefined;
                     if (log.sender === '旁白') return <NarratorRenderer key={idx} text={log.text} visualConfig={visualConfig} />;
                     if (判定前缀正则.test(log.sender || '')) {
                         const isNsfw = log.sender?.includes('NSFW');
@@ -518,9 +518,9 @@ const TurnItem: React.FC<Props> = ({
             </div>
 
             {showThinking && postThinkingBlocks.length > 0 && (
-                <div className="mt-4 p-3 bg-gray-900/50 border-l border-wuxia-cyan/30 text-xs text-gray-400 font-mono leading-relaxed whitespace-pre-wrap">
-                    <span className="text-wuxia-cyan/70 block mb-2">【AI复核思考】</span>
-                    <div className="space-y-4">{postThinkingBlocks.map(block => <div key={block.key}><span className="text-wuxia-cyan/80 block mb-1">{`· ${block.label}`}</span><div>{block.value}</div></div>)}</div>
+                <div className="mt-4 p-3 bg-ui-base/50 border-l border-ui-info/30 text-xs text-ui-text-muted font-mono leading-relaxed whitespace-pre-wrap">
+                    <span className="text-ui-info/70 block mb-2">【AI复核思考】</span>
+                    <div className="space-y-4">{postThinkingBlocks.map(block => <div key={block.key}><span className="text-ui-info/80 block mb-1">{`· ${block.label}`}</span><div>{block.value}</div></div>)}</div>
                 </div>
             )}
 
@@ -528,7 +528,7 @@ const TurnItem: React.FC<Props> = ({
                 <span className="text-[9px] text-gray-600">中文计数: {中文计数}字</span>
                 {response.shortTerm && <span className="text-[9px] text-gray-600 max-w-[200px] truncate" title={response.shortTerm}>记忆: {response.shortTerm}</span>}
             </div>
-            <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-16 h-px bg-gray-800"></div>
+            <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-16 h-px bg-ui-elevated"></div>
         </div>
     );
 };

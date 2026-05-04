@@ -3,6 +3,7 @@ import fs from 'fs';
 import { spawn } from 'child_process';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import visualizer from 'rollup-plugin-visualizer';
 
 const PWSH_PATH = 'C:\\Program Files\\PowerShell\\7\\pwsh.exe';
 const PWSH_EXECUTABLE = fs.existsSync(PWSH_PATH) ? PWSH_PATH : 'pwsh';
@@ -121,13 +122,21 @@ export default defineConfig(({ mode }) => {
       port: 3000,
       host: '0.0.0.0'
     },
-    plugins: [react(), novelAiDevProxyPlugin()],
+    plugins: [react(), novelAiDevProxyPlugin(), visualizer({
+      filename: 'dist/stats.html',
+      gzipSize: true,
+      brotliSize: true,
+      open: false,
+    })],
     define: {
       'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
     },
     build: {
-      chunkSizeWarningLimit: 700,
+      chunkSizeWarningLimit: 500,
+      sourcemap: false,
+      cssCodeSplit: true,
+      reportCompressedSize: true,
       rollupOptions: {
         output: {
           manualChunks(id) {
@@ -139,6 +148,12 @@ export default defineConfig(({ mode }) => {
               }
               if (normalizedId.includes('/@google/genai/')) {
                 return 'ai-sdk-vendor';
+              }
+              if (normalizedId.includes('react') || normalizedId.includes('react-dom')) {
+                return 'react-vendor';
+              }
+              if (normalizedId.includes('js-tiktoken')) {
+                return 'tiktoken-vendor';
               }
               return 'vendor';
             }

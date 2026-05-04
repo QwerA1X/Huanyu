@@ -98,7 +98,7 @@ const 取NPC总结预留原始条数 = (threshold: number, customRawLimit?: numb
 
 const 取当前原始起始索引 = (summaries: NPC总结记忆[]): number => {
     if (summaries.length === 0) return 0;
-    const latest = summaries[summaries.length - 1];
+    const latest = summaries[summaries.length - 1]!;
     return Math.max(0, latest.结束索引 + 1);
 };
 
@@ -136,8 +136,8 @@ export const 构建自动NPC记忆总结候选 = (
         批次条数: batch.length,
         起始原始索引: 0,
         结束原始索引: batch.length - 1,
-        起始时间: batch[0].时间 || '未知时间',
-        结束时间: batch[batch.length - 1].时间 || batch[0].时间 || '未知时间',
+        起始时间: batch[0]!.时间 || '未知时间',
+        结束时间: batch[batch.length - 1]!.时间 || batch[0]!.时间 || '未知时间',
         预留原始条数: Math.max(0, normalized.length - batch.length)
     };
 };
@@ -158,8 +158,8 @@ export const 构建手动NPC记忆总结候选 = (
         批次条数: batch.length,
         起始原始索引: 0,
         结束原始索引: batch.length - 1,
-        起始时间: batch[0].时间 || '未知时间',
-        结束时间: batch[batch.length - 1].时间 || batch[0].时间 || '未知时间',
+        起始时间: batch[0]!.时间 || '未知时间',
+        结束时间: batch[batch.length - 1]!.时间 || batch[0]!.时间 || '未知时间',
         预留原始条数: Math.max(0, normalized.length - batch.length)
     };
 };

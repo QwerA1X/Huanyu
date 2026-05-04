@@ -32,14 +32,14 @@ export const 默认UI文字样式: Record<可用UI文字令牌, Required<Pick<UI
 };
 
 const 主题联动区域颜色: Record<可用视觉区域, string> = {
-    聊天: 'rgb(var(--c-paper-white))',
-    旁白: 'rgb(var(--c-paper-white))',
-    角色对话: 'rgb(var(--c-ink-black))',
-    判定: 'rgb(var(--c-wuxia-gold))',
-    顶部栏: 'rgb(var(--c-wuxia-gold))',
-    左侧栏: 'rgb(var(--c-paper-white))',
-    右侧栏: 'rgb(var(--c-wuxia-gold))',
-    角色档案: 'rgb(var(--c-paper-white))'
+    聊天: 'rgb(var(--ui-text-primary))',
+    旁白: 'rgb(var(--ui-text-primary))',
+    角色对话: 'rgb(var(--ui-bg-base))',
+    判定: 'rgb(var(--ui-accent))',
+    顶部栏: 'rgb(var(--ui-accent))',
+    左侧栏: 'rgb(var(--ui-text-primary))',
+    右侧栏: 'rgb(var(--ui-accent))',
+    角色档案: 'rgb(var(--ui-text-primary))'
 };
 
 export const 视觉区域列表: Array<{ key: 可用视觉区域; label: string; description: string }> = [
@@ -160,7 +160,7 @@ export const 获取区域运行时样式 = (settings: 视觉设置结构 | undef
 export const 获取字体资源 = (settings: 视觉设置结构 | undefined, fontId?: string): 字体资源结构 => {
     const normalized = 规范化视觉设置(settings);
     const matched = normalized.字体资源列表?.find(item => item.id === fontId);
-    return matched || 默认系统字体列表[0];
+    return matched || 默认系统字体列表[0]!;
 };
 
 export const 获取UI文字样式 = (settings: 视觉设置结构 | undefined, token: 可用UI文字令牌): Required<Pick<UI文字样式结构, '启用自定义' | '字体ID' | '字体颜色' | '字号' | '行高' | '字形'>> => {
@@ -194,11 +194,11 @@ export const 构建UI文字CSS变量 = (settings: 视觉设置结构 | undefined
         const style = 获取UI文字样式(normalized, item.key);
         const font = 获取字体资源(normalized, style.字体ID);
         const tokenKey = item.key;
-        acc[`--ui-${tokenKey}-font-family` as any] = font.fontFamily;
-        acc[`--ui-${tokenKey}-font-size` as any] = `${style.字号}px`;
-        acc[`--ui-${tokenKey}-line-height` as any] = String(style.行高);
-        acc[`--ui-${tokenKey}-color` as any] = style.字体颜色;
-        acc[`--ui-${tokenKey}-font-style` as any] = style.字形;
+        (acc as Record<string, unknown>)[`--ui-${tokenKey}-font-family`] = font.fontFamily;
+        (acc as Record<string, unknown>)[`--ui-${tokenKey}-font-size`] = `${style.字号}px`;
+        (acc as Record<string, unknown>)[`--ui-${tokenKey}-line-height`] = String(style.行高);
+        (acc as Record<string, unknown>)[`--ui-${tokenKey}-color`] = style.字体颜色;
+        (acc as Record<string, unknown>)[`--ui-${tokenKey}-font-style`] = style.字形;
         return acc;
     }, {});
 };

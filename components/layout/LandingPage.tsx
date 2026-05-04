@@ -1,7 +1,8 @@
 
 import React from 'react';
-import GameButton from '../ui/GameButton';
+import { Button } from '@/ui';
 import { GitHubSyncButton } from '../features/Auth/GitHubSyncButton';
+import { ThemeToggle } from './ThemeToggle';
 
 const requestBrowserFullscreen = () => {
     const doc = document as Document & {
@@ -52,9 +53,9 @@ interface Props {
 
 const LandingPage: React.FC<Props> = ({ onStart, onLoad, onImageManager, onWorldbookManager, onNovelDecomposition, onSettings, hasSave }) => {
     return (
-        <div className="h-full w-full flex flex-col items-center justify-center relative overflow-hidden bg-black z-40 rounded-xl">
+        <div className="h-full w-full flex flex-col items-center justify-center relative overflow-hidden bg-ui-base z-40 rounded-xl">
             {/* Background Effects */}
-            <div className="absolute inset-0 bg-black"></div>
+            <div className="absolute inset-0 bg-ui-base"></div>
             
             {/* Animated particles or dust could go here */}
 
@@ -65,85 +66,68 @@ const LandingPage: React.FC<Props> = ({ onStart, onLoad, onImageManager, onWorld
             <button
                 type="button"
                 onClick={requestBrowserFullscreen}
-                className="absolute right-4 top-4 z-20 border border-wuxia-gold/40 bg-black/50 px-3 py-1 text-xs md:text-sm font-serif tracking-[0.2em] text-wuxia-gold hover:bg-black/70 transition-colors"
-                style={{
-                    fontFamily: 'var(--ui-按钮-font-family, inherit)',
-                    fontSize: 'var(--ui-按钮-font-size, 14px)',
-                    lineHeight: 'var(--ui-按钮-line-height, 1.2)'
-                }}
+                className="absolute right-4 top-4 z-20 w-9 h-9 flex items-center justify-center rounded-full border border-ui-border bg-ui-base/50 text-ui-accent hover:bg-ui-base/70 hover:border-ui-accent/50 transition-colors"
                 title="切换全屏"
             >
-                全屏
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 8.25M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15.75M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 8.25M20.25 20.25h-4.5m4.5 0v-4.5m0 4.5L15 15.75" />
+                </svg>
             </button>
+
+            {/* 主题切换 */}
+            <ThemeToggle className="absolute right-20 top-4 z-20 p-2 rounded border border-ui-border bg-ui-base/50 text-ui-accent hover:bg-ui-base/70 hover:text-ui-accent-hover transition-colors" />
 
             {/* Main Title Area */}
             <div className="relative z-10 flex flex-col items-center mb-16 animate-fadeIn">
-                 {/* Decorative Circle/Moon */}
-                 <div className="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-wuxia-gold/5 blur-3xl"></div>
-                 
                  <h1
                     onClick={requestBrowserFullscreen}
-                    className="text-7xl md:text-9xl font-black font-serif text-transparent bg-clip-text bg-gradient-to-b from-gray-100 to-gray-500 tracking-[0.1em] drop-shadow-2xl select-none mb-6 text-center cursor-pointer"
-                    style={{
-                        fontFamily: 'var(--ui-页面标题-font-family, inherit)',
-                        fontSize: 'var(--ui-页面标题-font-size, clamp(3rem,8vw,6rem))',
-                        lineHeight: 'var(--ui-页面标题-line-height, 1.2)',
-                        fontStyle: 'var(--ui-页面标题-font-style, normal)'
-                    }}
+                    className="font-display font-normal text-ui-text-primary tracking-[0.1em] select-none text-center cursor-pointer"
+                    style={{ fontSize: 'clamp(3.5rem, 9vw, 6rem)' }}
                     title="点击切换全屏"
                  >
-                    墨色江湖
+                    寰宇沙盒
                  </h1>
-                 
-                 <div className="flex items-center gap-6 opacity-80">
-                     <div className="h-px w-16 bg-gradient-to-r from-transparent to-wuxia-red"></div>
-                     <h2 className="text-xl md:text-2xl font-serif text-wuxia-red tracking-[0.5em] uppercase font-bold text-shadow-sm" style={{ fontFamily: 'var(--ui-分组标题-font-family, inherit)', lineHeight: 'var(--ui-分组标题-line-height, 1.35)' }}>
-                        无尽武林
-                     </h2>
-                     <div className="h-px w-16 bg-gradient-to-l from-transparent to-wuxia-red"></div>
-                 </div>
+                 <p className="text-[10px] text-ui-text-muted tracking-[0.3em] uppercase mt-2">Universal Sandbox</p>
             </div>
 
             {/* Menu Options */}
-            <div className="relative z-10 flex flex-col gap-6 w-64 animate-slide-in delay-100">
-                <GameButton onClick={onStart} variant="primary" className="text-lg py-4 shadow-lg">
-                    踏入江湖
-                </GameButton>
+            <div className="relative z-10 flex flex-col gap-4 w-64 max-w-md animate-slide-in delay-100">
+                <Button onClick={onStart} variant="primary" className="text-lg py-4 shadow-lg">
+                    新辟寰宇
+                </Button>
                 
-                <GameButton 
+                <Button 
                     onClick={onLoad} 
                     variant="secondary" 
                     className={`text-lg py-4 shadow-lg ${!hasSave ? 'opacity-50 cursor-not-allowed grayscale' : ''}`} 
                     disabled={!hasSave}
                 >
-                    重入江湖
-                </GameButton>
+                    复启寰宇
+                </Button>
 
-                <GameButton onClick={onImageManager} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-90 hover:opacity-100">
+                <Button onClick={onImageManager} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-90 hover:opacity-100">
                     图片管理
-                </GameButton>
+                </Button>
 
-                <GameButton onClick={onWorldbookManager} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-90 hover:opacity-100">
+                <Button onClick={onWorldbookManager} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-90 hover:opacity-100">
                     世界书管理
-                </GameButton>
+                </Button>
 
-                <GameButton onClick={onNovelDecomposition} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-90 hover:opacity-100">
+                <Button onClick={onNovelDecomposition} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-90 hover:opacity-100">
                     小说分解
-                </GameButton>
+                </Button>
 
-                <GameButton onClick={onSettings} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-80 hover:opacity-100">
+                <Button onClick={onSettings} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-80 hover:opacity-100">
                     设置
-                </GameButton>
+                </Button>
             </div>
 
             {/* Footer */}
-            <div className="absolute bottom-8 text-[10px] text-gray-600 font-mono tracking-[0.3em] opacity-60" style={{ fontFamily: 'var(--ui-等宽信息-font-family, inherit)', fontSize: 'var(--ui-等宽信息-font-size, 12px)', lineHeight: 'var(--ui-等宽信息-line-height, 1.45)' }}>
+            <div className="absolute bottom-8 text-[10px] text-ui-text-muted font-mono tracking-[0.3em] opacity-60">
                 VER 0.0.1 ALPHA
             </div>
             
-            {/* Ink Drops Decoration */}
-            <div className="absolute top-10 right-20 w-32 h-32 bg-black/50 rounded-full blur-2xl opacity-40"></div>
-            <div className="absolute bottom-20 left-10 w-48 h-48 bg-black/60 rounded-full blur-3xl opacity-30"></div>
+
         </div>
     );
 };

@@ -49,8 +49,8 @@ const 去重可见信息条目 = (
         const existingIndex = indexMap.get(key);
         if (typeof existingIndex === 'number') {
             ordered[existingIndex] = {
-                ...ordered[existingIndex],
-                信息可见性: 合并信息可见性(ordered[existingIndex].信息可见性, item.信息可见性)
+                ...ordered[existingIndex]!,
+                信息可见性: 合并信息可见性(ordered[existingIndex]!.信息可见性, item.信息可见性)
             };
             continue;
         }
@@ -391,14 +391,14 @@ export const 根据章节生成分段列表 = (dataset: 小说拆分数据集结
     for (let index = 0; index < chapterList.length; index += groupSize) {
         const group = chapterList.slice(index, index + groupSize);
         if (group.length <= 0) continue;
-        const 起始章序号 = group[0].序号;
-        const 结束章序号 = group[group.length - 1].序号;
+        const 起始章序号 = group[0]!.序号;
+        const 结束章序号 = group[group.length - 1]!.序号;
         const 原文内容 = group
             .map((item) => 去空白(item.内容 || ''))
             .filter(Boolean)
             .join('\n\n');
-        const startTitle = 规范化标题(group[0].标题 || '').trim() || `章节 ${起始章序号}`;
-        const endTitle = 规范化标题(group[group.length - 1].标题 || '').trim() || `章节 ${结束章序号}`;
+        const startTitle = 规范化标题(group[0]!.标题 || '').trim() || `章节 ${起始章序号}`;
+        const endTitle = 规范化标题(group[group.length - 1]!.标题 || '').trim() || `章节 ${结束章序号}`;
         const 标题 = group.length === 1
             ? startTitle
             : startTitle === endTitle

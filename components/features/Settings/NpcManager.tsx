@@ -24,11 +24,11 @@ const 图片槽位列表: Array<{ key: 图片槽位类型; label: string }> = [
     { key: '屁穴', label: '屁穴' }
 ];
 
-const 卡片样式 = 'rounded-2xl border border-gray-800/80 bg-black/25 p-4 md:p-5';
-const 输入框样式 = 'w-full rounded-xl border border-gray-700/80 bg-black/40 px-3 py-2 text-sm text-gray-200 outline-none transition-colors focus:border-wuxia-gold/50';
-const 小标题样式 = 'text-xs tracking-[0.22em] text-gray-500';
-const 次级按钮样式 = 'rounded-lg border border-gray-700/80 px-3 py-2 text-xs text-gray-300 transition-colors hover:border-wuxia-gold/40 hover:text-wuxia-gold';
-const 主按钮样式 = 'rounded-lg border border-wuxia-gold/50 bg-wuxia-gold/10 px-3 py-2 text-xs text-wuxia-gold transition-colors hover:bg-wuxia-gold/20';
+const 卡片样式 = 'rounded-2xl border border-ui-border/80 bg-ui-base/25 p-4 md:p-5';
+const 输入框样式 = 'w-full rounded-xl border border-gray-700/80 bg-ui-base/40 px-3 py-2 text-sm text-gray-200 outline-none transition-colors focus:border-ui-accent/50';
+const 小标题样式 = 'text-xs tracking-[0.22em] text-ui-text-muted';
+const 次级按钮样式 = 'rounded-lg border border-gray-700/80 px-3 py-2 text-xs text-ui-text-secondary transition-colors hover:border-ui-accent/40 hover:text-ui-accent';
+const 主按钮样式 = 'rounded-lg border border-ui-accent/50 bg-ui-accent/10 px-3 py-2 text-xs text-ui-accent transition-colors hover:bg-ui-accent/20';
 
 const 读取JSON = <T,>(text: string, fallback: T): T => {
     try {
@@ -221,8 +221,8 @@ const NpcManager: React.FC<Props> = ({
             <div className={卡片样式}>
                 <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                     <div>
-                        <div className="text-lg font-bold text-paper-white">NPC 管理</div>
-                        <div className="mt-1 text-sm text-gray-500">直接编辑当前会话中的 NPC 完整数据，并手动上传头像、立绘、背景与私密部位图片。</div>
+                        <div className="text-lg font-bold text-ui-text-primary">NPC 管理</div>
+                        <div className="mt-1 text-sm text-ui-text-muted">直接编辑当前会话中的 NPC 完整数据，并手动上传头像、立绘、背景与私密部位图片。</div>
                     </div>
                     <button type="button" onClick={handleCreateNpc} className={`${主按钮样式} w-full sm:w-auto`}>
                         新增 NPC
@@ -233,12 +233,12 @@ const NpcManager: React.FC<Props> = ({
             <div className="grid gap-4 xl:grid-cols-[280px_minmax(0,1fr)]">
                 <div className={卡片样式}>
                     <div className="mb-3 flex items-center justify-between">
-                        <div className="text-sm font-bold text-wuxia-gold">当前 NPC</div>
-                        <div className="text-xs text-gray-500">{list.length} 名</div>
+                        <div className="text-sm font-bold text-ui-accent">当前 NPC</div>
+                        <div className="text-xs text-ui-text-muted">{list.length} 名</div>
                     </div>
                     <div className="space-y-2 max-h-[36vh] overflow-y-auto custom-scrollbar pr-1 sm:max-h-[70vh]">
                         {list.length === 0 && (
-                            <div className="rounded-xl border border-dashed border-gray-700 p-4 text-sm text-gray-500">
+                            <div className="rounded-xl border border-dashed border-gray-700 p-4 text-sm text-ui-text-muted">
                                 当前没有 NPC，可直接新建。
                             </div>
                         )}
@@ -249,16 +249,16 @@ const NpcManager: React.FC<Props> = ({
                                 onClick={() => setSelectedNpcId(npc.id)}
                                 className={`w-full rounded-xl border px-3 py-3 text-left transition-colors ${
                                     selectedNpc?.id === npc.id
-                                        ? 'border-wuxia-gold/60 bg-wuxia-gold/10'
-                                        : 'border-gray-800/80 bg-black/20 hover:border-gray-600'
+                                        ? 'border-ui-accent/60 bg-ui-accent/10'
+                                        : 'border-ui-border/80 bg-ui-base/20 hover:border-gray-600'
                                 }`}
                             >
-                                <div className="text-sm font-bold text-paper-white">{npc.姓名 || npc.id}</div>
-                                <div className="mt-1 text-xs text-gray-500">{npc.身份 || '未填写身份'}</div>
-                                <div className="mt-2 flex flex-wrap gap-2 text-[10px] text-gray-400">
+                                <div className="text-sm font-bold text-ui-text-primary">{npc.姓名 || npc.id}</div>
+                                <div className="mt-1 text-xs text-ui-text-muted">{npc.身份 || '未填写身份'}</div>
+                                <div className="mt-2 flex flex-wrap gap-2 text-[10px] text-ui-text-muted">
                                     <span>好感 {npc.好感度 ?? 0}</span>
                                     <span>{npc.关系状态 || '未定义关系'}</span>
-                                    {npc.是否主要角色 && <span className="text-wuxia-gold">主角团</span>}
+                                    {npc.是否主要角色 && <span className="text-ui-accent">主角团</span>}
                                 </div>
                             </button>
                         ))}
@@ -307,8 +307,8 @@ const NpcManager: React.FC<Props> = ({
                     <div className={卡片样式}>
                         <div className="mb-3 flex items-center justify-between">
                             <div>
-                                <div className="text-sm font-bold text-paper-white">图片槽位</div>
-                                <div className="mt-1 text-xs text-gray-500">
+                                <div className="text-sm font-bold text-ui-text-primary">图片槽位</div>
+                                <div className="mt-1 text-xs text-ui-text-muted">
                                     上传后的图片会直接写入 NPC 图片档案并绑定对应槽位。
                                     {是否男性NPC ? '男性 NPC 默认隐藏私密部位上传槽。' : ''}
                                 </div>
@@ -320,17 +320,17 @@ const NpcManager: React.FC<Props> = ({
                                 const record = 当前槽位图片(slot.key);
                                 const imageSrc = 获取图片展示地址(record);
                                 return (
-                                    <div key={slot.key} className="rounded-xl border border-gray-800/80 bg-black/20 p-3">
+                                    <div key={slot.key} className="rounded-xl border border-ui-border/80 bg-ui-base/20 p-3">
                                         <div className="mb-2 flex items-center justify-between">
-                                            <div className="text-xs font-bold tracking-[0.2em] text-gray-400">{slot.label}</div>
+                                            <div className="text-xs font-bold tracking-[0.2em] text-ui-text-muted">{slot.label}</div>
                                             <button type="button" onClick={() => handleTriggerUpload(slot.key)} className={次级按钮样式}>
                                                 上传
                                             </button>
                                         </div>
                                         {imageSrc ? (
-                                            <img src={imageSrc} alt={slot.label} className="h-40 w-full rounded-lg border border-wuxia-gold/20 object-cover" />
+                                            <img src={imageSrc} alt={slot.label} className="h-40 w-full rounded-lg border border-ui-accent/20 object-cover" />
                                         ) : (
-                                            <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-gray-700 text-xs text-gray-500">
+                                            <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-gray-700 text-xs text-ui-text-muted">
                                                 暂无图片
                                             </div>
                                         )}
@@ -343,11 +343,11 @@ const NpcManager: React.FC<Props> = ({
                     <div className={卡片样式}>
                         <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                             <div>
-                                <div className="text-sm font-bold text-paper-white">总结记忆预览</div>
-                                <div className="mt-1 text-xs text-gray-500">总结记忆由应用层维护，用于上下文压缩、社交展示和存档延续。</div>
+                                <div className="text-sm font-bold text-ui-text-primary">总结记忆预览</div>
+                                <div className="mt-1 text-xs text-ui-text-muted">总结记忆由应用层维护，用于上下文压缩、社交展示和存档延续。</div>
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
-                                <div className="text-xs text-gray-500">
+                                <div className="text-xs text-ui-text-muted">
                                     原始 {memoryDraftList.length} 条 / 已总结 {记忆展示结果.总结记忆.length} 段
                                 </div>
                                 <button
@@ -363,39 +363,39 @@ const NpcManager: React.FC<Props> = ({
                         <div className="space-y-3">
                             {记忆展示结果.总结记忆.length > 0 ? (
                                 记忆展示结果.总结记忆.map((item) => (
-                                    <div key={`summary-${item.标签}`} className="rounded-xl border border-wuxia-gold/20 bg-wuxia-gold/5 p-3">
-                                        <div className="flex flex-wrap items-center gap-2 text-xs text-wuxia-gold">
+                                    <div key={`summary-${item.标签}`} className="rounded-xl border border-ui-accent/20 bg-ui-accent/5 p-3">
+                                        <div className="flex flex-wrap items-center gap-2 text-xs text-ui-accent">
                                             <span className="font-mono">{item.标签}</span>
                                             <span className="font-mono">{item.索引范围}</span>
                                             <span className="font-mono">{item.时间}</span>
-                                            <span className="text-gray-500">共 {item.条数} 条</span>
+                                            <span className="text-ui-text-muted">共 {item.条数} 条</span>
                                         </div>
-                                        <div className="mt-2 text-sm leading-relaxed text-gray-300">{item.内容}</div>
+                                        <div className="mt-2 text-sm leading-relaxed text-ui-text-secondary">{item.内容}</div>
                                     </div>
                                 ))
                             ) : (
-                                <div className="rounded-xl border border-dashed border-gray-700 p-4 text-sm text-gray-500">
+                                <div className="rounded-xl border border-dashed border-gray-700 p-4 text-sm text-ui-text-muted">
                                     当前还没有已沉淀的总结记忆。
                                 </div>
                             )}
                             <div className="rounded-xl border border-cyan-900/40 bg-cyan-950/10 p-3">
-                                <div className="text-xs text-wuxia-cyan font-bold tracking-[0.18em]">待总结批次预览</div>
+                                <div className="text-xs text-ui-info font-bold tracking-[0.18em]">待总结批次预览</div>
                                 {待总结候选 ? (
                                     <div className="mt-2 space-y-2">
-                                        <div className="text-xs text-gray-400">
+                                        <div className="text-xs text-ui-text-muted">
                                             将提炼前 {待总结候选.批次条数} 条，时间范围 {待总结候选.起始时间} - {待总结候选.结束时间}，保留后续 {待总结候选.预留原始条数} 条原始记忆。
                                         </div>
                                         <div className="max-h-40 space-y-2 overflow-y-auto custom-scrollbar pr-1">
                                             {待总结候选.批次.map((item, index) => (
-                                                <div key={`pending-${index}`} className="rounded-lg border border-cyan-900/30 bg-black/20 p-2">
+                                                <div key={`pending-${index}`} className="rounded-lg border border-cyan-900/30 bg-ui-base/20 p-2">
                                                     <div className="text-[11px] text-cyan-400 font-mono">[{index}] {item.时间 || '未知时间'}</div>
-                                                    <div className="mt-1 text-sm text-gray-300 leading-relaxed">{item.内容}</div>
+                                                    <div className="mt-1 text-sm text-ui-text-secondary leading-relaxed">{item.内容}</div>
                                                 </div>
                                             ))}
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="mt-2 text-sm text-gray-500">
+                                    <div className="mt-2 text-sm text-ui-text-muted">
                                         当前原始记忆不足，暂不生成手动总结批次。
                                     </div>
                                 )}
@@ -406,8 +406,8 @@ const NpcManager: React.FC<Props> = ({
                     <div className={卡片样式}>
                         <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                             <div>
-                                <div className="text-sm font-bold text-paper-white">记忆编辑</div>
-                                <div className="mt-1 text-xs text-gray-500">逐条编辑 NPC 记忆；完整 JSON 区不再承担 `记忆` 字段编辑。</div>
+                                <div className="text-sm font-bold text-ui-text-primary">记忆编辑</div>
+                                <div className="mt-1 text-xs text-ui-text-muted">逐条编辑 NPC 记忆；完整 JSON 区不再承担 `记忆` 字段编辑。</div>
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 <button type="button" onClick={全部展开记忆} className={次级按钮样式}>
@@ -420,16 +420,16 @@ const NpcManager: React.FC<Props> = ({
                         </div>
                         <div className="space-y-3 max-h-[52vh] overflow-y-auto custom-scrollbar pr-1 sm:max-h-[60vh]">
                             {memoryDraftList.length === 0 && (
-                                <div className="rounded-xl border border-dashed border-gray-700 p-4 text-sm text-gray-500">
+                                <div className="rounded-xl border border-dashed border-gray-700 p-4 text-sm text-ui-text-muted">
                                     当前没有记忆条目，可手动新增。
                                 </div>
                             )}
                             {memoryDraftList.map((memory, index) => (
-                                <div key={`memory-${index}`} className="rounded-xl border border-gray-800/80 bg-black/20 p-3">
+                                <div key={`memory-${index}`} className="rounded-xl border border-ui-border/80 bg-ui-base/20 p-3">
                                     <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                                         <button type="button" onClick={() => 切换记忆折叠(index)} className="min-w-0 flex-1 text-left">
-                                            <div className="text-xs tracking-[0.2em] text-gray-500">记忆 #{index + 1}</div>
-                                            <div className="mt-1 truncate text-sm text-paper-white">
+                                            <div className="text-xs tracking-[0.2em] text-ui-text-muted">记忆 #{index + 1}</div>
+                                            <div className="mt-1 truncate text-sm text-ui-text-primary">
                                                 {memory?.时间 || '未填写时间'}
                                                 {(memory?.时间 || memory?.内容) ? ' · ' : ''}
                                                 {memory?.内容 || '未填写内容'}
@@ -480,8 +480,8 @@ const NpcManager: React.FC<Props> = ({
                     <div className={卡片样式}>
                         <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <div className="text-sm font-bold text-paper-white">完整 NPC JSON</div>
-                                <div className="mt-1 text-xs text-gray-500">可直接编辑除 `记忆` 外的全部字段，包括关系网、私密字段、子宫档案、装备背包等。</div>
+                                <div className="text-sm font-bold text-ui-text-primary">完整 NPC JSON</div>
+                                <div className="mt-1 text-xs text-ui-text-muted">可直接编辑除 `记忆` 外的全部字段，包括关系网、私密字段、子宫档案、装备背包等。</div>
                             </div>
                             <div className="flex flex-col gap-2 sm:flex-row">
                                 <button type="button" onClick={() => {

@@ -289,7 +289,7 @@ const 读取章节范围文本 = (segment: 小说拆分数据集结构['分段�
         .trim()
         .replace(/\s*[-~～—]+\s*/gu, '-');
     if (!raw || /^[-~～—]/u.test(raw)) {
-        return 构建章节标签(segment).split('｜')[0];
+        return 构建章节标签(segment).split('｜')[0]!;
     }
     return raw;
 };

@@ -23,31 +23,31 @@ const MobileTask: React.FC<Props> = ({ tasks, onDeleteTask, onClose }) => {
 
     const getStatusColor = (status: string) => {
         switch (status) {
-            case '进行中': return 'text-wuxia-gold';
+            case '进行中': return 'text-ui-accent';
             case '可提交': return 'text-green-400';
-            case '已完成': return 'text-gray-400';
+            case '已完成': return 'text-ui-text-muted';
             case '已失败': return 'text-red-500';
-            default: return 'text-gray-500';
+            default: return 'text-ui-text-muted';
         }
     };
 
     const getTypeLabelColor = (type: string) => {
         switch (type) {
-            case '主线': return 'bg-wuxia-red/20 text-wuxia-red border-wuxia-red/50';
+            case '主线': return 'bg-ui-danger/20 text-ui-danger border-ui-danger/50';
             case '支线': return 'bg-blue-900/20 text-blue-300 border-blue-900/50';
             case '门派': return 'bg-green-900/20 text-green-300 border-green-900/50';
-            default: return 'bg-gray-800 text-gray-400 border-gray-700';
+            default: return 'bg-ui-elevated text-ui-text-muted border-gray-700';
         }
     };
 
     return (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ink-black/95 border border-wuxia-gold/30 w-full max-w-[620px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
-                <div className="h-12 shrink-0 border-b border-gray-800/60 bg-black/40 flex items-center justify-between px-4">
-                    <h3 className="text-wuxia-gold font-serif font-bold text-base tracking-[0.3em]">江湖传书</h3>
+        <div className="fixed inset-0 bg-ui-base/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[620px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+                <div className="h-12 shrink-0 border-b border-ui-border/60 bg-ui-base/40 flex items-center justify-between px-4">
+                    <h3 className="text-ui-accent font-sans font-bold text-base tracking-[0.3em]">江湖传书</h3>
                     <button
                         onClick={onClose}
-                        className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-wuxia-red hover:border-wuxia-red transition-all"
+                        className="w-8 h-8 flex items-center justify-center rounded-full bg-ui-base/50 border border-gray-700 text-ui-text-muted hover:text-ui-danger hover:border-ui-danger transition-all"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -55,7 +55,7 @@ const MobileTask: React.FC<Props> = ({ tasks, onDeleteTask, onClose }) => {
                     </button>
                 </div>
 
-                <div className="border-b border-gray-800/60 bg-black/30 px-3 py-2 overflow-x-auto no-scrollbar">
+                <div className="border-b border-ui-border/60 bg-ui-base/30 px-3 py-2 overflow-x-auto no-scrollbar">
                     <div className="flex gap-2">
                         {['全部', '主线', '支线', '门派', '奇遇'].map(t => (
                             <button
@@ -63,8 +63,8 @@ const MobileTask: React.FC<Props> = ({ tasks, onDeleteTask, onClose }) => {
                                 onClick={() => { setFilter(t as any); setSelectedIdx(0); }}
                                 className={`px-3 py-1.5 text-[11px] rounded-full border transition-colors ${
                                     filter === t
-                                        ? 'bg-wuxia-gold/15 text-wuxia-gold border-wuxia-gold'
-                                        : 'text-gray-500 border-gray-800'
+                                        ? 'bg-ui-accent/15 text-ui-accent border-ui-accent'
+                                        : 'text-ui-text-muted border-ui-border'
                                 }`}
                             >
                                 {t}
@@ -75,11 +75,11 @@ const MobileTask: React.FC<Props> = ({ tasks, onDeleteTask, onClose }) => {
 
                 <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4 space-y-4 bg-ink-wash/5">
                     {currentTask ? (
-                        <div className="bg-black/40 border border-gray-800 rounded-xl p-4 space-y-3">
+                        <div className="bg-ui-base/40 border border-ui-border rounded-xl p-4 space-y-3">
                             <div className="flex items-start justify-between gap-3">
                                 <div>
-                                    <div className="text-lg text-wuxia-gold font-serif font-bold">{currentTask.标题}</div>
-                                    <div className="text-[10px] text-gray-500 mt-1">发布人 {currentTask.发布人} · {currentTask.发布地点}</div>
+                                    <div className="text-lg text-ui-accent font-sans font-bold">{currentTask.标题}</div>
+                                    <div className="text-[10px] text-ui-text-muted mt-1">发布人 {currentTask.发布人} · {currentTask.发布地点}</div>
                                 </div>
                                 <div className="flex items-start gap-2">
                                     {onDeleteTask && currentTaskOriginalIndex >= 0 && (
@@ -100,10 +100,10 @@ const MobileTask: React.FC<Props> = ({ tasks, onDeleteTask, onClose }) => {
                                     <div className={`text-[11px] ${getStatusColor(currentTask.当前状态)}`}>{currentTask.当前状态}</div>
                                 </div>
                             </div>
-                            <div className="text-[10px] text-gray-500">
-                                推荐境界 <span className="text-wuxia-cyan">{currentTask.推荐境界}</span>
+                            <div className="text-[10px] text-ui-text-muted">
+                                推荐境界 <span className="text-ui-info">{currentTask.推荐境界}</span>
                             </div>
-                            <p className="text-sm text-gray-300 font-serif leading-relaxed">“{currentTask.描述}”</p>
+                            <p className="text-sm text-ui-text-secondary font-sans leading-relaxed">“{currentTask.描述}”</p>
                             <div className="flex gap-2 flex-wrap">
                                 <span className={`text-[9px] px-2 py-0.5 rounded border ${getTypeLabelColor(currentTask.类型)}`}>{currentTask.类型}</span>
                             </div>
@@ -113,27 +113,27 @@ const MobileTask: React.FC<Props> = ({ tasks, onDeleteTask, onClose }) => {
                     )}
 
                     {currentTask && (
-                        <div className="bg-black/40 border border-gray-800 rounded-xl p-4 space-y-3">
-                            <div className="text-[10px] text-gray-500 uppercase tracking-widest">当前目标</div>
+                        <div className="bg-ui-base/40 border border-ui-border rounded-xl p-4 space-y-3">
+                            <div className="text-[10px] text-ui-text-muted uppercase tracking-widest">当前目标</div>
                             {currentObjectives.map((obj, i) => (
                                 <div key={i} className="flex items-center gap-3">
                                     <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${
-                                        obj.完成状态 ? 'bg-wuxia-gold border-wuxia-gold text-black' : 'border-gray-600 text-transparent'
+                                        obj.完成状态 ? 'bg-ui-accent border-ui-accent text-black' : 'border-gray-600 text-transparent'
                                     }`}>
                                         ✓
                                     </div>
                                     <div className="flex-1">
-                                        <div className={`text-[11px] ${obj.完成状态 ? 'text-gray-500 line-through' : 'text-gray-200'}`}>
+                                        <div className={`text-[11px] ${obj.完成状态 ? 'text-ui-text-muted line-through' : 'text-gray-200'}`}>
                                             {obj.描述}
                                         </div>
-                                        <div className="mt-1 h-1.5 w-full bg-gray-900 rounded-full overflow-hidden">
+                                        <div className="mt-1 h-1.5 w-full bg-ui-base rounded-full overflow-hidden">
                                             <div
-                                                className={`h-full transition-all duration-500 ${obj.完成状态 ? 'bg-green-500' : 'bg-wuxia-gold'}`}
+                                                className={`h-full transition-all duration-500 ${obj.完成状态 ? 'bg-green-500' : 'bg-ui-accent'}`}
                                                 style={{ width: `${Math.min((obj.当前进度 / (obj.总需进度 || 1)) * 100, 100)}%` }}
                                             ></div>
                                         </div>
                                     </div>
-                                    <div className="text-[10px] font-mono text-gray-500 min-w-[46px] text-right">
+                                    <div className="text-[10px] font-mono text-ui-text-muted min-w-[46px] text-right">
                                         {obj.当前进度}/{obj.总需进度}
                                     </div>
                                 </div>
@@ -149,11 +149,11 @@ const MobileTask: React.FC<Props> = ({ tasks, onDeleteTask, onClose }) => {
                                     key={idx}
                                     onClick={() => setSelectedIdx(idx)}
                                     className={`w-full text-left p-3 border rounded-lg transition-all ${
-                                        isSelected ? 'border-wuxia-gold/50 bg-wuxia-gold/5' : 'border-gray-800 bg-white/[0.02] hover:bg-white/[0.05]'
+                                        isSelected ? 'border-ui-accent/50 bg-ui-accent/5' : 'border-ui-border bg-white/[0.02] hover:bg-white/[0.05]'
                                     }`}
                                 >
                                     <div className="flex justify-between items-start mb-1">
-                                        <span className={`font-bold font-serif text-sm ${isSelected ? 'text-wuxia-gold' : 'text-gray-300'}`}>
+                                        <span className={`font-bold font-sans text-sm ${isSelected ? 'text-ui-accent' : 'text-ui-text-secondary'}`}>
                                             {task.标题}
                                         </span>
                                         <span className={`text-[10px] ${getStatusColor(task.当前状态)}`}>{task.当前状态}</span>
@@ -162,7 +162,7 @@ const MobileTask: React.FC<Props> = ({ tasks, onDeleteTask, onClose }) => {
                                         <span className={`text-[9px] px-1.5 rounded border ${getTypeLabelColor(task.类型)}`}>
                                             {task.类型}
                                         </span>
-                                        <span className="text-[10px] text-gray-500 truncate">
+                                        <span className="text-[10px] text-ui-text-muted truncate">
                                             {task.发布人} · {task.发布地点}
                                         </span>
                                     </div>

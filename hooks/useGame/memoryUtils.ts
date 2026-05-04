@@ -170,8 +170,8 @@ const 从批次提取时间范围 = (batch: string[]): { 起始时间: string; �
         return { 起始时间: '未知时间', 结束时间: '未知时间' };
     }
     return {
-        起始时间: times[0],
-        结束时间: times[times.length - 1]
+        起始时间: times[0]!,
+        结束时间: times[times.length - 1]!
     };
 };
 

@@ -506,7 +506,7 @@ const 从PNG隐写Alpha提取NovelAI文本 = async (blob: Blob): Promise<string>
         const imageData = ctx.getImageData(0, 0, image.width, image.height);
         const alphaLsb = new Uint8Array(image.width * image.height);
         for (let pixelIndex = 0; pixelIndex < alphaLsb.length; pixelIndex += 1) {
-            alphaLsb[pixelIndex] = imageData.data[pixelIndex * 4 + 3] & 1;
+            alphaLsb[pixelIndex] = imageData.data[pixelIndex * 4 + 3]! & 1;
         }
 
         let bitOffset = 0;
@@ -516,7 +516,7 @@ const 从PNG隐写Alpha提取NovelAI文本 = async (blob: Blob): Promise<string>
             for (let i = 0; i < 8; i += 1) {
                 const convertedOffset = (bitOffset % image.height) * image.width + Math.floor(bitOffset / image.height);
                 if (convertedOffset >= alphaLsb.length) return null;
-                byte |= alphaLsb[convertedOffset] << (7 - i);
+                byte |= alphaLsb[convertedOffset]! << (7 - i);
                 bitOffset += 1;
             }
             return byte;
@@ -682,7 +682,7 @@ const 归一化NAI角色Caption首项 = (text: string): string => {
         if (source === '1man') return 'man';
         return first;
     })();
-    return 去重提示词片段([normalizedFirst, ...rest]).join(', ');
+    return 去重提示词片段([normalizedFirst!, ...rest]).join(', ');
 };
 
 const 是NAIV4角色起始Token = (token: string): boolean => {
@@ -758,9 +758,9 @@ const 拆分NAIV4提示结构 = (prompt: string): {
         };
     }
     const [baseCaptionRaw, ...characterSegmentRaws] = segments;
-    const shouldPromoteFirstSegmentToCharacter = characterSegmentRaws.length > 0 && 看起来像NAIV4角色段(baseCaptionRaw);
-    const splitFirstSegment = shouldPromoteFirstSegmentToCharacter ? 拆分NAIV4基础与首角色(baseCaptionRaw) : null;
-    const normalizedBaseCaption = 清理生图词组输出(splitFirstSegment?.baseCaption || baseCaptionRaw);
+    const shouldPromoteFirstSegmentToCharacter = characterSegmentRaws.length > 0 && 看起来像NAIV4角色段(baseCaptionRaw!);
+    const splitFirstSegment = shouldPromoteFirstSegmentToCharacter ? 拆分NAIV4基础与首角色(baseCaptionRaw!) : null;
+    const normalizedBaseCaption = 清理生图词组输出(splitFirstSegment?.baseCaption || baseCaptionRaw!);
     const rawCharacterCaptions = [
         splitFirstSegment?.firstCharacterCaption || '',
         ...characterSegmentRaws
@@ -1405,7 +1405,7 @@ export const 构建最终图片提示词 = (
                         ? '1024x1024'
                         : '1024x1024'
     );
-    let [parsedWidth, parsedHeight] = size.split('x').map((value) => Number(value));
+    let [parsedWidth, parsedHeight] = size.split('x').map((value) => Number(value)) as [number, number];
     if (composition === '头像' && Number.isFinite(parsedWidth) && Number.isFinite(parsedHeight) && parsedWidth > 0 && parsedHeight > 0 && parsedWidth !== parsedHeight) {
         size = '1024x1024';
         parsedWidth = 1024;
@@ -1676,8 +1676,8 @@ const 执行ComfyUI生图 = async (
 ): Promise<图片生成结果> => {
     const baseUrl = 获取ComfyUI基础地址(apiConfig.baseUrl);
     if (!baseUrl) throw new Error('ComfyUI 缺少 API 地址');
-    const [width, height] = size.split('x').map((value) => Number(value));
-    const workflow = 构建ComfyUI工作流(apiConfig.ComfyUI工作流JSON || '', prompt, negativePrompt, width, height, pngParams);
+    const [width, height] = size.split('x').map((value) => Number(value)) as [number, number];
+    const workflow = 构建ComfyUI工作流(apiConfig.ComfyUI工作流JSON || '', prompt, negativePrompt, width!, height!, pngParams);
     const promptEndpoint = 构建图片端点(apiConfig.baseUrl, apiConfig.图片接口路径);
     const enqueueResponse = await fetch(promptEndpoint, {
         method: 'POST',
@@ -2611,10 +2611,10 @@ const 构建NAI基础人数标签 = (segments: string[]): string[] => {
         if (lead && counts[lead] !== undefined) counts[lead] += 1;
     });
     const labels: string[] = [];
-    if (counts['1girl'] > 0) labels.push(counts['1girl'] > 1 ? `${counts['1girl']}girls` : '1girl');
-    if (counts['1boy'] > 0) labels.push(counts['1boy'] > 1 ? `${counts['1boy']}boys` : '1boy');
-    if (counts['1woman'] > 0) labels.push(counts['1woman'] > 1 ? `${counts['1woman']}women` : '1woman');
-    if (counts['1man'] > 0) labels.push(counts['1man'] > 1 ? `${counts['1man']}men` : '1man');
+    if (counts['1girl']! > 0) labels.push(counts['1girl']! > 1 ? `${counts['1girl']}girls` : '1girl');
+    if (counts['1boy']! > 0) labels.push(counts['1boy']! > 1 ? `${counts['1boy']}boys` : '1boy');
+    if (counts['1woman']! > 0) labels.push(counts['1woman']! > 1 ? `${counts['1woman']}women` : '1woman');
+    if (counts['1man']! > 0) labels.push(counts['1man']! > 1 ? `${counts['1man']}men` : '1man');
     return labels;
 };
 

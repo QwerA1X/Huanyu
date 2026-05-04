@@ -1,0 +1,72 @@
+<h2>字体搭配方案</h2>
+<p class="subtitle">当前使用 Inter（西文）+ Noto Sans SC（中文），下面是比较选项</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">A — Inter + 思源黑体</div>
+        <div class="mockup-body" style="padding:16px;font-family:'Inter','Noto Sans SC',sans-serif;line-height:1.6">
+          <div style="font-size:20px;font-weight:700;color:#1A1A1E;margin-bottom:4px">寰宇沙盘 Universal Sandbox</div>
+          <div style="font-size:12px;color:#71717A;margin-bottom:12px;letter-spacing:0.04em">AI DRIVEN · IMMERSIVE · WUXIA</div>
+          <div style="font-size:14px;color:#3F3F46;margin-bottom:6px">万物皆有其位，故事由你书写。</div>
+          <div style="font-size:11px;color:#A1A1AA">The quick brown fox jumps over the lazy dog.</div>
+          <div style="margin-top:10px;padding:8px;background:#F4F4F5;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525B">const world = await sandbox.init()</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Inter + 思源黑体</h3>
+      <p>保持现有配对，中文用 Noto Sans SC / Source Han Sans。稳重可靠，零额外加载成本。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>零改动，已加载</li><li>思源黑体中文字形质量高</li><li>Google Fonts CDN 稳定</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">B — Geist + 阿里巴巴普惠体</div>
+        <div class="mockup-body" style="padding:16px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6">
+          <div style="font-size:20px;font-weight:600;color:#1A1A1E;margin-bottom:4px;letter-spacing:-0.01em">寰宇沙盘 Universal Sandbox</div>
+          <div style="font-size:11px;color:#71717A;margin-bottom:12px;letter-spacing:0.06em;text-transform:uppercase">AI DRIVEN · IMMERSIVE · WUXIA</div>
+          <div style="font-size:14px;color:#3F3F46;margin-bottom:6px">万物皆有其位，故事由你书写。</div>
+          <div style="font-size:11px;color:#A1A1AA">The quick brown fox jumps over the lazy dog.</div>
+          <div style="margin-top:10px;padding:8px;background:#F4F4F5;border-radius:6px;font-family:monospace;font-size:11px;color:#52525B">const world = await sandbox.init()</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Geist + 阿里巴巴普惠体</h3>
+      <p>Geist（Vercel 出品，极简几何感）+ 阿里普惠（现代中文字形，比思源更轻盈）。更有"科技公司"气质。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Geist 几何感强，极简风绝配</li><li>阿里普惠中文更轻盈现代</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>新增 2 个外部字体加载</li><li>阿里普惠需自行托管或 CDN</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">C — System UI 原生栈</div>
+        <div class="mockup-body" style="padding:16px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6">
+          <div style="font-size:20px;font-weight:600;color:#1A1A1E;margin-bottom:4px">寰宇沙盘 Universal Sandbox</div>
+          <div style="font-size:11px;color:#71717A;margin-bottom:12px;letter-spacing:0.04em;text-transform:uppercase">AI DRIVEN · IMMERSIVE · WUXIA</div>
+          <div style="font-size:14px;color:#3F3F46;margin-bottom:6px">万物皆有其位，故事由你书写。</div>
+          <div style="font-size:11px;color:#A1A1AA">The quick brown fox jumps over the lazy dog.</div>
+          <div style="margin-top:10px;padding:8px;background:#F4F4F5;border-radius:6px;font-family:ui-monospace,monospace;font-size:11px;color:#52525B">const world = await sandbox.init()</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — System UI 原生字体栈</h3>
+      <p>西文用系统默认（SF Pro / Segoe UI），中文用系统默认（PingFang / Microsoft YaHei）。零加载，最快渲染。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>零网络请求，瞬间渲染</li><li>各平台原生字体品质高</li><li>无 FOUT 风险</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>不同平台观感略有差异</li><li>缺少"定制感"</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

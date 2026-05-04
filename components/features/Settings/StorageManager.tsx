@@ -3,8 +3,7 @@ import * as dbService from '../../../services/dbService';
 import { 解析ZIP存档文件 } from '../../../services/saveArchiveService';
 import { parseJsonWithRepair } from '../../../utils/jsonRepair';
 import { 设置分类定义表, 设置键, type 设置分类类型 } from '../../../utils/settingsSchema';
-import GameButton from '../../ui/GameButton';
-import ToggleSwitch from '../../ui/ToggleSwitch';
+import { Button, Toggle } from '@/ui';
 
 interface Props {
     requestConfirm?: (options: { title?: string; message: string; confirmText?: string; cancelText?: string; danger?: boolean }) => Promise<boolean>;
@@ -377,21 +376,21 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 <div className={`text-xs px-3 py-2 border rounded ${
                     notice.type === 'success'
                         ? 'border-green-500/40 bg-green-900/20 text-green-300'
-                        : 'border-wuxia-red/40 bg-red-900/20 text-red-300'
+                        : 'border-ui-danger/40 bg-red-900/20 text-red-300'
                 }`}>
                     {notice.text}
                 </div>
             )}
 
-            <div className="bg-black/30 p-5 border border-gray-700/50 rounded-lg">
+            <div className="bg-ui-base/30 p-5 border border-gray-700/50 rounded-lg">
                 <div className="flex justify-between items-end mb-3">
-                    <h4 className="text-wuxia-gold font-serif font-bold">本地存储概览</h4>
-                    <span className="text-xs text-gray-400 font-mono">
+                    <h4 className="text-ui-accent font-sans font-bold">本地存储概览</h4>
+                    <span className="text-xs text-ui-text-muted font-mono">
                         总占用: <span className="text-white font-bold">{formatBytes(info.usage)}</span> / {formatBytes(info.quota)}
                     </span>
                 </div>
 
-                <div className="w-full h-4 bg-gray-900 rounded-full overflow-hidden flex mb-4 border border-gray-800">
+                <div className="w-full h-4 bg-ui-base rounded-full overflow-hidden flex mb-4 border border-ui-border">
                     <div className="h-full bg-blue-600 transition-all duration-500" style={{ width: `${getPercent(info.details.saves)}%` }} title="存档"></div>
                     <div className="h-full bg-purple-500 transition-all duration-500" style={{ width: `${getPercent(info.details.prompts)}%` }} title="提示词"></div>
                     <div className="h-full bg-green-600 transition-all duration-500" style={{ width: `${getPercent(info.details.settings)}%` }} title="其他设置"></div>
@@ -403,43 +402,43 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 <div className="grid grid-cols-3 gap-2 text-center sm:grid-cols-6">
                     <div className="flex flex-col">
                         <span className="text-[10px] text-blue-400 uppercase tracking-wider mb-1">存档</span>
-                        <span className="text-xs font-mono text-gray-300">{formatBytes(info.details.saves)}</span>
+                        <span className="text-xs font-mono text-ui-text-secondary">{formatBytes(info.details.saves)}</span>
                     </div>
                     <div className="flex flex-col">
                         <span className="text-[10px] text-purple-400 uppercase tracking-wider mb-1">提示词</span>
-                        <span className="text-xs font-mono text-gray-300">{formatBytes(info.details.prompts)}</span>
+                        <span className="text-xs font-mono text-ui-text-secondary">{formatBytes(info.details.prompts)}</span>
                     </div>
                     <div className="flex flex-col">
                         <span className="text-[10px] text-green-400 uppercase tracking-wider mb-1">设置</span>
-                        <span className="text-xs font-mono text-gray-300">{formatBytes(info.details.settings)}</span>
+                        <span className="text-xs font-mono text-ui-text-secondary">{formatBytes(info.details.settings)}</span>
                     </div>
                     <div className="flex flex-col">
                         <span className="text-[10px] text-yellow-400 uppercase tracking-wider mb-1">API</span>
-                        <span className="text-xs font-mono text-gray-300">{formatBytes(info.details.api)}</span>
+                        <span className="text-xs font-mono text-ui-text-secondary">{formatBytes(info.details.api)}</span>
                     </div>
                     <div className="flex flex-col">
                         <span className="text-[10px] text-pink-400 uppercase tracking-wider mb-1">图片</span>
-                        <span className="text-xs font-mono text-gray-300">{formatBytes(info.details.imageAssets)}</span>
+                        <span className="text-xs font-mono text-ui-text-secondary">{formatBytes(info.details.imageAssets)}</span>
                     </div>
                     <div className="flex flex-col">
-                        <span className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">缓存</span>
-                        <span className="text-xs font-mono text-gray-300">{formatBytes(info.details.cache)}</span>
+                        <span className="text-[10px] text-ui-text-muted uppercase tracking-wider mb-1">缓存</span>
+                        <span className="text-xs font-mono text-ui-text-secondary">{formatBytes(info.details.cache)}</span>
                     </div>
                 </div>
             </div>
 
-            <div className="bg-black/30 p-5 border border-gray-700/50 rounded-lg space-y-3">
+            <div className="bg-ui-base/30 p-5 border border-gray-700/50 rounded-lg space-y-3">
                 <div className="flex items-end justify-between gap-3">
                     <div>
-                        <h4 className="text-wuxia-gold font-serif font-bold">设置存储清单</h4>
-                        <div className="text-xs text-gray-400 mt-1">
+                        <h4 className="text-ui-accent font-sans font-bold">设置存储清单</h4>
+                        <div className="text-xs text-ui-text-muted mt-1">
                             当前共识别 {managedSettings.length} 项设置。所有条目均来自统一设置 schema，而不是页面硬编码。
                         </div>
                     </div>
                     <button
                         type="button"
                         onClick={() => { void refreshStorageView(); }}
-                        className="px-3 py-1.5 border border-gray-600 bg-black/40 text-xs text-gray-200 hover:bg-gray-800/50 disabled:opacity-50"
+                        className="px-3 py-1.5 border border-gray-600 bg-ui-base/40 text-xs text-ui-text-secondary hover:bg-ui-elevated/50 disabled:opacity-50"
                         disabled={Boolean(runningAction)}
                     >
                         刷新清单
@@ -447,7 +446,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 </div>
 
                 {groupedSettings.length === 0 && (
-                    <div className="text-sm text-gray-500 border border-dashed border-gray-700 rounded px-3 py-4">
+                    <div className="text-sm text-ui-text-muted border border-dashed border-gray-700 rounded px-3 py-4">
                         当前没有已保存的设置项。
                     </div>
                 )}
@@ -456,18 +455,18 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                     {groupedSettings.map(([category, items]) => {
                         const categoryMeta = category === 'unknown' ? null : 设置分类定义表[category];
                         return (
-                            <div key={category} className="border border-gray-700/50 rounded-lg bg-black/20">
+                            <div key={category} className="border border-gray-700/50 rounded-lg bg-ui-base/20">
                                 <div className="px-4 py-3 border-b border-gray-700/50">
-                                    <div className="text-sm text-wuxia-gold font-semibold">
+                                    <div className="text-sm text-ui-accent font-semibold">
                                         {items[0]?.categoryLabel || '未登记项'}
                                     </div>
-                                    <div className="text-[11px] text-gray-500 mt-1">
+                                    <div className="text-[11px] text-ui-text-muted mt-1">
                                         {categoryMeta?.description || '尚未登记到设置 schema 的遗留或调试项。'}
                                     </div>
                                 </div>
                                 <div className="p-3 space-y-3">
                                     {items.map((item) => (
-                                        <div key={item.key} className="border border-gray-800 rounded-lg bg-black/30 p-3">
+                                        <div key={item.key} className="border border-ui-border rounded-lg bg-ui-base/30 p-3">
                                             <div className="flex items-start justify-between gap-3">
                                                 <div className="min-w-0">
                                                     <div className="flex flex-wrap items-center gap-2">
@@ -478,7 +477,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                                                             </span>
                                                         )}
                                                         {!item.known && (
-                                                            <span className="px-2 py-0.5 text-[10px] rounded border border-gray-500/40 text-gray-300 bg-gray-900/30">
+                                                            <span className="px-2 py-0.5 text-[10px] rounded border border-gray-500/40 text-ui-text-secondary bg-ui-base/30">
                                                                 未登记
                                                             </span>
                                                         )}
@@ -488,27 +487,27 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                                                             </span>
                                                         )}
                                                     </div>
-                                                    <div className="text-xs text-gray-400 mt-1">{item.description}</div>
-                                                    <div className="text-[11px] text-gray-500 font-mono mt-2 break-all">{item.key}</div>
+                                                    <div className="text-xs text-ui-text-muted mt-1">{item.description}</div>
+                                                    <div className="text-[11px] text-ui-text-muted font-mono mt-2 break-all">{item.key}</div>
                                                 </div>
                                                 <button
                                                     type="button"
                                                     onClick={() => { void handleDeleteSetting(item); }}
-                                                    className="shrink-0 px-3 py-1.5 border border-wuxia-red/40 bg-black/30 hover:bg-wuxia-red/10 text-xs text-gray-200 disabled:opacity-50"
+                                                    className="shrink-0 px-3 py-1.5 border border-ui-danger/40 bg-ui-base/30 hover:bg-ui-danger/10 text-xs text-ui-text-secondary disabled:opacity-50"
                                                     disabled={Boolean(runningAction)}
                                                 >
                                                     删除
                                                 </button>
                                             </div>
-                                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3 text-[11px] text-gray-400">
-                                                <div className="border border-gray-800 rounded px-2 py-1.5">
-                                                    摘要：<span className="text-gray-200">{item.summary}</span>
+                                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3 text-[11px] text-ui-text-muted">
+                                                <div className="border border-ui-border rounded px-2 py-1.5">
+                                                    摘要：<span className="text-ui-text-secondary">{item.summary}</span>
                                                 </div>
-                                                <div className="border border-gray-800 rounded px-2 py-1.5">
-                                                    大小：<span className="text-gray-200">{formatBytes(item.size)}</span>
+                                                <div className="border border-ui-border rounded px-2 py-1.5">
+                                                    大小：<span className="text-ui-text-secondary">{formatBytes(item.size)}</span>
                                                 </div>
-                                                <div className="border border-gray-800 rounded px-2 py-1.5">
-                                                    更新时间：<span className="text-gray-200">{formatTime(item.updatedAt)}</span>
+                                                <div className="border border-ui-border rounded px-2 py-1.5">
+                                                    更新时间：<span className="text-ui-text-secondary">{formatTime(item.updatedAt)}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -520,31 +519,30 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 </div>
             </div>
 
-            <div className="bg-black/30 p-5 border border-gray-700/50 rounded-lg space-y-3">
-                <h4 className="text-wuxia-gold font-serif font-bold">存档迁移</h4>
-                <div className="text-xs text-gray-400">
+            <div className="bg-ui-base/30 p-5 border border-gray-700/50 rounded-lg space-y-3">
+                <h4 className="text-ui-accent font-sans font-bold">存档迁移</h4>
+                <div className="text-xs text-ui-text-muted">
                     支持导入由本项目导出的 ZIP 存档包或 JSON 存档文件，适用于新设备迁移。
                 </div>
                 <div className="flex items-center justify-between">
-                    <label className="text-sm text-gray-300 select-none">覆盖现有存档后再导入</label>
-                    <ToggleSwitch
+                    <label className="text-sm text-ui-text-secondary select-none">覆盖现有存档后再导入</label>
+                    <Toggle
                         checked={importOverwrite}
                         onChange={setImportOverwrite}
-                        ariaLabel="切换覆盖导入模式"
-                        disabled={Boolean(runningAction)}
+                                               disabled={Boolean(runningAction)}
                     />
                 </div>
-                <div className="text-[11px] text-gray-500">
+                <div className="text-[11px] text-ui-text-muted">
                     关闭时：合并并自动去重。开启时：先清空存档再导入（受存档保护开关限制）。
                 </div>
-                <GameButton
+                <Button
                     onClick={() => { void handleTriggerImportSaves(); }}
                     variant="secondary"
                     className="w-full py-2 text-sm disabled:opacity-50"
                     disabled={Boolean(runningAction)}
                 >
                     {runningAction === 'import_saves' ? '导入中...' : '导入存档'}
-                </GameButton>
+                </Button>
                 <input
                     ref={fileInputRef}
                     type="file"
@@ -554,30 +552,30 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 />
             </div>
 
-            <div className="bg-black/30 p-5 border border-gray-700/50 rounded-lg space-y-3">
-                <h4 className="text-wuxia-gold font-serif font-bold">研发设置模板</h4>
-                <div className="text-xs text-gray-400">
+            <div className="bg-ui-base/30 p-5 border border-gray-700/50 rounded-lg space-y-3">
+                <h4 className="text-ui-accent font-sans font-bold">研发设置模板</h4>
+                <div className="text-xs text-ui-text-muted">
                     导出/导入用于研发迁移的轻量设置模板，仅包含功能开关、模型/API 与文生图相关配置，不包含提示词池和默认提示词文本。
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    <GameButton
+                    <Button
                         onClick={() => { void handleExportDevSettingsTemplate(); }}
                         variant="secondary"
                         className="w-full py-2 text-sm disabled:opacity-50"
                         disabled={Boolean(runningAction)}
                     >
                         {runningAction === 'export_dev_settings_template' ? '导出中...' : '导出研发设置模板'}
-                    </GameButton>
-                    <GameButton
+                    </Button>
+                    <Button
                         onClick={() => { void handleTriggerImportDevSettingsTemplate(); }}
                         variant="secondary"
                         className="w-full py-2 text-sm disabled:opacity-50"
                         disabled={Boolean(runningAction)}
                     >
                         {runningAction === 'import_dev_settings_template' ? '导入中...' : '导入研发设置模板'}
-                    </GameButton>
+                    </Button>
                 </div>
-                <div className="text-[11px] text-gray-500">
+                <div className="text-[11px] text-ui-text-muted">
                     适合跨环境同步“开关 + API 地址/模型/密钥 + 文生图配置”，避免提示词版本被旧存档覆盖。
                 </div>
                 <input
@@ -589,33 +587,30 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 />
             </div>
 
-            <div className="border-t border-gray-800/50 pt-4 mt-auto shrink-0">
+            <div className="border-t border-ui-border/50 pt-4 mt-auto shrink-0">
                 <div className="space-y-3 mb-4">
                     <div className="flex items-center justify-between">
-                        <label className="text-sm text-gray-300 select-none">启用存档保护（禁止删档）</label>
-                        <ToggleSwitch
+                        <label className="text-sm text-ui-text-secondary select-none">启用存档保护（禁止删档）</label>
+                        <Toggle
                             checked={protectSaves}
                             onChange={(next) => { void handleToggleSaveProtection(next); }}
-                            ariaLabel="切换存档保护开关"
-                            disabled={Boolean(runningAction)}
+                                                       disabled={Boolean(runningAction)}
                         />
                     </div>
                     <div className="flex items-center justify-between">
-                        <label className="text-sm text-gray-300 select-none">清理时保留 API 配置</label>
-                        <ToggleSwitch
+                        <label className="text-sm text-ui-text-secondary select-none">清理时保留 API 配置</label>
+                        <Toggle
                             checked={protectApiKey}
                             onChange={setProtectApiKey}
-                            ariaLabel="切换清理时保留 API 配置"
-                            disabled={Boolean(runningAction)}
+                                                       disabled={Boolean(runningAction)}
                         />
                     </div>
                     <div className="flex items-center justify-between">
-                        <label className="text-sm text-gray-300 select-none">清理时保留自定义背景/天赋/开局方案</label>
-                        <ToggleSwitch
+                        <label className="text-sm text-ui-text-secondary select-none">清理时保留自定义背景/天赋/开局方案</label>
+                        <Toggle
                             checked={protectCustomPreset}
                             onChange={setProtectCustomPreset}
-                            ariaLabel="切换清理时保留自定义背景和天赋"
-                            disabled={Boolean(runningAction)}
+                                                       disabled={Boolean(runningAction)}
                         />
                     </div>
                 </div>
@@ -623,7 +618,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     <button
                         type="button"
-                        className="text-left px-3 py-2 border border-wuxia-red/40 bg-black/30 hover:bg-wuxia-red/10 text-xs text-gray-200 disabled:opacity-50"
+                        className="text-left px-3 py-2 border border-ui-danger/40 bg-ui-base/30 hover:bg-ui-danger/10 text-xs text-ui-text-secondary disabled:opacity-50"
                         onClick={handleClearAllSaves}
                         disabled={Boolean(runningAction) || protectSaves}
                     >
@@ -631,7 +626,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                     </button>
                     <button
                         type="button"
-                        className="text-left px-3 py-2 border border-wuxia-red/40 bg-black/30 hover:bg-wuxia-red/10 text-xs text-gray-200 disabled:opacity-50"
+                        className="text-left px-3 py-2 border border-ui-danger/40 bg-ui-base/30 hover:bg-ui-danger/10 text-xs text-ui-text-secondary disabled:opacity-50"
                         onClick={handleClearCache}
                         disabled={Boolean(runningAction)}
                     >
@@ -639,7 +634,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                     </button>
                     <button
                         type="button"
-                        className="text-left px-3 py-2 border border-wuxia-red/40 bg-black/30 hover:bg-wuxia-red/10 text-xs text-gray-200 disabled:opacity-50"
+                        className="text-left px-3 py-2 border border-ui-danger/40 bg-ui-base/30 hover:bg-ui-danger/10 text-xs text-ui-text-secondary disabled:opacity-50"
                         onClick={handleDeleteCustomPreset}
                         disabled={Boolean(runningAction)}
                     >
@@ -647,7 +642,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                     </button>
                     <button
                         type="button"
-                        className="text-left px-3 py-2 border border-wuxia-red/40 bg-black/30 hover:bg-wuxia-red/10 text-xs text-gray-200 disabled:opacity-50"
+                        className="text-left px-3 py-2 border border-ui-danger/40 bg-ui-base/30 hover:bg-ui-danger/10 text-xs text-ui-text-secondary disabled:opacity-50"
                         onClick={handleDeleteImageGallery}
                         disabled={Boolean(runningAction)}
                     >
@@ -655,7 +650,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                     </button>
                     <button
                         type="button"
-                        className="text-left px-3 py-2 border border-wuxia-red/40 bg-black/30 hover:bg-wuxia-red/10 text-xs text-gray-200 disabled:opacity-50"
+                        className="text-left px-3 py-2 border border-ui-danger/40 bg-ui-base/30 hover:bg-ui-danger/10 text-xs text-ui-text-secondary disabled:opacity-50"
                         onClick={handleDeleteImagePrompts}
                         disabled={Boolean(runningAction)}
                     >
@@ -663,7 +658,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                     </button>
                     <button
                         type="button"
-                        className="text-left px-3 py-2 border border-wuxia-red/40 bg-black/30 hover:bg-wuxia-red/10 text-xs text-gray-200 disabled:opacity-50"
+                        className="text-left px-3 py-2 border border-ui-danger/40 bg-ui-base/30 hover:bg-ui-danger/10 text-xs text-ui-text-secondary disabled:opacity-50"
                         onClick={handleClearAllSettings}
                         disabled={Boolean(runningAction)}
                     >
@@ -671,14 +666,14 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                     </button>
                 </div>
 
-                <GameButton
+                <Button
                     onClick={handleClearAll}
                     variant="danger"
                     className="w-full py-2 text-sm disabled:opacity-50 mt-4"
                     disabled={Boolean(runningAction)}
                 >
                     {runningAction === 'clear_all' ? '处理中...' : '清空全部数据 (重置游戏)'}
-                </GameButton>
+                </Button>
                 {protectSaves && (
                     <div className="mt-2 text-[11px] text-emerald-300/90">
                         存档保护已启用，执行“清空全部数据”时将保留全部存档。

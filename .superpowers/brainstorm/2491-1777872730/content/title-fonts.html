@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@200;300;400;500;700&family=Noto+Serif+SC:wght@300;400;500;700&family=LXGW+WenKai:wght@300;400;700&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  body { background:#0E0E12; color:#E8E8EE; font-size:16px; margin:0; padding:24px; }
+  h2 { font-family:'Inter','Noto Sans SC',sans-serif; font-weight:400; font-size:20px; margin-bottom:4px; }
+  .subtitle { font-family:'Inter','Noto Sans SC',sans-serif; font-size:13px; color:#71717A; margin-bottom:32px; }
+  .row { display:flex; align-items:center; gap:16px; padding:20px 0; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .row:last-child { border:none; }
+  .label { width:160px; font-family:'Inter','Noto Sans SC',sans-serif; font-size:14px; color:#A1A1AA; flex-shrink:0; }
+  .preview { font-size:clamp(2.5rem,7vw,5rem); letter-spacing:0.04em; }
+  .meta { font-family:'JetBrains Mono',monospace; font-size:10px; color:#52525B; margin-top:4px; }
+</style>
+</head>
+<body>
+
+<h2>"寰宇沙盘" 字体对比</h2>
+<p class="subtitle">同样的大字标题，切换字体后的气质变化。点击任一选中。</p>
+
+<div class="options">
+  <div class="option" data-choice="noto-sans" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Noto Sans SC · 300 Light</h3>
+      <p style="font-family:'Noto Sans SC',sans-serif;font-weight:300;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:0.04em;margin:0;color:#E8E8EE">寰宇沙盘</p>
+      <p style="font-size:12px;color:#71717A;margin-top:8px">现代无衬线，干净利落，不抢戏。适合"工具感"强的界面。</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="noto-sans-100" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Noto Sans SC · 200 ExtraLight + 宽间距</h3>
+      <p style="font-family:'Noto Sans SC',sans-serif;font-weight:200;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:0.18em;margin:0;color:#D0D0D8">寰  宇  沙  盘</p>
+      <p style="font-size:12px;color:#71717A;margin-top:8px">极细 + 宽松字距。轻盈、透气，有大空间感。</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="noto-serif" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Noto Serif SC · 400 Regular</h3>
+      <p style="font-family:'Noto Serif SC',serif;font-weight:400;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:0.04em;margin:0;color:#E8E8EE">寰宇沙盘</p>
+      <p style="font-size:12px;color:#71717A;margin-top:8px">衬线体但非古风。Regular 字重避免了 SimSun 的"笨重感"，有书卷气但不陈旧。</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="wenkai" onclick="toggleSelect(this)">
+    <div class="letter">D</div>
+    <div class="content">
+      <h3>LXGW WenKai · 400 Regular</h3>
+      <p style="font-family:'LXGW WenKai',cursive;font-weight:400;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:0.04em;margin:0;color:#E8E8EE">寰宇沙盘</p>
+      <p style="font-size:12px;color:#71717A;margin-top:8px">霞鹜文楷，手写感的现代字体。温润、人文、有温度，在极简和个性之间取得平衡。</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="pingfang" onclick="toggleSelect(this)">
+    <div class="letter">E</div>
+    <div class="content">
+      <h3>System UI (苹方 / 微软雅黑) · 300 Light</h3>
+      <p style="font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-weight:300;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:0.04em;margin:0;color:#E8E8EE">寰宇沙盘</p>
+      <p style="font-size:12px;color:#71717A;margin-top:8px">零加载、零 FOUT。各平台原生渲染品质最高，但跨平台一致性一般。</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

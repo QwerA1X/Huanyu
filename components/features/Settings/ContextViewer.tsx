@@ -113,10 +113,10 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
         <div className="h-full flex flex-col space-y-4 animate-fadeIn">
             <div className="flex items-center justify-between">
                 <div>
-                    <h3 className="text-wuxia-gold font-serif font-bold text-lg">
+                    <h3 className="text-ui-accent font-sans font-bold text-lg">
                         {contextPage === 'main' ? '主剧情当前AI上下文' : '回忆API当前AI上下文'}
                     </h3>
-                    <div className="text-[11px] text-gray-500 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <div className="text-[11px] text-ui-text-muted flex flex-wrap items-center gap-x-3 gap-y-1">
                         <span>顺序与类目一览</span>
                         <span>实际上传 Tokens：{pageEstimatedTokens.toLocaleString('en-US')}</span>
                     </div>
@@ -128,7 +128,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                             setMode('all');
                         }}
                         className={`px-3 py-1 text-xs rounded border transition-colors ${
-                            contextPage === 'main' ? 'border-wuxia-gold bg-wuxia-gold/10 text-wuxia-gold' : 'border-gray-700 text-gray-400'
+                            contextPage === 'main' ? 'border-ui-accent bg-ui-accent/10 text-ui-accent' : 'border-gray-700 text-ui-text-muted'
                         }`}
                     >
                         主剧情
@@ -142,8 +142,8 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                         disabled={!hasRecallSections}
                         className={`px-3 py-1 text-xs rounded border transition-colors ${
                             contextPage === 'recall'
-                                ? 'border-wuxia-cyan bg-wuxia-cyan/10 text-wuxia-cyan'
-                                : 'border-gray-700 text-gray-400'
+                                ? 'border-ui-info bg-ui-info/10 text-ui-info'
+                                : 'border-gray-700 text-ui-text-muted'
                         } ${!hasRecallSections ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                         回忆API
@@ -151,7 +151,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                     <button
                         onClick={() => setMode('all')}
                         className={`px-3 py-1 text-xs rounded border transition-colors ${
-                            mode === 'all' ? 'border-wuxia-gold bg-wuxia-gold/10 text-wuxia-gold' : 'border-gray-700 text-gray-400'
+                            mode === 'all' ? 'border-ui-accent bg-ui-accent/10 text-ui-accent' : 'border-gray-700 text-ui-text-muted'
                         }`}
                     >
                         全部内容
@@ -159,7 +159,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                     <button
                         onClick={() => setMode('single')}
                         className={`px-3 py-1 text-xs rounded border transition-colors ${
-                            mode === 'single' ? 'border-wuxia-cyan bg-wuxia-cyan/10 text-wuxia-cyan' : 'border-gray-700 text-gray-400'
+                            mode === 'single' ? 'border-ui-info bg-ui-info/10 text-ui-info' : 'border-gray-700 text-ui-text-muted'
                         }`}
                     >
                         单项查看
@@ -167,8 +167,8 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                 </div>
             </div>
 
-            <div className="bg-black/20 border border-gray-800 rounded-lg px-4 py-3 flex flex-wrap items-center gap-3">
-                <span className="text-[11px] text-gray-400">上下文策略 · 重要角色关键记忆条数 N</span>
+            <div className="bg-ui-base/20 border border-ui-border rounded-lg px-4 py-3 flex flex-wrap items-center gap-3">
+                <span className="text-[11px] text-ui-text-muted">上下文策略 · 重要角色关键记忆条数 N</span>
                 <input
                     type="number"
                     min={1}
@@ -176,12 +176,12 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                     value={重要角色记忆N}
                     disabled={!可保存上下文配置 || 保存中}
                     onChange={(e) => set重要角色记忆N(parseInt(e.target.value) || 20)}
-                    className="bg-black/50 border border-gray-600 p-1 text-white font-mono w-20 text-center focus:border-wuxia-gold outline-none text-xs"
+                    className="bg-ui-base/50 border border-gray-600 p-1 text-white font-mono w-20 text-center focus:border-ui-accent outline-none text-xs"
                 />
                 <button
                     onClick={handleSaveMemoryInContext}
                     disabled={!可保存上下文配置 || 保存中}
-                    className="px-3 py-1 text-xs rounded border border-wuxia-gold/60 text-wuxia-gold hover:bg-wuxia-gold/10 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="px-3 py-1 text-xs rounded border border-ui-accent/60 text-ui-accent hover:bg-ui-accent/10 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                     {保存中 ? '保存中...' : '保存'}
                 </button>
@@ -190,19 +190,19 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] gap-4 flex-1 min-h-0">
-                <div className="bg-black/30 border border-gray-800 rounded-lg overflow-hidden flex flex-col min-h-0">
-                    <div className="px-4 py-2 border-b border-gray-800 text-[11px] text-gray-500 flex items-center justify-between">
+                <div className="bg-ui-base/30 border border-ui-border rounded-lg overflow-hidden flex flex-col min-h-0">
+                    <div className="px-4 py-2 border-b border-ui-border text-[11px] text-ui-text-muted flex items-center justify-between">
                         <span>上下文顺序</span>
                         <span>{pageSections.length} 项</span>
                     </div>
                     <div className="flex-1 overflow-y-auto custom-scrollbar">
                         <table className="w-full text-left border-collapse">
-                            <thead className="bg-white/5 text-[10px] text-gray-500 uppercase font-bold sticky top-0 z-10 backdrop-blur-sm">
+                            <thead className="bg-white/5 text-[10px] text-ui-text-muted uppercase font-bold sticky top-0 z-10 backdrop-blur-sm">
                                 <tr>
-                                    <th className="p-2 w-9 text-center border-b border-gray-800">#</th>
-                                    <th className="p-2 w-14 border-b border-gray-800">类目</th>
-                                    <th className="p-2 border-b border-gray-800">项目</th>
-                                    <th className="p-2 w-20 text-right border-b border-gray-800">上传</th>
+                                    <th className="p-2 w-9 text-center border-b border-ui-border">#</th>
+                                    <th className="p-2 w-14 border-b border-ui-border">类目</th>
+                                    <th className="p-2 border-b border-ui-border">项目</th>
+                                    <th className="p-2 w-20 text-right border-b border-ui-border">上传</th>
                                 </tr>
                             </thead>
                             <tbody className="text-xs font-mono">
@@ -212,7 +212,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                                     return (
                                         <tr
                                             key={item.id}
-                                            className={`border-b border-gray-800/50 transition-colors cursor-pointer ${
+                                            className={`border-b border-ui-border/50 transition-colors cursor-pointer ${
                                                 isActive ? 'bg-white/5' : 'hover:bg-white/5'
                                             }`}
                                             onClick={() => {
@@ -221,9 +221,9 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                                             }}
                                         >
                                             <td className="p-2 text-center text-gray-600">{item.order}</td>
-                                            <td className="p-2 text-gray-400 truncate" title={item.category}>{item.category}</td>
-                                            <td className="p-2 text-gray-300 truncate" title={item.title}>{item.title}</td>
-                                            <td className="p-2 text-right text-gray-500">{estimatedTokens.toLocaleString('en-US')}</td>
+                                            <td className="p-2 text-ui-text-muted truncate" title={item.category}>{item.category}</td>
+                                            <td className="p-2 text-ui-text-secondary truncate" title={item.title}>{item.title}</td>
+                                            <td className="p-2 text-right text-ui-text-muted">{estimatedTokens.toLocaleString('en-US')}</td>
                                         </tr>
                                     );
                                 })}
@@ -232,8 +232,8 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                     </div>
                 </div>
 
-                <div className="bg-black/30 border border-gray-800 rounded-lg flex flex-col min-h-0">
-                    <div className="px-4 py-2 border-b border-gray-800 text-[11px] text-gray-500 flex items-center justify-between">
+                <div className="bg-ui-base/30 border border-ui-border rounded-lg flex flex-col min-h-0">
+                    <div className="px-4 py-2 border-b border-ui-border text-[11px] text-ui-text-muted flex items-center justify-between">
                         <span>
                             {mode === 'all' ? '全部上下文内容' : (selectedSection?.title || '单项内容')}
                         </span>
@@ -244,7 +244,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                         </span>
                     </div>
                     <div className="flex-1 overflow-y-auto custom-scrollbar p-4">
-                        <pre className="whitespace-pre-wrap text-[11px] leading-relaxed text-gray-300">
+                        <pre className="whitespace-pre-wrap text-[11px] leading-relaxed text-ui-text-secondary">
                             {displayContent || '暂无内容'}
                         </pre>
                     </div>

@@ -256,7 +256,7 @@ const 提取候选命令文本 = (text: string): string => {
 
         if (!valueText && (nextLine.startsWith('{') || nextLine.startsWith('['))) {
             consumedUntil += 1;
-            valueText = lines[consumedUntil].trimEnd();
+            valueText = lines[consumedUntil]!.trimEnd();
         }
 
         if (!(valueText.startsWith('{') || valueText.startsWith('['))) {
@@ -266,7 +266,7 @@ const 提取候选命令文本 = (text: string): string => {
         let balance = 计算括号平衡(valueText);
         while (balance > 0 && consumedUntil + 1 < lines.length) {
             consumedUntil += 1;
-            valueText = `${valueText}\n${lines[consumedUntil].trimEnd()}`;
+            valueText = `${valueText}\n${lines[consumedUntil]!.trimEnd()}`;
             balance = 计算括号平衡(valueText);
         }
 
@@ -274,7 +274,7 @@ const 提取候选命令文本 = (text: string): string => {
     };
 
     for (let i = 0; i < rawLines.length; i += 1) {
-        const line = rawLines[i].trim();
+        const line = rawLines[i]!.trim();
         const match = line.match(commandHeaderRegex);
         if (!match) continue;
 
@@ -283,7 +283,7 @@ const 提取候选命令文本 = (text: string): string => {
         let rawValueText = multiLineValue.valueText;
         if (multiLineValue.consumedUntil > i) {
             for (let cursor = i + 1; cursor <= multiLineValue.consumedUntil; cursor += 1) {
-                commandText = `${commandText}\n${rawLines[cursor].trimEnd()}`;
+                commandText = `${commandText}\n${rawLines[cursor]!.trimEnd()}`;
             }
             i = multiLineValue.consumedUntil;
         }
@@ -291,7 +291,7 @@ const 提取候选命令文本 = (text: string): string => {
             let balance = 计算括号平衡(rawValueText);
             while (balance > 0 && i + 1 < rawLines.length) {
                 i += 1;
-                const nextRawLine = rawLines[i];
+                const nextRawLine = rawLines[i]!;
                 commandText = `${commandText}\n${nextRawLine.trimEnd()}`;
                 rawValueText = `${rawValueText}\n${nextRawLine.trimEnd()}`;
                 balance = 计算括号平衡(rawValueText);
@@ -634,7 +634,7 @@ const 解析正文日志 = (body: string): Array<{ sender: string; text: string 
 
         const match = line.match(/^【\s*([^】]+?)\s*】\s*(.*)$/);
         if (match) {
-            const sender = 规范化日志发送者(match[1]);
+            const sender = 规范化日志发送者(match[1]!);
             const text = (match[2] || '').trim();
             current = { sender, text };
             logs.push(current);
@@ -944,7 +944,7 @@ export const 解析命令块 = (commandBlock: string): Array<{ action: 'add' | '
 
         if (!valueText && (nextLine.startsWith('{') || nextLine.startsWith('['))) {
             consumedUntil += 1;
-            valueText = sourceLines[consumedUntil];
+            valueText = sourceLines[consumedUntil]!;
         }
 
         if (!(valueText.startsWith('{') || valueText.startsWith('['))) {
@@ -962,7 +962,7 @@ export const 解析命令块 = (commandBlock: string): Array<{ action: 'add' | '
     };
 
     for (let i = 0; i < lines.length; i += 1) {
-        const line = lines[i];
+        const line = lines[i]!;
         const normalized = line
             .replace(/^\[#\d+\]\s*/i, '')
             .replace(/^#\d+\s*/i, '')
@@ -971,7 +971,7 @@ export const 解析命令块 = (commandBlock: string): Array<{ action: 'add' | '
             .trim();
         const match = normalized.match(/^([^\s=＝:：]+)\s+([^\s=＝:：]+)(?:\s*(?:=|＝|:|：|=>)\s*|\s+)?([\s\S]+)?$/i);
         if (!match) continue;
-        const actionRaw = 归一化命令动作(match[1]);
+        const actionRaw = 归一化命令动作(match[1]!);
         if (!actionRaw) continue;
         const action = (actionRaw === 'sub' ? 'add' : actionRaw) as 'add' | 'set' | 'push' | 'delete';
         const key = (match[2] || '').trim();

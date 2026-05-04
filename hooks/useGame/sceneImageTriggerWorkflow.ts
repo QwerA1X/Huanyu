@@ -253,8 +253,8 @@ export const 创建场景生图触发工作流 = (deps: 场景生图触发工作
         const latestResponse = latestAssistant?.structuredResponse;
         if (!latestResponse) return;
         const bodyText = (Array.isArray(latestResponse.logs) ? latestResponse.logs : [])
-            .map((log) => `${log?.sender || '旁白'}：${log?.text || ''}`)
-            .filter((line) => line.trim().length > 0)
+            .map((log: any) => `${log?.sender || '旁白'}：${log?.text || ''}`)
+            .filter((line: string) => line.trim().length > 0)
             .join('\n');
         if (!bodyText.trim()) return;
         const latestUserInput = (() => {

@@ -9,11 +9,11 @@ interface Props {
 
 const MobileKungfuModal: React.FC<Props> = ({ skills, onClose }) => {
     const safeSkills = Array.isArray(skills) ? skills : [];
-    const [selectedId, setSelectedId] = useState<string | null>(safeSkills.length > 0 ? safeSkills[0].ID : null);
+    const [selectedId, setSelectedId] = useState<string | null>(safeSkills.length > 0 ? safeSkills[0]!.ID : null);
 
     useEffect(() => {
         if (!selectedId || !safeSkills.some((s) => s.ID === selectedId)) {
-            setSelectedId(safeSkills.length > 0 ? safeSkills[0].ID : null);
+            setSelectedId(safeSkills.length > 0 ? safeSkills[0]!.ID : null);
         }
     }, [selectedId, safeSkills]);
 
@@ -24,12 +24,12 @@ const MobileKungfuModal: React.FC<Props> = ({ skills, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ink-black/95 border border-wuxia-gold/30 w-full max-w-[560px] h-[84vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[560px] h-[84vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
                 <div className="h-12 shrink-0 border-b border-gray-800/60 bg-black/40 flex items-center justify-between px-4">
-                    <h3 className="text-wuxia-gold font-serif font-bold text-base tracking-[0.3em]">武学秘籍</h3>
+                    <h3 className="text-ui-accent font-sans font-bold text-base tracking-[0.3em]">武学秘籍</h3>
                     <button
                         onClick={onClose}
-                        className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-wuxia-red hover:border-wuxia-red transition-all"
+                        className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 border border-gray-700 text-gray-400 hover:text-ui-danger hover:border-ui-danger transition-all"
                         title="关闭"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
@@ -49,10 +49,10 @@ const MobileKungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                         key={s.ID}
                                         onClick={() => setSelectedId(s.ID)}
                                         className={`min-w-[130px] p-2 border rounded-lg text-left ${
-                                            selected ? 'border-wuxia-gold/60 bg-wuxia-gold/5' : 'border-gray-800 bg-black/30'
+                                            selected ? 'border-ui-accent/60 bg-ui-accent/5' : 'border-gray-800 bg-black/30'
                                         }`}
                                     >
-                                        <div className={`text-sm font-serif ${getRarityNameClass(s.品质)} ${selected ? 'font-bold' : ''}`}>{s.名称}</div>
+                                        <div className={`text-sm font-sans ${getRarityNameClass(s.品质)} ${selected ? 'font-bold' : ''}`}>{s.名称}</div>
                                         <div className="text-[10px] text-gray-500 flex items-center gap-1.5">
                                             <span>{s.类型} · 第{s.当前重数}重</span>
                                             <span className={`${getRarityStyles(s.品质).text} ${getRarityStyles(s.品质).glow}`}>{s.品质}</span>
@@ -69,7 +69,7 @@ const MobileKungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                             <div className="bg-black/40 border border-gray-800 rounded-xl p-4">
                                 <div className="flex items-center justify-between">
                                     <div>
-                                        <div className={`text-xl font-serif font-bold ${getRarityNameClass(current.品质)}`}>{current.名称}</div>
+                                        <div className={`text-xl font-sans font-bold ${getRarityNameClass(current.品质)}`}>{current.名称}</div>
                                         <div className="text-[10px] text-gray-500 mt-1">{current.来源}</div>
                                     </div>
                                     <div className="text-right text-[10px] text-gray-400">
@@ -99,7 +99,7 @@ const MobileKungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                 </div>
                                 <div className="h-2 bg-gray-900 border border-gray-800 rounded-full overflow-hidden">
                                     <div
-                                        className="h-full bg-wuxia-gold"
+                                        className="h-full bg-ui-accent"
                                         style={{ width: `${Math.min((current.当前熟练度 / Math.max(current.升级经验, 1)) * 100, 100)}%` }}
                                     />
                                 </div>
@@ -117,7 +117,7 @@ const MobileKungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                     <div className="space-y-2">
                                         {current.附带效果.map((e, i) => (
                                             <div key={i} className="border border-gray-800 rounded p-2 text-[11px]">
-                                                <div className="text-wuxia-cyan font-bold">{e.名称}</div>
+                                                <div className="text-ui-accent font-bold">{e.名称}</div>
                                                 <div className="text-gray-400 mt-1">触发 {e.触发概率} · 持续 {e.持续时间}</div>
                                                 <div className="text-gray-500 mt-1">间隔 {e.生效间隔} · 参数 {e.数值参数}</div>
                                             </div>

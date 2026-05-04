@@ -390,7 +390,7 @@ export const 执行世界生成工作流 = async (
         let finalPrompts = 写入或插入提示词(
             updatedPrompts,
             'core_world',
-            updatedPrompts.find((prompt) => prompt.id === 'core_world') || updatedPrompts[0],
+            updatedPrompts.find((prompt) => prompt.id === 'core_world') || updatedPrompts[0]!,
             worldPromptContent
         );
         if (启用修炼体系) {

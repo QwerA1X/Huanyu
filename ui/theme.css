@@ -1,0 +1,73 @@
+/* ===== 寰宇沙盘 — 暖灰极简现代设计系统 ===== */
+/* 本文档为 UI 层的唯一颜色来源。组件内禁止硬编码色值。 */
+
+:root {
+  /* 表面色 (深色默认) */
+  --ui-bg-base:         14 14 18;
+  --ui-bg-elevated:     24 24 30;
+  --ui-bg-overlay:        0  0  0;
+
+  /* 边框 */
+  --ui-border-default:  44 44 52;
+  --ui-border-subtle:   32 32 38;
+  --ui-border-strong:   64 64 74;
+
+  /* 文字 */
+  --ui-text-primary:   250 250 250;
+  --ui-text-secondary: 180 180 190;
+  --ui-text-tertiary:  110 110 118;
+  --ui-text-inverse:    14  14  18;
+
+  /* 品牌色 (暖灰调 accent) */
+  --ui-accent:         140 135 150;
+  --ui-accent-hover:   165 158 175;
+  --ui-accent-muted:    85  82  92;
+
+  /* 语义色 */
+  --ui-success:  74 222 128;
+  --ui-warning: 250 204  21;
+  --ui-danger:  248 113 113;
+  --ui-info:     96 180 250;
+
+  /* 阴影 */
+  --ui-shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --ui-shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --ui-shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.5);
+  --ui-shadow-xl:  0 20px 40px -5px rgb(0 0 0 / 0.6);
+
+  /* 动画 */
+  --ui-duration-fast:   150ms;
+  --ui-duration-normal: 200ms;
+  --ui-duration-slow:   300ms;
+  --ui-easing-soft:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ui-easing-snappy:   cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* 字体 */
+  --ui-font-sans:    "Inter", "Noto Sans SC", system-ui, sans-serif;
+  --ui-font-display: "LXGW WenKai", cursive;
+  --ui-font-mono:    "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+}
+
+/* 浅色覆盖 */
+:root.light {
+  --ui-bg-base:         248 248 246;
+  --ui-bg-elevated:     255 255 255;
+
+  --ui-border-default:  226 226 232;
+  --ui-border-subtle:   240 240 244;
+  --ui-border-strong:   200 200 210;
+
+  --ui-text-primary:     24  24  28;
+  --ui-text-secondary:  100 100 112;
+  --ui-text-tertiary:   170 170 178;
+  --ui-text-inverse:    250 250 250;
+
+  --ui-accent:         105 100 115;
+  --ui-accent-hover:    80  75  90;
+  --ui-accent-muted:   190 185 198;
+
+  --ui-shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.06);
+  --ui-shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.08);
+  --ui-shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --ui-shadow-xl:  0 20px 40px -5px rgb(0 0 0 / 0.12);
+}

@@ -102,7 +102,7 @@ const HistoryViewer: React.FC<Props> = ({ history = [], memorySystem }) => {
 
     return (
         <div className="h-full flex flex-col animate-fadeIn">
-            <h3 className="text-wuxia-gold font-serif font-bold text-lg mb-4 shrink-0">互动历史存档</h3>
+            <h3 className="text-ui-accent font-sans font-bold text-lg mb-4 shrink-0">互动历史存档</h3>
 
             <div className="shrink-0 mb-3">
                 <input
@@ -110,41 +110,41 @@ const HistoryViewer: React.FC<Props> = ({ history = [], memorySystem }) => {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="搜索 名称 / 概括 / 原文"
-                    className="w-full bg-black/40 border border-gray-700 p-2.5 text-sm text-white rounded-md outline-none focus:border-wuxia-gold"
+                    className="w-full bg-ui-base/40 border border-gray-700 p-2.5 text-sm text-white rounded-md outline-none focus:border-ui-accent"
                 />
             </div>
 
-            <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar bg-black/20 border border-gray-800 rounded-lg p-3 space-y-2">
+            <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar bg-ui-base/20 border border-ui-border rounded-lg p-3 space-y-2">
                 {filteredMemories.map((item) => {
                     const key = `${item.名称}-${item.回合}`;
                     const isExpanded = expandedKey === key;
                     return (
-                        <div key={key} className="border border-gray-800/70 rounded-lg bg-black/35 overflow-hidden">
+                        <div key={key} className="border border-ui-border/70 rounded-lg bg-ui-base/35 overflow-hidden">
                             <button
                                 onClick={() => setExpandedKey(prev => prev === key ? null : key)}
-                                className={`w-full text-left px-3 py-2.5 transition-colors ${isExpanded ? 'bg-wuxia-gold/10' : 'hover:bg-white/5'}`}
+                                className={`w-full text-left px-3 py-2.5 transition-colors ${isExpanded ? 'bg-ui-accent/10' : 'hover:bg-white/5'}`}
                             >
                                 <div className="flex items-center justify-between gap-3">
-                                    <div className={`font-mono text-xs truncate ${isExpanded ? 'text-wuxia-gold' : 'text-gray-200'}`}>{item.名称}</div>
-                                    <div className={`text-[10px] ${isExpanded ? 'text-wuxia-gold' : 'text-gray-500'}`}>{isExpanded ? '收起' : '展开'}</div>
+                                    <div className={`font-mono text-xs truncate ${isExpanded ? 'text-ui-accent' : 'text-gray-200'}`}>{item.名称}</div>
+                                    <div className={`text-[10px] ${isExpanded ? 'text-ui-accent' : 'text-ui-text-muted'}`}>{isExpanded ? '收起' : '展开'}</div>
                                 </div>
-                                <div className={`mt-1 text-[11px] truncate ${isExpanded ? 'text-gray-200' : 'text-gray-500'}`}>
+                                <div className={`mt-1 text-[11px] truncate ${isExpanded ? 'text-gray-200' : 'text-ui-text-muted'}`}>
                                     {item.概括 || '（无概括）'}
                                 </div>
                             </button>
 
                             {isExpanded && (
-                                <div className="border-t border-gray-800 px-3 py-3 space-y-3">
-                                    <div className="text-[11px] text-gray-500">{格式化回合显示(item.回合)}</div>
+                                <div className="border-t border-ui-border px-3 py-3 space-y-3">
+                                    <div className="text-[11px] text-ui-text-muted">{格式化回合显示(item.回合)}</div>
 
                                     <div>
-                                        <div className="text-xs text-wuxia-cyan mb-1">概括</div>
-                                        <div className="text-sm text-gray-300 whitespace-pre-wrap">{item.概括 || '（无概括）'}</div>
+                                        <div className="text-xs text-ui-info mb-1">概括</div>
+                                        <div className="text-sm text-ui-text-secondary whitespace-pre-wrap">{item.概括 || '（无概括）'}</div>
                                     </div>
 
-                                    <div className="border-t border-gray-800 pt-3">
-                                        <div className="text-xs text-wuxia-cyan mb-1">原文</div>
-                                        <div className="text-sm text-gray-400 whitespace-pre-wrap leading-relaxed">{item.原文 || '（无原文）'}</div>
+                                    <div className="border-t border-ui-border pt-3">
+                                        <div className="text-xs text-ui-info mb-1">原文</div>
+                                        <div className="text-sm text-ui-text-muted whitespace-pre-wrap leading-relaxed">{item.原文 || '（无原文）'}</div>
                                     </div>
                                 </div>
                             )}

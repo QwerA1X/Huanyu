@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { 接口设置结构, 单接口配置结构, 功能模型占位配置结构 } from '../../../types';
-import GameButton from '../../ui/GameButton';
-import ToggleSwitch from '../../ui/ToggleSwitch';
-import InlineSelect from '../../ui/InlineSelect';
+import { Button, Toggle, Select } from '@/ui';
 import { 规范化接口设置 } from '../../../utils/apiConfig';
 
 interface Props {
@@ -139,28 +137,27 @@ const WorldEvolutionModelSettings: React.FC<Props> = ({ settings, onSave }) => {
 
     return (
         <div className="space-y-6 text-sm animate-fadeIn">
-            <div className="flex justify-between items-center border-b border-wuxia-gold/30 pb-3 mb-6">
-                <h3 className="text-wuxia-gold font-serif font-bold text-xl">世界演变模型</h3>
+            <div className="flex justify-between items-center border-b border-ui-accent/30 pb-3 mb-6">
+                <h3 className="text-ui-accent font-sans font-bold text-xl">世界演变模型</h3>
             </div>
 
-            <div className="rounded-md border border-wuxia-gold/20 bg-black/25 p-4 space-y-4">
-                <div className="text-[11px] text-gray-400">
+            <div className="rounded-md border border-ui-accent/20 bg-ui-base/25 p-4 space-y-4">
+                <div className="text-[11px] text-ui-text-muted">
                     当前启用接口配置：{activeConfig?.名称 || '未配置'}。可为世界演变单独指定 Base URL 与 API Key；留空时复用主配置。
                 </div>
 
-                <label className="flex items-center justify-between gap-3 text-xs text-gray-300">
+                <label className="flex items-center justify-between gap-3 text-xs text-ui-text-secondary">
                     <span>开启世界演变独立模型</span>
-                    <ToggleSwitch
+                    <Toggle
                         checked={独立模型开启}
                         onChange={handleToggleIndependent}
-                        ariaLabel="切换世界演变独立模型"
-                    />
+                                           />
                 </label>
 
                 <div className="flex gap-3 items-end">
                     <div className="flex-1 space-y-1">
-                        <label className="text-xs text-gray-300">世界演变使用模型</label>
-                        <InlineSelect
+                        <label className="text-xs text-ui-text-secondary">世界演变使用模型</label>
+                        <Select
                             value={worldModelDisplay}
                             options={selectOptions.map((model) => ({
                                 value: model,
@@ -171,22 +168,19 @@ const WorldEvolutionModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                             placeholder={!独立模型开启
                                 ? `跟随主剧情模型：${主剧情解析模型 || '未设置'}`
                                 : (selectOptions.length ? '请选择模型' : '请先点击获取列表')}
-                            buttonClassName={独立模型开启
-                                ? 'bg-black/50 border-gray-600 py-2.5'
-                                : 'bg-black/30 border-gray-700 py-2.5'}
                         />
                     </div>
-                    <GameButton
+                    <Button
                         onClick={handleFetchModels}
                         variant="secondary"
                         className="px-4 py-2 text-xs"
                         disabled={loadingModels}
                     >
                         {loadingModels ? '...' : '获取列表'}
-                    </GameButton>
+                    </Button>
                 </div>
                 <div className="space-y-1">
-                    <label className="text-xs text-gray-300">世界演变独立 API 地址（可选）</label>
+                    <label className="text-xs text-ui-text-secondary">世界演变独立 API 地址（可选）</label>
                     <input
                         type="text"
                         value={form.功能模型占位.世界演变API地址 || ''}
@@ -195,16 +189,16 @@ const WorldEvolutionModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         disabled={!独立模型开启}
                         className={`w-full border p-2 text-white rounded-md outline-none ${
                             独立模型开启
-                                ? 'bg-black/50 border-gray-700 focus:border-wuxia-gold'
-                                : 'bg-black/30 border-gray-800 text-gray-400'
+                                ? 'bg-ui-base/50 border-gray-700 focus:border-ui-accent'
+                                : 'bg-ui-base/30 border-ui-border text-ui-text-muted'
                         }`}
                     />
-                    <div className="text-[11px] text-gray-500">
+                    <div className="text-[11px] text-ui-text-muted">
                         留空则复用主剧情 Base URL；填写后仅世界演变请求改用此地址。
                     </div>
                 </div>
                 <div className="space-y-1">
-                    <label className="text-xs text-gray-300">世界演变独立 API 密钥（可选）</label>
+                    <label className="text-xs text-ui-text-secondary">世界演变独立 API 密钥（可选）</label>
                     <input
                         type="password"
                         value={form.功能模型占位.世界演变API密钥 || ''}
@@ -213,28 +207,28 @@ const WorldEvolutionModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         disabled={!独立模型开启}
                         className={`w-full border p-2 text-white rounded-md outline-none ${
                             独立模型开启
-                                ? 'bg-black/50 border-gray-700 focus:border-wuxia-gold'
-                                : 'bg-black/30 border-gray-800 text-gray-400'
+                                ? 'bg-ui-base/50 border-gray-700 focus:border-ui-accent'
+                                : 'bg-ui-base/30 border-ui-border text-ui-text-muted'
                         }`}
                     />
-                    <div className="text-[11px] text-gray-500">
+                    <div className="text-[11px] text-ui-text-muted">
                         留空则复用主剧情 API Key；填写后世界演变请求优先使用该密钥。
                     </div>
                 </div>
 
                 {!独立模型开启 && (
-                    <div className="text-[11px] text-gray-400">
+                    <div className="text-[11px] text-ui-text-muted">
                         当前状态：世界演变自动更新关闭
                     </div>
                 )}
             </div>
 
-            {message && <p className="text-xs text-wuxia-cyan animate-pulse">{message}</p>}
+            {message && <p className="text-xs text-ui-info animate-pulse">{message}</p>}
 
-            <div className="pt-6 border-t border-wuxia-gold/20 mt-8">
-                <GameButton onClick={handleSave} variant="primary" className="w-full">
+            <div className="pt-6 border-t border-ui-accent/20 mt-8">
+                <Button onClick={handleSave} variant="primary" className="w-full">
                     {showSuccess ? '✔ 配置已保存' : '保存设置'}
-                </GameButton>
+                </Button>
             </div>
         </div>
     );

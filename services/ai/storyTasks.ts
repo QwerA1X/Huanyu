@@ -1055,8 +1055,8 @@ const 新小说拆分去重可见信息条目 = (
         const existingIndex = indexMap.get(key);
         if (typeof existingIndex === 'number') {
             ordered[existingIndex] = {
-                ...ordered[existingIndex],
-                信息可见性: 合并新小说拆分信息可见性(ordered[existingIndex].信息可见性, item.信息可见性)
+                ...ordered[existingIndex]!,
+                信息可见性: 合并新小说拆分信息可见性(ordered[existingIndex]!.信息可见性, item.信息可见性)
             };
             continue;
         }

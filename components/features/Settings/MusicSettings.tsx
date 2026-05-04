@@ -72,12 +72,12 @@ const MusicSettings: React.FC = () => {
             {/* Feature Toggle */}
             <div className="flex items-center justify-between p-4 bg-zinc-900/50 rounded-xl border border-zinc-800">
                 <div>
-                    <h3 className="text-lg font-bold text-wuxia-gold">背景音乐功能</h3>
-                    <p className="text-xs text-gray-400">开启后将在主界面通过播放器控制音乐</p>
+                    <h3 className="text-lg font-bold text-ui-accent">背景音乐功能</h3>
+                    <p className="text-xs text-ui-text-muted">开启后将在主界面通过播放器控制音乐</p>
                 </div>
                 <button 
                     onClick={() => toggleMusicFeature(!enabled)}
-                    className={`px-6 py-2 rounded-full transition-all ${enabled ? 'bg-wuxia-gold text-black font-bold' : 'bg-zinc-800 text-gray-400'}`}
+                    className={`px-6 py-2 rounded-full transition-all ${enabled ? 'bg-ui-accent text-black font-bold' : 'bg-zinc-800 text-ui-text-muted'}`}
                 >
                     {enabled ? '已开启' : '已关闭'}
                 </button>
@@ -87,7 +87,7 @@ const MusicSettings: React.FC = () => {
             <div className="space-y-3">
                 <div className="flex justify-between items-center px-1">
                     <span className="text-sm font-medium">全局音量</span>
-                    <span className="text-sm font-mono text-wuxia-gold">{volume}%</span>
+                    <span className="text-sm font-mono text-ui-accent">{volume}%</span>
                 </div>
                 <input 
                     type="range"
@@ -95,7 +95,7 @@ const MusicSettings: React.FC = () => {
                     max="100"
                     value={volume}
                     onChange={(e) => setVolume(parseInt(e.target.value))}
-                    className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-wuxia-gold"
+                    className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-ui-accent"
                 />
             </div>
 
@@ -105,7 +105,7 @@ const MusicSettings: React.FC = () => {
                     <button
                         key={mode}
                         onClick={() => setPlayMode(mode)}
-                        className={`py-2 px-1 border rounded-lg transition-all text-sm ${playMode === mode ? 'border-wuxia-gold text-wuxia-gold bg-wuxia-gold/10' : 'border-zinc-800 text-gray-500 hover:border-zinc-600'}`}
+                        className={`py-2 px-1 border rounded-lg transition-all text-sm ${playMode === mode ? 'border-ui-accent text-ui-accent bg-ui-accent/10' : 'border-zinc-800 text-ui-text-muted hover:border-zinc-600'}`}
                     >
                         {mode === 'list-loop' && '列表循环'}
                         {mode === 'single-loop' && '单曲循环'}
@@ -118,12 +118,12 @@ const MusicSettings: React.FC = () => {
             <div className="space-y-4 pt-2">
                 <div className="flex items-center justify-between">
                     <h4 className="font-bold flex items-center gap-2">
-                        <span className="w-1 h-4 bg-wuxia-gold rounded-full"></span>
+                        <span className="w-1 h-4 bg-ui-accent rounded-full"></span>
                         已添加曲目 ({tracks.length})
                     </h4>
                     <button 
                         onClick={() => fileInputRef.current?.click()}
-                        className="text-xs bg-wuxia-gold/10 text-wuxia-gold border border-wuxia-gold/20 px-3 py-1.5 rounded-lg hover:bg-wuxia-gold/20 transition-all flex items-center gap-1"
+                        className="text-xs bg-ui-accent/10 text-ui-accent border border-ui-accent/20 px-3 py-1.5 rounded-lg hover:bg-ui-accent/20 transition-all flex items-center gap-1"
                     >
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                         添加音乐
@@ -146,7 +146,7 @@ const MusicSettings: React.FC = () => {
                         tracks.map(track => (
                             <div 
                                 key={track.id}
-                                className={`flex items-center justify-between p-3 border rounded-xl transition-colors group ${currentTrackId === track.id ? 'border-wuxia-gold/40 bg-wuxia-gold/5' : 'border-zinc-800 hover:border-zinc-700 bg-zinc-900/40'}`}
+                                className={`flex items-center justify-between p-3 border rounded-xl transition-colors group ${currentTrackId === track.id ? 'border-ui-accent/40 bg-ui-accent/5' : 'border-zinc-800 hover:border-zinc-700 bg-zinc-900/40'}`}
                             >
                                 <div className="flex items-center gap-3 overflow-hidden">
                                     <div className="w-10 h-10 shrink-0 bg-zinc-800 border border-zinc-700 rounded-lg flex items-center justify-center overflow-hidden">
@@ -157,10 +157,10 @@ const MusicSettings: React.FC = () => {
                                         )}
                                     </div>
                                     <div className="overflow-hidden cursor-pointer" onClick={() => playTrack(track.id)}>
-                                        <div className={`truncate text-sm font-medium ${currentTrackId === track.id ? 'text-wuxia-gold' : 'text-gray-200'}`}>
+                                        <div className={`truncate text-sm font-medium ${currentTrackId === track.id ? 'text-ui-accent' : 'text-gray-200'}`}>
                                             {track.名称}
                                         </div>
-                                        <div className="text-[10px] text-gray-500 uppercase tracking-tighter">
+                                        <div className="text-[10px] text-ui-text-muted uppercase tracking-tighter">
                                             {track.封面URL ? '已解析封面' : '无封面信息'}
                                         </div>
                                     </div>
@@ -179,7 +179,7 @@ const MusicSettings: React.FC = () => {
                                             </button>
                                             <button 
                                                 onClick={() => setDeletingTrackId(null)}
-                                                className="text-[10px] bg-zinc-800 text-gray-400 px-2 py-1 rounded hover:bg-zinc-700 transition-all"
+                                                className="text-[10px] bg-zinc-800 text-ui-text-muted px-2 py-1 rounded hover:bg-zinc-700 transition-all"
                                             >
                                                 取消
                                             </button>

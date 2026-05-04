@@ -108,8 +108,8 @@ export const 创建运行时变量工作流 = (deps: 运行时变量工作流依
         const draft = deps.深拷贝(rootValue);
         let cursor: any = draft;
         for (let index = 0; index < segments.length - 1; index += 1) {
-            const key = segments[index];
-            const following = segments[index + 1];
+            const key = segments[index]!;
+            const following = segments[index + 1]!;
             if (typeof key === 'number') {
                 if (!Array.isArray(cursor)) return draft;
                 if (cursor[key] === undefined) {
@@ -123,7 +123,7 @@ export const 创建运行时变量工作流 = (deps: 运行时变量工作流依
             }
             cursor = cursor[key];
         }
-        const lastKey = segments[segments.length - 1];
+        const lastKey = segments[segments.length - 1]!;
         if (action === 'delete') {
             if (typeof lastKey === 'number' && Array.isArray(cursor)) {
                 cursor.splice(lastKey, 1);

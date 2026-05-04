@@ -256,7 +256,7 @@ export const 导出ZIP存档文件 = async (): Promise<Blob> => {
     };
 
     for (let index = 0; index < saves.length; index += 1) {
-        const save = 深拷贝(saves[index]);
+        const save = 深拷贝(saves[index]!);
         const saveKey = 构建存档键(save, index);
         const gameDataPath = `${游戏数据目录名}/${saveKey}.json`;
         const historyPath = `${聊天记录目录名}/${saveKey}.json`;
@@ -277,9 +277,9 @@ export const 导出ZIP存档文件 = async (): Promise<Blob> => {
 
         manifest.saves.push({
             key: saveKey,
-            类型: save.类型,
-            时间戳: save.时间戳,
-            标题: 读取文本(save.角色数据?.姓名) || '未知角色',
+            类型: save!.类型,
+            时间戳: save!.时间戳,
+            标题: 读取文本(save!.角色数据?.姓名) || '未知角色',
             游戏数据文件: gameDataPath,
             聊天记录文件: historyPath,
             图片文件数: Array.from(sourceToPath.values()).length

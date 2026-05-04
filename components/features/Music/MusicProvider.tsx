@@ -152,8 +152,8 @@ export const MusicProvider: React.FC<{
                 const lyricMap = lines.map(line => {
                     const match = line.match(/\[(\d+):(\d+\.?\d*)\](.*)/);
                     if (match) {
-                        const time = parseInt(match[1]) * 60 + parseFloat(match[2]);
-                        return { time, text: match[3].trim() };
+                        const time = parseInt(match[1]!) * 60 + parseFloat(match[2]!);
+                        return { time, text: match[3]!.trim() };
                     }
                     return null;
                 }).filter((l): l is { time: number; text: string } => l !== null);
@@ -176,7 +176,7 @@ export const MusicProvider: React.FC<{
                 
                 if (enabled) {
                     audio.play().catch(e => {
-                        console.log("Play interrupted", e);
+                        console.warn("Play interrupted", e);
                         setIsPlaying(false);
                     });
                 }
@@ -217,14 +217,14 @@ export const MusicProvider: React.FC<{
             nextIndex = currentIndex >= 0 ? (currentIndex + 1) % tracks.length : 0;
         }
         
-        playTrack(tracks[nextIndex].id);
+        playTrack(tracks[nextIndex]!.id);
     }, [tracks, currentTrackId, playMode, visualConfig]);
 
     const handlePrev = useCallback(() => {
         if (!tracks.length) return;
         const currentIndex = tracks.findIndex(t => t.id === currentTrackId);
         let prevIndex = currentIndex > 0 ? currentIndex - 1 : tracks.length - 1;
-        playTrack(tracks[prevIndex].id);
+        playTrack(tracks[prevIndex]!.id);
     }, [tracks, currentTrackId, visualConfig]);
 
     const addTrack = async (track: MusicTrack) => {
