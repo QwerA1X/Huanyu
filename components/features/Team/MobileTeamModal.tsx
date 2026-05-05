@@ -29,7 +29,7 @@ const MobileTeamModal: React.FC<Props> = ({ character, teammates, onClose }) => 
 
     return (
         <div className="fixed inset-0 bg-ui-base/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[560px] h-[84vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[560px] h-[84vh] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 <div className="h-12 shrink-0 border-b border-ui-border/60 bg-ui-base/40 flex items-center justify-between px-4">
                     <h3 className="text-ui-accent font-sans font-bold text-base tracking-[0.3em]">队伍管理</h3>
                     <button
@@ -69,7 +69,7 @@ const MobileTeamModal: React.FC<Props> = ({ character, teammates, onClose }) => 
                                 <div key={npc.id} className="bg-ui-base/35 border border-ui-border rounded-lg p-3">
                                     <div className="flex items-center justify-between">
                                         <div>
-                                            <div className="text-sm text-gray-200 font-sans">{npc.姓名}</div>
+                                            <div className="text-sm text-ui-text font-sans">{npc.姓名}</div>
                                             <div className="text-[10px] text-ui-text-muted">{npc.身份} · {npc.境界}</div>
                                         </div>
                                         <div className="text-right">

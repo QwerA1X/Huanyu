@@ -137,15 +137,15 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
 
     if (editingId && editForm) {
         return (
-            <div className="space-y-3 p-4 bg-ui-base/40 border border-gray-700/50 backdrop-blur-sm relative animate-fadeIn">
+            <div className="space-y-3 p-4 bg-ui-base/40 border border-ui-border/50 backdrop-blur-sm relative animate-fadeIn">
                 <input 
-                    className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-ui-accent focus:border-ui-accent outline-none"
+                    className="w-full bg-ui-base/30 border border-ui-border/50 p-2 text-ui-accent focus:border-ui-accent outline-none"
                     value={editForm.标题}
                     onChange={e => setEditForm({...editForm, 标题: e.target.value})}
                     placeholder="提示词标题"
                 />
                 <select 
-                     className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-ui-text-secondary focus:border-ui-accent outline-none"
+                     className="w-full bg-ui-base/30 border border-ui-border/50 p-2 text-ui-text-secondary focus:border-ui-accent outline-none"
                      value={editForm.类型}
                      onChange={e => setEditForm({...editForm, 类型: e.target.value as any})}
                 >
@@ -154,7 +154,7 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
                     ))}
                 </select>
                 <textarea 
-                    className="w-full h-64 bg-ui-base/30 border border-gray-600/50 p-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar"
+                    className="w-full h-64 bg-ui-base/30 border border-ui-border/50 p-2 text-xs font-mono text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar"
                     value={editForm.内容}
                     onChange={e => setEditForm({...editForm, 内容: e.target.value})}
                     placeholder="在此输入提示词内容..."
@@ -187,8 +187,8 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
                 </div>
                 <div className="flex gap-3">
                     <Button onClick={handleExport} variant="secondary" className="text-xs px-4 py-2">导出</Button>
-                    <label className="relative cursor-pointer group">
-                        <span className="relative z-10 block px-4 py-2 font-sans font-bold uppercase transition-all duration-200 transform border-2 border-ui-info text-ui-info text-xs clip-path-polygon group-hover:-translate-y-1 bg-ui-base/50">导入</span>
+                    <label className="cursor-pointer inline-flex items-center justify-center font-medium h-10 px-4 text-xs rounded-lg gap-2 bg-ui-elevated border border-ui-border text-ui-text hover:bg-ui-border-light hover:scale-[1.02] active:scale-[0.98] transition-[transform,box-shadow,colors]">
+                        导入
                         <input type="file" onChange={handleImport} className="hidden" accept=".json" />
                     </label>
                 </div>
@@ -219,7 +219,7 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
                     const displayEnabled = runtimeState ? runtimeState.当前启用 : p.启用;
                     const runtimeControlled = runtimeState?.受运行时接管 === true;
                     return (
-                        <div key={p.id} className={`flex justify-between items-center bg-ui-base/30 p-3 border-l-2 transition-colors group ${displayEnabled ? 'border-ui-accent bg-ui-accent/5' : 'border-gray-700 opacity-60 hover:opacity-100'}`}>
+                        <div key={p.id} className={`flex justify-between items-center bg-ui-base/30 p-3 border-l-2 transition-colors group ${displayEnabled ? 'border-ui-accent bg-ui-accent/5' : 'border-ui-border opacity-60 hover:opacity-100'}`}>
                             <div className="flex items-center gap-3 min-w-0 overflow-hidden">
                                 <Toggle
                                     checked={displayEnabled}
@@ -227,7 +227,7 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
                                     onChange={() => handleToggleEnable(p.id)}
                                                                    />
                                 <div className="overflow-hidden">
-                                    <div className={`font-bold font-sans transition-colors truncate max-w-[260px] ${displayEnabled ? 'text-ui-accent group-hover:text-white' : 'text-ui-text-muted'}`}>
+                                    <div className={`font-bold font-sans transition-colors truncate max-w-[260px] ${displayEnabled ? 'text-ui-accent group-hover:text-ui-text' : 'text-ui-text-muted'}`}>
                                         {p.标题}
                                     </div>
                                     <div className="text-[10px] text-ui-text-muted mt-0.5">
@@ -236,14 +236,14 @@ const PromptManager: React.FC<Props> = ({ prompts, onUpdate, requestConfirm, run
                                 </div>
                             </div>
                             <div className="flex gap-3 shrink-0">
-                                <button onClick={() => handleEdit(p)} className="text-xs text-ui-info hover:text-white transition-colors">编辑</button>
-                                <button onClick={() => handleDelete(p.id)} className="text-xs text-ui-danger hover:text-white transition-colors">删除</button>
+                                <button onClick={() => handleEdit(p)} className="text-xs text-ui-info hover:text-ui-text transition-colors">编辑</button>
+                                <button onClick={() => handleDelete(p.id)} className="text-xs text-ui-danger hover:text-ui-text transition-colors">删除</button>
                             </div>
                         </div>
                     );
                 })}
                 {filteredPrompts.length === 0 && (
-                    <div className="text-center text-gray-600 py-8 text-xs font-sans">
+                    <div className="text-center text-ui-text-muted py-8 text-xs font-sans">
                         此处空无一物
                     </div>
                 )}

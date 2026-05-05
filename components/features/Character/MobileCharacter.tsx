@@ -37,7 +37,7 @@ type 主角生图选项 = {
 
 type MobileCharacterView = 'profile' | 'stats' | 'image';
 
-const 输入框样式 = 'w-full rounded-xl border border-ui-border bg-ui-base/40 px-3 py-2.5 text-sm text-gray-200 outline-none transition-all focus:border-ui-accent/40';
+const 输入框样式 = 'w-full rounded-xl border border-ui-border bg-ui-base/40 px-3 py-2.5 text-sm text-ui-text outline-none transition-all focus:border-ui-accent/40';
 const 文本域样式 = `${输入框样式} min-h-[84px] resize-y`;
 
 const 格式化时间 = (value?: number): string => {
@@ -84,7 +84,7 @@ const BodyRow: React.FC<{ name: string; current: number; max: number }> = ({ nam
 const MobileStatCard: React.FC<{ label: string; value: string | number; accent?: boolean }> = ({ label, value, accent = false }) => (
     <div className="rounded-xl border border-ui-border bg-ui-base/25 px-3 py-2.5">
         <div className="text-[10px] tracking-[0.2em] text-ui-text-muted">{label}</div>
-        <div className={`mt-1 text-sm ${accent ? 'text-ui-accent' : 'text-gray-200'}`}>{value}</div>
+        <div className={`mt-1 text-sm ${accent ? 'text-ui-accent' : 'text-ui-text'}`}>{value}</div>
     </div>
 );
 
@@ -221,11 +221,11 @@ const MobileCharacter: React.FC<Props> = ({
 
     return (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-ui-base/85 p-3 backdrop-blur-sm md:hidden animate-fadeIn">
-            <div className="relative flex h-[88vh] w-full max-w-[560px] flex-col overflow-hidden rounded-[1.4rem] border border-ui-accent/25 bg-[#090909] shadow-[0_0_60px_rgba(0,0,0,0.85)]">
+            <div className="relative flex h-[88vh] w-full max-w-[560px] flex-col overflow-hidden rounded-[1.4rem] border border-ui-accent/25 bg-[#090909] bg-ui-elevated">
                 <div className="relative shrink-0 border-b border-ui-accent/15 bg-[linear-gradient(180deg,rgba(230,200,110,0.10),rgba(0,0,0,0))] px-4 py-3.5">
                     <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-start gap-3">
-                            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-ui-accent/20 bg-ui-base/50 shadow-[0_0_16px_rgba(212,175,55,0.12)]">
+                            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-ui-accent/20 bg-ui-base/50 bg-ui-elevated">
                                 {avatarUrl ? (
                                     <img src={avatarUrl} alt={`${character.姓名}头像`} className="h-full w-full object-cover" />
                                 ) : (

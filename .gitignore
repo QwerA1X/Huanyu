@@ -45,6 +45,9 @@ lerna-debug.log*
 # Git worktrees
 .worktrees/
 
+# Python cache
+__pycache__/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

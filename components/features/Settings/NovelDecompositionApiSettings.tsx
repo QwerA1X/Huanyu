@@ -171,7 +171,7 @@ const NovelDecompositionApiSettings: React.FC<Props> = ({ settings, onSave }) =>
                         onChange={(e) => updatePlaceholder('小说拆分API地址', e.target.value)}
                         placeholder="https://your-endpoint/v1"
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${独立模型开启 ? 'bg-ui-base/50 border-gray-700 focus:border-emerald-400' : 'bg-ui-base/30 border-ui-border text-ui-text-muted'}`}
+                        className={`w-full border p-2 text-ui-text rounded-md outline-none ${独立模型开启 ? 'bg-ui-base/50 border-ui-border focus:border-emerald-400' : 'bg-ui-base/30 border-ui-border text-ui-text-muted'}`}
                     />
                 </div>
 
@@ -183,7 +183,7 @@ const NovelDecompositionApiSettings: React.FC<Props> = ({ settings, onSave }) =>
                         onChange={(e) => updatePlaceholder('小说拆分API密钥', e.target.value)}
                         placeholder="sk-..."
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${独立模型开启 ? 'bg-ui-base/50 border-gray-700 focus:border-emerald-400' : 'bg-ui-base/30 border-ui-border text-ui-text-muted'}`}
+                        className={`w-full border p-2 text-ui-text rounded-md outline-none ${独立模型开启 ? 'bg-ui-base/50 border-ui-border focus:border-emerald-400' : 'bg-ui-base/30 border-ui-border text-ui-text-muted'}`}
                     />
                 </div>
 
@@ -196,7 +196,7 @@ const NovelDecompositionApiSettings: React.FC<Props> = ({ settings, onSave }) =>
                         value={form.功能模型占位.小说拆分RPM限制}
                         onChange={(e) => updatePlaceholder('小说拆分RPM限制', Math.max(1, Number(e.target.value) || 10))}
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${独立模型开启 ? 'bg-ui-base/50 border-gray-700 focus:border-emerald-400' : 'bg-ui-base/30 border-ui-border text-ui-text-muted'}`}
+                        className={`w-full border p-2 text-ui-text rounded-md outline-none ${独立模型开启 ? 'bg-ui-base/50 border-ui-border focus:border-emerald-400' : 'bg-ui-base/30 border-ui-border text-ui-text-muted'}`}
                     />
                     <div className="text-[11px] text-ui-text-muted leading-6">
                         每分钟最多允许多少次小说分解请求。默认 10 RPM，后台拆分与手动开始任务都会按这个速率自动限流。

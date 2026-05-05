@@ -147,7 +147,7 @@ export const Modal: React.FC<ModalProps> = ({
       {/* Panel */}
       <div
         className={cn(
-          'relative w-full rounded-xl shadow-xl',
+          'relative w-full rounded-xl border border-ui-border bg-ui-elevated',
           'bg-ui-elevated border border-ui-border',
           'flex flex-col max-h-[90vh]',
           'transition-[transform,opacity] duration-[--ui-duration-normal]',

@@ -72,7 +72,7 @@ const MobileMapModal: React.FC<Props> = ({ world, env, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-ui-base/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[680px] h-[88vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[680px] h-[88vh] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 <div className="h-12 shrink-0 border-b border-ui-border/60 bg-ui-base/40 flex items-center justify-between px-4">
                     <div>
                         <div className="text-ui-accent font-sans font-bold text-base tracking-[0.2em]">堪舆图鉴</div>
@@ -111,15 +111,15 @@ const MobileMapModal: React.FC<Props> = ({ world, env, onClose }) => {
                     <div className="grid grid-cols-3 gap-2 text-[10px] text-ui-text-muted">
                         <div className="rounded-xl border border-ui-border bg-ui-base/30 px-3 py-2">
                             大地点
-                            <div className="mt-1 text-gray-200">{env?.大地点 || '未知'}</div>
+                            <div className="mt-1 text-ui-text">{env?.大地点 || '未知'}</div>
                         </div>
                         <div className="rounded-xl border border-ui-border bg-ui-base/30 px-3 py-2">
                             中地点
-                            <div className="mt-1 text-gray-200">{env?.中地点 || '未知'}</div>
+                            <div className="mt-1 text-ui-text">{env?.中地点 || '未知'}</div>
                         </div>
                         <div className="rounded-xl border border-ui-border bg-ui-base/30 px-3 py-2">
                             小地点
-                            <div className="mt-1 text-gray-200">{env?.小地点 || '未知'}</div>
+                            <div className="mt-1 text-ui-text">{env?.小地点 || '未知'}</div>
                         </div>
                     </div>
 
@@ -139,7 +139,7 @@ const MobileMapModal: React.FC<Props> = ({ world, env, onClose }) => {
 
                                     <div className="rounded-xl border border-ui-border bg-ui-base/30 p-3">
                                         <div className="text-[10px] text-ui-text-muted tracking-[0.25em] mb-2">归属地界</div>
-                                        <div className="flex flex-wrap gap-2 text-[11px] text-gray-200">
+                                        <div className="flex flex-wrap gap-2 text-[11px] text-ui-text">
                                             <span className="px-2 py-1 rounded border border-gray-700 bg-ui-base/30">{当前地图?.归属?.大地点 || '无'}</span>
                                             <span className="px-2 py-1 rounded border border-gray-700 bg-ui-base/30">{当前地图?.归属?.中地点 || '无'}</span>
                                             <span className="px-2 py-1 rounded border border-gray-700 bg-ui-base/30">{当前地图?.归属?.小地点 || '无'}</span>
@@ -148,7 +148,7 @@ const MobileMapModal: React.FC<Props> = ({ world, env, onClose }) => {
 
                                     <div className="rounded-xl border border-ui-accent/20 bg-ui-accent/5 p-3">
                                         <div className="text-[10px] text-ui-accent/70 tracking-[0.25em] mb-2">风物志</div>
-                                        <div className="text-[11px] text-gray-200 leading-relaxed font-sans">{当前地图.描述 || '这片区域尚无风物记载。'}</div>
+                                        <div className="text-[11px] text-ui-text leading-relaxed font-sans">{当前地图.描述 || '这片区域尚无风物记载。'}</div>
                                     </div>
 
                                     <div className="rounded-xl border border-cyan-900/30 bg-cyan-950/15 p-3">
@@ -172,7 +172,7 @@ const MobileMapModal: React.FC<Props> = ({ world, env, onClose }) => {
                                             <div className="space-y-2">
                                                 {当前地图建筑列表.map((building: any, idx: number) => (
                                                     <div key={`${building?.名称 || idx}`} className="rounded-lg border border-ui-border bg-ui-base/20 px-3 py-2">
-                                                        <div className="text-[11px] text-gray-200">{building?.名称 || `建筑 ${idx + 1}`}</div>
+                                                        <div className="text-[11px] text-ui-text">{building?.名称 || `建筑 ${idx + 1}`}</div>
                                                         <div className="text-[10px] text-ui-text-muted mt-1">{building?.描述 || '暂无描述'}</div>
                                                     </div>
                                                 ))}
@@ -203,7 +203,7 @@ const MobileMapModal: React.FC<Props> = ({ world, env, onClose }) => {
                                             >
                                                 <div className="flex items-start justify-between gap-2">
                                                     <div className="min-w-0">
-                                                        <div className={`text-sm font-sans font-bold truncate ${selected ? 'text-ui-accent' : 'text-gray-200'}`}>
+                                                        <div className={`text-sm font-sans font-bold truncate ${selected ? 'text-ui-accent' : 'text-ui-text'}`}>
                                                             {item?.名称 || `地界 ${idx + 1}`}
                                                         </div>
                                                         <div className="text-[10px] text-ui-text-muted mt-1 truncate">

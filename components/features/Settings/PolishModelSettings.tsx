@@ -191,9 +191,9 @@ const PolishModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         onChange={(e) => updatePlaceholder('文章优化API地址', e.target.value)}
                         placeholder={activeConfig?.baseUrl || '留空则复用主剧情 Base URL'}
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${
+                        className={`w-full border p-2 text-ui-text rounded-md outline-none ${
                             独立模型开启
-                                ? 'bg-ui-base/50 border-gray-700 focus:border-ui-accent'
+                                ? 'bg-ui-base/50 border-ui-border focus:border-ui-accent'
                                 : 'bg-ui-base/30 border-ui-border text-ui-text-muted'
                         }`}
                     />
@@ -209,9 +209,9 @@ const PolishModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         onChange={(e) => updatePlaceholder('文章优化API密钥', e.target.value)}
                         placeholder={activeConfig?.apiKey ? '留空则复用主剧情 API Key' : 'sk-...'}
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${
+                        className={`w-full border p-2 text-ui-text rounded-md outline-none ${
                             独立模型开启
-                                ? 'bg-ui-base/50 border-gray-700 focus:border-ui-accent'
+                                ? 'bg-ui-base/50 border-ui-border focus:border-ui-accent'
                                 : 'bg-ui-base/30 border-ui-border text-ui-text-muted'
                         }`}
                     />
@@ -232,13 +232,13 @@ const PolishModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                 <textarea
                     value={polishPromptValue}
                     onChange={(e) => updatePlaceholder('文章优化提示词', e.target.value)}
-                    className="w-full h-44 bg-ui-base/50 border border-gray-700 p-3 text-white rounded-md outline-none focus:border-ui-accent custom-scrollbar resize-none text-xs leading-relaxed"
+                    className="w-full h-44 bg-ui-base/50 border border-ui-border p-3 text-ui-text rounded-md outline-none focus:border-ui-accent custom-scrollbar resize-none text-xs leading-relaxed"
                 />
                 <div className="flex justify-end">
                     <button
                         type="button"
                         onClick={() => updatePlaceholder('文章优化提示词', 默认文章优化提示词)}
-                        className="px-3 py-1.5 text-[11px] rounded border border-gray-700 text-ui-text-secondary hover:text-white hover:border-gray-500"
+                        className="px-3 py-1.5 text-[11px] rounded border border-ui-border text-ui-text-secondary hover:text-ui-text hover:border-ui-border"
                     >
                         恢复默认提示词
                     </button>

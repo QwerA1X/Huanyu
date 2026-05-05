@@ -18,10 +18,10 @@
   --ui-text-tertiary:  110 110 118;
   --ui-text-inverse:    14  14  18;
 
-  /* 品牌色 (暖灰调 accent) */
-  --ui-accent:         140 135 150;
-  --ui-accent-hover:   165 158 175;
-  --ui-accent-muted:    85  82  92;
+  /* 品牌色 (中性灰 accent) */
+  --ui-accent:         158 158 165;
+  --ui-accent-hover:   175 175 182;
+  --ui-accent-muted:    95  95 102;
 
   /* 语义色 */
   --ui-success:  74 222 128;
@@ -49,22 +49,22 @@
 }
 
 /* 浅色覆盖 */
-:root.light {
+html:not(.dark) {
   --ui-bg-base:         248 248 246;
   --ui-bg-elevated:     255 255 255;
 
-  --ui-border-default:  226 226 232;
-  --ui-border-subtle:   240 240 244;
-  --ui-border-strong:   200 200 210;
+  --ui-border-default:  212 212 220;
+  --ui-border-subtle:   232 232 238;
+  --ui-border-strong:   185 185 195;
 
   --ui-text-primary:     24  24  28;
-  --ui-text-secondary:  100 100 112;
-  --ui-text-tertiary:   170 170 178;
+  --ui-text-secondary:   75  75  88;
+  --ui-text-tertiary:   130 130 140;
   --ui-text-inverse:    250 250 250;
 
-  --ui-accent:         105 100 115;
-  --ui-accent-hover:    80  75  90;
-  --ui-accent-muted:   190 185 198;
+  --ui-accent:         100 100 108;
+  --ui-accent-hover:    80  80  88;
+  --ui-accent-muted:   168 168 175;
 
   --ui-shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.06);
   --ui-shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.08);

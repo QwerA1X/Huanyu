@@ -278,7 +278,7 @@ const MobileMemory: React.FC<Props> = ({
 
     return (
         <div className="fixed inset-0 bg-ui-base/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[600px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[600px] h-[86vh] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 <div className="h-12 shrink-0 border-b border-ui-border/60 bg-ui-base/40 flex items-center justify-between px-4">
                     <div className="flex items-center gap-2">
                         <div className="w-8 h-8 rounded-full border border-ui-accent/50 bg-ui-accent/10 flex items-center justify-center text-ui-accent font-sans font-bold">
@@ -327,13 +327,13 @@ const MobileMemory: React.FC<Props> = ({
                                 value={summaryRange.start}
                                 onChange={(e) => setSummaryRange((prev) => ({ ...prev, start: e.target.value, error: '' }))}
                                 placeholder="起始条目"
-                                className="rounded border border-gray-700 bg-ui-base/60 px-3 py-2 text-[11px] text-gray-200 outline-none"
+                                className="rounded border border-gray-700 bg-ui-base/60 px-3 py-2 text-[11px] text-ui-text outline-none"
                             />
                             <input
                                 value={summaryRange.end}
                                 onChange={(e) => setSummaryRange((prev) => ({ ...prev, end: e.target.value, error: '' }))}
                                 placeholder="结束条目"
-                                className="rounded border border-gray-700 bg-ui-base/60 px-3 py-2 text-[11px] text-gray-200 outline-none"
+                                className="rounded border border-gray-700 bg-ui-base/60 px-3 py-2 text-[11px] text-ui-text outline-none"
                             />
                         </div>
                         <button
@@ -402,13 +402,13 @@ const MobileMemory: React.FC<Props> = ({
                                     value={editItem.timeStart}
                                     onChange={(e) => setEditItem((prev) => ({ ...prev, timeStart: e.target.value, error: '' }))}
                                     placeholder="开始时间戳 YYYY:MM:DD:HH:MM"
-                                    className="w-full rounded border border-gray-700 bg-ui-base/80 px-3 py-2 text-[11px] text-gray-200 outline-none"
+                                    className="w-full rounded border border-gray-700 bg-ui-base/80 px-3 py-2 text-[11px] text-ui-text outline-none"
                                 />
                                 <input
                                     value={editItem.timeEnd}
                                     onChange={(e) => setEditItem((prev) => ({ ...prev, timeEnd: e.target.value, error: '' }))}
                                     placeholder="结束时间戳（可选）"
-                                    className="w-full rounded border border-gray-700 bg-ui-base/80 px-3 py-2 text-[11px] text-gray-200 outline-none"
+                                    className="w-full rounded border border-gray-700 bg-ui-base/80 px-3 py-2 text-[11px] text-ui-text outline-none"
                                 />
                                 <textarea
                                     value={editItem.main}

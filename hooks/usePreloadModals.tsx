@@ -58,7 +58,7 @@ const NovelDecompositionWorkbenchModal = 创建可预加载懒组件(() => impor
 
 const 懒加载占位: React.FC = () => (
     <div className="fixed inset-0 z-[260] flex items-center justify-center bg-black/45 px-6 py-10 text-center backdrop-blur-[2px]">
-        <div className="rounded-2xl border border-ui-accent/25 bg-black/78 px-6 py-5 text-xs tracking-[0.22em] text-ui-accent/85 shadow-[0_0_36px_rgba(0,0,0,0.52)]">
+        <div className="rounded-2xl border border-ui-accent/25 bg-black/78 px-6 py-5 text-xs tracking-[0.22em] text-ui-accent/85 bg-ui-elevated">
             卷轴展开中…
         </div>
     </div>

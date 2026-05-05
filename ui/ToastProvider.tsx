@@ -57,7 +57,7 @@ const ToastItemComponent: React.FC<ToastItem & { onDismiss: () => void }> = ({
   <div
     className={cn(
       'pointer-events-auto flex items-start gap-3 w-80 max-w-[calc(100vw-2rem)]',
-      'p-4 rounded-lg border shadow-lg backdrop-blur-sm',
+      'p-4 rounded-lg border backdrop-blur-sm bg-ui-elevated',
       typeStyles[type]
     )}
     role="alert"

@@ -110,7 +110,7 @@ const HistoryViewer: React.FC<Props> = ({ history = [], memorySystem }) => {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="搜索 名称 / 概括 / 原文"
-                    className="w-full bg-ui-base/40 border border-gray-700 p-2.5 text-sm text-white rounded-md outline-none focus:border-ui-accent"
+                    className="w-full bg-ui-base/40 border border-ui-border p-2.5 text-sm text-ui-text rounded-md outline-none focus:border-ui-accent"
                 />
             </div>
 
@@ -125,10 +125,10 @@ const HistoryViewer: React.FC<Props> = ({ history = [], memorySystem }) => {
                                 className={`w-full text-left px-3 py-2.5 transition-colors ${isExpanded ? 'bg-ui-accent/10' : 'hover:bg-white/5'}`}
                             >
                                 <div className="flex items-center justify-between gap-3">
-                                    <div className={`font-mono text-xs truncate ${isExpanded ? 'text-ui-accent' : 'text-gray-200'}`}>{item.名称}</div>
+                                    <div className={`font-mono text-xs truncate ${isExpanded ? 'text-ui-accent' : 'text-ui-text'}`}>{item.名称}</div>
                                     <div className={`text-[10px] ${isExpanded ? 'text-ui-accent' : 'text-ui-text-muted'}`}>{isExpanded ? '收起' : '展开'}</div>
                                 </div>
-                                <div className={`mt-1 text-[11px] truncate ${isExpanded ? 'text-gray-200' : 'text-ui-text-muted'}`}>
+                                <div className={`mt-1 text-[11px] truncate ${isExpanded ? 'text-ui-text' : 'text-ui-text-muted'}`}>
                                     {item.概括 || '（无概括）'}
                                 </div>
                             </button>
@@ -153,7 +153,7 @@ const HistoryViewer: React.FC<Props> = ({ history = [], memorySystem }) => {
                 })}
 
                 {filteredMemories.length === 0 && (
-                    <div className="text-center text-gray-600 py-10">暂无匹配记录</div>
+                    <div className="text-center text-ui-text-muted py-10">暂无匹配记录</div>
                 )}
             </div>
         </div>

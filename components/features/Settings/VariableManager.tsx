@@ -10,9 +10,9 @@ interface Props {
 }
 
 const 区块样式 = 'rounded-2xl border border-ui-border/80 bg-ui-base/25 p-4 md:p-5';
-const 输入框样式 = 'w-full rounded-xl border border-gray-700/80 bg-ui-base/40 px-3 py-2 text-sm text-gray-200 outline-none transition-colors focus:border-ui-accent/50';
+const 输入框样式 = 'w-full rounded-xl border border-ui-border/80 bg-ui-base/40 px-3 py-2 text-sm text-ui-text outline-none transition-colors focus:border-ui-accent/50';
 const 按钮样式 = 'rounded-lg border border-ui-accent/50 bg-ui-accent/10 px-3 py-2 text-xs text-ui-accent transition-colors hover:bg-ui-accent/20';
-const 次级按钮样式 = 'rounded-lg border border-gray-700/80 px-3 py-2 text-xs text-ui-text-secondary transition-colors hover:border-ui-accent/40 hover:text-ui-accent';
+const 次级按钮样式 = 'rounded-lg border border-ui-border/80 px-3 py-2 text-xs text-ui-text-secondary transition-colors hover:border-ui-accent/40 hover:text-ui-accent';
 
 const 分区列表: Array<{ key: 变量根键; label: string; description: string }> = [
     { key: '角色', label: '角色', description: '主角角色档案、属性、装备和状态。' },
@@ -43,7 +43,8 @@ const 树节点编辑器: React.FC<{
     depth?: number;
     onChange: (value: any) => void;
     onDelete?: () => void;
-}> = ({ label, value, depth = 0, onChange, onDelete }) => {
+    showPromptDialog: (label: string, defaultValue: string) => Promise<string | null>;
+}> = ({ label, value, depth = 0, onChange, onDelete, showPromptDialog }) => {
     const isArray = Array.isArray(value);
     const isObject = value && typeof value === 'object' && !isArray;
     const title = `${label}${isArray ? ` [${value.length}]` : ''}${isObject ? ` {${Object.keys(value).length}}` : ''}`;
@@ -76,20 +77,20 @@ const 树节点编辑器: React.FC<{
         );
     }
 
-    const handleAdd = () => {
+    const handleAdd = async () => {
         if (isArray) {
-            const raw = window.prompt(`为 ${label} 新增数组项，输入 JSON：`, '""');
+            const raw = await showPromptDialog(`为 ${label} 新增数组项，输入 JSON：`, '""');
             if (raw === null) return;
             try {
                 onChange([...(value || []), 解析JSON输入(raw)]);
             } catch {
-                window.alert('数组项 JSON 无法解析。');
+                console.error('数组项 JSON 无法解析。');
             }
             return;
         }
-        const key = window.prompt(`为 ${label} 输入新字段名：`, '');
+        const key = await showPromptDialog(`为 ${label} 输入新字段名：`, '');
         if (!key) return;
-        const raw = window.prompt(`为字段 ${key} 输入 JSON 值：`, '""');
+        const raw = await showPromptDialog(`为字段 ${key} 输入 JSON 值：`, '""');
         if (raw === null) return;
         try {
             onChange({
@@ -97,13 +98,13 @@ const 树节点编辑器: React.FC<{
                 [key]: 解析JSON输入(raw)
             });
         } catch {
-            window.alert('字段值 JSON 无法解析。');
+            console.error('字段值 JSON 无法解析。');
         }
     };
 
     return (
         <details open={depth < 1} className="rounded-xl border border-ui-border/70 bg-ui-base/20 p-3">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm text-gray-200">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm text-ui-text">
                 <span>{title}</span>
                 <span className="flex items-center gap-2">
                     <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleAdd(); }} className={次级按钮样式}>
@@ -123,6 +124,7 @@ const 树节点编辑器: React.FC<{
                         label={`[${index}]`}
                         value={item}
                         depth={depth + 1}
+                        showPromptDialog={showPromptDialog}
                         onChange={(nextItem) => {
                             const nextArray = [...value];
                             nextArray[index] = nextItem;
@@ -141,6 +143,7 @@ const 树节点编辑器: React.FC<{
                         label={key}
                         value={value[key]}
                         depth={depth + 1}
+                        showPromptDialog={showPromptDialog}
                         onChange={(nextChild) => onChange({ ...value, [key]: nextChild })}
                         onDelete={() => {
                             const nextObject = { ...value };
@@ -162,6 +165,28 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
     const [commandKey, setCommandKey] = React.useState('剧情.关键剧情变量组');
     const [commandValue, setCommandValue] = React.useState('[]');
     const [commandError, setCommandError] = React.useState('');
+    const [promptState, setPromptState] = React.useState<{
+        show: boolean;
+        label: string;
+        defaultValue: string;
+        resolve: ((value: string | null) => void) | null;
+    }>({ show: false, label: '', defaultValue: '', resolve: null });
+    const promptInputRef = React.useRef<HTMLInputElement>(null);
+
+    const showPromptDialog = React.useCallback((label: string, defaultValue: string): Promise<string | null> => {
+        return new Promise((resolve) => {
+            setPromptState({ show: true, label, defaultValue: defaultValue ?? '', resolve });
+        });
+    }, []);
+
+    React.useEffect(() => {
+        if (promptState.show) {
+            requestAnimationFrame(() => {
+                promptInputRef.current?.focus();
+                promptInputRef.current?.select();
+            });
+        }
+    }, [promptState.show]);
 
     React.useEffect(() => {
         const nextDrafts = 深拷贝(runtimeState);
@@ -185,7 +210,7 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
             setDrafts((prev) => ({ ...prev, [activeSection]: parsed }));
             onReplaceSection(activeSection, parsed);
         } catch {
-            window.alert('当前分区 JSON 无法解析。');
+            console.error('当前分区 JSON 无法解析。');
         }
     };
 
@@ -206,7 +231,7 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
     return (
         <div className="space-y-4">
             <div className={区块样式}>
-                <div className="text-lg font-bold text-ui-text-primary">存档变量管理</div>
+                <div className="text-lg font-bold text-ui-text">存档变量管理</div>
                 <div className="mt-1 text-sm text-ui-text-muted">面向当前会话的变量可视化编辑。结构树适合修正现有字段，高级命令适合路径级补丁与复杂数组操作。</div>
             </div>
 
@@ -221,10 +246,10 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
                                 className={`w-full rounded-xl border px-3 py-3 text-left transition-colors ${
                                     activeSection === section.key
                                         ? 'border-ui-accent/60 bg-ui-accent/10'
-                                        : 'border-ui-border/80 bg-ui-base/20 hover:border-gray-600'
+                                        : 'border-ui-border/80 bg-ui-base/20 hover:border-ui-border'
                                 }`}
                             >
-                                <div className="text-sm font-bold text-ui-text-primary">{section.label}</div>
+                                <div className="text-sm font-bold text-ui-text">{section.label}</div>
                                 <div className="mt-1 text-xs text-ui-text-muted">{section.description}</div>
                             </button>
                         ))}
@@ -235,7 +260,7 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
                     <div className={区块样式}>
                         <div className="mb-3 flex items-center justify-between gap-3">
                             <div>
-                                <div className="text-sm font-bold text-ui-text-primary">{activeSection}</div>
+                                <div className="text-sm font-bold text-ui-text">{activeSection}</div>
                                 <div className="mt-1 text-xs text-ui-text-muted">{分区列表.find((item) => item.key === activeSection)?.description}</div>
                             </div>
                             <button type="button" onClick={() => updateActiveDraft(深拷贝(runtimeState[activeSection]))} className={次级按钮样式}>
@@ -243,14 +268,14 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
                             </button>
                         </div>
                         <div className="space-y-3 max-h-[60vh] overflow-y-auto custom-scrollbar pr-1">
-                            <树节点编辑器 label={activeSection} value={activeValue} onChange={updateActiveDraft} />
+                            <树节点编辑器 label={activeSection} value={activeValue} onChange={updateActiveDraft} showPromptDialog={showPromptDialog} />
                         </div>
                     </div>
 
                     <div className={区块样式}>
                         <div className="mb-3 flex items-center justify-between gap-3">
                             <div>
-                                <div className="text-sm font-bold text-ui-text-primary">原始 JSON 草稿</div>
+                                <div className="text-sm font-bold text-ui-text">原始 JSON 草稿</div>
                                 <div className="mt-1 text-xs text-ui-text-muted">新增复杂对象、批量修订数组或整体替换时，直接编辑此分区 JSON 更快。</div>
                             </div>
                             <button type="button" onClick={handleSaveSection} className={按钮样式}>
@@ -267,7 +292,7 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
 
                     <div className={区块样式}>
                         <div className="mb-3">
-                            <div className="text-sm font-bold text-ui-text-primary">高级路径修订</div>
+                            <div className="text-sm font-bold text-ui-text">高级路径修订</div>
                             <div className="mt-1 text-xs text-ui-text-muted">适合路径级 `set/add/push/delete`。示例：`社交[0].记忆`、`剧情.关键剧情变量组`、`记忆系统.短期记忆`。</div>
                         </div>
                         <div className="grid gap-3 md:grid-cols-[160px_minmax(0,1fr)]">
@@ -304,6 +329,34 @@ const VariableManager: React.FC<Props> = ({ runtimeState, onReplaceSection, onAp
                     </div>
                 </div>
             </div>
+
+            {promptState.show && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+                    <div className="w-full max-w-md mx-4 rounded-2xl border border-ui-border bg-ui-elevated p-6 shadow-xl">
+                        <div className="text-sm font-bold text-ui-text mb-3">{promptState.label}</div>
+                        <input
+                            ref={promptInputRef}
+                            value={promptState.defaultValue}
+                            onChange={(e) => setPromptState((prev) => ({ ...prev, defaultValue: e.target.value }))}
+                            className={输入框样式}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                    promptState.resolve?.(promptState.defaultValue);
+                                    setPromptState({ show: false, label: '', defaultValue: '', resolve: null });
+                                }
+                                if (e.key === 'Escape') {
+                                    promptState.resolve?.(null);
+                                    setPromptState({ show: false, label: '', defaultValue: '', resolve: null });
+                                }
+                            }}
+                        />
+                        <div className="mt-4 flex justify-end gap-3">
+                            <button type="button" onClick={() => { promptState.resolve?.(null); setPromptState({ show: false, label: '', defaultValue: '', resolve: null }); }} className={次级按钮样式}>取消</button>
+                            <button type="button" onClick={() => { promptState.resolve?.(promptState.defaultValue); setPromptState({ show: false, label: '', defaultValue: '', resolve: null }); }} className={按钮样式}>确定</button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

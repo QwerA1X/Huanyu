@@ -45,7 +45,7 @@ const 数组块: React.FC<{ 标题: string; 内容: string[]; theme?: 'gold' | '
             {内容.length > 0 ? (
                 <div className="space-y-2">
                     {内容.map((item, idx) => (
-                        <div key={`${标题}-${idx}`} className={`text-xs text-gray-200 leading-6 border-l-2 ${borderColor} pl-3 py-0.5`}>
+                        <div key={`${标题}-${idx}`} className={`text-xs text-ui-text leading-6 border-l-2 ${borderColor} pl-3 py-0.5`}>
                             {item}
                         </div>
                     ))}
@@ -69,7 +69,7 @@ const HeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, onClose
 
     return (
         <div className="fixed inset-0 bg-ui-base/95 backdrop-blur-md z-[200] hidden md:flex items-center justify-center p-6 animate-fadeIn">
-            <div className="bg-ui-base/90 w-full max-w-[1400px] h-[90vh] flex flex-col rounded-3xl border border-rose-900/30 shadow-[0_0_100px_rgba(225,29,72,0.1)] relative overflow-hidden ring-1 ring-white/5">
+            <div className="bg-ui-base/90 w-full max-w-[1400px] h-[90vh] flex flex-col rounded-3xl border border-rose-900/30 relative overflow-hidden ring-1 ring-white/5 bg-ui-elevated">
                 {/* Background Textures & Gradients */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
                     <div className="absolute inset-0 bg-[url('/assets/images/ui/paper-texture.png')] opacity-[0.03] mix-blend-overlay"></div>
@@ -80,11 +80,11 @@ const HeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, onClose
                 <header className="h-20 shrink-0 border-b border-rose-900/30 bg-gradient-to-r from-rose-950/40 via-black/40 to-black/40 flex items-center justify-between px-8 relative z-50">
                     <div className="flex items-center gap-6">
                         <div>
-                            <div className="text-rose-400 font-sans font-bold text-2xl tracking-[0.4em] drop-shadow-[0_0_15px_rgba(225,29,72,0.3)]">红颜卷宗</div>
+                            <div className="text-rose-400 font-sans font-bold text-2xl tracking-[0.4em]">红颜卷宗</div>
                             <div className="mt-1 flex items-center gap-3 text-xs text-ui-text-muted font-medium tracking-wider">
                                 <span className="text-rose-300/70">{isFandomMode ? '同人女主规划' : '原创女主规划'}</span>
                                 <span className="w-1 h-1 rounded-full bg-gray-600"></span>
-                                <span>当前阶段：<span className="text-gray-200">{主阶段?.阶段名 || '未定'}</span></span>
+                                <span>当前阶段：<span className="text-ui-text">{主阶段?.阶段名 || '未定'}</span></span>
                             </div>
                         </div>
                     </div>
@@ -119,7 +119,7 @@ const HeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, onClose
                                             <div key={i} className={`rounded-2xl border ${stat.border} bg-ui-base/40 p-4 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-white/5 transition-all`}>
                                                 <div className={`absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity`}></div>
                                                 <div className="text-[10px] text-ui-text-muted tracking-[0.2em] relative z-10">{stat.label}</div>
-                                                <div className={`mt-2 text-3xl font-mono ${stat.color} drop-shadow-md relative z-10`}>{stat.count}</div>
+                                                <div className={`mt-2 text-3xl font-mono ${stat.color} relative z-10`}>{stat.count}</div>
                                             </div>
                                         ))}
                                     </div>
@@ -135,7 +135,7 @@ const HeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, onClose
                                         <div className="space-y-0 relative before:absolute before:inset-y-0 before:left-[15px] before:w-px before:bg-gradient-to-b before:from-rose-900/50 before:via-rose-900/20 before:to-transparent ml-2">
                                             {阶段推进.length > 0 ? 阶段推进.map((stage: any, idx) => (
                                                 <div key={`stage-${idx}`} className="relative pl-10 pb-8 last:pb-0 group">
-                                                    <div className={`absolute left-[11px] top-[5px] w-2.5 h-2.5 rounded-full border-2 ${idx === 0 ? 'bg-rose-500 border-rose-200 shadow-[0_0_10px_rgba(225,29,72,0.8)]' : 'bg-black border-rose-900/50 group-hover:border-rose-500/50 transition-colors'}`}></div>
+                                                    <div className={`absolute left-[11px] top-[5px] w-2.5 h-2.5 rounded-full border-2 ${idx === 0 ? 'bg-rose-500 border-rose-200 bg-ui-elevated' : 'bg-black border-rose-900/50 group-hover:border-rose-500/50 transition-colors'}`}></div>
                                                     <div className="rounded-2xl border border-rose-900/20 bg-ui-base/40 p-5 group-hover:bg-rose-950/20 group-hover:border-rose-900/40 transition-all">
                                                         <div className={`text-sm font-sans font-bold ${idx === 0 ? 'text-rose-300' : 'text-ui-text-secondary'}`}>{stage?.阶段名 || `阶段 ${idx + 1}`}</div>
                                                         <div className="mt-3 space-y-2">
@@ -174,7 +174,7 @@ const HeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, onClose
                                     <span className="opacity-70">{item.icon}</span>
                                     {item.label}
                                     {tab === item.id && (
-                                        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-rose-500 shadow-[0_0_10px_rgba(225,29,72,0.8)]"></div>
+                                        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-rose-500 border border-ui-border bg-ui-elevated"></div>
                                     )}
                                 </button>
                             ))}
@@ -184,21 +184,21 @@ const HeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, onClose
                             {!plan ? null : tab === 'heroines' ? (
                                 <div className="grid grid-cols-1 2xl:grid-cols-2 gap-8">
                                     {女主条目.length > 0 ? 女主条目.map((item: any, idx) => (
-                                        <div key={`${item?.女主姓名 || 'heroine'}-${idx}`} className="rounded-3xl border border-rose-900/30 bg-gradient-to-br from-black/80 to-rose-950/10 p-6 shadow-xl relative overflow-hidden group hover:border-rose-700/50 transition-all">
+                                        <div key={`${item?.女主姓名 || 'heroine'}-${idx}`} className="rounded-3xl border border-rose-900/30 bg-gradient-to-br from-black/80 to-rose-950/10 p-6 relative overflow-hidden group hover:border-rose-700/50 transition-all bg-ui-elevated">
                                             {/* Card background bloom */}
                                             <div className="absolute -right-20 -top-20 w-64 h-64 bg-rose-900/20 rounded-full blur-[80px] group-hover:bg-rose-800/30 transition-all pointer-events-none"></div>
                                             
                                             <div className="flex items-start justify-between gap-4 relative z-10 mb-6">
                                                 <div>
                                                     <div className="flex items-baseline gap-3">
-                                                        <div className="text-3xl font-sans font-bold text-rose-300 drop-shadow-md">{item?.女主姓名 || `角色 ${idx + 1}`}</div>
+                                                        <div className="text-3xl font-sans font-bold text-rose-300">{item?.女主姓名 || `角色 ${idx + 1}`}</div>
                                                         <span className="text-xs text-rose-400/60 font-mono tracking-widest">{item?.类型 || '未分类'}</span>
                                                     </div>
                                                     <div className="mt-3 flex flex-wrap gap-2 text-xs">
                                                         <div className="bg-ui-base/50 px-3 py-1.5 rounded-lg border border-ui-border text-ui-text-secondary">当前阶段：<span className="text-rose-200/80">{item?.当前阶段 || '未定'}</span></div>
                                                     </div>
                                                 </div>
-                                                <span className={`text-[11px] font-bold px-3 py-1.5 rounded-lg border shadow-sm ${取状态样式(item?.当前关系状态)}`}>
+                                                <span className={`text-[11px] font-bold px-3 py-1.5 rounded-lg border ${取状态样式(item?.当前关系状态)}`}>
                                                     {item?.当前关系状态 || '未定'}
                                                 </span>
                                             </div>
@@ -231,23 +231,23 @@ const HeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, onClose
                             ) : tab === 'events' ? (
                                 <div className="grid grid-cols-1 2xl:grid-cols-2 gap-8">
                                     {女主互动事件.length > 0 ? 女主互动事件.map((item: any, idx) => (
-                                        <div key={`${item?.事件名 || 'event'}-${idx}`} className="rounded-3xl border border-amber-900/30 bg-gradient-to-br from-black/80 to-amber-950/10 p-6 shadow-xl relative overflow-hidden group hover:border-amber-700/50 transition-all">
+                                        <div key={`${item?.事件名 || 'event'}-${idx}`} className="rounded-3xl border border-amber-900/30 bg-gradient-to-br from-black/80 to-amber-950/10 p-6 relative overflow-hidden group hover:border-amber-700/50 transition-all bg-ui-elevated">
                                             <div className="absolute -right-20 -top-20 w-64 h-64 bg-amber-900/10 rounded-full blur-[80px] group-hover:bg-amber-800/20 transition-all pointer-events-none"></div>
                                             
                                             <div className="flex items-start justify-between gap-4 relative z-10 mb-6">
                                                 <div>
-                                                    <div className="text-2xl font-sans font-bold text-amber-300 drop-shadow-md">{item?.事件名 || `事件 ${idx + 1}`}</div>
+                                                    <div className="text-2xl font-sans font-bold text-amber-300">{item?.事件名 || `事件 ${idx + 1}`}</div>
                                                     <div className="mt-3 flex flex-wrap gap-2 text-xs">
                                                         <div className="bg-rose-950/30 px-3 py-1.5 rounded-lg border border-rose-900/30 text-rose-300">{item?.女主姓名 || '未知女主'}</div>
                                                         <div className="bg-ui-base/50 px-3 py-1.5 rounded-lg border border-ui-border text-ui-text-muted">计划触发：{item?.计划触发时间 || '未设定'}</div>
                                                     </div>
                                                 </div>
-                                                <span className={`text-[11px] font-bold px-3 py-1.5 rounded-lg border shadow-sm ${取状态样式(item?.当前状态)}`}>
+                                                <span className={`text-[11px] font-bold px-3 py-1.5 rounded-lg border ${取状态样式(item?.当前状态)}`}>
                                                     {item?.当前状态 || '待触发'}
                                                 </span>
                                             </div>
 
-                                            <div className="mb-6 p-4 rounded-xl bg-ui-base/40 border border-ui-border/50 text-sm text-ui-text-secondary leading-relaxed relative z-10 shadow-inner">
+                                            <div className="mb-6 p-4 rounded-xl bg-ui-base/40 border border-ui-border/50 text-sm text-ui-text-secondary leading-relaxed relative z-10 bg-ui-elevated">
                                                 <span className="text-amber-500/50 mr-2">❝</span>
                                                 {item?.事件说明 || '暂无说明'}
                                                 <span className="text-amber-500/50 ml-2">❞</span>
@@ -282,26 +282,26 @@ const HeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, onClose
                             ) : (
                                 <div className="grid grid-cols-1 2xl:grid-cols-2 gap-8">
                                     {女主镜头规划.length > 0 ? 女主镜头规划.map((item: any, idx) => (
-                                        <div key={`${item?.镜头标题 || 'shot'}-${idx}`} className="rounded-3xl border border-purple-900/30 bg-gradient-to-br from-black/80 to-purple-950/10 p-6 shadow-xl relative overflow-hidden group hover:border-purple-700/50 transition-all">
+                                        <div key={`${item?.镜头标题 || 'shot'}-${idx}`} className="rounded-3xl border border-purple-900/30 bg-gradient-to-br from-black/80 to-purple-950/10 p-6 relative overflow-hidden group hover:border-purple-700/50 transition-all bg-ui-elevated">
                                             <div className="absolute -right-20 -top-20 w-64 h-64 bg-purple-900/10 rounded-full blur-[80px] group-hover:bg-purple-800/20 transition-all pointer-events-none"></div>
                                             
                                             <div className="flex items-start justify-between gap-4 relative z-10 mb-6">
                                                 <div>
                                                     <div className="flex items-center gap-3">
                                                         <span className="text-2xl opacity-80">🎬</span>
-                                                        <div className="text-2xl font-sans font-bold text-purple-300 drop-shadow-md">{item?.镜头标题 || `镜头 ${idx + 1}`}</div>
+                                                        <div className="text-2xl font-sans font-bold text-purple-300">{item?.镜头标题 || `镜头 ${idx + 1}`}</div>
                                                     </div>
                                                     <div className="mt-3 flex flex-wrap gap-2 text-xs">
                                                         <div className="bg-rose-950/30 px-3 py-1.5 rounded-lg border border-rose-900/30 text-rose-300">{item?.女主姓名 || '未知女主'}</div>
                                                         <div className="bg-ui-base/50 px-3 py-1.5 rounded-lg border border-ui-border text-ui-text-muted">触发时间：{item?.触发时间 || '未设定'}</div>
                                                     </div>
                                                 </div>
-                                                <span className={`text-[11px] font-bold px-3 py-1.5 rounded-lg border shadow-sm ${取状态样式(item?.当前状态)}`}>
+                                                <span className={`text-[11px] font-bold px-3 py-1.5 rounded-lg border ${取状态样式(item?.当前状态)}`}>
                                                     {item?.当前状态 || '待触发'}
                                                 </span>
                                             </div>
 
-                                            <div className="mb-6 p-4 rounded-xl bg-ui-base/40 border border-ui-border/50 text-sm text-ui-text-secondary leading-relaxed relative z-10 shadow-inner">
+                                            <div className="mb-6 p-4 rounded-xl bg-ui-base/40 border border-ui-border/50 text-sm text-ui-text-secondary leading-relaxed relative z-10 bg-ui-elevated">
                                                 {item?.镜头内容 || '暂无镜头内容'}
                                             </div>
 

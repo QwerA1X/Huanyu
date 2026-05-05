@@ -309,7 +309,13 @@ type 右下角提示结构 = {
     tone?: 'info' | 'success' | 'error';
 };
 
-export const useGame = () => {
+export const useGame = (depsOptions?: { requestConfirm?: (options: { title: string; message: string; confirmText?: string; cancelText?: string }) => Promise<boolean> }) => {
+    const requestConfirm = depsOptions?.requestConfirm ?? (async (options: { title: string; message: string; confirmText?: string; cancelText?: string }) => {
+        if (typeof window !== 'undefined') {
+            return window.confirm(`${options.message}\n\n确定要${options.confirmText || '确认'}吗？`);
+        }
+        return false;
+    });
     const gameState = useGameState();
     const {
         view, setView,
@@ -2414,6 +2420,8 @@ export const useGame = () => {
                 abortControllerRef,
                 setLoading,
                 setShowSettings,
+                pushNotification: 推送右下角提示,
+                requestConfirm,
                 设置剧情,
                 设置历史记录,
                 应用并同步记忆系统,
@@ -2717,7 +2725,8 @@ export const useGame = () => {
         触发场景自动生图,
         提取新增NPC列表,
         获取当前视觉设置快照: () => 规范化视觉设置(深拷贝(visualConfigRef.current || visualConfig)),
-        获取当前场景图片档案快照: () => 规范化场景图片档案(深拷贝(场景图片档案Ref.current || 场景图片档案))
+        获取当前场景图片档案快照: () => 规范化场景图片档案(深拷贝(场景图片档案Ref.current || 场景图片档案)),
+        requestConfirm
     });
 
     const {

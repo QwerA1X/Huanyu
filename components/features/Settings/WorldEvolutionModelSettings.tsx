@@ -187,9 +187,9 @@ const WorldEvolutionModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         onChange={(e) => updatePlaceholder('世界演变API地址', e.target.value)}
                         placeholder={activeConfig?.baseUrl || '留空则复用主剧情 Base URL'}
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${
+                        className={`w-full border p-2 text-ui-text rounded-md outline-none ${
                             独立模型开启
-                                ? 'bg-ui-base/50 border-gray-700 focus:border-ui-accent'
+                                ? 'bg-ui-base/50 border-ui-border focus:border-ui-accent'
                                 : 'bg-ui-base/30 border-ui-border text-ui-text-muted'
                         }`}
                     />
@@ -205,9 +205,9 @@ const WorldEvolutionModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         onChange={(e) => updatePlaceholder('世界演变API密钥', e.target.value)}
                         placeholder={activeConfig?.apiKey ? '留空则复用主剧情 API Key' : 'sk-...'}
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${
+                        className={`w-full border p-2 text-ui-text rounded-md outline-none ${
                             独立模型开启
-                                ? 'bg-ui-base/50 border-gray-700 focus:border-ui-accent'
+                                ? 'bg-ui-base/50 border-ui-border focus:border-ui-accent'
                                 : 'bg-ui-base/30 border-ui-border text-ui-text-muted'
                         }`}
                     />

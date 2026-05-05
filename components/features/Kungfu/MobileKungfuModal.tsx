@@ -24,7 +24,7 @@ const MobileKungfuModal: React.FC<Props> = ({ skills, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[560px] h-[84vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[560px] h-[84vh] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 <div className="h-12 shrink-0 border-b border-gray-800/60 bg-black/40 flex items-center justify-between px-4">
                     <h3 className="text-ui-accent font-sans font-bold text-base tracking-[0.3em]">武学秘籍</h3>
                     <button

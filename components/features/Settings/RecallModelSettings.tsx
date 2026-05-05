@@ -187,9 +187,9 @@ const RecallModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         onChange={(e) => updatePlaceholder('剧情回忆API地址', e.target.value)}
                         placeholder={activeConfig?.baseUrl || '留空则复用主剧情 Base URL'}
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${
+                        className={`w-full border p-2 text-ui-text rounded-md outline-none ${
                             独立模型开启
-                                ? 'bg-ui-base/50 border-gray-700 focus:border-ui-accent'
+                                ? 'bg-ui-base/50 border-ui-border focus:border-ui-accent'
                                 : 'bg-ui-base/30 border-ui-border text-ui-text-muted'
                         }`}
                     />
@@ -205,9 +205,9 @@ const RecallModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         onChange={(e) => updatePlaceholder('剧情回忆API密钥', e.target.value)}
                         placeholder={activeConfig?.apiKey ? '留空则复用主剧情 API Key' : 'sk-...'}
                         disabled={!独立模型开启}
-                        className={`w-full border p-2 text-white rounded-md outline-none ${
+                        className={`w-full border p-2 text-ui-text rounded-md outline-none ${
                             独立模型开启
-                                ? 'bg-ui-base/50 border-gray-700 focus:border-ui-accent'
+                                ? 'bg-ui-base/50 border-ui-border focus:border-ui-accent'
                                 : 'bg-ui-base/30 border-ui-border text-ui-text-muted'
                         }`}
                     />
@@ -242,7 +242,7 @@ const RecallModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         max={100}
                         value={Number(form.功能模型占位.剧情回忆完整原文条数N || 20)}
                         onChange={(e) => updatePlaceholder('剧情回忆完整原文条数N', Math.max(1, Number(e.target.value) || 20))}
-                        className="w-full bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent"
+                        className="w-full bg-ui-base/50 border border-ui-border p-2 text-ui-text rounded-md outline-none focus:border-ui-accent"
                     />
                 </div>
 
@@ -254,7 +254,7 @@ const RecallModelSettings: React.FC<Props> = ({ settings, onSave }) => {
                         max={9999}
                         value={Number(form.功能模型占位.剧情回忆最早触发回合 || 10)}
                         onChange={(e) => updatePlaceholder('剧情回忆最早触发回合', Math.max(1, Number(e.target.value) || 10))}
-                        className="w-full bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent"
+                        className="w-full bg-ui-base/50 border border-ui-border p-2 text-ui-text rounded-md outline-none focus:border-ui-accent"
                     />
                     <div className="text-[11px] text-ui-text-muted">
                         例如填写 6，则回合 1-5 不调用剧情回忆 API，从第 6 回合开始启用。

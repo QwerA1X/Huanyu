@@ -103,7 +103,7 @@ export const Tabs: React.FC<TabsProps> = ({
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-accent/50',
           tab.disabled && 'opacity-50 cursor-not-allowed',
           isActive
-            ? (isPills ? 'bg-ui-accent text-white shadow-sm' : 'text-ui-text')
+            ? (isPills ? 'bg-ui-accent text-white border border-ui-border' : 'text-ui-text')
             : (isPills ? 'text-ui-text-secondary hover:text-ui-text hover:bg-ui-border-light' : 'text-ui-text-secondary hover:text-ui-text')
         )}
         onClick={() => !tab.disabled && onChange(tab.id)}

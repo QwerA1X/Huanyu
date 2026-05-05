@@ -80,7 +80,7 @@ const TopItem: React.FC<{
             <div className="text-[8px] md:text-[9px] tracking-[0.18em] mb-0.5" style={{ ...areaStyle, color: labelColor, fontSize: undefined as any, lineHeight: undefined as any }}>
                 {label}
             </div>
-            <div className={`whitespace-nowrap text-xs md:text-sm drop-shadow-md transition-transform ${highlight ? 'font-bold animate-pulse scale-[1.03]' : 'group-hover:scale-[1.03]'} ${isExpanded ? 'text-ui-accent font-bold' : ''}`} style={areaStyle}>
+            <div className={`whitespace-nowrap text-xs md:text-sm transition-transform ${highlight ? 'font-bold animate-pulse scale-[1.03]' : 'group-hover:scale-[1.03]'} ${isExpanded ? 'text-ui-accent font-bold' : ''}`} style={areaStyle}>
                 {value}
             </div>
         </div>
@@ -103,7 +103,7 @@ const DetailCard: React.FC<{
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
         >
-            <div className="relative w-64 md:w-80 bg-black/90 backdrop-blur-md border border-ui-accent/30 rounded-xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden group">
+            <div className="relative w-64 md:w-80 bg-black/90 backdrop-blur-md border border-ui-accent/30 rounded-xl p-4 overflow-hidden group bg-ui-elevated">
                 {/* Reference style elements */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-ui-accent/40 to-transparent"></div>
                 <div className="absolute -right-16 -top-16 w-32 h-32 bg-ui-accent/5 rounded-full blur-3xl group-hover:bg-ui-accent/10 transition-colors duration-500"></div>
@@ -416,7 +416,7 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                         <div className="w-[2px] h-7 md:h-8 bg-gradient-to-b from-ui-accent/40 to-black"></div>
                         <div className="w-[2px] h-7 md:h-8 bg-gradient-to-b from-ui-accent/40 to-black"></div>
                     </div>
-                    <div onClick={toggleFullScreen} className="mt-2.5 md:mt-4 bg-[#111] border-2 border-double border-ui-accent/50 px-4 md:px-10 py-1.5 md:py-3 rounded-lg shadow-[0_10px_20px_rgba(0,0,0,0.8)] relative flex flex-col items-center min-w-[164px] md:min-w-[240px] transform hover:scale-105 transition-transform duration-500 cursor-pointer">
+                    <div onClick={toggleFullScreen} className="mt-2.5 md:mt-4 bg-[#111] border-2 border-double border-ui-accent/50 px-4 md:px-10 py-1.5 md:py-3 rounded-lg relative flex flex-col items-center min-w-[164px] md:min-w-[240px] transform hover:scale-105 transition-transform duration-500 cursor-pointer bg-ui-elevated">
                         <div className="absolute top-1 left-1 w-2 h-2 border-t border-l border-ui-accent/50"></div>
                         <div className="absolute top-1 right-1 w-2 h-2 border-t border-r border-ui-accent/50"></div>
                         <div className="absolute bottom-1 left-1 w-2 h-2 border-b border-l border-ui-accent/50"></div>
@@ -429,7 +429,7 @@ const TopBar: React.FC<Props> = ({ 环境, 游戏初始时间, timeFormat, festi
                             <div style={{ ...topBarStyle, fontSize: '1rem', fontWeight: 700, letterSpacing: '0.12em' }}>{mobileClockStr}</div>
                         </div>
                         <div
-                            className="absolute -bottom-2.5 md:-bottom-3 bg-ui-danger text-[8px] md:text-[10px] px-2 md:px-3 py-[1px] md:py-[2px] rounded border border-ui-accent/30 shadow-md flex items-center gap-1 z-30 font-bold tracking-widest max-w-[220px] md:max-w-[460px]"
+                            className="absolute -bottom-2.5 md:-bottom-3 bg-ui-danger text-[8px] md:text-[10px] px-2 md:px-3 py-[1px] md:py-[2px] rounded border border-ui-accent/30 flex items-center gap-1 z-30 font-bold tracking-widest max-w-[220px] md:max-w-[460px] bg-ui-elevated"
                             style={{ color: topBarStyle.color, fontFamily: topBarStyle.fontFamily, fontStyle: topBarStyle.fontStyle }}
                         >
                             <span className="md:hidden opacity-90 truncate" title={mobileLocationBadge}>{mobileLocationBadge}</span>

@@ -35,7 +35,7 @@ const MemorySettings: React.FC<Props> = ({ settings, onSave }) => {
                             min="5" max="50"
                             value={form.短期记忆阈值}
                             onChange={(e) => setForm({...form, 短期记忆阈值: parseInt(e.target.value) || 30})}
-                            className="bg-ui-base/50 border border-gray-600 p-2 text-white font-mono w-24 text-center focus:border-ui-accent outline-none"
+                            className="bg-ui-base/50 border border-ui-border p-2 text-ui-text font-mono w-24 text-center focus:border-ui-accent outline-none"
                         />
                         <span className="text-ui-text-muted text-xs">超过该值时触发“短期 -&gt; 中期”总结</span>
                     </div>
@@ -49,7 +49,7 @@ const MemorySettings: React.FC<Props> = ({ settings, onSave }) => {
                             min="20" max="200"
                             value={form.中期记忆阈值 || 50}
                             onChange={(e) => setForm({...form, 中期记忆阈值: parseInt(e.target.value) || 50})}
-                            className="bg-ui-base/50 border border-gray-600 p-2 text-white font-mono w-24 text-center focus:border-ui-accent outline-none"
+                            className="bg-ui-base/50 border border-ui-border p-2 text-ui-text font-mono w-24 text-center focus:border-ui-accent outline-none"
                         />
                         <span className="text-ui-text-muted text-xs">超过该值时触发“中期 -&gt; 长期”总结</span>
                     </div>
@@ -63,7 +63,7 @@ const MemorySettings: React.FC<Props> = ({ settings, onSave }) => {
                             min="1" max="50"
                             value={form.重要角色关键记忆条数N || 20}
                             onChange={(e) => setForm({ ...form, 重要角色关键记忆条数N: parseInt(e.target.value) || 20 })}
-                            className="bg-ui-base/50 border border-gray-600 p-2 text-white font-mono w-24 text-center focus:border-ui-accent outline-none"
+                            className="bg-ui-base/50 border border-ui-border p-2 text-ui-text font-mono w-24 text-center focus:border-ui-accent outline-none"
                         />
                         <span className="text-ui-text-muted text-xs">用于重要角色上下文记忆条数</span>
                     </div>
@@ -77,7 +77,7 @@ const MemorySettings: React.FC<Props> = ({ settings, onSave }) => {
                             min="5" max="100"
                             value={form.NPC记忆总结阈值 || 20}
                             onChange={(e) => setForm({ ...form, NPC记忆总结阈值: parseInt(e.target.value) || 20 })}
-                            className="bg-ui-base/50 border border-gray-600 p-2 text-white font-mono w-24 text-center focus:border-ui-accent outline-none"
+                            className="bg-ui-base/50 border border-ui-border p-2 text-ui-text font-mono w-24 text-center focus:border-ui-accent outline-none"
                         />
                         <span className="text-ui-text-muted text-xs">单个 NPC 记忆达到该条数后，较早记忆会自动聚合为总结记忆</span>
                     </div>
@@ -91,7 +91,7 @@ const MemorySettings: React.FC<Props> = ({ settings, onSave }) => {
                             min="1" max="100"
                             value={form.即时消息上传条数N || 10}
                             onChange={(e) => setForm({ ...form, 即时消息上传条数N: parseInt(e.target.value) || 10 })}
-                            className="bg-ui-base/50 border border-gray-600 p-2 text-white font-mono w-24 text-center focus:border-ui-accent outline-none"
+                            className="bg-ui-base/50 border border-ui-border p-2 text-ui-text font-mono w-24 text-center focus:border-ui-accent outline-none"
                         />
                         <span className="text-ui-text-muted text-xs">按回合计数；用于“即时 -&gt; 短期”滑动和 Script 上传窗口（开场AI=1，后续玩家+AI=1）</span>
                     </div>
@@ -106,7 +106,7 @@ const MemorySettings: React.FC<Props> = ({ settings, onSave }) => {
                     <textarea 
                         value={form.短期转中期提示词}
                         onChange={(e) => setForm({...form, 短期转中期提示词: e.target.value})}
-                        className="w-full h-24 bg-ui-base/30 border border-gray-600/50 p-3 text-sm text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar resize-none font-mono"
+                        className="w-full h-24 bg-ui-base/30 border border-ui-border/50 p-3 text-sm text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar resize-none font-mono"
                         placeholder="例如：请总结上述事件的关键信息..."
                     />
                 </div>
@@ -117,7 +117,7 @@ const MemorySettings: React.FC<Props> = ({ settings, onSave }) => {
                     <textarea 
                         value={form.中期转长期提示词}
                         onChange={(e) => setForm({...form, 中期转长期提示词: e.target.value})}
-                        className="w-full h-24 bg-ui-base/30 border border-gray-600/50 p-3 text-sm text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar resize-none font-mono"
+                        className="w-full h-24 bg-ui-base/30 border border-ui-border/50 p-3 text-sm text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar resize-none font-mono"
                         placeholder="例如：请将这些经历概括为..."
                     />
                 </div>
@@ -128,7 +128,7 @@ const MemorySettings: React.FC<Props> = ({ settings, onSave }) => {
                     <textarea
                         value={form.NPC记忆总结提示词}
                         onChange={(e) => setForm({ ...form, NPC记忆总结提示词: e.target.value })}
-                        className="w-full h-24 bg-ui-base/30 border border-gray-600/50 p-3 text-sm text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar resize-none font-mono"
+                        className="w-full h-24 bg-ui-base/30 border border-ui-border/50 p-3 text-sm text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar resize-none font-mono"
                         placeholder="例如：请把该 NPC 已知的多条记忆压缩为一条长期可读的角色记忆..."
                     />
                 </div>

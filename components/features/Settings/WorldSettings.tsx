@@ -74,14 +74,14 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
 
     if (editingId && editForm) {
         return (
-            <div className="space-y-4 p-5 bg-ui-base/40 border border-gray-700/50 backdrop-blur-sm animate-fadeIn">
+            <div className="space-y-4 p-5 bg-ui-base/40 border border-ui-border/50 backdrop-blur-sm animate-fadeIn">
                 <h3 className="text-ui-accent font-sans font-bold mb-2">编辑节日</h3>
                 
                 <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">
                         <label className="text-xs text-ui-text-muted">节日名称</label>
                         <input 
-                            className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-ui-text-primary focus:border-ui-accent outline-none"
+                            className="w-full bg-ui-base/30 border border-ui-border/50 p-2 text-ui-text focus:border-ui-accent outline-none"
                             value={editForm.名称}
                             onChange={e => setEditForm({...editForm, 名称: e.target.value})}
                         />
@@ -91,7 +91,7 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
                             <label className="text-xs text-ui-text-muted">月</label>
                             <input 
                                 type="number" min="1" max="13"
-                                className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-ui-accent font-mono focus:border-ui-accent outline-none"
+                                className="w-full bg-ui-base/30 border border-ui-border/50 p-2 text-ui-accent font-mono focus:border-ui-accent outline-none"
                                 value={editForm.月}
                                 onChange={e => setEditForm({...editForm, 月: parseInt(e.target.value) || 1})}
                             />
@@ -100,7 +100,7 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
                             <label className="text-xs text-ui-text-muted">日</label>
                             <input 
                                 type="number" min="1" max="30"
-                                className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-ui-accent font-mono focus:border-ui-accent outline-none"
+                                className="w-full bg-ui-base/30 border border-ui-border/50 p-2 text-ui-accent font-mono focus:border-ui-accent outline-none"
                                 value={editForm.日}
                                 onChange={e => setEditForm({...editForm, 日: parseInt(e.target.value) || 1})}
                             />
@@ -111,7 +111,7 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
                 <div className="space-y-1">
                     <label className="text-xs text-ui-text-muted">节日描述</label>
                     <textarea 
-                        className="w-full h-20 bg-ui-base/30 border border-gray-600/50 p-2 text-xs text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar resize-none"
+                        className="w-full h-20 bg-ui-base/30 border border-ui-border/50 p-2 text-xs text-ui-text-secondary focus:border-ui-accent outline-none custom-scrollbar resize-none"
                         value={editForm.描述}
                         onChange={e => setEditForm({...editForm, 描述: e.target.value})}
                     />
@@ -120,7 +120,7 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
                 <div className="space-y-1">
                     <label className="text-xs text-ui-text-muted">特殊效果 (仅记录)</label>
                     <input 
-                        className="w-full bg-ui-base/30 border border-gray-600/50 p-2 text-xs text-ui-danger/80 focus:border-ui-danger outline-none"
+                        className="w-full bg-ui-base/30 border border-ui-border/50 p-2 text-xs text-ui-danger/80 focus:border-ui-danger outline-none"
                         value={editForm.效果}
                         onChange={e => setEditForm({...editForm, 效果: e.target.value})}
                         placeholder="例如：特定怪物出现，或者NPC对话改变"
@@ -179,7 +179,7 @@ const WorldSettings: React.FC<Props> = ({ festivals, onUpdate, requestConfirm })
                 ))}
 
                 {festivals.length === 0 && (
-                    <div className="text-center text-gray-600 py-10 font-sans">
+                    <div className="text-center text-ui-text-muted py-10 font-sans">
                         暂无节日，世界一片寂静。
                     </div>
                 )}

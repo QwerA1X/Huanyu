@@ -224,24 +224,24 @@ const 角色锚点有可用内容 = (anchor?: Partial<角色锚点结构> | null
 const 标签按钮样式 = (active: boolean): string => `w-full text-left px-4 py-3 border-l-2 text-sm transition-colors flex items-center gap-3 ${
     active
         ? 'border-ui-accent bg-ui-accent/10 text-ui-accent text-shadow-glow font-bold'
-        : 'border-transparent text-ui-text-muted hover:text-gray-200 hover:bg-white/5'
+        : 'border-transparent text-ui-text-muted hover:text-ui-text hover:bg-white/5'
 }`;
 
 const 次级按钮样式 = (danger = false): string => `inline-flex items-center justify-center gap-2 px-3 py-2 rounded border text-sm transition-all duration-300 ${
     danger
-        ? 'border-red-900/50 bg-red-950/30 text-red-300 hover:border-red-700 hover:shadow-[0_0_10px_rgba(185,28,28,0.3)]'
-        : 'border-ui-accent/30 bg-ui-base/50 text-ui-text-secondary hover:text-ui-accent hover:border-ui-accent/60 hover:shadow-[0_0_15px_rgba(212,175,55,0.2)]'
+        ? 'border-red-900/50 bg-red-950/30 text-red-300 hover:border-red-700 hover:bg-ui-elevated'
+        : 'border-ui-accent/30 bg-ui-base/50 text-ui-text-secondary hover:text-ui-accent hover:border-ui-accent/60 hover:bg-ui-elevated'
 }`;
 
 const 主按钮样式 = (disabled: boolean): string => `inline-flex items-center justify-center gap-2 px-6 py-2 rounded border font-sans text-sm md:text-base transition-all duration-300 ${
     disabled
         ? 'border-ui-border text-gray-600 bg-ui-base/40 cursor-not-allowed'
-        : 'border-ui-accent/50 bg-ui-accent/15 text-ui-accent text-shadow-glow hover:border-ui-accent hover:bg-ui-accent/25 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]'
+        : 'border-ui-accent/50 bg-ui-accent/15 text-ui-accent text-shadow-glow hover:border-ui-accent hover:bg-ui-accent/25 hover:bg-ui-elevated'
 }`;
 
-const 卡片样式 = 'rounded border border-ui-accent/20 bg-ui-base/40 backdrop-blur-sm shadow-[0_4px_20px_rgba(0,0,0,0.5)]';
-const 小标题样式 = 'text-[10px] md:text-xs text-ui-accent/70 tracking-widest uppercase font-sans drop-shadow-md';
-const 摘要卡片样式 = 'rounded border border-ui-accent/20 bg-gradient-to-br from-black/60 to-black/30 p-3 h-[112px] overflow-hidden relative group hover:border-ui-accent/40 transition-colors shadow-inner';
+const 卡片样式 = 'rounded border border-ui-accent/20 bg-ui-base/40 backdrop-blur-sm bg-ui-elevated';
+const 小标题样式 = 'text-[10px] md:text-xs text-ui-accent/70 tracking-widest uppercase font-sans';
+const 摘要卡片样式 = 'rounded border border-ui-accent/20 bg-gradient-to-br from-black/60 to-black/30 p-3 h-[112px] overflow-hidden relative group hover:border-ui-accent/40 transition-colors bg-ui-elevated';
 const 生成预设ID = (prefix: string): string => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 const 预设输入拦截键盘事件 = (event: React.KeyboardEvent<HTMLElement>) => {
     event.stopPropagation();
@@ -255,7 +255,7 @@ const 预设输入拦截键盘事件 = (event: React.KeyboardEvent<HTMLElement>)
 
 const 统计卡: React.FC<{ label: string; value: React.ReactNode; tone?: 'default' | 'success' | 'warning' | 'danger' | 'info' }> = ({ label, value, tone = 'default' }) => {
     const toneClass = {
-        default: 'border-ui-border bg-ui-base/35 text-white',
+        default: 'border-ui-border bg-ui-base/35 text-ui-text',
         success: 'border-emerald-900/40 bg-emerald-950/10 text-emerald-300',
         warning: 'border-amber-900/40 bg-amber-950/10 text-amber-300',
         danger: 'border-red-900/40 bg-red-950/10 text-red-300',
@@ -1897,7 +1897,7 @@ const ImageManagerModal: React.FC<Props> = ({
     const renderManualTab = () => (
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6">
             {/* 左侧：手动生成控制区 */}
-            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 space-y-6 relative overflow-hidden flex flex-col">
+            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 space-y-6 relative overflow-hidden flex flex-col bg-ui-elevated">
                 {/* 装饰性背景 */}
                 <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-[radial-gradient(circle,rgba(212,175,55,0.15)_0%,transparent_70%)] rounded-full blur-2xl pointer-events-none"></div>
 
@@ -1943,7 +1943,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 setManualError('');
                                 setManualStatusText('');
                             }}
-                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
+                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-ui-text outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                         >
                             {npcOptions.length <= 0 ? (
                                 <option value="">暂无可选角色</option>
@@ -1960,19 +1960,19 @@ const ImageManagerModal: React.FC<Props> = ({
                     <div className="space-y-2">
                         <label className={小标题样式}>构图预设</label>
                         <div className="grid grid-cols-4 gap-3">
-                            <button type="button" onClick={() => setManualComposition('头像')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '头像' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
+                            <button type="button" onClick={() => setManualComposition('头像')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '头像' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent bg-ui-elevated' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
                                 <div className="text-sm font-sans">头像</div>
                                 <div className="text-[10px] mt-1 opacity-60">1:1 特写</div>
                             </button>
-                            <button type="button" onClick={() => setManualComposition('半身')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '半身' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
+                            <button type="button" onClick={() => setManualComposition('半身')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '半身' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent bg-ui-elevated' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
                                 <div className="text-sm font-sans">半身像</div>
                                 <div className="text-[10px] mt-1 opacity-60">3:4 半身</div>
                             </button>
-                            <button type="button" onClick={() => setManualComposition('立绘')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '立绘' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
+                            <button type="button" onClick={() => setManualComposition('立绘')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '立绘' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent bg-ui-elevated' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
                                 <div className="text-sm font-sans">立绘</div>
                                 <div className="text-[10px] mt-1 opacity-60">全身立绘</div>
                             </button>
-                            <button type="button" onClick={() => setManualComposition('自定义')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '自定义' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
+                            <button type="button" onClick={() => setManualComposition('自定义')} className={`rounded border p-3 text-center transition-all duration-300 ${manualComposition === '自定义' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent bg-ui-elevated' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}>
                                 <div className="text-sm font-sans">自定义</div>
                                 <div className="text-[10px] mt-1 opacity-60">构图描述</div>
                             </button>
@@ -1987,7 +1987,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         setManualError('');
                                     }}
                                     placeholder="例如：45度侧脸半身、古风战斗姿势、低机位仰拍"
-                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
+                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-ui-text outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
                                 />
                             </div>
                         )}
@@ -2003,7 +2003,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     onClick={() => {
                                         setManualStyle(style);
                                     }}
-                                    className={`rounded border px-3 py-2 text-xs font-sans transition-all duration-300 ${manualStyle === style ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_12px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}
+                                    className={`rounded border px-3 py-2 text-xs font-sans transition-all duration-300 ${manualStyle === style ? 'border-ui-accent bg-ui-accent/20 text-ui-accent bg-ui-elevated' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}
                                 >
                                     {style}
                                 </button>
@@ -2021,7 +2021,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     setManualSizePreset('none');
                                 }}
                                 disabled={!isCustomComposition}
-                                className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === 'none' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
+                                className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === 'none' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent bg-ui-elevated' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
                             >
                                 无要求
                             </button>
@@ -2034,7 +2034,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         setManualSizePreset(preset);
                                     }}
                                     disabled={!isCustomComposition}
-                                    className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === preset ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
+                                    className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === preset ? 'border-ui-accent bg-ui-accent/20 text-ui-accent bg-ui-elevated' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
                                 >
                                     {preset}
                                 </button>
@@ -2046,7 +2046,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     setManualSizePreset('custom');
                                 }}
                                 disabled={!isCustomComposition}
-                                className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === 'custom' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
+                                className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${manualSizePreset === 'custom' ? 'border-ui-accent bg-ui-accent/20 text-ui-accent bg-ui-elevated' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'} ${!isCustomComposition ? 'opacity-60 cursor-not-allowed' : ''}`}
                             >
                                 自定义
                             </button>
@@ -2077,7 +2077,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     }}
                                     disabled={!isCustomComposition || manualSizePreset !== 'custom'}
                                     placeholder={manualPresetSize?.宽 || '1024'}
-                                    className={`w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${!isCustomComposition || manualSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-ui-accent/60 focus:bg-ui-accent/5'}`}
+                                    className={`w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-ui-text outline-none transition-all ${!isCustomComposition || manualSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-ui-accent/60 focus:bg-ui-accent/5'}`}
                                 />
                             </div>
                             <div className="space-y-1">
@@ -2090,7 +2090,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     }}
                                     disabled={!isCustomComposition || manualSizePreset !== 'custom'}
                                     placeholder={manualPresetSize?.高 || '1024'}
-                                    className={`w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${!isCustomComposition || manualSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-ui-accent/60 focus:bg-ui-accent/5'}`}
+                                    className={`w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-ui-text outline-none transition-all ${!isCustomComposition || manualSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-ui-accent/60 focus:bg-ui-accent/5'}`}
                                 />
                             </div>
                         </div>
@@ -2107,7 +2107,7 @@ const ImageManagerModal: React.FC<Props> = ({
                         <select
                             value={manualArtistPresetId}
                             onChange={(e) => setManualArtistPresetId(e.target.value)}
-                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
+                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-ui-text outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                         >
                             {artistPresets.length <= 0 ? (
                                 <option value="">未配置预设</option>
@@ -2119,7 +2119,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 ))
                             )}
                         </select>
-                        <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
+                        <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 bg-ui-elevated">
                             <div className="line-clamp-2"><span className="text-ui-accent/60">正向提示词：</span>{selectedArtistPreset?.正面提示词?.trim() || '无'}</div>
                             <div className="line-clamp-1"><span className="text-ui-accent/60">负向提示词：</span>{selectedArtistPreset?.负面提示词?.trim() || '无'}</div>
                         </div>
@@ -2129,7 +2129,7 @@ const ImageManagerModal: React.FC<Props> = ({
                         <select
                             value={manualPngPresetId}
                             onChange={(e) => setManualPngPresetId(e.target.value)}
-                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
+                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-ui-text outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                         >
                             <option value="">不启用</option>
                             {pngStylePresets.map((preset) => (
@@ -2138,7 +2138,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 </option>
                             ))}
                         </select>
-                        <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
+                        <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 bg-ui-elevated">
                             <div className="line-clamp-2"><span className="text-ui-accent/60">PNG正向：</span>{selectedManualPngPreset?.正面提示词?.trim() || '无'}</div>
                             <div className="line-clamp-1"><span className="text-ui-accent/60">PNG负向：</span>{selectedManualPngPreset?.负面提示词?.trim() || '无'}</div>
                         </div>
@@ -2151,7 +2151,7 @@ const ImageManagerModal: React.FC<Props> = ({
                             onChange={(e) => setManualExtraRequirement(e.target.value)}
                             rows={3}
                             placeholder="如：白衣飘飘、御剑横空、雷电环绕..."
-                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none resize-y focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
+                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-4 py-3 text-sm text-ui-text outline-none resize-y focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
                         />
                     </div>
                 </div>
@@ -2159,7 +2159,7 @@ const ImageManagerModal: React.FC<Props> = ({
 
             {/* 右侧：状态与控制 和 天魔秘引 */}
             <div className="flex flex-col gap-6">
-                <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 space-y-4 flex-1 flex flex-col">
+                <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 space-y-4 flex-1 flex flex-col bg-ui-elevated">
                     <div className="border-b border-ui-accent/10 pb-3 mb-1">
                         <div className="text-lg font-sans text-ui-accent tracking-wider">任务设置</div>
                     </div>
@@ -2167,7 +2167,7 @@ const ImageManagerModal: React.FC<Props> = ({
                     <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-4 space-y-4">
                         <div className="flex items-center justify-between gap-3">
                             <div>
-                                <div className="text-sm font-medium text-gray-200">后台处理</div>
+                                <div className="text-sm font-medium text-ui-text">后台处理</div>
                                 <div className="text-xs text-ui-text-muted mt-1">提交后任务会进入队列，你可以继续进行其他操作。</div>
                             </div>
                             <Toggle
@@ -2182,7 +2182,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     <span className={`text-[10px] px-2 py-0.5 rounded border ${队列状态样式[manualActiveTask.状态]}`}>{队列状态文案[manualActiveTask.状态]}</span>
                                     <span className="text-ui-text-muted text-xs">{格式化时间(manualActiveTask.创建时间)}</span>
                                 </div>
-                                <div className="text-gray-200">{manualActiveTask.进度文本 || '任务正在处理中...'}</div>
+                                <div className="text-ui-text">{manualActiveTask.进度文本 || '任务正在处理中...'}</div>
                             </div>
                         )}
                     </div>
@@ -2192,11 +2192,11 @@ const ImageManagerModal: React.FC<Props> = ({
                     )}
 
                     {manualStatusText && (
-                        <div className="rounded border border-ui-accent/40 bg-ui-accent/10 p-3 text-sm text-ui-accent whitespace-pre-wrap shadow-[0_0_15px_rgba(212,175,55,0.1)]">{manualStatusText}</div>
+                        <div className="rounded border border-ui-accent/40 bg-ui-accent/10 p-3 text-sm text-ui-accent whitespace-pre-wrap bg-ui-elevated">{manualStatusText}</div>
                     )}
 
                     <div className="mt-auto pt-4 flex gap-3">
-                        <button type="button" onClick={handleOpenConfirm} disabled={!canSubmitManual} className={`flex-1 rounded border px-4 py-3 text-sm font-sans tracking-widest transition-all duration-300 ${canSubmitManual ? 'border-ui-accent bg-ui-accent/20 text-ui-accent hover:bg-ui-accent/30 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]' : 'border-ui-border bg-ui-base/40 text-gray-600 cursor-not-allowed'}`}>
+                        <button type="button" onClick={handleOpenConfirm} disabled={!canSubmitManual} className={`flex-1 rounded border px-4 py-3 text-sm font-sans tracking-widest transition-all duration-300 ${canSubmitManual ? 'border-ui-accent bg-ui-accent/20 text-ui-accent hover:bg-ui-accent/30 hover:border hover:border-ui-border hover:bg-ui-elevated' : 'border-ui-border bg-ui-base/40 text-gray-600 cursor-not-allowed'}`}>
                             {manualBackgroundMode ? '加入队列' : '立即生成'}
                         </button>
                         <button type="button" onClick={() => setActiveTab('queue')} className={次级按钮样式()}>
@@ -2206,7 +2206,7 @@ const ImageManagerModal: React.FC<Props> = ({
                 </div>
 
                 {selectedNpc && !Boolean(selectedNpc?.性别 && selectedNpc.性别.includes('男')) && (
-                    <div className="bg-[#0c0d0f]/90 border border-fuchsia-900/40 rounded shadow-[0_0_30px_rgba(192,38,211,0.05)] p-5 space-y-4 lg:col-span-2">
+                    <div className="bg-[#0c0d0f]/90 border border-fuchsia-900/40 rounded p-5 space-y-4 lg:col-span-2 bg-ui-elevated">
                         <div className="flex items-center justify-between border-b border-fuchsia-900/20 pb-3">
                             <div>
                                 <div className="text-fuchsia-400 font-sans text-lg tracking-wider">私密部位特写</div>
@@ -2231,7 +2231,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             key={style}
                                             type="button"
                                             onClick={() => setSecretStyle(style)}
-                                            className={`rounded border px-2 py-2 text-xs font-sans transition-all duration-300 ${secretStyle === style ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_12px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
+                                            className={`rounded border px-2 py-2 text-xs font-sans transition-all duration-300 ${secretStyle === style ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 bg-ui-elevated' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
                                         >
                                             {style}
                                         </button>
@@ -2244,7 +2244,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     <button
                                         type="button"
                                         onClick={() => setSecretSizePreset('none')}
-                                        className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === 'none' ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_10px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
+                                        className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === 'none' ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 bg-ui-elevated' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
                                     >
                                         无要求
                                     </button>
@@ -2253,7 +2253,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             key={preset}
                                             type="button"
                                             onClick={() => setSecretSizePreset(preset)}
-                                            className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === preset ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_10px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
+                                            className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === preset ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 bg-ui-elevated' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
                                         >
                                             {preset}
                                         </button>
@@ -2261,7 +2261,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     <button
                                         type="button"
                                         onClick={() => setSecretSizePreset('custom')}
-                                        className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === 'custom' ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 shadow-[0_0_10px_rgba(192,38,211,0.2)]' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
+                                        className={`rounded border px-2 py-2 text-center text-xs transition-all duration-300 ${secretSizePreset === 'custom' ? 'border-fuchsia-400 bg-fuchsia-900/30 text-fuchsia-200 bg-ui-elevated' : 'border-fuchsia-900/30 bg-ui-base/40 text-ui-text-muted hover:border-fuchsia-700/50'}`}
                                     >
                                         自定义
                                     </button>
@@ -2292,7 +2292,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             }}
                                             disabled={secretSizePreset !== 'custom'}
                                             placeholder={secretPresetSize?.宽 || '1024'}
-                                            className={`w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${secretSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-fuchsia-400 focus:bg-fuchsia-900/10'}`}
+                                            className={`w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-3 py-2 text-xs text-ui-text outline-none transition-all ${secretSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-fuchsia-400 focus:bg-fuchsia-900/10'}`}
                                         />
                                     </div>
                                     <div className="space-y-1">
@@ -2305,7 +2305,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             }}
                                             disabled={secretSizePreset !== 'custom'}
                                             placeholder={secretPresetSize?.高 || '1024'}
-                                            className={`w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none transition-all ${secretSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-fuchsia-400 focus:bg-fuchsia-900/10'}`}
+                                            className={`w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-3 py-2 text-xs text-ui-text outline-none transition-all ${secretSizePreset !== 'custom' ? 'opacity-60 cursor-not-allowed' : 'focus:border-fuchsia-400 focus:bg-fuchsia-900/10'}`}
                                         />
                                     </div>
                                 </div>
@@ -2321,7 +2321,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <select
                                     value={secretArtistPresetId}
                                     onChange={(e) => setSecretArtistPresetId(e.target.value)}
-                                    className="w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all appearance-none"
+                                    className="w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-4 py-3 text-sm text-ui-text outline-none focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all appearance-none"
                                 >
                                     {artistPresets.length <= 0 ? (
                                         <option value="">未配置预设</option>
@@ -2333,7 +2333,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         ))
                                     )}
                                 </select>
-                                <div className="rounded border border-fuchsia-900/20 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
+                                <div className="rounded border border-fuchsia-900/20 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 bg-ui-elevated">
                                     <div className="line-clamp-2"><span className="text-fuchsia-400/70">正向提示词：</span>{selectedSecretArtistPreset?.正面提示词?.trim() || '无'}</div>
                                     <div className="line-clamp-1"><span className="text-fuchsia-400/70">负向提示词：</span>{selectedSecretArtistPreset?.负面提示词?.trim() || '无'}</div>
                                 </div>
@@ -2343,7 +2343,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <select
                                     value={secretPngPresetId}
                                     onChange={(e) => setSecretPngPresetId(e.target.value)}
-                                    className="w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all appearance-none"
+                                    className="w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-4 py-3 text-sm text-ui-text outline-none focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all appearance-none"
                                 >
                                     <option value="">不启用</option>
                                     {pngStylePresets.map((preset) => (
@@ -2352,7 +2352,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         </option>
                                     ))}
                                 </select>
-                                <div className="rounded border border-fuchsia-900/20 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
+                                <div className="rounded border border-fuchsia-900/20 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 bg-ui-elevated">
                                     <div className="line-clamp-2"><span className="text-fuchsia-400/70">PNG正向：</span>{selectedSecretPngPreset?.正面提示词?.trim() || '无'}</div>
                                     <div className="line-clamp-1"><span className="text-fuchsia-400/70">PNG负向：</span>{selectedSecretPngPreset?.负面提示词?.trim() || '无'}</div>
                                 </div>
@@ -2364,7 +2364,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     onChange={(e) => setSecretExtraRequirement(e.target.value)}
                                     rows={3}
                                     placeholder="如：近景柔光、细节清晰、细腻写实..."
-                                    className="w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-4 py-3 text-sm text-gray-200 outline-none resize-y focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all"
+                                    className="w-full rounded border border-fuchsia-900/30 bg-ui-base/60 px-4 py-3 text-sm text-ui-text outline-none resize-y focus:border-fuchsia-400 focus:bg-fuchsia-900/10 transition-all"
                                 />
                             </div>
                         </div>
@@ -2415,7 +2415,7 @@ const ImageManagerModal: React.FC<Props> = ({
             </div>
 
             {/* 预览面板 */}
-            <div className="lg:col-span-2 bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] grid grid-cols-1 md:grid-cols-2 overflow-hidden mt-6">
+            <div className="lg:col-span-2 bg-[#0c0d0f]/90 border border-ui-accent/30 rounded grid grid-cols-1 md:grid-cols-2 overflow-hidden mt-6 bg-ui-elevated">
                 <div className="border-b md:border-b-0 md:border-r border-ui-accent/10 flex flex-col">
                     <div className="p-4 border-b border-ui-accent/10 bg-ui-base/20 flex items-center justify-between">
                         <div className="text-ui-accent font-sans text-lg tracking-wider">图片预览</div>
@@ -2432,7 +2432,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 className="block"
                                 onClick={() => 打开图片查看器(selectedNpcPreviewImage, `${selectedNpc?.姓名 || '角色'} 预览图`)}
                             >
-                                <img src={selectedNpcPreviewImage} alt={selectedNpc?.姓名 || '头像'} className="max-h-[400px] max-w-full object-contain drop-shadow-[0_0_20px_rgba(212,175,55,0.2)]" />
+                                <img src={selectedNpcPreviewImage} alt={selectedNpc?.姓名 || '头像'} className="max-h-[400px] max-w-full object-contain" />
                             </button>
                         ) : (
                             <div className="text-center">
@@ -2450,21 +2450,21 @@ const ImageManagerModal: React.FC<Props> = ({
                         <div className="grid grid-cols-2 gap-4 mb-6">
                             <div>
                                 <div className={小标题样式}>姓名</div>
-                                <div className="text-sm text-gray-200 mt-1 font-sans">{selectedNpc?.姓名 || '未知'}</div>
+                                <div className="text-sm text-ui-text mt-1 font-sans">{selectedNpc?.姓名 || '未知'}</div>
                             </div>
                             {显示境界 && (
                                 <div>
                                     <div className={小标题样式}>境界</div>
-                                    <div className="text-sm text-gray-200 mt-1 font-sans">{selectedNpc?.境界 || '凡人'}</div>
+                                    <div className="text-sm text-ui-text mt-1 font-sans">{selectedNpc?.境界 || '凡人'}</div>
                                 </div>
                             )}
                             <div>
                                 <div className={小标题样式}>身份</div>
-                                <div className="text-sm text-gray-200 mt-1 font-sans">{selectedNpc?.身份 || '散修'}</div>
+                                <div className="text-sm text-ui-text mt-1 font-sans">{selectedNpc?.身份 || '散修'}</div>
                             </div>
                             <div>
                                 <div className={小标题样式}>性别</div>
-                                <div className="text-sm text-gray-200 mt-1 font-sans">{selectedNpc?.性别 || '未知'}</div>
+                                <div className="text-sm text-ui-text mt-1 font-sans">{selectedNpc?.性别 || '未知'}</div>
                             </div>
                         </div>
                         <div className="space-y-2 border-t border-ui-accent/10 pt-4">
@@ -2480,7 +2480,7 @@ const ImageManagerModal: React.FC<Props> = ({
     );
     const renderLibraryTab = () => (
         <div className="grid grid-cols-1 md:grid-cols-[160px_minmax(0,1fr)] lg:grid-cols-[184px_minmax(0,1fr)] gap-6">
-            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 flex flex-col">
+            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 flex flex-col bg-ui-elevated">
                 <div className="flex items-center justify-between border-b border-ui-accent/10 pb-4 mb-4 shrink-0">
                     <div>
                         <div className="text-ui-accent font-sans text-xl tracking-wider text-shadow-glow">角色图库</div>
@@ -2497,7 +2497,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 onClick={() => setLibraryNpcId(group.npc.id)}
                                 className={`w-full flex items-center justify-between p-3 rounded border transition-all duration-300 ${
                                     isSelected
-                                        ? 'border-ui-accent/80 bg-ui-accent/15 shadow-[0_0_15px_rgba(212,175,55,0.2)]'
+                                        ? 'border-ui-accent/80 bg-ui-accent/15 bg-ui-elevated'
                                         : 'border-ui-accent/10 bg-ui-base/40 hover:border-ui-accent/40 hover:bg-white/5'
                                 }`}
                             >
@@ -2513,7 +2513,7 @@ const ImageManagerModal: React.FC<Props> = ({
                 </div>
             </div>
 
-            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 flex flex-col relative min-w-0">
+            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 flex flex-col relative min-w-0 bg-ui-elevated">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
                 
                 {!currentLibraryGroup ? (
@@ -2575,7 +2575,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     ].filter(Boolean);
                                     
                                     return (
-                                        <div key={`${record.NPC标识}_${imageId || result.生成时间}`} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col hover:border-ui-accent/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300 group">
+                                        <div key={`${record.NPC标识}_${imageId || result.生成时间}`} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col hover:border-ui-accent/50 transition-all duration-300 group hover:bg-ui-elevated">
                                             <div className="aspect-[3/4] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b border-ui-accent/10 flex items-center justify-center relative overflow-hidden">
                                                 {imageSrc ? (
                                                     <button
@@ -2590,13 +2590,13 @@ const ImageManagerModal: React.FC<Props> = ({
                                                 )}
                                                 
                                                 <div className="absolute top-2 left-2 flex flex-col gap-1.5 opacity-90 transition-opacity group-hover:opacity-100">
-                                                    <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 shadow-md ${状态样式[status]}`}>
+                                                    <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 bg-ui-elevated ${状态样式[status]}`}>
                                                         {状态文案[status]}
                                                     </span>
                                                     {当前用途标签.map((label) => (
                                                         <span
                                                             key={`${imageId}_${label}`}
-                                                            className="rounded border border-ui-accent/60 bg-ui-accent/20 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.3)] w-fit"
+                                                            className="rounded border border-ui-accent/60 bg-ui-accent/20 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent w-fit bg-ui-elevated"
                                                         >
                                                             {label}
                                                         </span>
@@ -2609,11 +2609,11 @@ const ImageManagerModal: React.FC<Props> = ({
                                                     <div className="text-[10px] text-ui-text-muted font-mono tracking-wider">{格式化时间(result.生成时间)}</div>
                                                 </div>
                                                 <div className="grid grid-cols-2 gap-3 text-[11px] mb-3">
-                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/40 p-2 text-center text-ui-text-secondary hover:text-gray-100 transition-colors cursor-help group/tooltip" title={result.使用模型 || '未记录'}>
+                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/40 p-2 text-center text-ui-text-secondary hover:text-ui-text transition-colors cursor-help group/tooltip" title={result.使用模型 || '未记录'}>
                                                         <div className="text-ui-accent/50 mb-1">使用模型</div>
                                                         <div className="truncate">{result.使用模型 || '未记录'}</div>
                                                     </div>
-                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/40 p-2 text-center text-ui-text-secondary hover:text-gray-100 transition-colors cursor-help group/tooltip" title={result.画风 || '未记录'}>
+                                                    <div className="rounded border border-ui-accent/10 bg-ui-base/40 p-2 text-center text-ui-text-secondary hover:text-ui-text transition-colors cursor-help group/tooltip" title={result.画风 || '未记录'}>
                                                         <div className="text-ui-accent/50 mb-1">画风</div>
                                                         <div className="truncate">{result.画风 || '未记录'}</div>
                                                     </div>
@@ -2724,7 +2724,7 @@ const ImageManagerModal: React.FC<Props> = ({
     );
 
     const renderQueueTab = () => (
-        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
+        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 relative bg-ui-elevated">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
             
             <div className="relative z-10 flex flex-col h-full">
@@ -2776,7 +2776,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                 </div>
                                             </div>
                                             <div className="flex items-center gap-2">
-                                                <span className={`text-[11px] px-2.5 py-1 rounded border shadow-sm ${队列状态样式[task.状态]}`}>{队列状态文案[task.状态]}</span>
+                                                <span className={`text-[11px] px-2.5 py-1 rounded border ${队列状态样式[task.状态]}`}>{队列状态文案[task.状态]}</span>
                                                 {onDeleteSceneQueueTask && (
                                                     <button type="button" onClick={() => { void handleDeleteSceneQueueTask(task.id); }} disabled={busyActionKey === `delete_scene_queue_${task.id}`} className={次级按钮样式(true)}>
                                                         删除
@@ -2824,7 +2824,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            <span className={`text-[11px] px-2.5 py-1 rounded border shadow-sm ${队列状态样式[task.状态]}`}>{队列状态文案[task.状态]}</span>
+                                            <span className={`text-[11px] px-2.5 py-1 rounded border ${队列状态样式[task.状态]}`}>{队列状态文案[task.状态]}</span>
                                             {onDeleteQueueTask && (
                                                 <button type="button" onClick={() => { void handleDeleteQueueTask(task.id); }} disabled={busyActionKey === `delete_queue_${task.id}`} className={次级按钮样式(true)}>
                                                     删除
@@ -2859,7 +2859,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                 </button>
                                             )}
                                             {onRetryImage && task.构图 !== '部位特写' && (
-                                                <button type="button" onClick={() => onRetryImage(从任务标识提取NPCID(task.NPC标识))} className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded border border-ui-accent/40 bg-ui-accent/10 text-ui-accent hover:bg-ui-accent/20 text-xs transition-colors shadow-[0_0_10px_rgba(212,175,55,0.1)]">
+                                                <button type="button" onClick={() => onRetryImage(从任务标识提取NPCID(task.NPC标识))} className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded border border-ui-accent/40 bg-ui-accent/10 text-ui-accent hover:bg-ui-accent/20 text-xs transition-colors bg-ui-elevated">
                                                     重试任务
                                                 </button>
                                             )}
@@ -2884,7 +2884,7 @@ const ImageManagerModal: React.FC<Props> = ({
         <div className="grid grid-cols-1 xl:grid-cols-[380px_minmax(0,1fr)] gap-6 h-full">
             {/* 左侧：当前场景与生成记录 */}
             <div className="flex flex-col gap-6">
-                <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative overflow-hidden flex flex-col min-h-[460px]">
+                <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 relative overflow-hidden flex flex-col min-h-[460px] bg-ui-elevated">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
                     
                     <div className="flex items-center justify-between border-b border-ui-accent/10 pb-4 mb-4 relative z-10">
@@ -2904,7 +2904,7 @@ const ImageManagerModal: React.FC<Props> = ({
                             >
                                 <div className="flex-1 bg-[radial-gradient(circle_at_center,#1a1a1c,black)] flex items-center justify-center relative overflow-hidden">
                                      <img src={获取图片展示地址(当前壁纸记录)} alt="当前壁纸" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                                     <div className="absolute top-2 right-2 px-2 py-0.5 rounded border border-ui-accent/40 bg-ui-accent/20 backdrop-blur-sm text-[10px] text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.3)]">
+                                     <div className="absolute top-2 right-2 px-2 py-0.5 rounded border border-ui-accent/40 bg-ui-accent/20 backdrop-blur-sm text-[10px] text-ui-accent bg-ui-elevated">
                                          当前使用中
                                      </div>
                                      <div className="absolute inset-0 bg-ui-base/0 group-hover:bg-ui-base/25 transition-colors flex items-center justify-center">
@@ -2976,7 +2976,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         key={mode}
                                         type="button"
                                         onClick={() => setSceneCompositionRequirement(mode)}
-                                        className={`rounded border px-3 py-2 text-xs font-sans transition-all duration-300 ${sceneCompositionRequirement === mode ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_12px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}
+                                        className={`rounded border px-3 py-2 text-xs font-sans transition-all duration-300 ${sceneCompositionRequirement === mode ? 'border-ui-accent bg-ui-accent/20 text-ui-accent bg-ui-elevated' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}
                                     >
                                         {mode}
                                     </button>
@@ -2992,7 +2992,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         key={orientation}
                                         type="button"
                                         onClick={() => setSceneOrientation(orientation)}
-                                        className={`rounded border px-3 py-2 text-xs font-sans transition-all duration-300 ${sceneOrientation === orientation ? 'border-ui-accent bg-ui-accent/20 text-ui-accent shadow-[0_0_12px_rgba(212,175,55,0.2)]' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}
+                                        className={`rounded border px-3 py-2 text-xs font-sans transition-all duration-300 ${sceneOrientation === orientation ? 'border-ui-accent bg-ui-accent/20 text-ui-accent bg-ui-elevated' : 'border-ui-accent/20 bg-ui-base/40 text-ui-text-muted hover:border-ui-accent/50'}`}
                                     >
                                         {orientation}
                                     </button>
@@ -3005,7 +3005,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 <select
                                     value={sceneResolution}
                                     onChange={(e) => setSceneResolution(e.target.value)}
-                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
+                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-ui-text outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                                 >
                                     {sceneResolutionOptions.map((option) => (
                                         <option key={option.value} value={option.value} className="bg-ui-base">
@@ -3017,7 +3017,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     value={sceneResolution}
                                     onChange={(e) => setSceneResolution(e.target.value)}
                                     placeholder="自定义分辨率，如 1280x720"
-                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
+                                    className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-xs text-ui-text outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
                                 />
                                 <div className="text-[10px] text-ui-text-muted">当前分辨率：{sceneResolution || '未选择'}</div>
                                 <div className="text-[10px] text-amber-400/80">提示：NAI 等后端可能只支持固定分辨率，填写不支持的尺寸会导致生成失败。</div>
@@ -3030,7 +3030,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 onChange={(e) => setSceneExtraRequirement(e.target.value)}
                                 rows={3}
                                 placeholder="如：夜雨江湖、远景俯瞰、人物剪影..."
-                                className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none resize-y focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
+                                className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-ui-text outline-none resize-y focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all"
                             />
                         </div>
                         <div className="space-y-2">
@@ -3038,7 +3038,7 @@ const ImageManagerModal: React.FC<Props> = ({
                             <select
                                 value={sceneManualArtistPresetId}
                                 onChange={(e) => setSceneManualArtistPresetId(e.target.value)}
-                                className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
+                                className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-ui-text outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                             >
                                 {sceneArtistPresets.length <= 0 ? (
                                     <option value="">未配置预设</option>
@@ -3050,7 +3050,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     ))
                                 )}
                             </select>
-                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
+                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 bg-ui-elevated">
                                 <div className="line-clamp-2"><span className="text-ui-accent/60">正向提示词：</span>{selectedSceneArtistPreset?.正面提示词?.trim() || '无'}</div>
                                 <div className="line-clamp-1"><span className="text-ui-accent/60">负向提示词：</span>{selectedSceneArtistPreset?.负面提示词?.trim() || '无'}</div>
                             </div>
@@ -3060,7 +3060,7 @@ const ImageManagerModal: React.FC<Props> = ({
                             <select
                                 value={sceneManualPngPresetId}
                                 onChange={(e) => setSceneManualPngPresetId(e.target.value)}
-                                className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
+                                className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-ui-text outline-none focus:border-ui-accent/60 focus:bg-ui-accent/5 transition-all appearance-none"
                             >
                                 <option value="">不启用</option>
                                 {pngStylePresets.map((preset) => (
@@ -3069,14 +3069,14 @@ const ImageManagerModal: React.FC<Props> = ({
                                     </option>
                                 ))}
                             </select>
-                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 shadow-inner">
+                            <div className="rounded border border-ui-accent/10 bg-ui-base/30 p-3 text-xs text-ui-text-muted space-y-1.5 bg-ui-elevated">
                                 <div className="line-clamp-2"><span className="text-ui-accent/60">PNG正向提示词：</span>{selectedScenePngPreset?.正面提示词?.trim() || '无'}</div>
                                 <div className="line-clamp-1"><span className="text-ui-accent/60">PNG负向提示词：</span>{selectedScenePngPreset?.负面提示词?.trim() || '无'}</div>
                             </div>
                         </div>
                         <div className="rounded border border-ui-accent/20 bg-ui-base/40 px-4 py-3 flex items-center justify-between gap-4">
                             <div>
-                                <div className="text-sm font-medium text-gray-200">后台处理</div>
+                                <div className="text-sm font-medium text-ui-text">后台处理</div>
                                 <div className="text-[11px] text-ui-text-muted mt-1">开启后，场景生成会直接进入后台队列，不阻塞当前页面。</div>
                             </div>
                             <Toggle
@@ -3085,7 +3085,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                            />
                         </div>
                         {sceneStatusText && (
-                            <div className="rounded border border-ui-accent/40 bg-ui-accent/10 p-3 text-sm text-ui-accent whitespace-pre-wrap shadow-[0_0_15px_rgba(212,175,55,0.1)]">{sceneStatusText}</div>
+                            <div className="rounded border border-ui-accent/40 bg-ui-accent/10 p-3 text-sm text-ui-accent whitespace-pre-wrap bg-ui-elevated">{sceneStatusText}</div>
                         )}
                         <div className="flex flex-wrap gap-2 justify-end">
                             {onGenerateSceneImage && (
@@ -3114,7 +3114,7 @@ const ImageManagerModal: React.FC<Props> = ({
             </div>
 
             {/* 右侧：场景生成与历史 */}
-            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 flex flex-col relative min-h-0">
+            <div className="bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 flex flex-col relative min-h-0 bg-ui-elevated">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
                 
                 <div className="flex flex-col h-full relative z-10 space-y-6">
@@ -3190,7 +3190,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         const canUseSceneImage = Boolean(imageId && imageSrc && status === 'success');
                                         
                                         return (
-                                            <div key={imageId || result.生成时间} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col hover:border-ui-accent/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300 group">
+                                            <div key={imageId || result.生成时间} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col hover:border-ui-accent/50 transition-all duration-300 group hover:bg-ui-elevated">
                                                 <div className="aspect-[16/9] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b border-ui-accent/10 flex items-center justify-center relative overflow-hidden">
                                                     {imageSrc ? (
                                                         <img src={imageSrc} alt={result?.摘要 || '场景'} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
@@ -3199,11 +3199,11 @@ const ImageManagerModal: React.FC<Props> = ({
                                                     )}
                                                     
                                                     <div className="absolute top-2 left-2 flex flex-col gap-1.5 opacity-90 transition-opacity group-hover:opacity-100">
-                                                        <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 shadow-md ${状态样式[status]}`}>
+                                                        <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 bg-ui-elevated ${状态样式[status]}`}>
                                                             {状态文案[status]}
                                                         </span>
                                                         {isCurrentWallpaper && (
-                                                            <span className="rounded border border-ui-accent/60 bg-ui-accent/20 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.3)] w-fit">
+                                                            <span className="rounded border border-ui-accent/60 bg-ui-accent/20 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent w-fit bg-ui-elevated">
                                                                 当前壁纸
                                                             </span>
                                                         )}
@@ -3301,7 +3301,7 @@ const ImageManagerModal: React.FC<Props> = ({
     );
 
     const renderHistoryTab = () => (
-        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
+        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 relative bg-ui-elevated">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
             
             <div className="relative z-10 flex flex-col h-full">
@@ -3349,7 +3349,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                     const status = result?.状态 || 'success';
                                     
                                     return (
-                                        <div key={entry.key} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col xl:flex-row group hover:border-ui-accent/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300">
+                                        <div key={entry.key} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col xl:flex-row group hover:border-ui-accent/50 transition-all duration-300 hover:bg-ui-elevated">
                                             <div className="xl:w-1/3 aspect-[16/9] xl:aspect-auto xl:min-h-[240px] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b xl:border-b-0 xl:border-r border-ui-accent/10 flex items-center justify-center relative overflow-hidden">
                                                 {imageSrc ? (
                                                     <button
@@ -3364,10 +3364,10 @@ const ImageManagerModal: React.FC<Props> = ({
                                                     <div className="text-xs text-ui-text-muted font-sans">图片不可用</div>
                                                 )}
                                                 <div className="absolute top-2 left-2 flex flex-col gap-1.5 opacity-90 transition-opacity group-hover:opacity-100">
-                                                    <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 shadow-md ${状态样式[status]}`}>
+                                                    <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 bg-ui-elevated ${状态样式[status]}`}>
                                                         {状态文案[status]}
                                                     </span>
-                                                    <span className="rounded border border-ui-accent/40 bg-ui-base/60 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent/80 shadow-md w-fit">
+                                                    <span className="rounded border border-ui-accent/40 bg-ui-base/60 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent/80 w-fit bg-ui-elevated">
                                                         场景
                                                     </span>
                                                 </div>
@@ -3416,7 +3416,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                         <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                             最终正向提示词
                                                         </summary>
-                                                        <div className="mt-2 text-[10px] text-ui-text-muted/80 bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                        <div className="mt-2 text-[10px] text-ui-text-muted bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                             {result.最终正向提示词 || result.生图词组 || '未记录提示词'}
                                                         </div>
                                                     </details>
@@ -3425,7 +3425,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                             <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                                 最终负面提示词
                                                             </summary>
-                                                            <div className="mt-2 text-[10px] text-ui-text-muted/80 bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                            <div className="mt-2 text-[10px] text-ui-text-muted bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                                 {result.最终负向提示词}
                                                             </div>
                                                         </details>
@@ -3483,7 +3483,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                 const hasLocalCopy = 是否存在本地图片副本(result);
                                 
                                 return (
-                                    <div key={entry.key} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col xl:flex-row group hover:border-ui-accent/50 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] transition-all duration-300">
+                                    <div key={entry.key} className="rounded border border-ui-accent/20 bg-ui-base/40 overflow-hidden flex flex-col xl:flex-row group hover:border-ui-accent/50 transition-all duration-300 hover:bg-ui-elevated">
                                         <div className="xl:w-1/3 aspect-[3/4] xl:aspect-auto xl:min-h-[300px] bg-[radial-gradient(circle_at_center,#1a1a1c,black)] border-b xl:border-b-0 xl:border-r border-ui-accent/10 flex items-center justify-center relative overflow-hidden">
                                             {imageSrc ? (
                                                 <button
@@ -3498,10 +3498,10 @@ const ImageManagerModal: React.FC<Props> = ({
                                                     <div className="text-xs text-ui-text-muted font-sans">图片不可用</div>
                                             )}
                                             <div className="absolute top-2 left-2 flex flex-col gap-1.5 opacity-90 transition-opacity group-hover:opacity-100">
-                                                <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 shadow-md ${状态样式[status]}`}>
+                                                <span className={`text-[10px] px-2 py-0.5 rounded border inline-block w-fit backdrop-blur bg-ui-base/60 bg-ui-elevated ${状态样式[status]}`}>
                                                     {状态文案[status]}
                                                 </span>
-                                                <span className="rounded border border-ui-accent/40 bg-ui-base/60 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent/80 shadow-md w-fit">
+                                                <span className="rounded border border-ui-accent/40 bg-ui-base/60 backdrop-blur-sm px-2 py-0.5 text-[10px] text-ui-accent/80 w-fit bg-ui-elevated">
                                                     角色
                                                 </span>
                                             </div>
@@ -3551,7 +3551,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                     <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                         最终正向提示词
                                                     </summary>
-                                                    <div className="mt-2 text-[10px] text-ui-text-muted/80 bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                    <div className="mt-2 text-[10px] text-ui-text-muted bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                         {result.最终正向提示词 || result.生图词组 || '未记录提示词'}
                                                     </div>
                                                 </details>
@@ -3560,7 +3560,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                         <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                             最终负面提示词
                                                         </summary>
-                                                        <div className="mt-2 text-[10px] text-ui-text-muted/80 bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                        <div className="mt-2 text-[10px] text-ui-text-muted bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                             {result.最终负向提示词}
                                                         </div>
                                                     </details>
@@ -3569,7 +3569,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                     <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                         原始描述
                                                     </summary>
-                                                    <div className="mt-2 text-[10px] text-ui-text-muted/80 bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
+                                                    <div className="mt-2 text-[10px] text-ui-text-muted bg-ui-base/80 p-3 rounded border border-ui-accent/10 whitespace-pre-wrap break-words max-h-32 overflow-y-auto custom-scrollbar font-mono leading-relaxed">
                                                         {result.原始描述 || '未记录描述'}
                                                     </div>
                                                 </details>
@@ -3619,7 +3619,7 @@ const ImageManagerModal: React.FC<Props> = ({
     );
 
     const renderPresetsTab = () => (
-        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
+        <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 relative bg-ui-elevated">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
             
             <div className="relative z-10 flex flex-col h-full">
@@ -3731,7 +3731,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                             setCharacterAnchorEditorId(anchor.id);
                                                             setCharacterAnchorNpcId(anchor.npcId);
                                                         }}
-                                                        className={`w-full rounded border p-3 text-left transition-all duration-300 ${isSelected ? 'border-ui-accent/80 bg-ui-accent/10 shadow-[0_0_16px_rgba(212,175,55,0.25)]' : 'border-ui-accent/10 bg-ui-base/40 hover:border-ui-accent/40 hover:bg-white/5'}`}
+                                                        className={`w-full rounded border p-3 text-left transition-all duration-300 ${isSelected ? 'border-ui-accent/80 bg-ui-accent/10 bg-ui-elevated' : 'border-ui-accent/10 bg-ui-base/40 hover:border-ui-accent/40 hover:bg-white/5'}`}
                                                     >
                                                         <div className="flex items-start justify-between gap-2">
                                                             <div className="min-w-0">
@@ -3936,7 +3936,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                             void onSetCurrentPngStylePreset(preset.id);
                                                         }
                                                     }}
-                                                    className={`w-full rounded border p-3 text-left transition-all duration-300 ${isSelected ? 'border-ui-accent/80 bg-ui-accent/10 shadow-[0_0_16px_rgba(212,175,55,0.25)]' : 'border-ui-accent/10 bg-ui-base/40 hover:border-ui-accent/40 hover:bg-white/5'}`}
+                                                    className={`w-full rounded border p-3 text-left transition-all duration-300 ${isSelected ? 'border-ui-accent/80 bg-ui-accent/10 bg-ui-elevated' : 'border-ui-accent/10 bg-ui-base/40 hover:border-ui-accent/40 hover:bg-white/5'}`}
                                                 >
                                                     <div className="flex gap-3 items-center">
                                                         <div className={`w-20 h-14 rounded border overflow-hidden bg-ui-base/60 flex items-center justify-center ${isSelected ? 'border-ui-accent/60' : 'border-ui-accent/20'}`}>
@@ -4048,7 +4048,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             <summary className={`text-[11px] text-ui-text-muted cursor-pointer select-none hover:text-ui-accent transition-colors outline-none flex items-center gap-1 before:content-['▶'] before:text-[8px] before:transition-transform group-open/details:before:rotate-90`}>
                                                 解析参数与元数据
                                             </summary>
-                                            <div className="mt-2 grid grid-cols-1 gap-3 text-[10px] text-ui-text-muted/80">
+                                            <div className="mt-2 grid grid-cols-1 gap-3 text-[10px] text-ui-text-muted">
                                                 <div className="rounded border border-ui-accent/10 bg-ui-base/60 p-3 whitespace-pre-wrap break-words font-mono">
                                                     <div className="text-ui-accent/70 mb-2">原始正面提示词</div>
                                                     {pngPresetDraft.原始正面提示词 || '未记录'}
@@ -4062,7 +4062,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                                     {pngPresetDraft.AI提炼正面提示词 || '未记录'}
                                                 </div>
                                             </div>
-                                            <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3 text-[10px] text-ui-text-muted/80">
+                                            <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3 text-[10px] text-ui-text-muted">
                                                 <div className="rounded border border-ui-accent/10 bg-ui-base/60 p-3 whitespace-pre-wrap break-words font-mono">
                                                     {pngPresetDraft.参数 ? JSON.stringify(pngPresetDraft.参数, null, 2) : '未解析参数'}
                                                 </div>
@@ -4121,7 +4121,7 @@ const ImageManagerModal: React.FC<Props> = ({
                             </div>
                             <div className="flex items-center gap-3 rounded border border-ui-accent/20 bg-ui-base/30 px-3 py-2">
                                 <div className="text-right">
-                                    <div className="text-xs text-gray-200">后台处理</div>
+                                    <div className="text-xs text-ui-text">后台处理</div>
                                     <div className="text-[10px] text-ui-text-muted">{manualBackgroundMode ? '提交后台' : '前台等待'}</div>
                                 </div>
                                 <Toggle
@@ -4220,7 +4220,7 @@ const ImageManagerModal: React.FC<Props> = ({
     const renderRulesTab = () => {
         const 规则切换按钮样式 = (active: boolean) => `rounded-full border px-4 py-2 text-xs tracking-[0.18em] uppercase transition-all ${
             active
-                ? 'border-ui-accent/50 bg-ui-accent/15 text-ui-accent shadow-[0_0_12px_rgba(212,175,55,0.12)]'
+                ? 'border-ui-accent/50 bg-ui-accent/15 text-ui-accent bg-ui-elevated'
                 : 'border-ui-accent/15 bg-ui-base/30 text-ui-text-muted hover:border-ui-accent/30 hover:text-ui-accent/80'
         }`;
 
@@ -4231,7 +4231,7 @@ const ImageManagerModal: React.FC<Props> = ({
                 : '场景判定规则';
 
         return (
-            <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded shadow-[0_0_30px_rgba(212,175,55,0.05)] p-5 relative">
+            <div className="flex flex-col h-full bg-[#0c0d0f]/90 border border-ui-accent/30 rounded p-5 relative bg-ui-elevated">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03)_0%,transparent_100%)] pointer-events-none"></div>
                 <div className="relative z-10 flex items-center justify-between gap-4 pb-4 border-b border-ui-accent/10">
                     <div>
@@ -4530,7 +4530,7 @@ const ImageManagerModal: React.FC<Props> = ({
     return (
         <div className="fixed inset-0 z-[230] bg-ui-base/90 backdrop-blur-md flex items-center justify-center p-0 md:p-4 animate-fadeIn overflow-hidden">
             <div
-                className="w-full h-full md:max-w-7xl md:h-[85vh] md:min-h-0 bg-[#070708]/90 md:border border-ui-accent/30 md:rounded overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.95)] flex"
+                className="w-full h-full md:max-w-7xl md:h-[85vh] md:min-h-0 bg-[#070708]/90 md:border border-ui-accent/30 md:rounded overflow-hidden flex bg-ui-elevated"
                 onClick={(event) => event.stopPropagation()}
                 onMouseDown={(event) => event.stopPropagation()}
                 onKeyDownCapture={(event) => {
@@ -4546,7 +4546,7 @@ const ImageManagerModal: React.FC<Props> = ({
                 {/* 侧边栏 */}
                 <div className="w-20 md:w-56 shrink-0 border-r border-ui-accent/20 bg-ui-base/60 flex flex-col items-center md:items-stretch py-6 space-y-8 z-20">
                     <div className="hidden md:block px-6">
-                        <div className="text-ui-accent font-sans font-bold text-2xl tracking-[0.2em] text-shadow-glow drop-shadow-lg">图像工作台</div>
+                        <div className="text-ui-accent font-sans font-bold text-2xl tracking-[0.2em] text-shadow-glow">图像工作台</div>
                         <div className="text-[10px] text-ui-text-muted mt-2 uppercase tracking-widest">Image Matrix</div>
                     </div>
                     <div className="flex-1 space-y-1 mt-4 md:mt-0 w-full overflow-y-auto custom-scrollbar">
@@ -4586,7 +4586,7 @@ const ImageManagerModal: React.FC<Props> = ({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="absolute right-4 top-4 z-50 w-10 h-10 flex items-center justify-center rounded border border-gray-700 bg-ui-base/50 text-ui-text-secondary hover:text-red-400 hover:border-red-800 transition-colors shadow-lg"
+                        className="absolute right-4 top-4 z-50 w-10 h-10 flex items-center justify-center rounded border border-gray-700 bg-ui-base/50 text-ui-text-secondary hover:text-red-400 hover:border-red-800 transition-colors bg-ui-elevated"
                         title="关闭"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
@@ -4619,7 +4619,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                             value={filters.角色姓名 || ''}
                                             onChange={(e) => setFilters((prev) => ({ ...prev, 角色姓名: e.target.value }))}
                                             placeholder="输入角色名筛选"
-                                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-base/90 transition-colors"
+                                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-ui-text outline-none focus:border-ui-accent/60 focus:bg-ui-base/90 transition-colors"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -4627,7 +4627,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         <select
                                             value={filters.状态 || '全部'}
                                             onChange={(e) => setFilters((prev) => ({ ...prev, 状态: e.target.value as 图片管理筛选条件['状态'] }))}
-                                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-gray-200 outline-none focus:border-ui-accent/60 focus:bg-ui-base/90 transition-colors"
+                                            className="w-full rounded border border-ui-accent/20 bg-ui-base/60 px-3 py-2 text-sm text-ui-text outline-none focus:border-ui-accent/60 focus:bg-ui-base/90 transition-colors"
                                         >
                                             <option value="全部">全部</option>
                                             <option value="success">成功</option>
@@ -4639,7 +4639,7 @@ const ImageManagerModal: React.FC<Props> = ({
                                         <label className={小标题样式}>当前统计</label>
                                         <div className="h-[38px] rounded border border-ui-accent/10 bg-ui-base/40 px-3 flex items-center justify-between text-sm text-ui-text-secondary">
                                             <span>当前视图</span>
-                                            <span className="text-ui-accent font-medium tracking-widest drop-shadow-md">
+                                            <span className="text-ui-accent font-medium tracking-widest">
                                             {activeTab === 'library' && `${npcLibraryGroups.length} 个角色`}
                                             {activeTab === 'queue' && `${filteredCombinedQueue.length} 条任务`}
                                             {activeTab === 'history' && `${combinedHistoryRecords.length} 条记录`}
@@ -4651,7 +4651,7 @@ const ImageManagerModal: React.FC<Props> = ({
                         )}
 
                         {actionError && activeTab !== 'manual' && (
-                            <div className="mx-6 mt-6 rounded border border-red-900/40 bg-red-950/20 px-4 py-3 text-sm text-red-200 whitespace-pre-wrap break-words shadow-inner">
+                            <div className="mx-6 mt-6 rounded border border-red-900/40 bg-red-950/20 px-4 py-3 text-sm text-red-200 whitespace-pre-wrap break-words bg-ui-elevated">
                                 {actionError}
                             </div>
                         )}
@@ -4675,7 +4675,7 @@ const ImageManagerModal: React.FC<Props> = ({
                     onClick={() => setImageViewer(null)}
                 >
                     <div
-                        className="relative max-w-[92vw] max-h-[94vh] rounded-lg overflow-hidden border border-ui-accent/20 shadow-[0_0_50px_rgba(212,175,55,0.16)]"
+                        className="relative max-w-[92vw] max-h-[94vh] rounded-lg overflow-hidden border border-ui-accent/20 bg-ui-elevated"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <img src={imageViewer.src} alt={imageViewer.alt} className="max-w-[92vw] max-h-[94vh] object-contain bg-black" />
@@ -4694,7 +4694,7 @@ const ImageManagerModal: React.FC<Props> = ({
 
             {manualFlowStage !== 'idle' && (
                 <div className="absolute inset-0 z-[240] bg-ui-base/80 backdrop-blur-md flex items-center justify-center p-4">
-                    <div className="w-full max-w-lg rounded border border-ui-accent/30 bg-[#0c0d0f]/95 shadow-[0_0_50px_rgba(212,175,55,0.15)] p-5 md:p-6 space-y-5 relative">
+                    <div className="w-full max-w-lg rounded border border-ui-accent/30 bg-[#0c0d0f]/95 p-5 md:p-6 space-y-5 relative bg-ui-elevated">
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_100%)] pointer-events-none"></div>
                         <div className="relative z-10">
                             <div className="text-ui-accent font-sans font-bold text-xl tracking-[0.15em] text-shadow-glow">

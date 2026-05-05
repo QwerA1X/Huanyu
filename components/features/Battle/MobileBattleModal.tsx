@@ -63,7 +63,7 @@ const MobileBattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
  
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[210] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="w-full max-w-[620px] h-[86vh] rounded-2xl border border-ui-accent/30 bg-ui-base/95 shadow-[0_0_65px_rgba(0,0,0,0.88)] overflow-hidden flex flex-col">
+            <div className="w-full max-w-[620px] h-[86vh] rounded-2xl border border-ui-accent/30 bg-ui-base/95 overflow-hidden flex flex-col bg-ui-elevated">
                 <div className="h-12 shrink-0 px-4 border-b border-gray-800/60 bg-black/45 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                         <h3 className="text-ui-accent font-sans font-bold text-base tracking-[0.24em]">战斗</h3>
@@ -90,7 +90,7 @@ const MobileBattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                         <div className="flex items-center justify-between mb-2">
                             <div>
                                 <div className="text-[10px] text-gray-500 tracking-[0.18em]">PLAYER</div>
-                                <div className="text-sm text-gray-100 font-sans">{character.姓名 || '无名侠客'}</div>
+                                <div className="text-sm text-ui-text font-sans">{character.姓名 || '无名侠客'}</div>
                             </div>
                             <div className="text-[10px] text-ui-accent/80">{玩家境界展示 || '未定境界'}</div>
                         </div>
@@ -118,7 +118,7 @@ const MobileBattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                                         <div key={`${enemy?.名字 || 'enemy'}-${idx}`} className="rounded-lg border border-red-900/35 bg-red-950/10 p-3">
                                             <div className="flex items-start justify-between">
                                                 <div>
-                                                    <div className="text-sm text-gray-100 font-sans">{enemy?.名字 || `敌方${idx + 1}`}</div>
+                                                    <div className="text-sm text-ui-text font-sans">{enemy?.名字 || `敌方${idx + 1}`}</div>
                                                     <div className="text-[10px] text-gray-500 mt-0.5">{enemy?.境界 || '未知境界'}</div>
                                                 </div>
                                                 <div className="text-right text-[10px] font-mono">

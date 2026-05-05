@@ -35,7 +35,7 @@ const MobileStory: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, 
 
     return (
         <div className="fixed inset-0 bg-ui-base/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[640px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[640px] h-[86vh] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 <div className="h-12 shrink-0 border-b border-ui-border/60 bg-ui-base/40 flex items-center justify-between px-4">
                     <div>
                         <div className="text-ui-accent font-sans font-bold text-base tracking-[0.2em]">江湖卷宗</div>
@@ -90,7 +90,7 @@ const MobileStory: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, 
                                     <div className="space-y-2">
                                         {当前章任务.map((task: any, idx: number) => (
                                             <div key={`task-${idx}`} className="bg-ui-base/30 border border-ui-border rounded-lg p-3">
-                                                <div className="text-[12px] text-gray-200 font-sans font-bold">{task?.标题 || `任务 ${idx + 1}`}</div>
+                                                <div className="text-[12px] text-ui-text font-sans font-bold">{task?.标题 || `任务 ${idx + 1}`}</div>
                                                 <div className="text-[10px] text-ui-text-muted mt-1">计划执行：{task?.计划执行时间 || '未设定'} · {task?.当前状态 || '未定'}</div>
                                                 <div className="text-[11px] text-ui-text-muted mt-1">{task?.任务说明 || '暂无说明'}</div>
                                             </div>
@@ -113,7 +113,7 @@ const MobileStory: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, 
                                     <div className="space-y-2">
                                         {镜头规划.map((shot: any, idx: number) => (
                                             <div key={`shot-${idx}`} className="bg-ui-base/30 border border-ui-border rounded-lg p-3">
-                                                <div className="text-[12px] text-gray-200 font-sans font-bold">{shot?.镜头标题 || `镜头 ${idx + 1}`}</div>
+                                                <div className="text-[12px] text-ui-text font-sans font-bold">{shot?.镜头标题 || `镜头 ${idx + 1}`}</div>
                                                 <div className="text-[10px] text-ui-text-muted mt-1">触发时间：{shot?.触发时间 || '未设定'} · {shot?.当前状态 || '待触发'}</div>
                                                 <div className="text-[11px] text-ui-text-muted mt-1">{shot?.镜头内容 || '暂无内容'}</div>
                                             </div>
@@ -141,7 +141,7 @@ const MobileStory: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, 
                                     <div className="space-y-2">
                                         {历史卷宗.length > 0 ? [...历史卷宗].reverse().map((arc, idx) => (
                                             <div key={`arc-${idx}`} className="border-l border-ui-border pl-3">
-                                                <div className="text-[11px] text-gray-200 font-sans font-bold">{arc.标题}</div>
+                                                <div className="text-[11px] text-ui-text font-sans font-bold">{arc.标题}</div>
                                                 <div className="text-[10px] text-ui-text-muted">{取数组(arc.章节总结).join('；') || '暂无总结'}</div>
                                             </div>
                                         )) : <div className="text-[11px] text-gray-600 italic">尚无过往之事。</div>}
@@ -172,7 +172,7 @@ const MobileStory: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, 
                                             </div>
                                         )}
                                         <div className={`transition-all ${revealNext ? 'blur-0 opacity-100' : 'blur-[2px] opacity-60'}`}>
-                                            <div className="text-sm text-gray-200 font-sans font-bold mb-1">{下一章预告?.标题 || '未卜先知'}</div>
+                                            <div className="text-sm text-ui-text font-sans font-bold mb-1">{下一章预告?.标题 || '未卜先知'}</div>
                                             <div className="text-[11px] text-ui-text-muted leading-6">{取数组(下一章预告?.大纲).join('；') || '暂无预告大纲'}</div>
                                         </div>
                                     </div>

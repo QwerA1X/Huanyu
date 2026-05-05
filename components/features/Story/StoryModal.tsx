@@ -125,7 +125,7 @@ const StoryModal: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, o
                                 {当前章任务.map((task: any, idx: number) => (
                                     <div key={`task-${idx}`} className="rounded-xl border border-ui-border bg-ui-base/30 p-4">
                                         <div className="flex items-center justify-between gap-3">
-                                            <div className="text-sm text-gray-200 font-semibold">{task?.标题 || `任务 ${idx + 1}`}</div>
+                                            <div className="text-sm text-ui-text font-semibold">{task?.标题 || `任务 ${idx + 1}`}</div>
                                             <div className="text-[10px] text-ui-text-muted">{task?.当前状态 || '未定'}</div>
                                         </div>
                                         <div className="mt-2 text-xs text-ui-text-muted leading-6">{task?.任务说明 || '暂无说明'}</div>
@@ -153,7 +153,7 @@ const StoryModal: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, o
                                 {镜头规划.map((shot: any, idx: number) => (
                                     <div key={`shot-${idx}`} className="rounded-xl border border-ui-border bg-ui-base/30 p-4">
                                         <div className="flex items-center justify-between gap-3">
-                                            <div className="text-sm text-gray-200 font-semibold">{shot?.镜头标题 || `镜头 ${idx + 1}`}</div>
+                                            <div className="text-sm text-ui-text font-semibold">{shot?.镜头标题 || `镜头 ${idx + 1}`}</div>
                                             <div className="text-[10px] text-ui-text-muted">{shot?.当前状态 || '待触发'}</div>
                                         </div>
                                         <div className="mt-2 text-xs text-ui-text-muted leading-6">{shot?.镜头内容 || '暂无内容'}</div>
@@ -218,7 +218,7 @@ const StoryModal: React.FC<Props> = ({ story, storyPlan, isFandomMode = false, o
                                 {[...历史卷宗].reverse().map((item, idx) => (
                                     <div key={`arc-${idx}`} className="rounded-xl border border-ui-border bg-ui-base/30 p-4">
                                         <div className="flex items-center justify-between gap-3">
-                                            <div className="text-sm text-gray-200 font-semibold">{item.标题}</div>
+                                            <div className="text-sm text-ui-text font-semibold">{item.标题}</div>
                                             <div className="text-[10px] text-ui-text-muted">{item.记录时间 || '未知时间'}</div>
                                         </div>
                                         <div className="mt-2 text-xs text-ui-text-muted leading-6">{取数组(item.章节总结).join('；') || '暂无总结'}</div>

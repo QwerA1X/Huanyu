@@ -86,7 +86,7 @@ const WorldModal: React.FC<Props> = ({
 
     return (
         <div className="fixed inset-0 bg-ui-base/95 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/20 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.9)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/20 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 <div className="h-20 shrink-0 border-b border-ui-accent/10 bg-gradient-to-r from-black/80 to-black/40 flex items-center justify-between px-8 relative z-50">
                     <div>
                         <div className="text-ui-accent font-sans font-bold text-2xl tracking-[0.4em]">天下大势</div>
@@ -116,7 +116,7 @@ const WorldModal: React.FC<Props> = ({
                 </div>
 
                 <div className="flex-1 flex overflow-hidden">
-                    <aside className="w-[280px] bg-ui-base/40 border-r border-ui-accent/10 flex flex-col py-6 relative z-10 backdrop-blur-sm shadow-xl shrink-0">
+                    <aside className="w-[280px] bg-ui-base/40 border-r border-ui-accent/10 flex flex-col py-6 relative z-10 backdrop-blur-sm shrink-0 bg-ui-elevated">
                         <div className="px-6 grid grid-cols-2 gap-3">
                             <div className="rounded-xl border border-ui-border bg-ui-base/40 p-4 text-center">
                                 <div className="text-[10px] text-ui-text-muted tracking-[0.2em]">待执行</div>
@@ -193,7 +193,7 @@ const WorldModal: React.FC<Props> = ({
                                         {待执行事件.length > 0 ? 待执行事件.map((evt, idx) => (
                                             <div key={`pending-${idx}`} className="rounded-xl border border-ui-border bg-ui-base/30 p-4">
                                                 <div className="flex items-center justify-between gap-3">
-                                                    <div className="text-base text-gray-100 font-semibold">{evt.事件名 || `待执行事件 ${idx + 1}`}</div>
+                                                    <div className="text-base text-ui-text font-semibold">{evt.事件名 || `待执行事件 ${idx + 1}`}</div>
                                                     <div className="text-[10px] text-ui-text-muted border border-gray-700 px-2 py-0.5 rounded-full">{evt.当前状态 || '待执行'}</div>
                                                 </div>
                                                 <div className="mt-2 text-sm text-ui-text-muted leading-7">{evt.事件说明 || '暂无说明'}</div>
@@ -239,7 +239,7 @@ const WorldModal: React.FC<Props> = ({
                                         {进行中事件.length > 0 ? 进行中事件.map((evt, idx) => (
                                             <div key={`ongoing-${idx}`} className="rounded-xl border border-ui-border bg-ui-base/30 p-4">
                                                 <div className="flex items-center justify-between gap-3">
-                                                    <div className="text-base text-gray-100 font-semibold">{evt.事件名 || `进行中事件 ${idx + 1}`}</div>
+                                                    <div className="text-base text-ui-text font-semibold">{evt.事件名 || `进行中事件 ${idx + 1}`}</div>
                                                     <div className="text-[10px] text-red-400 border border-red-900/50 bg-red-900/10 px-2 py-0.5 rounded-full">{evt.类型 || '事件'}</div>
                                                 </div>
                                                 <div className="mt-2 text-sm text-ui-text-muted leading-7">{evt.事件说明 || '暂无说明'}</div>
@@ -308,12 +308,12 @@ const WorldModal: React.FC<Props> = ({
                         {activeTab === 'overview' && (
                             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                                 <section className="rounded-2xl border border-ui-border bg-ui-base/35 p-5">
-                                    <div className="text-sm font-sans font-bold text-gray-100 tracking-[0.25em] mb-4">已结算事件</div>
+                                    <div className="text-sm font-sans font-bold text-ui-text tracking-[0.25em] mb-4">已结算事件</div>
                                     <div className="space-y-4">
                                         {已结算事件.length > 0 ? 已结算事件.map((evt, idx) => (
                                             <div key={`settled-${idx}`} className="rounded-xl border border-ui-border bg-ui-base/30 p-4 relative overflow-hidden">
                                                 {evt.是否进入史册 && <div className="absolute top-3 right-3 text-[10px] bg-ui-accent/20 text-ui-accent px-2 py-0.5 rounded border border-ui-accent/30">已入史册</div>}
-                                                <div className="text-base text-gray-100 font-semibold pr-16">{evt.事件名 || `已结算事件 ${idx + 1}`}</div>
+                                                <div className="text-base text-ui-text font-semibold pr-16">{evt.事件名 || `已结算事件 ${idx + 1}`}</div>
                                                 <div className="mt-2 text-[10px] text-ui-text-muted">结算时间：{格式化时间展示(evt.结算时间)}</div>
                                                 <div className="mt-2 text-sm text-ui-text-muted leading-7">{evt.事件说明 || '暂无说明'}</div>
                                                 
@@ -402,7 +402,7 @@ const WorldModal: React.FC<Props> = ({
 
                 {showRawMessage && (
                     <div className="absolute inset-0 z-[250] bg-ui-base/95 backdrop-blur-md flex items-center justify-center p-6 animate-fadeIn_fast" onClick={() => setShowRawMessage(false)}>
-                        <div className="w-full max-w-4xl h-[80%] border border-ui-info/40 bg-gradient-to-b from-[#0a0f12] to-black rounded-2xl shadow-[0_0_60px_rgba(34,211,238,0.15)] flex flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
+                        <div className="w-full max-w-4xl h-[80%] border border-ui-info/40 bg-gradient-to-b from-[#0a0f12] to-black rounded-2xl flex flex-col overflow-hidden bg-ui-elevated" onClick={(e) => e.stopPropagation()}>
                             <div className="h-16 px-6 border-b border-cyan-900/40 flex items-center justify-between bg-ui-base/60">
                                 <div>
                                     <div className="text-base text-ui-info font-bold tracking-[0.3em] font-sans">天道溯源</div>

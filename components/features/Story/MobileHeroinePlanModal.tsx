@@ -42,7 +42,7 @@ const MobileHeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, o
             {/* Header */}
             <div className="h-14 shrink-0 bg-gradient-to-r from-rose-950/80 via-black to-black flex items-center justify-between px-4 border-b border-rose-900/30 relative z-20">
                 <div className="flex items-center gap-3">
-                    <div className="text-rose-400 font-sans font-bold text-lg tracking-[0.2em] drop-shadow-md">红颜卷宗</div>
+                    <div className="text-rose-400 font-sans font-bold text-lg tracking-[0.2em]">红颜卷宗</div>
                     <div className="text-[10px] text-rose-300/60 font-mono tracking-widest bg-rose-950/50 px-2 py-0.5 rounded border border-rose-900/30">
                         {isFandomMode ? '同人' : '原创'}
                     </div>
@@ -67,8 +67,8 @@ const MobileHeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, o
                         <button
                             key={item.id}
                             onClick={() => setActiveTab(item.id)}
-                            className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-bold transition-all shadow-sm ${
-                                activeTab === item.id ? 'border-rose-500/50 bg-rose-500/10 text-rose-300 shadow-[0_0_10px_rgba(225,29,72,0.2)]' : 'border-ui-border/80 bg-ui-base/40 text-ui-text-muted'
+                            className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-bold transition-all ${
+                                activeTab === item.id ? 'border-rose-500/50 bg-rose-500/10 text-rose-300 bg-ui-elevated' : 'border-ui-border/80 bg-ui-base/40 text-ui-text-muted'
                             }`}
                         >
                             {item.label} {item.count !== null && <span className="ml-1.5 font-mono opacity-60 text-[10px]">{item.count}</span>}
@@ -95,11 +95,11 @@ const MobileHeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, o
                                     <div className="grid grid-cols-2 gap-3">
                                         <div className="bg-gradient-to-br from-rose-950/40 to-black border border-rose-900/30 rounded-2xl p-4 flex flex-col items-center justify-center">
                                             <div className="text-[10px] text-rose-400/70 tracking-widest mb-1">已记载红颜</div>
-                                            <div className="text-2xl font-mono text-rose-300 drop-shadow-md">{heroines.length}</div>
+                                            <div className="text-2xl font-mono text-rose-300">{heroines.length}</div>
                                         </div>
                                         <div className="bg-gradient-to-br from-amber-950/40 to-black border border-amber-900/30 rounded-2xl p-4 flex flex-col items-center justify-center">
                                             <div className="text-[10px] text-amber-400/70 tracking-widest mb-1">推演中缘分</div>
-                                            <div className="text-2xl font-mono text-amber-300 drop-shadow-md">{events.length}</div>
+                                            <div className="text-2xl font-mono text-amber-300">{events.length}</div>
                                         </div>
                                     </div>
 
@@ -114,8 +114,8 @@ const MobileHeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, o
                                         <div className="space-y-0 relative before:absolute before:inset-y-0 before:left-[11px] before:w-px before:bg-gradient-to-b before:from-rose-900/50 before:to-transparent ml-1">
                                             {stages.length > 0 ? stages.map((stage: any, idx) => (
                                                 <div key={`stage-${idx}`} className="relative pl-8 pb-6 last:pb-0">
-                                                    <div className={`absolute left-[7.5px] top-[4px] w-2 h-2 rounded-full border-2 ${idx === 0 ? 'bg-rose-500 border-rose-200 shadow-[0_0_8px_rgba(225,29,72,0.8)]' : 'bg-black border-rose-900/50'}`}></div>
-                                                    <div className="bg-ui-base/60 border border-rose-900/20 rounded-xl p-4 shadow-sm backdrop-blur-sm">
+                                                    <div className={`absolute left-[7.5px] top-[4px] w-2 h-2 rounded-full border-2 ${idx === 0 ? 'bg-rose-500 border-rose-200 bg-ui-elevated' : 'bg-black border-rose-900/50'}`}></div>
+                                                    <div className="bg-ui-base/60 border border-rose-900/20 rounded-xl p-4 backdrop-blur-sm">
                                                         <div className={`text-sm font-sans font-bold ${idx === 0 ? 'text-rose-300' : 'text-ui-text-secondary'}`}>{stage?.阶段名 || `阶段 ${idx + 1}`}</div>
                                                         <div className="mt-2 space-y-1.5">
                                                             <div className="text-[11px] text-ui-text-muted leading-relaxed"><span className="text-rose-400/60 mr-1.5">主推</span>{取数组(stage?.主推女主).join('、') || '暂无'}</div>
@@ -132,16 +132,16 @@ const MobileHeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, o
                             {activeTab === 'heroines' && (
                                 <div className="space-y-4 animate-fadeIn">
                                     {heroines.length > 0 ? heroines.map((item: any, idx) => (
-                                        <div key={`heroine-${idx}`} className="bg-gradient-to-br from-black/90 to-rose-950/20 border border-rose-900/30 rounded-2xl p-4 shadow-lg relative overflow-hidden">
+                                        <div key={`heroine-${idx}`} className="bg-gradient-to-br from-black/90 to-rose-950/20 border border-rose-900/30 rounded-2xl p-4 relative overflow-hidden bg-ui-elevated">
                                             <div className="flex items-start justify-between gap-3 mb-4">
                                                 <div>
                                                     <div className="flex items-baseline gap-2">
-                                                        <div className="text-xl font-sans font-bold text-rose-300 drop-shadow-sm">{item?.女主姓名 || `角色 ${idx + 1}`}</div>
+                                                        <div className="text-xl font-sans font-bold text-rose-300">{item?.女主姓名 || `角色 ${idx + 1}`}</div>
                                                         <span className="text-[10px] text-rose-400/60 font-mono">{item?.类型 || '未分类'}</span>
                                                     </div>
                                                     <div className="mt-1.5 text-[10px] text-ui-text-muted">当前阶段：<span className="text-rose-200/80">{item?.当前阶段 || '未定'}</span></div>
                                                 </div>
-                                                <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border shadow-sm ${取状态样式(item?.当前关系状态)}`}>
+                                                <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border ${取状态样式(item?.当前关系状态)}`}>
                                                     {item?.当前关系状态 || '未定'}
                                                 </span>
                                             </div>
@@ -177,21 +177,21 @@ const MobileHeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, o
                             {activeTab === 'events' && (
                                 <div className="space-y-4 animate-fadeIn">
                                     {events.length > 0 ? events.map((item: any, idx) => (
-                                        <div key={`event-${idx}`} className="bg-gradient-to-br from-black/90 to-amber-950/20 border border-amber-900/30 rounded-2xl p-4 shadow-lg relative overflow-hidden">
+                                        <div key={`event-${idx}`} className="bg-gradient-to-br from-black/90 to-amber-950/20 border border-amber-900/30 rounded-2xl p-4 relative overflow-hidden bg-ui-elevated">
                                             <div className="flex items-start justify-between gap-3 mb-3">
                                                 <div>
-                                                    <div className="text-lg font-sans font-bold text-amber-300 drop-shadow-sm">{item?.事件名 || `事件 ${idx + 1}`}</div>
+                                                    <div className="text-lg font-sans font-bold text-amber-300">{item?.事件名 || `事件 ${idx + 1}`}</div>
                                                     <div className="mt-1.5 flex items-center gap-2 text-[10px]">
                                                         <span className="text-rose-300 bg-rose-950/30 px-1.5 py-0.5 rounded border border-rose-900/30">{item?.女主姓名 || '未知女主'}</span>
                                                         <span className="text-ui-text-muted">{item?.计划触发时间 || '未设时间'}</span>
                                                     </div>
                                                 </div>
-                                                <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border shadow-sm ${取状态样式(item?.当前状态)}`}>
+                                                <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border ${取状态样式(item?.当前状态)}`}>
                                                     {item?.当前状态 || '待触发'}
                                                 </span>
                                             </div>
                                             
-                                            <div className="mb-3 bg-ui-base/40 border border-ui-border/50 rounded-lg p-3 text-[11px] text-ui-text-secondary leading-relaxed shadow-inner">
+                                            <div className="mb-3 bg-ui-base/40 border border-ui-border/50 rounded-lg p-3 text-[11px] text-ui-text-secondary leading-relaxed bg-ui-elevated">
                                                 {item?.事件说明 || '暂无说明'}
                                             </div>
                                             
@@ -219,24 +219,24 @@ const MobileHeroinePlanModal: React.FC<Props> = ({ plan, isFandomMode = false, o
                             {activeTab === 'shots' && (
                                 <div className="space-y-4 animate-fadeIn">
                                     {shots.length > 0 ? shots.map((item: any, idx) => (
-                                        <div key={`shot-${idx}`} className="bg-gradient-to-br from-black/90 to-purple-950/20 border border-purple-900/30 rounded-2xl p-4 shadow-lg relative overflow-hidden">
+                                        <div key={`shot-${idx}`} className="bg-gradient-to-br from-black/90 to-purple-950/20 border border-purple-900/30 rounded-2xl p-4 relative overflow-hidden bg-ui-elevated">
                                             <div className="flex items-start justify-between gap-3 mb-3">
                                                 <div>
                                                     <div className="flex items-center gap-1.5">
                                                         <span className="text-sm opacity-80">🎬</span>
-                                                        <div className="text-lg font-sans font-bold text-purple-300 drop-shadow-sm">{item?.镜头标题 || `镜头 ${idx + 1}`}</div>
+                                                        <div className="text-lg font-sans font-bold text-purple-300">{item?.镜头标题 || `镜头 ${idx + 1}`}</div>
                                                     </div>
                                                     <div className="mt-1.5 flex items-center gap-2 text-[10px]">
                                                         <span className="text-rose-300 bg-rose-950/30 px-1.5 py-0.5 rounded border border-rose-900/30">{item?.女主姓名 || '未知女主'}</span>
                                                         <span className="text-ui-text-muted">{item?.触发时间 || '未设时间'}</span>
                                                     </div>
                                                 </div>
-                                                <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border shadow-sm ${取状态样式(item?.当前状态)}`}>
+                                                <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border ${取状态样式(item?.当前状态)}`}>
                                                     {item?.当前状态 || '待触发'}
                                                 </span>
                                             </div>
                                             
-                                            <div className="mb-3 bg-ui-base/40 border border-ui-border/50 rounded-lg p-3 text-[11px] text-ui-text-secondary leading-relaxed shadow-inner">
+                                            <div className="mb-3 bg-ui-base/40 border border-ui-border/50 rounded-lg p-3 text-[11px] text-ui-text-secondary leading-relaxed bg-ui-elevated">
                                                 {item?.镜头内容 || '暂无镜头内容'}
                                             </div>
                                             

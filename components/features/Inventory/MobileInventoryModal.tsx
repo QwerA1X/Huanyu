@@ -55,16 +55,16 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
     return (
         <div className="fixed inset-0 bg-ui-base/60 z-[200] flex items-center justify-center p-4 animate-fadeIn">
             {/* Mobile Card Container */}
-            <div className="bg-ui-base border border-gray-700 w-full max-w-sm rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[85vh] relative">
+            <div className="bg-ui-base border border-gray-700 w-full max-w-sm rounded-xl flex flex-col overflow-hidden max-h-[85vh] relative bg-ui-elevated">
                 
                 {/* Header */}
                 <div className="shrink-0 h-12 flex items-center justify-between px-4 bg-ui-base/40 border-b border-ui-border">
-                    <span className="text-gray-200 font-bold tracking-wider">行囊</span>
+                    <span className="text-ui-text font-bold tracking-wider">行囊</span>
                     <div className="flex items-center gap-3">
                         <span className={`text-xs font-mono ${isOverloaded ? 'text-red-500' : 'text-ui-text-muted'}`}>
                             {totalWeight}/{maxWeight}斤
                         </span>
-                        <button onClick={onClose} className="text-ui-text-muted hover:text-white p-1">
+                        <button onClick={onClose} className="text-ui-text-muted hover:text-ui-text p-1">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                             </svg>
@@ -80,7 +80,7 @@ const MobileInventoryModal: React.FC<Props> = ({ character, onClose }) => {
                             onClick={() => setActiveCategory(cat)}
                             className={`shrink-0 px-3 py-1 rounded-md text-xs font-bold transition-all border ${
                                 activeCategory === cat 
-                                ? 'bg-ui-elevated text-gray-200 border-gray-600'
+                                ? 'bg-ui-elevated text-ui-text border-gray-600'
                                 : 'text-ui-text-muted border-transparent hover:text-ui-text-secondary'
                             }`}
                         >

@@ -13,6 +13,11 @@ const PromptManagerModal: React.FC<Props> = ({ prompts, onUpdatePrompts, onClose
     const [filter, setFilter] = useState<string>('全部');
     const [editingId, setEditingId] = useState<string | null>(null);
     const [editContent, setEditContent] = useState('');
+    const [notice, setNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+    const pushNotice = (type: 'success' | 'error', text: string) => {
+        setNotice({ type, text });
+        setTimeout(() => setNotice(null), 2200);
+    };
 
     const categories = ['全部', '核心设定', '数值设定', '难度设定', '写作设定', '自定义'];
     const filteredPrompts = filter === '全部' 
@@ -45,13 +50,11 @@ const PromptManagerModal: React.FC<Props> = ({ prompts, onUpdatePrompts, onClose
     };
 
     const handleImport = () => {
-        // TODO: 实现导入
-        alert('导入功能待实现');
+        pushNotice('error', '导入功能待实现');
     };
 
     const handleExport = () => {
-        // TODO: 实现导出
-        alert('导出功能待实现');
+        pushNotice('error', '导出功能待实现');
     };
 
     const handleAddNew = () => {
@@ -69,7 +72,7 @@ const PromptManagerModal: React.FC<Props> = ({ prompts, onUpdatePrompts, onClose
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ui-base/70 backdrop-blur-sm">
-            <div className="relative w-full max-w-6xl h-5/6 rounded-2xl border border-ui-accent/30 bg-ui-base shadow-2xl overflow-hidden">
+            <div className="relative w-full max-w-6xl h-5/6 rounded-2xl border border-ui-accent/30 bg-ui-base overflow-hidden bg-ui-elevated">
                 <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-accent via-transparent to-transparent"></div>
                 
                 {/* 标题栏 */}
@@ -86,6 +89,16 @@ const PromptManagerModal: React.FC<Props> = ({ prompts, onUpdatePrompts, onClose
                     </div>
                 </div>
 
+                {notice && (
+                    <div className={`relative mx-6 mt-3 text-xs px-3 py-2 border rounded ${
+                        notice.type === 'success'
+                            ? 'border-green-500/40 bg-green-900/20 text-green-300'
+                            : 'border-ui-danger/40 bg-red-900/20 text-red-300'
+                    }`}>
+                        {notice.text}
+                    </div>
+                )}
+
                 {/* 过滤栏 */}
                 <div className="relative p-4 border-b border-ui-accent/10 flex items-center gap-4">
                     <span className="text-ui-text-secondary">分类:</span>
@@ -95,7 +108,7 @@ const PromptManagerModal: React.FC<Props> = ({ prompts, onUpdatePrompts, onClose
                                 key={cat}
                                 className={`px-4 py-2 rounded-full border text-sm transition-colors ${filter === cat 
                                     ? 'border-ui-accent bg-accent/10 text-ui-accent' 
-                                    : 'border-gray-700 text-ui-text-muted hover:border-ui-accent/60 hover:text-white'
+                                    : 'border-gray-700 text-ui-text-muted hover:border-ui-accent/60 hover:text-ui-text'
                                 }`}
                                 onClick={() => setFilter(cat)}
                             >
@@ -129,7 +142,7 @@ const PromptManagerModal: React.FC<Props> = ({ prompts, onUpdatePrompts, onClose
                                             onClick={() => handleToggleEnable(prompt.id)}
                                         >
                                             {prompt.启用 && (
-                                                <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <svg className="w-3 h-3 text-ui-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
                                                 </svg>
                                             )}

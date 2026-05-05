@@ -95,7 +95,7 @@ const CompactDropdown: React.FC<DropdownProps> = ({
         <button
             type="button"
             onClick={onToggle}
-            className="w-full bg-ui-base/40 border border-gray-600 p-3 text-white outline-none focus:border-ui-accent rounded-md flex items-center justify-between gap-2"
+            className="w-full bg-ui-base/40 border border-gray-600 p-3 text-ui-text outline-none focus:border-ui-accent rounded-md flex items-center justify-between gap-2"
         >
             <span className="font-mono text-sm">{value}{suffix}</span>
             <svg
@@ -109,7 +109,7 @@ const CompactDropdown: React.FC<DropdownProps> = ({
             </svg>
         </button>
         {open && (
-            <div className="absolute left-0 right-0 top-full mt-2 bg-ui-base/95 border border-gray-700 rounded-md shadow-[0_12px_30px_rgba(0,0,0,0.6)] z-50">
+            <div className="absolute left-0 right-0 top-full mt-2 bg-ui-base/95 border border-gray-700 rounded-md z-50 bg-ui-elevated">
                 <div className="max-h-[336px] overflow-y-auto custom-scrollbar py-1">
                     {options.map((opt) => (
                         <button
@@ -145,7 +145,7 @@ const 开关按钮: React.FC<{
     >
         <span
             className={`h-2.5 w-2.5 rounded-full transition-all ${
-                checked ? 'bg-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.65)]' : 'bg-gray-600'
+                checked ? 'bg-ui-accent border border-ui-border bg-ui-elevated' : 'bg-gray-600'
             }`}
         />
         <span>{label}</span>
@@ -206,6 +206,8 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
     const [正在编辑开局预设ID, set正在编辑开局预设ID] = useState('');
     const [customPresetMeta, setCustomPresetMeta] = useState<自定义开局预设元信息>({ 名称: '', 简介: '' });
     const [openingExtraRequirement, setOpeningExtraRequirement] = useState('');
+    const [notice, setNotice] = useState<string | null>(null);
+    const showNotice = (msg: string) => { setNotice(msg); setTimeout(() => setNotice(null), 3000); };
 
     // --- Logic ---
     const monthOptions = useMemo(() => Array.from({ length: 12 }, (_, i) => i + 1), []);
@@ -512,13 +514,13 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                 [field]: text
             }));
         } catch (error: any) {
-            alert(error?.message || '读取文件失败');
+            showNotice(error?.message || '读取文件失败');
         }
     };
     const 导出手动世界观提示词 = () => {
         const content = worldConfig.manualWorldPrompt.trim();
         if (!content) {
-            alert('当前没有可导出的手动世界观提示词。');
+            showNotice('当前没有可导出的手动世界观提示词。');
             return;
         }
         导出文本文件(`${worldConfig.worldName || 'world'}-世界观提示词.txt`, content);
@@ -526,7 +528,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
     const 导出手动境界提示词 = () => {
         const content = worldConfig.manualRealmPrompt.trim();
         if (!content) {
-            alert('当前没有可导出的手动境界提示词。');
+            showNotice('当前没有可导出的手动境界提示词。');
             return;
         }
         导出文本文件(`${worldConfig.worldName || 'world'}-境界提示词.txt`, content);
@@ -667,7 +669,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
 
     const 校验属性点是否合法 = (): boolean => {
         if (remainingPoints < 0) {
-            alert(`当前属性总点数超过 ${worldConfig.difficulty.toUpperCase()} 难度上限，请先回收 ${Math.abs(remainingPoints)} 点。`);
+            showNotice(`当前属性总点数超过 ${worldConfig.difficulty.toUpperCase()} 难度上限，请先回收 ${Math.abs(remainingPoints)} 点。`);
             setStep(1);
             return false;
         }
@@ -684,7 +686,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
             setSelectedTalents(selectedTalents.filter(x => x.名称 !== t.名称));
         } else {
             if (selectedTalents.length >= 3) {
-                alert("最多选择3个天赋");
+                showNotice("最多选择3个天赋");
                 return;
             }
             setSelectedTalents([...selectedTalents, t]);
@@ -694,17 +696,17 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
     const addCustomTalent = async () => {
         const normalized = 标准化天赋(customTalent);
         if (!normalized) {
-            alert("请完整填写自定义天赋（名称/描述/效果）");
+            showNotice("请完整填写自定义天赋（名称/描述/效果）");
             return;
         }
         if (预设天赋.some(item => item.名称 === normalized.名称) && 正在编辑天赋名 !== normalized.名称) {
-            alert('该天赋名称与系统预设重复，请改名后保存。');
+            showNotice('该天赋名称与系统预设重复，请改名后保存。');
             return;
         }
         const 原名称 = 正在编辑天赋名 || normalized.名称;
         const 已选同名 = selectedTalents.some(x => x.名称 === 原名称 || x.名称 === normalized.名称);
         if (!已选同名 && selectedTalents.length >= 3) {
-            alert("最多选择3个天赋");
+            showNotice("最多选择3个天赋");
             return;
         }
         const 下一个自定义天赋列表 = 合并去重天赋([
@@ -728,11 +730,11 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
     const addCustomBackground = async () => {
         const normalized = 标准化背景(customBackground);
         if (!normalized) {
-            alert("请完整填写自定义身份（名称/描述/效果）");
+            showNotice("请完整填写自定义身份（名称/描述/效果）");
             return;
         }
         if (预设背景.some(item => item.名称 === normalized.名称) && 正在编辑背景名 !== normalized.名称) {
-            alert('该身份名称与系统预设重复，请改名后保存。');
+            showNotice('该身份名称与系统预设重复，请改名后保存。');
             return;
         }
         const 原名称 = 正在编辑背景名 || normalized.名称;
@@ -828,18 +830,18 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
     const 保存当前为自定义开局方案 = async () => {
         const 名称 = customPresetMeta.名称.trim();
         if (!名称) {
-            alert('请先填写方案名称');
+            showNotice('请先填写方案名称');
             return;
         }
         const 目标ID = 正在编辑开局预设ID || '';
         const 名称冲突 = 自定义开局预设列表.some(item => item.名称 === 名称 && item.id !== 目标ID);
         if (名称冲突) {
-            alert('该方案名称已存在，请改名后保存。');
+            showNotice('该方案名称已存在，请改名后保存。');
             return;
         }
         const nextPreset = 标准化开局预设方案(构建当前表单开局预设());
         if (!nextPreset) {
-            alert('当前方案内容无效，无法保存。');
+            showNotice('当前方案内容无效，无法保存。');
             return;
         }
         const nextList = 合并去重开局预设方案([
@@ -888,18 +890,18 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
         const effectiveGender = preset?.character.性别 ?? charGender;
         const effectiveRoleReplaceRules = 获取同人角色替换规则列表(effectiveOpeningConfig, effectiveName);
         if (!effectiveName.trim()) {
-            alert("请先填写角色姓名");
+            showNotice("请先填写角色姓名");
             setStep(1);
             return;
         }
         if (!effectiveGender.trim()) {
-            alert("请先填写角色性别");
+            showNotice("请先填写角色性别");
             setStep(1);
             return;
         }
         if (!preset && !校验属性点是否合法()) return;
         if (effectiveOpeningConfig?.同人融合.enabled && !effectiveOpeningConfig.同人融合.作品名.trim()) {
-            alert('已启用同人融合，请先填写作品名。');
+            showNotice('已启用同人融合，请先填写作品名。');
             setStep(3);
             return;
         }
@@ -908,7 +910,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
             && effectiveOpeningConfig.同人融合.启用附加小说
             && !effectiveOpeningConfig.同人融合.附加小说数据集ID.trim()
         ) {
-            alert('已启用附加小说，请先选择一个小说分解数据集。');
+            showNotice('已启用附加小说，请先选择一个小说分解数据集。');
             setStep(3);
             return;
         }
@@ -917,7 +919,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
             && effectiveOpeningConfig.同人融合.启用角色替换
             && effectiveRoleReplaceRules.length <= 0
         ) {
-            alert('已启用同人角色替换，请先填写至少一条有效替换规则。');
+            showNotice('已启用同人角色替换，请先填写至少一条有效替换规则。');
             setStep(3);
             return;
         }
@@ -962,8 +964,14 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
             <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: 'url(/assets/images/world_map_bg.jpg)' }}></div>
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/80 to-black/90 backdrop-blur-sm"></div>
 
+            {notice && (
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[300] px-4 py-2 rounded border border-ui-danger/40 bg-red-900/30 text-red-200 text-sm font-medium shadow-lg backdrop-blur-sm">
+                    {notice}
+                </div>
+            )}
+
             {/* Mobile Header Steps */}
-            <div className="w-full relative z-10 border-b border-ui-border bg-ui-base/60 px-4 pt-[max(env(safe-area-inset-top),16px)] pb-3 shadow-md">
+            <div className="w-full relative z-10 border-b border-ui-border bg-ui-base/60 px-4 pt-[max(env(safe-area-inset-top),16px)] pb-3 bg-ui-elevated">
                 <div className="flex items-center justify-between mb-2">
                     <div className="flex flex-col">
                         <span className="text-[10px] tracking-[0.3em] text-ui-accent/60 font-mono">WORLD GENESIS</span>
@@ -998,7 +1006,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                             <input 
                                                 value={worldConfig.worldName}
                                                 onChange={e => setWorldConfig({...worldConfig, worldName: e.target.value})}
-                                                className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all font-sans tracking-wider"
+                                                className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all font-sans tracking-wider"
                                             />
                                         </div>
                                         <div className="space-y-2">
@@ -1032,7 +1040,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                         <input 
                                             value={worldConfig.dynastySetting}
                                             onChange={e => setWorldConfig({...worldConfig, dynastySetting: e.target.value})}
-                                            className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all font-sans tracking-wider"
+                                            className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all font-sans tracking-wider"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -1040,7 +1048,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                         <textarea 
                                             value={worldConfig.tianjiaoSetting}
                                             onChange={e => setWorldConfig({...worldConfig, tianjiaoSetting: e.target.value})}
-                                            className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all resize-none"
+                                            className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all resize-none"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -1049,7 +1057,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                             value={worldConfig.worldExtraRequirement}
                                             onChange={e => setWorldConfig({ ...worldConfig, worldExtraRequirement: e.target.value })}
                                             placeholder="例如：强调宗门政治与朝堂博弈，减少神话奇观；世界风格偏冷峻写实。"
-                                            className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all resize-none"
+                                            className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all resize-none"
                                         />
                                         <div className="text-[11px] text-ui-text-muted">仅作用于世界观提示词生成，不直接改写角色初始状态。</div>
                                     </div>
@@ -1065,7 +1073,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                         <div className="space-y-4">
                                             <div className="space-y-3">
                                                 <div className="flex items-center justify-between gap-3">
-                                                    <label className="text-sm text-gray-200 font-bold">手动世界观提示词</label>
+                                                    <label className="text-sm text-ui-text font-bold">手动世界观提示词</label>
                                                     <div className="flex items-center gap-2">
                                                         <input
                                                             ref={manualWorldPromptInputRef}
@@ -1093,7 +1101,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setWorldConfig((prev) => ({ ...prev, manualWorldPrompt: '' }))}
-                                                                className="text-[11px] text-ui-text-muted hover:text-white"
+                                                                className="text-[11px] text-ui-text-muted hover:text-ui-text"
                                                             >
                                                                 清空
                                                             </button>
@@ -1104,14 +1112,14 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                     value={worldConfig.manualWorldPrompt}
                                                     onChange={(e) => setWorldConfig((prev) => ({ ...prev, manualWorldPrompt: e.target.value }))}
                                                     placeholder="支持直接粘贴 <世界观>...</世界观> 或 world_prompt 正文。"
-                                                    className="w-full h-36 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-xs text-white outline-none rounded-md transition-all resize-none"
+                                                    className="w-full h-36 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-xs text-ui-text outline-none rounded-md transition-all resize-none"
                                                 />
                                                 <div className="text-[11px] text-ui-text-muted">留空则继续走世界观生成；填写后会直接写入 `core_world`，保存自定义开局方案时也会一并保存。</div>
                                             </div>
 
                                             <div className="space-y-3">
                                                 <div className="flex items-center justify-between gap-3">
-                                                    <label className="text-sm text-gray-200 font-bold">手动境界提示词</label>
+                                                    <label className="text-sm text-ui-text font-bold">手动境界提示词</label>
                                                     <div className="flex items-center gap-2">
                                                         <input
                                                             ref={manualRealmPromptInputRef}
@@ -1146,7 +1154,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setWorldConfig((prev) => ({ ...prev, manualRealmPrompt: '' }))}
-                                                                className="text-[11px] text-ui-text-muted hover:text-white"
+                                                                className="text-[11px] text-ui-text-muted hover:text-ui-text"
                                                             >
                                                                 清空
                                                             </button>
@@ -1157,7 +1165,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                     value={worldConfig.manualRealmPrompt}
                                                     onChange={(e) => setWorldConfig((prev) => ({ ...prev, manualRealmPrompt: e.target.value }))}
                                                     placeholder="支持直接粘贴 <境界体系>...</境界体系> 或完整的【境界映射母板】结构。"
-                                                    className="w-full h-36 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-xs text-white outline-none rounded-md transition-all resize-none"
+                                                    className="w-full h-36 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-xs text-ui-text outline-none rounded-md transition-all resize-none"
                                                 />
                                                 <div className="text-[11px] text-ui-text-muted">这里会复用现有境界体系完整性校验；结构不全时会直接阻止开局。保存自定义开局方案时也会一并保存。</div>
                                             </div>
@@ -1224,7 +1232,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                 value={charName}
                                                 onChange={e => setCharName(e.target.value)}
                                                 placeholder="在此输入你的名号"
-                                                className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all font-sans tracking-wider"
+                                                className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all font-sans tracking-wider"
                                             />
                                         </div>
                                     </div>
@@ -1243,7 +1251,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                         value={charGender}
                                                         onChange={e => setCharGender(e.target.value)}
                                                         placeholder="输入自定义性别称谓"
-                                                        className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all"
+                                                        className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all"
                                                     />
                                                 )}
                                             </div>
@@ -1288,7 +1296,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                         <div className="space-y-2">
                                              <label className="text-sm text-ui-info font-bold">年龄</label>
                                              <div className='flex items-center gap-4'>
-                                                <input type="number" min={14} max={100} value={charAge} onChange={e => setCharAge(parseInt(e.target.value))} className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all font-sans tracking-wider" />
+                                                <input type="number" min={14} max={100} value={charAge} onChange={e => setCharAge(parseInt(e.target.value))} className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all font-sans tracking-wider" />
                                              </div>
                                          </div>
                                      </div>
@@ -1299,7 +1307,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                 value={charAppearance}
                                                 onChange={e => setCharAppearance(e.target.value)}
                                                 placeholder="描述角色外貌、气质与常见穿着"
-                                                className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all resize-none"
+                                                className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all resize-none"
                                             />
                                         </div>
                                     </div>
@@ -1311,7 +1319,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                 value={charPersonality}
                                                 onChange={e => setCharPersonality(e.target.value)}
                                                 placeholder="描述主角的稳定性格倾向、处事方式与情绪底色"
-                                                className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all resize-none"
+                                                className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all resize-none"
                                             />
                                             <div className="rounded-xl border border-ui-info/20 bg-ui-base/30 p-3">
                                                 <div className="text-[10px] tracking-[0.25em] text-ui-info/70 font-mono">COT FOCUS</div>
@@ -1336,9 +1344,9 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                 <div key={key} className="flex items-center justify-between">
                                                     <span className="text-ui-text-secondary text-base font-sans w-16">{key}</span>
                                                     <div className="flex items-center gap-3">
-                                                        <button onClick={() => handleStatChange(key as any, -1)} className="w-8 h-8 bg-ui-elevated text-ui-text-muted hover:text-white rounded-md disabled:opacity-50" disabled={val <= 属性最小值}>-</button>
+                                                        <button onClick={() => handleStatChange(key as any, -1)} className="w-8 h-8 bg-ui-elevated text-ui-text-muted hover:text-ui-text rounded-md disabled:opacity-50" disabled={val <= 属性最小值}>-</button>
                                                         <span className="w-8 text-center text-ui-info font-bold text-lg">{val}</span>
-                                                        <button onClick={() => handleStatChange(key as any, 1)} className="w-8 h-8 bg-ui-elevated text-ui-text-muted hover:text-white rounded-md disabled:opacity-50" disabled={remainingPoints <= 0 || val >= 属性最大值}>+</button>
+                                                        <button onClick={() => handleStatChange(key as any, 1)} className="w-8 h-8 bg-ui-elevated text-ui-text-muted hover:text-ui-text rounded-md disabled:opacity-50" disabled={remainingPoints <= 0 || val >= 属性最大值}>+</button>
                                                     </div>
                                                 </div>
                                             ))}
@@ -1388,19 +1396,19 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                             placeholder="身份名称（例：江南王世子）"
                                             value={customBackground.名称}
                                             onChange={e => setCustomBackground({ ...customBackground, 名称: e.target.value })}
-                                            className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-white outline-none rounded-md transition-all"
+                                            className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-ui-text outline-none rounded-md transition-all"
                                         />
                                         <textarea
                                             placeholder="身份描述：说明来历、定位、处境"
                                             value={customBackground.描述}
                                             onChange={e => setCustomBackground({ ...customBackground, 描述: e.target.value })}
-                                            className="w-full h-20 bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-white outline-none rounded-md transition-all resize-none"
+                                            className="w-full h-20 bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-ui-text outline-none rounded-md transition-all resize-none"
                                         />
                                         <textarea
                                             placeholder="长期作用：强调此身份会长期影响哪些资源、关系、风险与路线"
                                             value={customBackground.效果}
                                             onChange={e => setCustomBackground({ ...customBackground, 效果: e.target.value })}
-                                            className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-white outline-none rounded-md transition-all resize-none"
+                                            className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-ui-text outline-none rounded-md transition-all resize-none"
                                         />
                                         <div className="text-[11px] text-ui-text-muted">避免只写“开局送东西”，更推荐写身份带来的长期权限、人脉与压力。</div>
                                         <div className="grid grid-cols-2 gap-2">
@@ -1416,7 +1424,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                         <div className="mt-3 space-y-2">
                                             {自定义背景列表.map((bg) => (
                                                 <div key={bg.名称} className="rounded-xl border border-ui-border bg-ui-base/30 px-3 py-3 space-y-2">
-                                                    <div className="text-sm text-gray-200">{bg.名称}</div>
+                                                    <div className="text-sm text-ui-text">{bg.名称}</div>
                                                     <div className="text-[11px] text-ui-text-muted">{bg.效果}</div>
                                                     <div className="flex items-center gap-3 text-[11px]">
                                                         <button type="button" onClick={() => setSelectedBackground(bg)} className="text-ui-accent">使用</button>
@@ -1438,12 +1446,12 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                 onClick={() => setSelectedBackground(bg)}
                                                 className={`rounded-2xl border cursor-pointer transition-all duration-300 overflow-hidden ${
                                                     isSelected
-                                                        ? 'border-ui-accent bg-gradient-to-br from-ui-accent/15 via-black/70 to-black/70 shadow-[0_0_20px_rgba(212,175,55,0.14)]'
+                                                        ? 'border-ui-accent bg-gradient-to-br from-ui-accent/15 via-black/70 to-black/70 bg-ui-elevated'
                                                         : 'border-gray-700 bg-ui-base/25 hover:border-ui-accent/45'
                                                 }`}
                                             >
                                                 <div className="p-4">
-                                                    <div className={`font-bold text-base font-sans ${isSelected ? 'text-ui-accent' : 'text-gray-200'}`}>
+                                                    <div className={`font-bold text-base font-sans ${isSelected ? 'text-ui-accent' : 'text-ui-text'}`}>
                                                         {bg.名称}
                                                         {!预设背景.some(p => p.名称 === bg.名称) ? ' · 自定义' : ''}
                                                     </div>
@@ -1489,9 +1497,9 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
 
                                 {showCustomTalent && (
                                     <div className="bg-ui-base/40 border border-ui-info/30 p-4 mb-4 rounded-2xl space-y-3">
-                                        <input placeholder="天赋名称" value={customTalent.名称} onChange={e => setCustomTalent({...customTalent, 名称: e.target.value})} className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-white outline-none rounded-md transition-all" />
-                                        <textarea placeholder="天赋描述：说明天赋偏向与风格" value={customTalent.描述} onChange={e => setCustomTalent({...customTalent, 描述: e.target.value})} className="w-full h-20 bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-white outline-none rounded-md transition-all resize-none" />
-                                        <textarea placeholder="长期效果：说明它会长期强化哪些成长、判定或路线" value={customTalent.效果} onChange={e => setCustomTalent({...customTalent, 效果: e.target.value})} className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-white outline-none rounded-md transition-all resize-none" />
+                                        <input placeholder="天赋名称" value={customTalent.名称} onChange={e => setCustomTalent({...customTalent, 名称: e.target.value})} className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-ui-text outline-none rounded-md transition-all" />
+                                        <textarea placeholder="天赋描述：说明天赋偏向与风格" value={customTalent.描述} onChange={e => setCustomTalent({...customTalent, 描述: e.target.value})} className="w-full h-20 bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-ui-text outline-none rounded-md transition-all resize-none" />
+                                        <textarea placeholder="长期效果：说明它会长期强化哪些成长、判定或路线" value={customTalent.效果} onChange={e => setCustomTalent({...customTalent, 效果: e.target.value})} className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-ui-text outline-none rounded-md transition-all resize-none" />
                                         <div className="grid grid-cols-2 gap-2">
                                             <Button onClick={addCustomTalent} variant="secondary" className="py-2 text-xs">{正在编辑天赋名 ? '保存天赋修改' : '保存自定义天赋'}</Button>
                                             <Button onClick={重置自定义天赋编辑} variant="secondary" className="py-2 text-xs opacity-80">取消</Button>
@@ -1505,7 +1513,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                         <div className="mt-3 space-y-2">
                                             {自定义天赋列表.map((talent) => (
                                                 <div key={talent.名称} className="rounded-xl border border-ui-border bg-ui-base/30 px-3 py-3 space-y-2">
-                                                    <div className="text-sm text-gray-200">{talent.名称}</div>
+                                                    <div className="text-sm text-ui-text">{talent.名称}</div>
                                                     <div className="text-[11px] text-ui-text-muted">{talent.效果}</div>
                                                     <div className="flex items-center gap-3 text-[11px]">
                                                         <button type="button" onClick={() => toggleTalent(talent)} className="text-ui-accent">{selectedTalents.some(item => item.名称 === talent.名称) ? '取消使用' : '使用'}</button>
@@ -1527,12 +1535,12 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                 onClick={() => toggleTalent(t)}
                                                 className={`rounded-2xl border cursor-pointer transition-all duration-300 overflow-hidden ${
                                                     isSelected
-                                                        ? 'border-ui-danger bg-gradient-to-br from-ui-danger/15 via-black/70 to-black/70 shadow-[0_0_20px_rgba(190,30,45,0.14)]'
+                                                        ? 'border-ui-danger bg-gradient-to-br from-ui-danger/15 via-black/70 to-black/70 bg-ui-elevated'
                                                         : 'border-gray-700 bg-ui-base/25 hover:border-ui-danger/45'
                                                 }`}
                                             >
                                                 <div className="p-4">
-                                                    <div className={`font-bold text-base font-sans ${isSelected ? 'text-ui-danger' : 'text-gray-200'}`}>
+                                                    <div className={`font-bold text-base font-sans ${isSelected ? 'text-ui-danger' : 'text-ui-text'}`}>
                                                         {t.名称}
                                                         {!预设天赋.some(p => p.名称 === t.名称) ? ' · 自定义' : ''}
                                                     </div>
@@ -1556,7 +1564,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                             <div className="p-4">
                                 <div className="flex items-center justify-between gap-4 rounded-2xl border border-ui-border bg-ui-base/25 px-4 py-4">
                                     <div>
-                                        <div className="text-sm text-gray-200">启用开局配置</div>
+                                        <div className="text-sm text-ui-text">启用开局配置</div>
                                         <div className="text-[11px] text-ui-text-muted mt-1">关闭时不额外注入关系侧重、切入偏好和同人融合，按世界观与角色档案自然开局。</div>
                                     </div>
                                     <开关按钮
@@ -1627,7 +1635,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                 <div className="space-y-4">
                                     <div className="flex items-center justify-between rounded-2xl border border-ui-border bg-ui-base/25 px-4 py-4">
                                         <div>
-                                            <div className="text-sm text-gray-200">启用同人融合</div>
+                                            <div className="text-sm text-ui-text">启用同人融合</div>
                                             <div className="text-[11px] text-ui-text-muted mt-1">关闭时完全按原创世界生成。</div>
                                         </div>
                                         <开关按钮
@@ -1651,7 +1659,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                         同人融合: { ...prev.同人融合, 作品名: e.target.value }
                                                     }))}
                                                     placeholder="例如：雪中悍刀行 / 诛仙 / 仙剑奇侠传"
-                                                    className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all"
+                                                    className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all"
                                                 />
                                                 <div className="text-[11px] text-ui-text-muted">
                                                     若启用附加小说，选择数据集时会自动同步作品名，避免同人融合设定与注入来源脱节。
@@ -1722,7 +1730,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                                 }
                                                             }))}
                                                             placeholder="例如：徐凤年"
-                                                            className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all"
+                                                            className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all"
                                                         />
                                                         <div className="text-[11px] text-ui-text-muted">
                                                             这个主名称默认会在注入时替换成当前主角姓名，不会改动界面外显的原始小说数据。
@@ -1747,14 +1755,14 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                                                 value={rule.原名称}
                                                                                 onChange={(e) => 更新附加角色替换规则(index, '原名称', e.target.value)}
                                                                                 placeholder="原著里的名字，例如：小年"
-                                                                                className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all"
+                                                                                className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all"
                                                                             />
                                                                             <input
                                                                                 type="text"
                                                                                 value={rule.替换为}
                                                                                 onChange={(e) => 更新附加角色替换规则(index, '替换为', e.target.value)}
                                                                                 placeholder="替换成，例如：阿轩"
-                                                                                className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all"
+                                                                                className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all"
                                                                             />
                                                                             <button
                                                                                 type="button"
@@ -1837,22 +1845,22 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
 
                             <div className="max-w-lg w-full p-6">
                                 <div className="text-sm space-y-3 font-mono text-ui-text-secondary">
-                                    <p>世界: <span className="text-white">{worldConfig.worldName}</span></p>
-                                    <p>难度: <span className="text-white uppercase">{worldConfig.difficulty}</span></p>
-                                    <p>世界观额外要求: <span className="text-white">{worldConfig.worldExtraRequirement.trim() || '无'}</span></p>
-                                    <p>手动世界观提示词: <span className="text-white">{worldConfig.manualWorldPrompt.trim() ? '已提供' : '未提供'}</span></p>
-                                    <p>手动境界提示词: <span className="text-white">{worldConfig.manualRealmPrompt.trim() ? '已提供' : '未提供'}</span></p>
-                                    <p>主角: <span className="text-white">{charName.trim() || '未填写姓名'}</span> <span className='text-ui-text-muted'>({charGender.trim() || '未填写性别'}, {charAge}岁)</span></p>
-                                    <p>外貌: <span className="text-white">{charAppearance.trim() || '未填写'}</span></p>
-                                    <p>性格: <span className="text-white">{charPersonality.trim() || '未填写'}</span></p>
-                                    <p>身份: <span className="text-white">{selectedBackground.名称}</span></p>
-                                    <p>天赋: <span className="text-white">{selectedTalents.map(t => t.名称).join(', ') || '无'}</span></p>
-                                    <p>开局配置: <span className="text-white">{openingConfigEnabled ? '已启用' : '未启用'}</span></p>
-                                    <p>关系侧重: <span className="text-white">{openingConfigEnabled ? (openingConfig.关系侧重.join('、') || '无') : '未设置'}</span></p>
-                                    <p>开局切入: <span className="text-white">{openingConfigEnabled ? openingConfig.开局切入偏好 : '未设置'}</span></p>
-                                    <p>同人融合: <span className="text-white">{openingConfigEnabled ? (openingConfig.同人融合.enabled ? `${openingConfig.同人融合.作品名 || '未命名作品'} / ${openingConfig.同人融合.融合强度}` : '关闭') : '未设置'}</span></p>
-                                    <p>角色替换: <span className="text-white">{openingConfigEnabled ? (openingConfig.同人融合.启用角色替换 ? (格式化角色替换规则摘要(当前角色替换规则列表) || '未填写规则') : '关闭') : '未设置'}</span></p>
-                                    <p>附加小说: <span className="text-white">{openingConfigEnabled ? (openingConfig.同人融合.启用附加小说 ? (当前附加小说数据集?.作品名 || 当前附加小说数据集?.标题 || '未选择数据集') : '关闭') : '未设置'}</span></p>
+                                    <p>世界: <span className="text-ui-text">{worldConfig.worldName}</span></p>
+                                    <p>难度: <span className="text-ui-text uppercase">{worldConfig.difficulty}</span></p>
+                                    <p>世界观额外要求: <span className="text-ui-text">{worldConfig.worldExtraRequirement.trim() || '无'}</span></p>
+                                    <p>手动世界观提示词: <span className="text-ui-text">{worldConfig.manualWorldPrompt.trim() ? '已提供' : '未提供'}</span></p>
+                                    <p>手动境界提示词: <span className="text-ui-text">{worldConfig.manualRealmPrompt.trim() ? '已提供' : '未提供'}</span></p>
+                                    <p>主角: <span className="text-ui-text">{charName.trim() || '未填写姓名'}</span> <span className='text-ui-text-muted'>({charGender.trim() || '未填写性别'}, {charAge}岁)</span></p>
+                                    <p>外貌: <span className="text-ui-text">{charAppearance.trim() || '未填写'}</span></p>
+                                    <p>性格: <span className="text-ui-text">{charPersonality.trim() || '未填写'}</span></p>
+                                    <p>身份: <span className="text-ui-text">{selectedBackground.名称}</span></p>
+                                    <p>天赋: <span className="text-ui-text">{selectedTalents.map(t => t.名称).join(', ') || '无'}</span></p>
+                                    <p>开局配置: <span className="text-ui-text">{openingConfigEnabled ? '已启用' : '未启用'}</span></p>
+                                    <p>关系侧重: <span className="text-ui-text">{openingConfigEnabled ? (openingConfig.关系侧重.join('、') || '无') : '未设置'}</span></p>
+                                    <p>开局切入: <span className="text-ui-text">{openingConfigEnabled ? openingConfig.开局切入偏好 : '未设置'}</span></p>
+                                    <p>同人融合: <span className="text-ui-text">{openingConfigEnabled ? (openingConfig.同人融合.enabled ? `${openingConfig.同人融合.作品名 || '未命名作品'} / ${openingConfig.同人融合.融合强度}` : '关闭') : '未设置'}</span></p>
+                                    <p>角色替换: <span className="text-ui-text">{openingConfigEnabled ? (openingConfig.同人融合.启用角色替换 ? (格式化角色替换规则摘要(当前角色替换规则列表) || '未填写规则') : '关闭') : '未设置'}</span></p>
+                                    <p>附加小说: <span className="text-ui-text">{openingConfigEnabled ? (openingConfig.同人融合.启用附加小说 ? (当前附加小说数据集?.作品名 || 当前附加小说数据集?.标题 || '未选择数据集') : '关闭') : '未设置'}</span></p>
                                 </div>
                             </div>
 
@@ -1864,7 +1872,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                         value={openingExtraRequirement}
                                         onChange={(e) => setOpeningExtraRequirement(e.target.value)}
                                         placeholder="例如：开局先走日常线，不要直接爆发战斗；先铺垫家族关系。"
-                                        className="w-full h-24 bg-ui-base/40 border border-gray-700 rounded-md p-3 text-xs text-gray-200 resize-none outline-none focus:border-ui-accent/50"
+                                        className="w-full h-24 bg-ui-base/40 border border-gray-700 rounded-md p-3 text-xs text-ui-text resize-none outline-none focus:border-ui-accent/50"
                                     />
                                 </div>
                             </div>
@@ -1898,13 +1906,13 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                                 placeholder="方案名称"
                                                 value={customPresetMeta.名称}
                                                 onChange={(e) => setCustomPresetMeta(prev => ({ ...prev, 名称: e.target.value }))}
-                                                className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-white outline-none rounded-md transition-all"
+                                                className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-ui-text outline-none rounded-md transition-all"
                                             />
                                             <textarea
                                                 placeholder="方案简介"
                                                 value={customPresetMeta.简介}
                                                 onChange={(e) => setCustomPresetMeta(prev => ({ ...prev, 简介: e.target.value }))}
-                                                className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-white outline-none rounded-md transition-all resize-none"
+                                                className="w-full h-24 bg-ui-base/50 border-2 border-transparent focus:border-ui-info p-3 text-sm text-ui-text outline-none rounded-md transition-all resize-none"
                                             />
                                             <div className="grid grid-cols-2 gap-2">
                                                 <Button onClick={() => { void 保存当前为自定义开局方案(); }} variant="secondary" className="py-2 text-xs">
@@ -1928,7 +1936,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                 </div>
 
             {/* Mobile Bottom Action Bar */}
-            <div className="w-full relative z-20 border-t border-ui-border/80 bg-ui-base/80 backdrop-blur-md px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-10px_20px_rgba(0,0,0,0.5)]">
+            <div className="w-full relative z-20 border-t border-ui-border/80 bg-ui-base/80 backdrop-blur-md px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] bg-ui-elevated">
                 <div className="flex items-center gap-3">
                     {step > 0 ? (
                         <Button onClick={() => setStep(step - 1)} variant="secondary" className="flex-1 py-3 text-sm opacity-90">
@@ -1940,11 +1948,11 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                         </Button>
                     )}
                     {step < STEPS.length - 1 ? (
-                        <Button onClick={handleNextStep} variant="primary" className="flex-1 py-3 text-sm shadow-[0_0_10px_rgba(212,175,55,0.2)]">
+                        <Button onClick={handleNextStep} variant="primary" className="flex-1 py-3 text-sm border border-ui-border bg-ui-elevated">
                             下一步
                         </Button>
                     ) : (
-                        <Button onClick={() => { void handleGenerate(); }} variant="primary" className="flex-1 py-3 text-sm font-bold bg-gradient-to-r from-ui-accent/90 to-ui-accent text-black shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                        <Button onClick={() => { void handleGenerate(); }} variant="primary" className="flex-1 py-3 text-sm font-bold bg-gradient-to-r from-ui-accent/90 to-ui-accent text-black border border-ui-border bg-ui-elevated">
                             推演世界
                         </Button>
                     )}

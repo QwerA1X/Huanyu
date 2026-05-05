@@ -382,11 +382,11 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 </div>
             )}
 
-            <div className="bg-ui-base/30 p-5 border border-gray-700/50 rounded-lg">
+            <div className="bg-ui-base/30 p-5 border border-ui-border/50 rounded-lg">
                 <div className="flex justify-between items-end mb-3">
                     <h4 className="text-ui-accent font-sans font-bold">本地存储概览</h4>
                     <span className="text-xs text-ui-text-muted font-mono">
-                        总占用: <span className="text-white font-bold">{formatBytes(info.usage)}</span> / {formatBytes(info.quota)}
+                        总占用: <span className="text-ui-text font-bold">{formatBytes(info.usage)}</span> / {formatBytes(info.quota)}
                     </span>
                 </div>
 
@@ -427,7 +427,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 </div>
             </div>
 
-            <div className="bg-ui-base/30 p-5 border border-gray-700/50 rounded-lg space-y-3">
+            <div className="bg-ui-base/30 p-5 border border-ui-border/50 rounded-lg space-y-3">
                 <div className="flex items-end justify-between gap-3">
                     <div>
                         <h4 className="text-ui-accent font-sans font-bold">设置存储清单</h4>
@@ -438,7 +438,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                     <button
                         type="button"
                         onClick={() => { void refreshStorageView(); }}
-                        className="px-3 py-1.5 border border-gray-600 bg-ui-base/40 text-xs text-ui-text-secondary hover:bg-ui-elevated/50 disabled:opacity-50"
+                        className="px-3 py-1.5 border border-ui-border bg-ui-base/40 text-xs text-ui-text-secondary hover:bg-ui-elevated/50 disabled:opacity-50"
                         disabled={Boolean(runningAction)}
                     >
                         刷新清单
@@ -446,7 +446,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 </div>
 
                 {groupedSettings.length === 0 && (
-                    <div className="text-sm text-ui-text-muted border border-dashed border-gray-700 rounded px-3 py-4">
+                    <div className="text-sm text-ui-text-muted border border-dashed border-ui-border rounded px-3 py-4">
                         当前没有已保存的设置项。
                     </div>
                 )}
@@ -455,8 +455,8 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                     {groupedSettings.map(([category, items]) => {
                         const categoryMeta = category === 'unknown' ? null : 设置分类定义表[category];
                         return (
-                            <div key={category} className="border border-gray-700/50 rounded-lg bg-ui-base/20">
-                                <div className="px-4 py-3 border-b border-gray-700/50">
+                            <div key={category} className="border border-ui-border/50 rounded-lg bg-ui-base/20">
+                                <div className="px-4 py-3 border-b border-ui-border/50">
                                     <div className="text-sm text-ui-accent font-semibold">
                                         {items[0]?.categoryLabel || '未登记项'}
                                     </div>
@@ -470,14 +470,14 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                                             <div className="flex items-start justify-between gap-3">
                                                 <div className="min-w-0">
                                                     <div className="flex flex-wrap items-center gap-2">
-                                                        <h5 className="text-sm text-gray-100 font-medium">{item.label}</h5>
+                                                        <h5 className="text-sm text-ui-text font-medium">{item.label}</h5>
                                                         {item.internal && (
                                                             <span className="px-2 py-0.5 text-[10px] rounded border border-amber-500/40 text-amber-300 bg-amber-950/20">
                                                                 系统项
                                                             </span>
                                                         )}
                                                         {!item.known && (
-                                                            <span className="px-2 py-0.5 text-[10px] rounded border border-gray-500/40 text-ui-text-secondary bg-ui-base/30">
+                                                            <span className="px-2 py-0.5 text-[10px] rounded border border-ui-border/40 text-ui-text-secondary bg-ui-base/30">
                                                                 未登记
                                                             </span>
                                                         )}
@@ -519,7 +519,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 </div>
             </div>
 
-            <div className="bg-ui-base/30 p-5 border border-gray-700/50 rounded-lg space-y-3">
+            <div className="bg-ui-base/30 p-5 border border-ui-border/50 rounded-lg space-y-3">
                 <h4 className="text-ui-accent font-sans font-bold">存档迁移</h4>
                 <div className="text-xs text-ui-text-muted">
                     支持导入由本项目导出的 ZIP 存档包或 JSON 存档文件，适用于新设备迁移。
@@ -552,7 +552,7 @@ const StorageManager: React.FC<Props> = ({ requestConfirm }) => {
                 />
             </div>
 
-            <div className="bg-ui-base/30 p-5 border border-gray-700/50 rounded-lg space-y-3">
+            <div className="bg-ui-base/30 p-5 border border-ui-border/50 rounded-lg space-y-3">
                 <h4 className="text-ui-accent font-sans font-bold">研发设置模板</h4>
                 <div className="text-xs text-ui-text-muted">
                     导出/导入用于研发迁移的轻量设置模板，仅包含功能开关、模型/API 与文生图相关配置，不包含提示词池和默认提示词文本。

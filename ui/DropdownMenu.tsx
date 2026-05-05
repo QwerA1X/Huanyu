@@ -133,7 +133,7 @@ export const DropdownMenu: React.FC<DropdownMenuProps> = ({
           id={menuId}
           className={cn(
             'absolute z-20 min-w-[180px] py-1 rounded-lg',
-            'bg-ui-elevated border border-ui-border shadow-lg',
+            'bg-ui-elevated border border-ui-border',
             'transition-[transform,opacity] duration-[--ui-duration-fast]',
             animVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0',
             sideStyles[side],

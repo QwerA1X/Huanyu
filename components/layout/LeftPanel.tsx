@@ -28,7 +28,7 @@ const WuxiaProgressBar: React.FC<{
 
   return (
     <div 
-        className="w-full bg-black/60 rounded-full overflow-hidden border border-gray-800/50 relative shadow-inner" 
+        className="w-full bg-black/60 rounded-full overflow-hidden border border-gray-800/50 relative bg-ui-elevated" 
         style={{ ...style, height }}
     >
         {/* 背景暗纹 */}
@@ -189,7 +189,7 @@ const LeftPanel: React.FC<Props> = ({ 角色, onOpenCharacter, onUploadAvatar, v
                         <button
                             type="button"
                             onClick={onOpenCharacter}
-                            className="relative border border-ui-accent/40 px-3 py-3 bg-ui-base/50 shadow-[0_0_15px_rgba(230,200,110,0.05)] transition-all duration-300 hover:border-ui-accent hover:bg-black/70 hover:shadow-[0_0_20px_rgba(230,200,110,0.12)] focus:outline-none focus:ring-1 focus:ring-ui-accent/60 disabled:cursor-default disabled:hover:border-ui-accent/40 disabled:hover:bg-ui-base/50 disabled:hover:shadow-[0_0_15px_rgba(230,200,110,0.05)]"
+                            className="relative border border-ui-accent/40 px-3 py-3 bg-ui-base/50 transition-all duration-300 hover:border-ui-accent hover:bg-black/70 focus:outline-none focus:ring-1 focus:ring-ui-accent/60 disabled:cursor-default disabled:hover:border-ui-accent/40 disabled:hover:bg-ui-base/50 bg-ui-elevated hover:bg-ui-elevated disabled:hover:bg-ui-elevated"
                             title="查看角色档案"
                             disabled={!onOpenCharacter}
                         >
@@ -197,12 +197,12 @@ const LeftPanel: React.FC<Props> = ({ 角色, onOpenCharacter, onUploadAvatar, v
                             <div className="absolute top-0 right-0 w-0.5 h-0.5 bg-ui-accent"></div>
                             <div className="absolute bottom-0 left-0 w-0.5 h-0.5 bg-ui-accent"></div>
                             <div className="absolute bottom-0 right-0 w-0.5 h-0.5 bg-ui-accent"></div>
-                            <div className="text-ui-accent font-medium text-lg tracking-[0.3em] vertical-text text-center select-none drop-shadow-md min-h-[80px] flex items-center justify-center w-full leading-none" style={{ fontFamily: areaStyle.fontFamily, fontStyle: areaStyle.fontStyle, fontSize: 缩放字号(1.38, 18) }}>
+                            <div className="text-ui-accent font-medium text-lg tracking-[0.3em] vertical-text text-center select-none min-h-[80px] flex items-center justify-center w-full leading-none" style={{ fontFamily: areaStyle.fontFamily, fontStyle: areaStyle.fontStyle, fontSize: 缩放字号(1.38, 18) }}>
                                 {角色.姓名}
                             </div>
                         </button>
                         {启用修炼体系 && (
-                            <div className="mt-2 bg-ui-danger/90 border border-red-800/50 text-white px-2 py-0.5 rounded-sm whitespace-nowrap shadow-sm scale-90" style={{ fontSize: 缩放字号(0.7, 9) }}>{角色.境界}</div>
+                            <div className="mt-2 bg-ui-danger/90 border border-red-800/50 text-ui-text px-2 py-0.5 rounded-sm whitespace-nowrap scale-90" style={{ fontSize: 缩放字号(0.7, 9) }}>{角色.境界}</div>
                         )}
                     </div>
                     <div className="mx-2 h-[122px] w-px shrink-0 self-center bg-gradient-to-b from-transparent via-ui-accent/55 to-transparent"></div>
@@ -255,7 +255,7 @@ const LeftPanel: React.FC<Props> = ({ 角色, onOpenCharacter, onUploadAvatar, v
 
             <div className="shrink-0 flex flex-col mb-2">
                 <div className="border border-gray-800 bg-white/5 p-2 flex flex-col relative group hover:border-gray-700 transition-colors">
-                    <h3 className="text-ui-accent/70 mb-2 uppercase tracking-[0.2em] text-center bg-black/80 -mt-4 mx-auto px-2 w-fit border border-gray-900 shadow-sm" style={{ fontSize: 缩放字号(0.77, 10) }}>身躯</h3>
+                    <h3 className="text-ui-accent/70 mb-2 uppercase tracking-[0.2em] text-center bg-black/80 -mt-4 mx-auto px-2 w-fit border border-gray-900" style={{ fontSize: 缩放字号(0.77, 10) }}>身躯</h3>
                     <div className="flex-col pr-1 space-y-0.5">
                         {bodyParts.map((part) => (
                             <MiniBodyPart key={part.name} name={part.name} current={part.current} max={part.max} status={part.status} visualConfig={visualConfig} />

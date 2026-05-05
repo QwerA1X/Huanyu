@@ -58,7 +58,7 @@ const MusicPlayerUI: React.FC = () => {
                 className="relative z-0 h-16 -mb-4 transition-all duration-300 group-hover/he:h-0 group-hover/he:opacity-0 group-hover/he:-translate-y-4"
             >
                 <div className="relative">
-                    <div className={`w-20 h-20 rounded-full border-4 border-ui-accent/20 shadow-lg overflow-hidden transition-all duration-500 bg-black ${isPlaying ? 'animate-[spin_4s_linear_infinite]' : ''}`}>
+                    <div className={`w-20 h-20 rounded-full border-4 border-ui-accent/20 overflow-hidden transition-all duration-500 bg-black bg-ui-elevated ${isPlaying ? 'animate-[spin_4s_linear_infinite]' : ''}`}>
                         {currentTrack?.封面URL ? (
                             <img src={currentTrack.封面URL} alt="cover" className="w-full h-full object-cover opacity-80" />
                         ) : (
@@ -72,20 +72,20 @@ const MusicPlayerUI: React.FC = () => {
                         )}
                     </div>
                     {/* Center Pin */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-ui-accent rounded-full shadow-[0_0_10px_rgba(230,200,110,0.8)] z-10 border border-black"></div>
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-ui-accent rounded-full z-10 border border-black bg-ui-elevated"></div>
                 </div>
             </div>
 
             {/* Expanded UI Panel */}
             <div
-                className="z-30 flex flex-col w-full h-[70px] transition-all duration-300 bg-ui-base/60 backdrop-blur-md border border-ui-accent/10 shadow-2xl group-hover/he:h-[180px] rounded-xl overflow-hidden relative"
+                className="z-30 flex flex-col w-full h-[70px] transition-all duration-300 bg-ui-base/60 backdrop-blur-md border border-ui-accent/10 group-hover/he:h-[180px] rounded-xl overflow-hidden relative bg-ui-elevated"
             >
                 {/* Top Section: Spinning Disc & Track Info */}
                 <div className="flex flex-row w-full h-0 group-hover/he:h-20 opacity-0 group-hover/he:opacity-100 transition-all duration-300">
                     <div
                         className="relative flex items-center justify-center w-20 h-20 -top-2 left-2 transition-all duration-500"
                     >
-                         <div className={`w-16 h-16 rounded-full border-2 border-ui-accent/30 shadow-md overflow-hidden bg-black ${isPlaying ? 'animate-[spin_4s_linear_infinite]' : ''}`}>
+                         <div className={`w-16 h-16 rounded-full border-2 border-ui-accent/30 overflow-hidden bg-black bg-ui-elevated ${isPlaying ? 'animate-[spin_4s_linear_infinite]' : ''}`}>
                             {currentTrack?.封面URL ? (
                                 <img src={currentTrack.封面URL} alt="cover" className="w-full h-full object-cover" />
                             ) : (
@@ -95,7 +95,7 @@ const MusicPlayerUI: React.FC = () => {
                                 </svg>
                             )}
                         </div>
-                        <div className="absolute z-10 w-2 h-2 bg-ui-accent rounded-full shadow-sm top-[28px] left-[28px] border border-black"></div>
+                        <div className="absolute z-10 w-2 h-2 bg-ui-accent rounded-full top-[28px] left-[28px] border border-black"></div>
                     </div>
                     
                     <div className="flex flex-col justify-center w-full pl-6 pr-4 overflow-hidden">
@@ -126,7 +126,7 @@ const MusicPlayerUI: React.FC = () => {
                         onClick={handleProgressClick}
                     >
                         <div 
-                            className="absolute h-full bg-ui-accent shadow-[0_0_8px_rgba(230,200,110,0.6)] transition-all duration-200"
+                            className="absolute h-full bg-ui-accent transition-all duration-200 border border-ui-border bg-ui-elevated"
                             style={{ width: `${progress}%` }}
                         ></div>
                     </div>
@@ -158,7 +158,7 @@ const MusicPlayerUI: React.FC = () => {
                         )}
                     </button>
 
-                    <button onClick={prevTrack} className="text-zinc-400 hover:text-white transition-colors">
+                    <button onClick={prevTrack} className="text-zinc-400 hover:text-ui-text transition-colors">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
                     </button>
 
@@ -173,7 +173,7 @@ const MusicPlayerUI: React.FC = () => {
                         )}
                     </button>
 
-                    <button onClick={nextTrack} className="text-zinc-400 hover:text-white transition-colors">
+                    <button onClick={nextTrack} className="text-zinc-400 hover:text-ui-text transition-colors">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
                     </button>
                     

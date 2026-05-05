@@ -20,7 +20,7 @@ const CharacterProfileCard: React.FC<Props> = ({ character, visualConfig }) => {
     ];
 
     return (
-        <div className="w-full max-w-5xl overflow-hidden rounded-2xl border border-ui-accent/35 bg-[linear-gradient(145deg,rgba(20,16,12,0.98),rgba(8,8,8,0.98))] shadow-[0_0_40px_rgba(0,0,0,0.6),0_0_20px_rgba(230,200,110,0.08)]" style={areaStyle}>
+        <div className="w-full max-w-5xl overflow-hidden rounded-2xl border border-ui-accent/35 bg-[linear-gradient(145deg,rgba(20,16,12,0.98),rgba(8,8,8,0.98))] bg-ui-elevated" style={areaStyle}>
             <div className="relative border-b border-ui-accent/20 bg-[linear-gradient(180deg,rgba(230,200,110,0.12),rgba(0,0,0,0))] px-6 py-5 md:px-8 md:py-6">
                 <div className="text-[10px] uppercase tracking-[0.45em] text-ui-accent/60">江湖身份文牒</div>
                 <div className="mt-3 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">

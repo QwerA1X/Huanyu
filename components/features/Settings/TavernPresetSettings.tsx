@@ -304,7 +304,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                         <select
                             value={selectedPresetId ?? ''}
                             onChange={(e) => 切换预设(e.target.value)}
-                            className="w-full bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent text-xs"
+                            className="w-full bg-ui-base/50 border border-ui-border p-2 text-ui-text rounded-md outline-none focus:border-ui-accent text-xs"
                         >
                             {presetList.length === 0 && <option value="">未导入</option>}
                             {presetList.map((item, index) => (
@@ -319,7 +319,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                             defaultValue={selectedEntry?.名称 || ''}
                             key={selectedEntry?.id || 'no-preset'}
                             onBlur={(e) => 更新当前条目名称(e.currentTarget.value)}
-                            className="w-full bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent text-xs"
+                            className="w-full bg-ui-base/50 border border-ui-border p-2 text-ui-text rounded-md outline-none focus:border-ui-accent text-xs"
                             placeholder="输入预设名称后失焦保存"
                             disabled={!selectedEntry}
                         />
@@ -341,7 +341,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         { autoSave: true, tip: '角色槽位已切换。' }
                                     );
                                 }}
-                                className="w-28 bg-ui-base/50 border border-gray-700 px-2 py-1.5 text-white rounded-md outline-none focus:border-ui-accent text-xs"
+                                className="w-28 bg-ui-base/50 border border-ui-border px-2 py-1.5 text-ui-text rounded-md outline-none focus:border-ui-accent text-xs"
                             >
                                 {characterIds.map((id) => (
                                     <option key={id} value={id}>{id}</option>
@@ -367,7 +367,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                             };
                             应用配置(nextConfig, { autoSave: true, tip: '角色卡角色描述已保存。' });
                         }}
-                        className="w-full h-20 bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent text-xs leading-relaxed resize-y custom-scrollbar"
+                        className="w-full h-20 bg-ui-base/50 border border-ui-border p-2 text-ui-text rounded-md outline-none focus:border-ui-accent text-xs leading-relaxed resize-y custom-scrollbar"
                         placeholder="默认留空"
                     />
                 </div>
@@ -387,7 +387,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 tip: `已切换酒馆提示词后处理：${nextValue}`
                             });
                         }}
-                        className="w-full bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent text-xs"
+                        className="w-full bg-ui-base/50 border border-ui-border p-2 text-ui-text rounded-md outline-none focus:border-ui-accent text-xs"
                     >
                         {酒馆提示词后处理选项.map((item) => (
                             <option key={item.value} value={item.value}>{item.label}</option>
@@ -428,7 +428,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                             const isExpanded = expandedItemKey === itemKey;
 
                             return (
-                                <div key={itemKey} className="rounded-md border border-gray-700/70 bg-ui-base/40 p-3 space-y-2">
+                                <div key={itemKey} className="rounded-md border border-ui-border/70 bg-ui-base/40 p-3 space-y-2">
                                     <div className="flex items-center justify-between gap-3">
                                         <button
                                             type="button"
@@ -472,7 +472,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         <>
                                             <div className="space-y-1">
                                                 <label className="text-xs text-ui-text-secondary">角色</label>
-                                                <div className="inline-flex items-center rounded-md border border-gray-700 bg-ui-base/50 p-1 gap-1">
+                                                <div className="inline-flex items-center rounded-md border border-ui-border bg-ui-base/50 p-1 gap-1">
                                                     {(['system', 'user', 'assistant'] as const).map((roleOption) => {
                                                         const active = role === roleOption;
                                                         return (
@@ -497,7 +497,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                                                 <textarea
                                                     value={content}
                                                     onChange={(e) => 修改提示词字段(slot.identifier, { content: e.target.value })}
-                                                    className="w-full h-28 bg-ui-base/50 border border-gray-700 p-2 text-white rounded-md outline-none focus:border-ui-accent text-xs leading-relaxed resize-y custom-scrollbar"
+                                                    className="w-full h-28 bg-ui-base/50 border border-ui-border p-2 text-ui-text rounded-md outline-none focus:border-ui-accent text-xs leading-relaxed resize-y custom-scrollbar"
                                                 />
                                             </div>
                                             {isBuiltinWorldOrHistory && (
@@ -512,7 +512,7 @@ const TavernPresetSettings: React.FC<Props> = ({ settings, onSave }) => {
                         })}
                     </div>
 
-                    <div className="pt-2 border-t border-gray-700/60">
+                    <div className="pt-2 border-t border-ui-border/60">
                         <Button
                             onClick={保存本地改动}
                             variant="primary"

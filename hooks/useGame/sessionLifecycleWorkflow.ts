@@ -158,6 +158,7 @@ type 会话生命周期依赖 = {
     提取新增NPC列表: (beforeList: any[], afterList: any[]) => any[];
     获取当前视觉设置快照: () => any;
     获取当前场景图片档案快照: () => any;
+    requestConfirm: (options: { title: string; message: string; confirmText?: string; cancelText?: string }) => Promise<boolean>;
 };
 
 export const 创建会话生命周期工作流 = (deps: 会话生命周期依赖) => {
@@ -304,7 +305,8 @@ export const 创建会话生命周期工作流 = (deps: 会话生命周期依赖
                 计算回复耗时秒: deps.计算回复耗时秒,
                 触发新增NPC自动生图: deps.触发新增NPC自动生图,
                 触发场景自动生图: deps.触发场景自动生图,
-                提取新增NPC列表: deps.提取新增NPC列表
+                提取新增NPC列表: deps.提取新增NPC列表,
+                requestConfirm: deps.requestConfirm
             } as any
         );
     };

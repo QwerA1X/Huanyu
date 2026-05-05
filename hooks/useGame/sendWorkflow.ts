@@ -160,6 +160,8 @@ type 主剧情发送依赖 = {
     abortControllerRef: { current: AbortController | null };
     setLoading: (value: boolean) => void;
     setShowSettings: (value: boolean) => void;
+    pushNotification: (options: { title: string; message: string; tone?: 'info' | 'success' | 'error' }) => void;
+    requestConfirm: (options: { title: string; message: string; confirmText?: string; cancelText?: string }) => Promise<boolean>;
     设置剧情: (value: 剧情系统结构) => void;
     设置历史记录: (value: 聊天记录结构[] | ((prev: 聊天记录结构[]) => 聊天记录结构[])) => void;
     应用并同步记忆系统: (memory: 记忆系统结构, options?: { 静默总结提示?: boolean }) => void;
@@ -296,7 +298,7 @@ export const 执行主剧情发送工作流 = async (
 
     const activeApi = 获取主剧情接口配置(currentState.apiConfig);
     if (!接口配置是否可用(activeApi)) {
-        alert('请先在设置中填写 API 地址/API Key，并选择主剧情使用模型');
+        deps.pushNotification({ title: '未配置 API', message: '请先在设置中填写 API 地址/API Key，并选择主剧情使用模型', tone: 'error' });
         deps.setShowSettings(true);
         return { cancelled: true };
     }
@@ -341,7 +343,7 @@ export const 执行主剧情发送工作流 = async (
                 }
             );
             if (!recalled) {
-                alert('已开启剧情回忆模型，但未配置可用接口。');
+                deps.pushNotification({ title: '回忆模型未配置', message: '已开启剧情回忆模型，但未配置可用接口。', tone: 'error' });
                 deps.setShowSettings(true);
                 return { cancelled: true };
             }
@@ -360,7 +362,7 @@ export const 执行主剧情发送工作流 = async (
         } catch (error: any) {
             console.error('剧情回忆检索失败', error);
             options?.onRecallProgress?.({ phase: 'error', text: error?.message || '剧情回忆检索失败' });
-            alert(`剧情回忆检索失败：${error?.message || '未知错误'}`);
+            deps.pushNotification({ title: '回忆检索失败', message: `剧情回忆检索失败：${error?.message || '未知错误'}`, tone: 'error' });
             return { cancelled: true };
         }
     }
@@ -429,8 +431,16 @@ export const 执行主剧情发送工作流 = async (
             const result = await Promise.resolve(options.onStageFailureDecision(params));
             return result === 'retry' ? 'retry' : 'skip';
         }
-        if (typeof window !== 'undefined') {
-            return window.confirm(`${message}\n\n确定要重试当前阶段吗？`) ? 'retry' : 'skip';
+        try {
+            const accepted = await deps.requestConfirm({
+                title: '阶段失败',
+                message,
+                confirmText: '重试',
+                cancelText: '跳过'
+            });
+            return accepted ? 'retry' : 'skip';
+        } catch {
+            return 'skip';
         }
         return 'skip';
     };

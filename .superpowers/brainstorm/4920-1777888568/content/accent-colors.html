@@ -1,0 +1,166 @@
+<h2>Accent 色对比 — 滚动条 + 按钮 + 开关</h2>
+<p class="subtitle">每行展示一套 accent 色在深浅两种模式下的真实组件效果（当前暖灰 + 冷蓝灰 + 纯中灰）。点击卡片选择偏好的方向。</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="cold" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>冷蓝灰</h3>
+      <p>暗 <code>155 160 175</code> · 浅 <code>95 100 115</code> — 带微弱蓝底，干净现代</p>
+    </div>
+  </div>
+  <div class="option" data-choice="neutral" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>纯中性灰</h3>
+      <p>暗 <code>158 158 165</code> · 浅 <code>100 100 108</code> — 不冷不暖，最安全</p>
+    </div>
+  </div>
+  <div class="option" data-choice="silver" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>银灰</h3>
+      <p>暗 <code>170 168 178</code> · 浅 <code>115 112 120</code> — 更亮更轻盈</p>
+    </div>
+  </div>
+  <div class="option" data-choice="current" onclick="toggleSelect(this)">
+    <div class="letter">D</div>
+    <div class="content">
+      <h3>当前暖灰（保持）</h3>
+      <p>暗 <code>140 135 150</code> · 浅 <code>105 100 115</code></p>
+    </div>
+  </div>
+</div>
+
+<div class="section"><h3>深色模式对比</h3></div>
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">冷蓝灰 · 深色</div>
+    <div class="mockup-body" style="background:#0E0E12;padding:20px 16px;min-height:280px;border-radius:8px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <button style="height:40px;border-radius:8px;border:none;background:rgb(155,160,175);color:#fff;font-size:13px;font-weight:500;cursor:pointer">Primary 按钮</button>
+        <button style="height:40px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(24,24,30);color:rgb(180,180,190);font-size:13px;cursor:pointer">Secondary 按钮</button>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(20,20,26)">
+          <span style="font-size:12px;color:rgb(180,180,190)">Toggle</span>
+          <div style="width:44px;height:26px;border-radius:13px;background:rgb(155,160,175);position:relative;display:flex;align-items:center;padding:2px"><div style="width:22px;height:22px;border-radius:50%;background:#fff;margin-left:auto"></div></div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button style="flex:1;height:36px;border-radius:8px 8px 0 0;border:none;border-bottom:2px solid rgb(155,160,175);background:transparent;color:rgb(155,160,175);font-size:12px;cursor:pointer">选中标签</button>
+          <button style="flex:1;height:36px;border-radius:8px 8px 0 0;border:none;background:transparent;color:rgb(110,110,118);font-size:12px;cursor:pointer">标签</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(20,20,26)">
+          <div style="width:18px;height:18px;border-radius:4px;border:2px solid rgb(155,160,175);background:rgb(155,160,175);display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:11px">✓</span></div>
+          <span style="font-size:12px;color:rgb(180,180,190)">Checkbox</span>
+        </div>
+        <div style="height:6px;border-radius:3px;background:rgb(155,160,175);width:60%;opacity:0.5"></div>
+        <div style="font-size:9px;color:rgb(110,110,118);text-align:right">↑ 滚动条模拟</div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">纯中性灰 · 深色</div>
+    <div class="mockup-body" style="background:#0E0E12;padding:20px 16px;min-height:280px;border-radius:8px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <button style="height:40px;border-radius:8px;border:none;background:rgb(158,158,165);color:#fff;font-size:13px;font-weight:500;cursor:pointer">Primary 按钮</button>
+        <button style="height:40px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(24,24,30);color:rgb(180,180,190);font-size:13px;cursor:pointer">Secondary 按钮</button>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(20,20,26)">
+          <span style="font-size:12px;color:rgb(180,180,190)">Toggle</span>
+          <div style="width:44px;height:26px;border-radius:13px;background:rgb(158,158,165);position:relative;display:flex;align-items:center;padding:2px"><div style="width:22px;height:22px;border-radius:50%;background:#fff;margin-left:auto"></div></div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button style="flex:1;height:36px;border-radius:8px 8px 0 0;border:none;border-bottom:2px solid rgb(158,158,165);background:transparent;color:rgb(158,158,165);font-size:12px;cursor:pointer">选中标签</button>
+          <button style="flex:1;height:36px;border-radius:8px 8px 0 0;border:none;background:transparent;color:rgb(110,110,118);font-size:12px;cursor:pointer">标签</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(20,20,26)">
+          <div style="width:18px;height:18px;border-radius:4px;border:2px solid rgb(158,158,165);background:rgb(158,158,165);display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:11px">✓</span></div>
+          <span style="font-size:12px;color:rgb(180,180,190)">Checkbox</span>
+        </div>
+        <div style="height:6px;border-radius:3px;background:rgb(158,158,165);width:60%;opacity:0.5"></div>
+        <div style="font-size:9px;color:rgb(110,110,118);text-align:right">↑ 滚动条模拟</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">银灰 · 深色</div>
+    <div class="mockup-body" style="background:#0E0E12;padding:20px 16px;min-height:280px;border-radius:8px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <button style="height:40px;border-radius:8px;border:none;background:rgb(170,168,178);color:#fff;font-size:13px;font-weight:500;cursor:pointer">Primary 按钮</button>
+        <button style="height:40px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(24,24,30);color:rgb(180,180,190);font-size:13px;cursor:pointer">Secondary 按钮</button>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(20,20,26)">
+          <span style="font-size:12px;color:rgb(180,180,190)">Toggle</span>
+          <div style="width:44px;height:26px;border-radius:13px;background:rgb(170,168,178);position:relative;display:flex;align-items:center;padding:2px"><div style="width:22px;height:22px;border-radius:50%;background:#fff;margin-left:auto"></div></div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button style="flex:1;height:36px;border-radius:8px 8px 0 0;border:none;border-bottom:2px solid rgb(170,168,178);background:transparent;color:rgb(170,168,178);font-size:12px;cursor:pointer">选中标签</button>
+          <button style="flex:1;height:36px;border-radius:8px 8px 0 0;border:none;background:transparent;color:rgb(110,110,118);font-size:12px;cursor:pointer">标签</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(20,20,26)">
+          <div style="width:18px;height:18px;border-radius:4px;border:2px solid rgb(170,168,178);background:rgb(170,168,178);display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:11px">✓</span></div>
+          <span style="font-size:12px;color:rgb(180,180,190)">Checkbox</span>
+        </div>
+        <div style="height:6px;border-radius:3px;background:rgb(170,168,178);width:60%;opacity:0.5"></div>
+        <div style="font-size:9px;color:rgb(110,110,118);text-align:right">↑ 滚动条模拟</div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">当前暖灰 · 深色</div>
+    <div class="mockup-body" style="background:#0E0E12;padding:20px 16px;min-height:280px;border-radius:8px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <button style="height:40px;border-radius:8px;border:none;background:rgb(140,135,150);color:#fff;font-size:13px;font-weight:500;cursor:pointer">Primary 按钮</button>
+        <button style="height:40px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(24,24,30);color:rgb(180,180,190);font-size:13px;cursor:pointer">Secondary 按钮</button>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(20,20,26)">
+          <span style="font-size:12px;color:rgb(180,180,190)">Toggle</span>
+          <div style="width:44px;height:26px;border-radius:13px;background:rgb(140,135,150);position:relative;display:flex;align-items:center;padding:2px"><div style="width:22px;height:22px;border-radius:50%;background:#fff;margin-left:auto"></div></div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button style="flex:1;height:36px;border-radius:8px 8px 0 0;border:none;border-bottom:2px solid rgb(140,135,150);background:transparent;color:rgb(140,135,150);font-size:12px;cursor:pointer">选中标签</button>
+          <button style="flex:1;height:36px;border-radius:8px 8px 0 0;border:none;background:transparent;color:rgb(110,110,118);font-size:12px;cursor:pointer">标签</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;border:1px solid rgb(44,44,52);background:rgb(20,20,26)">
+          <div style="width:18px;height:18px;border-radius:4px;border:2px solid rgb(140,135,150);background:rgb(140,135,150);display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:11px">✓</span></div>
+          <span style="font-size:12px;color:rgb(180,180,190)">Checkbox</span>
+        </div>
+        <div style="height:6px;border-radius:3px;background:rgb(140,135,150);width:60%;opacity:0.5"></div>
+        <div style="font-size:9px;color:rgb(110,110,118);text-align:right">↑ 滚动条模拟</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section"><h3>浅色模式</h3></div>
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">冷蓝灰 · 浅色</div>
+    <div class="mockup-body" style="background:#F8F8F6;padding:20px 16px;min-height:260px;border-radius:8px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <button style="height:40px;border-radius:8px;border:none;background:rgb(95,100,115);color:#fff;font-size:13px;font-weight:500;cursor:pointer">Primary 按钮</button>
+        <button style="height:40px;border-radius:8px;border:1px solid rgb(212,212,220);background:rgb(255,255,255);color:rgb(75,75,88);font-size:13px;cursor:pointer">Secondary 按钮</button>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;border:1px solid rgb(212,212,220);background:rgb(255,255,255)">
+          <span style="font-size:12px;color:rgb(75,75,88)">Toggle</span>
+          <div style="width:44px;height:26px;border-radius:13px;background:rgb(95,100,115);position:relative;display:flex;align-items:center;padding:2px"><div style="width:22px;height:22px;border-radius:50%;background:#fff;margin-left:auto"></div></div>
+        </div>
+        <div style="height:6px;border-radius:3px;background:rgb(95,100,115);width:60%;opacity:0.4"></div>
+        <div style="font-size:9px;color:rgb(130,130,140);text-align:right">↑ 滚动条模拟</div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">纯中性灰 · 浅色</div>
+    <div class="mockup-body" style="background:#F8F8F6;padding:20px 16px;min-height:260px;border-radius:8px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <button style="height:40px;border-radius:8px;border:none;background:rgb(100,100,108);color:#fff;font-size:13px;font-weight:500;cursor:pointer">Primary 按钮</button>
+        <button style="height:40px;border-radius:8px;border:1px solid rgb(212,212,220);background:rgb(255,255,255);color:rgb(75,75,88);font-size:13px;cursor:pointer">Secondary 按钮</button>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;border:1px solid rgb(212,212,220);background:rgb(255,255,255)">
+          <span style="font-size:12px;color:rgb(75,75,88)">Toggle</span>
+          <div style="width:44px;height:26px;border-radius:13px;background:rgb(100,100,108);position:relative;display:flex;align-items:center;padding:2px"><div style="width:22px;height:22px;border-radius:50%;background:#fff;margin-left:auto"></div></div>
+        </div>
+        <div style="height:6px;border-radius:3px;background:rgb(100,100,108);width:60%;opacity:0.4"></div>
+        <div style="font-size:9px;color:rgb(130,130,140);text-align:right">↑ 滚动条模拟</div>
+      </div>
+    </div>
+  </div>
+</div>

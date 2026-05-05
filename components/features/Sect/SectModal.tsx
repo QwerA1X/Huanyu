@@ -46,12 +46,12 @@ const SectModal: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-sm z-[200] hidden md:flex items-center justify-center p-4 animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-6xl h-[700px] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.9)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-6xl h-[700px] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 
                 {/* --- Header --- */}
                 <div className="h-20 shrink-0 border-b border-gray-800/50 bg-black/40 flex items-center justify-between px-8 relative z-50">
                     <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 bg-ui-accent/10 border border-ui-accent/50 rounded-full flex items-center justify-center text-2xl font-sans font-bold text-ui-accent shadow-[0_0_15px_rgba(230,200,110,0.2)]">
+                        <div className="w-12 h-12 bg-ui-accent/10 border border-ui-accent/50 rounded-full flex items-center justify-center text-2xl font-sans font-bold text-ui-accent bg-ui-elevated">
                             {sectData.名称[0]}
                         </div>
                         <div>
@@ -202,7 +202,7 @@ const SectModal: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                                 <div className="flex justify-between items-start pl-4">
                                                     <div>
                                                         <div className="flex items-center gap-3 mb-1">
-                                                            <h4 className="text-gray-200 font-bold text-lg">{mission.标题}</h4>
+                                                            <h4 className="text-ui-text font-bold text-lg">{mission.标题}</h4>
                                                             <span className={`text-[10px] px-2 py-0.5 rounded border ${statusColor}`}>
                                                                 {isExpired ? '已过期' : mission.当前状态}
                                                             </span>
@@ -265,7 +265,7 @@ const SectModal: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                  {sectData.兑换列表.map(good => (
                                      <div key={good.id} className="bg-black/40 border border-gray-700 p-4 rounded-lg flex flex-col gap-3 group hover:border-ui-accent/50 transition-colors">
                                          <div className="flex justify-between items-start">
-                                             <div className="font-bold text-gray-200">{good.物品名称}</div>
+                                             <div className="font-bold text-ui-text">{good.物品名称}</div>
                                              <span className="text-[10px] bg-gray-800 text-gray-400 px-1.5 py-0.5 rounded">{good.类型}</span>
                                          </div>
                                          <div className="text-xs text-gray-500">
@@ -291,7 +291,7 @@ const SectModal: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                             </div>
                                             <div className="flex-1">
                                                 <div className="flex justify-between items-center mb-1">
-                                                    <span className="text-gray-200 font-bold text-lg">{mem.姓名}</span>
+                                                    <span className="text-ui-text font-bold text-lg">{mem.姓名}</span>
                                                     <span className="text-xs text-ui-accent font-bold bg-ui-accent/10 px-2 py-0.5 rounded border border-ui-accent/20">{mem.身份}</span>
                                                 </div>
                                                 <div className="text-xs text-gray-500 flex gap-3 mb-2">

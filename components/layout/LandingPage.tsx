@@ -1,7 +1,6 @@
 
 import React from 'react';
 import { Button } from '@/ui';
-import { GitHubSyncButton } from '../features/Auth/GitHubSyncButton';
 import { ThemeToggle } from './ThemeToggle';
 
 const requestBrowserFullscreen = () => {
@@ -56,17 +55,15 @@ const LandingPage: React.FC<Props> = ({ onStart, onLoad, onImageManager, onWorld
         <div className="h-full w-full flex flex-col items-center justify-center relative overflow-hidden bg-ui-base z-40 rounded-xl">
             {/* Background Effects */}
             <div className="absolute inset-0 bg-ui-base"></div>
-            
-            {/* Animated particles or dust could go here */}
 
-            {/* GitHub 云同步按钮 */}
-            <GitHubSyncButton />
+            {/* 主题切换 */}
+            <ThemeToggle className="absolute right-14 top-4 z-20 w-9 h-9 flex items-center justify-center rounded-lg text-ui-text-secondary opacity-30 hover:opacity-100 hover:border hover:border-ui-border hover:bg-ui-base/50 transition-all" />
 
             {/* 全屏按钮 */}
             <button
                 type="button"
                 onClick={requestBrowserFullscreen}
-                className="absolute right-4 top-4 z-20 w-9 h-9 flex items-center justify-center rounded-full border border-ui-border bg-ui-base/50 text-ui-accent hover:bg-ui-base/70 hover:border-ui-accent/50 transition-colors"
+                className="absolute right-4 top-4 z-20 w-9 h-9 flex items-center justify-center rounded-lg text-ui-text-secondary opacity-30 hover:opacity-100 hover:border hover:border-ui-border hover:bg-ui-base/50 transition-all"
                 title="切换全屏"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
@@ -74,14 +71,11 @@ const LandingPage: React.FC<Props> = ({ onStart, onLoad, onImageManager, onWorld
                 </svg>
             </button>
 
-            {/* 主题切换 */}
-            <ThemeToggle className="absolute right-20 top-4 z-20 p-2 rounded border border-ui-border bg-ui-base/50 text-ui-accent hover:bg-ui-base/70 hover:text-ui-accent-hover transition-colors" />
-
             {/* Main Title Area */}
             <div className="relative z-10 flex flex-col items-center mb-16 animate-fadeIn">
                  <h1
                     onClick={requestBrowserFullscreen}
-                    className="font-display font-normal text-ui-text-primary tracking-[0.1em] select-none text-center cursor-pointer"
+                    className="font-display font-normal text-ui-text tracking-[0.1em] select-none text-center cursor-pointer"
                     style={{ fontSize: 'clamp(3.5rem, 9vw, 6rem)' }}
                     title="点击切换全屏"
                  >
@@ -91,33 +85,34 @@ const LandingPage: React.FC<Props> = ({ onStart, onLoad, onImageManager, onWorld
             </div>
 
             {/* Menu Options */}
-            <div className="relative z-10 flex flex-col gap-4 w-64 max-w-md animate-slide-in delay-100">
-                <Button onClick={onStart} variant="primary" className="text-lg py-4 shadow-lg">
+            <div className="relative z-10 flex flex-col gap-3 w-64 max-w-md animate-slide-in delay-100">
+                <Button onClick={onStart} variant="ghost" size="lg" className="w-full bg-ui-elevated/60 border border-ui-border text-ui-text hover:bg-ui-elevated hover:border-ui-border-strong">
                     新辟寰宇
                 </Button>
-                
-                <Button 
-                    onClick={onLoad} 
-                    variant="secondary" 
-                    className={`text-lg py-4 shadow-lg ${!hasSave ? 'opacity-50 cursor-not-allowed grayscale' : ''}`} 
+
+                <Button
+                    onClick={onLoad}
+                    variant="ghost"
+                    size="lg"
+                    className={`w-full bg-ui-elevated/60 border border-ui-border text-ui-text hover:bg-ui-elevated hover:border-ui-border-strong ${!hasSave ? 'opacity-40 cursor-not-allowed' : ''}`}
                     disabled={!hasSave}
                 >
                     复启寰宇
                 </Button>
 
-                <Button onClick={onImageManager} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-90 hover:opacity-100">
+                <Button onClick={onImageManager} variant="ghost" size="lg" className="w-full bg-ui-elevated/60 border border-ui-border text-ui-text hover:bg-ui-elevated hover:border-ui-border-strong">
                     图片管理
                 </Button>
 
-                <Button onClick={onWorldbookManager} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-90 hover:opacity-100">
+                <Button onClick={onWorldbookManager} variant="ghost" size="lg" className="w-full bg-ui-elevated/60 border border-ui-border text-ui-text hover:bg-ui-elevated hover:border-ui-border-strong">
                     世界书管理
                 </Button>
 
-                <Button onClick={onNovelDecomposition} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-90 hover:opacity-100">
+                <Button onClick={onNovelDecomposition} variant="ghost" size="lg" className="w-full bg-ui-elevated/60 border border-ui-border text-ui-text hover:bg-ui-elevated hover:border-ui-border-strong">
                     小说分解
                 </Button>
 
-                <Button onClick={onSettings} variant="secondary" className="text-lg py-4 shadow-lg border-opacity-50 opacity-80 hover:opacity-100">
+                <Button onClick={onSettings} variant="ghost" size="lg" className="w-full bg-ui-elevated/60 border border-ui-border text-ui-text hover:bg-ui-elevated hover:border-ui-border-strong">
                     设置
                 </Button>
             </div>

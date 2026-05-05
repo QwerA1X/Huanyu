@@ -122,7 +122,7 @@ const MobileQuickMenu: React.FC<Props> = ({
     };
 
     return (
-        <div className="md:hidden border-t border-ui-accent/20 bg-gradient-to-t from-ui-base via-ui-base/95 to-ui-base/80 backdrop-blur-sm shadow-[0_-12px_24px_rgba(0,0,0,0.38)] pb-2">
+        <div className="md:hidden border-t border-ui-accent/20 bg-gradient-to-t from-ui-base via-ui-base/95 to-ui-base/80 backdrop-blur-sm pb-2 bg-ui-elevated">
             <div className="px-2 pt-1.5">
                 <div className="relative rounded-2xl border border-gray-800 bg-black/40">
                     <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
@@ -141,7 +141,7 @@ const MobileQuickMenu: React.FC<Props> = ({
                             <div className="relative flex flex-col items-center justify-center h-14">
                                 <button
                                     onClick={() => handleMenuClick('音乐')}
-                                    className={`w-14 h-14 flex-shrink-0 aspect-square rounded-full border-2 border-gray-700 bg-black shadow-[0_4px_15px_rgba(0,0,0,0.6)] transition-all active:scale-95 z-50 -translate-y-[20%] ${isPlaying ? 'animate-wuxia-music-disc-rotation' : ''}`}
+                                    className={`w-14 h-14 flex-shrink-0 aspect-square rounded-full border-2 border-gray-700 bg-black transition-all active:scale-95 z-50 -translate-y-[20%] bg-ui-elevated ${isPlaying ? 'animate-wuxia-music-disc-rotation' : ''}`}
                                 >
                                     {/* Circular Disc Content */}
                                     <div className="absolute inset-0 rounded-full overflow-hidden">
@@ -184,7 +184,7 @@ const MobileQuickMenu: React.FC<Props> = ({
 
             {showAllMenus && (
                 <div className="px-2 pt-2 pb-1">
-                    <div className="rounded-2xl border border-gray-800 bg-black/50 shadow-[0_8px_20px_rgba(0,0,0,0.4)] overflow-hidden">
+                    <div className="rounded-2xl border border-gray-800 bg-black/50 overflow-hidden bg-ui-elevated">
                         <div className="px-3 py-2 border-b border-gray-800 flex items-center justify-between">
                             <span className="text-[10px] tracking-[0.18em] text-gray-500">全部功能</span>
                             <span className="text-[10px] text-ui-accent/80">{allMenus.length} 项</span>
@@ -224,12 +224,12 @@ const QuickButton = ({
         type="button"
         onClick={onClick}
         className={`relative h-14 flex flex-col items-center justify-center gap-1 transition-colors ${
-            active ? 'text-ui-accent' : 'text-gray-400 hover:text-gray-100'
+            active ? 'text-ui-accent' : 'text-gray-400 hover:text-ui-text'
         }`}
     >
         {active && <span className="absolute top-0 left-1/2 -translate-x-1/2 w-7 h-0.5 bg-ui-accent rounded-full" />}
         <span className={`h-8 w-8 flex items-center justify-center translate-y-0.5 transition-all ${
-            active ? 'scale-110 drop-shadow-[0_0_8px_rgba(230,200,110,0.45)]' : ''
+            active ? 'scale-110' : ''
         }`}>
             <IconGlyph name={icon} className="h-5 w-5" />
         </span>
@@ -258,11 +258,11 @@ const MenuTile = ({
         className={`h-16 border rounded-xl flex flex-col items-center justify-center gap-1.5 transition-colors ${
             active
                 ? 'border-ui-accent/80 bg-ui-accent/10 text-ui-accent'
-                : 'border-gray-800 bg-black/20 text-gray-300 hover:border-ui-accent/60 hover:text-white'
+                : 'border-gray-800 bg-black/20 text-gray-300 hover:border-ui-accent/60 hover:text-ui-text'
         }`}
     >
         <span className={`h-8 w-8 flex items-center justify-center translate-y-0.5 transition-all ${
-            active ? 'scale-110 drop-shadow-[0_0_8px_rgba(230,200,110,0.45)]' : ''
+            active ? 'scale-110' : ''
         }`}>
             <IconGlyph name={icon} className="h-5 w-5" />
         </span>

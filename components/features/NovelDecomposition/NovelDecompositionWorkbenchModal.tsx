@@ -17,7 +17,7 @@ const NovelDecompositionWorkbenchModal: React.FC<Props> = ({ open, settings, onS
     return (
         <div className="fixed inset-0 z-[320] bg-ui-base/85 backdrop-blur-sm overflow-y-auto animate-fadeIn">
             <div className="min-h-full w-full flex items-start md:items-center justify-center p-0 md:p-4">
-                <div className="w-full h-[100dvh] md:max-w-7xl md:h-[88vh] md:max-h-[92vh] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.9)] p-0 overflow-hidden backdrop-blur-md rounded-none md:rounded-2xl">
+                <div className="w-full h-[100dvh] md:max-w-7xl md:h-[88vh] md:max-h-[92vh] flex flex-col p-0 overflow-hidden backdrop-blur-md rounded-none md:rounded-2xl border border-ui-border bg-ui-elevated">
                     <div className="shrink-0 flex items-center justify-between gap-4 border-b border-ui-accent/10 bg-ui-base/40 px-5 py-4">
                         <div>
                             <h2 className="text-lg md:text-xl font-sans font-bold text-ui-accent tracking-[0.18em]">小说分解工作台</h2>

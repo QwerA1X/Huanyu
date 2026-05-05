@@ -85,7 +85,7 @@ const MobileWorldModal: React.FC<Props> = ({
 
     return (
         <div className="fixed inset-0 z-[220] bg-ui-base/95 backdrop-blur-md md:hidden">
-            <div className="flex h-full flex-col bg-gradient-to-b from-[#050505] via-black to-[#090909] text-gray-100">
+            <div className="flex h-full flex-col bg-gradient-to-b from-[#050505] via-black to-[#090909] text-ui-text">
                 <div className="shrink-0 border-b border-ui-accent/15 bg-ui-base/70 px-4 pb-3 pt-[max(env(safe-area-inset-top),12px)]">
                     <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
@@ -111,7 +111,7 @@ const MobileWorldModal: React.FC<Props> = ({
                         </div>
                         <div className="rounded-2xl border border-gray-700 bg-white/[0.03] px-2 py-2 text-center">
                             <div className="text-[10px] tracking-[0.2em] text-ui-text-muted">史册</div>
-                            <div className="mt-1 text-base font-bold text-gray-200">{江湖史册.length}</div>
+                            <div className="mt-1 text-base font-bold text-ui-text">{江湖史册.length}</div>
                         </div>
                     </div>
 
@@ -285,7 +285,7 @@ const MobileWorldModal: React.FC<Props> = ({
                             {已结算事件.map((evt, idx) => (
                                 <div key={`settled-${idx}`} className="rounded-3xl border border-ui-border bg-gradient-to-br from-black/80 to-black/45 p-4 relative">
                                     {evt.是否进入史册 && <div className="absolute top-4 right-4 text-[9px] bg-ui-accent/20 text-ui-accent px-1.5 py-0.5 rounded border border-ui-accent/30">已入史册</div>}
-                                    <div className="text-base font-bold text-gray-100 pr-12">{evt.事件名 || `已结算事件 ${idx + 1}`}</div>
+                                    <div className="text-base font-bold text-ui-text pr-12">{evt.事件名 || `已结算事件 ${idx + 1}`}</div>
                                     <div className="mt-2 text-[10px] text-ui-text-muted">结算：{格式化时间展示(evt.结算时间)}</div>
                                     <div className="mt-3 text-sm leading-7 text-ui-text-muted">{evt.事件说明 || '暂无说明。'}</div>
                                     
@@ -363,7 +363,7 @@ const MobileWorldModal: React.FC<Props> = ({
 
                 {showRawMessage && (
                     <div className="absolute inset-0 z-[230] bg-ui-base/95 px-3 py-[max(env(safe-area-inset-top),12px)]">
-                        <div className="flex h-full flex-col rounded-3xl border border-cyan-500/30 bg-[#060b0e] shadow-[0_0_40px_rgba(34,211,238,0.12)]">
+                        <div className="flex h-full flex-col rounded-3xl border border-cyan-500/30 bg-[#060b0e] bg-ui-elevated">
                             <div className="flex items-center justify-between gap-3 border-b border-cyan-950/50 px-4 py-4">
                                 <div>
                                     <div className="text-base font-bold tracking-[0.18em] text-ui-info">天道溯源</div>

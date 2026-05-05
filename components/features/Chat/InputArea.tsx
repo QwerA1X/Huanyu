@@ -176,9 +176,6 @@ const InputArea: React.FC<Props> = ({
                         });
                         return accepted ? 'retry' : 'skip';
                     }
-                    if (typeof window !== 'undefined') {
-                        return window.confirm(`${message}\n\n按“确定”重试，按“取消”跳过。`) ? 'retry' : 'skip';
-                    }
                     return 'skip';
                 }
             });
@@ -404,8 +401,8 @@ const InputArea: React.FC<Props> = ({
     const latestFinishedStage = [...pipelineStages].reverse().find((stage) => stage.progress && stage.progress.phase !== 'start');
     const queueRunning = Boolean(currentRunningStage);
     const queueBadgeClass = queueRunning
-        ? 'border-ui-info/60 bg-gradient-to-r from-ui-info/20 via-ui-accent/15 to-ui-info/20 text-ui-info animate-pulse shadow-[0_0_18px_rgba(34,211,238,0.2)]'
-        : 'border-ui-accent/35 bg-black text-ui-accent/90 shadow-[0_10px_30px_rgba(0,0,0,0.35)]';
+        ? 'border-ui-info/60 bg-gradient-to-r from-ui-info/20 via-ui-accent/15 to-ui-info/20 text-ui-info animate-pulse bg-ui-elevated'
+        : 'border-ui-accent/35 bg-black text-ui-accent/90 bg-ui-elevated';
     const 取阶段状态文案 = (phase?: string): string => {
         if (!phase) return '待命';
         if (phase === 'start') return '处理中';
@@ -459,7 +456,7 @@ const InputArea: React.FC<Props> = ({
                                 key={idx}
                                 onClick={() => handleOptionClick(opt)}
                                 disabled={loading}
-                                className="shrink-0 whitespace-nowrap px-6 py-2 bg-white/5 border border-ui-accent/30 text-ui-text-secondary rounded hover:bg-ui-accent hover:text-ui-base hover:border-ui-accent transition-all text-xs tracking-wider shadow-sm min-w-[120px] text-center disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="shrink-0 whitespace-nowrap px-6 py-2 bg-white/5 border border-ui-accent/30 text-ui-text-secondary rounded hover:bg-ui-accent hover:text-ui-base hover:border-ui-accent transition-all text-xs tracking-wider min-w-[120px] text-center disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                  {opt}
                             </button>
@@ -536,7 +533,7 @@ const InputArea: React.FC<Props> = ({
                             type="button"
                             onClick={() => { void handleQuickRestartSelect('world_only'); }}
                             disabled={busy}
-                            className="text-xs px-3 py-2 rounded border border-gray-700 text-gray-200 hover:border-teal-300 hover:text-teal-200 disabled:opacity-40"
+                            className="text-xs px-3 py-2 rounded border border-gray-700 text-ui-text hover:border-teal-300 hover:text-teal-200 disabled:opacity-40"
                         >
                             仅重生世界观
                         </button>
@@ -544,7 +541,7 @@ const InputArea: React.FC<Props> = ({
                             type="button"
                             onClick={() => { void handleQuickRestartSelect('opening_only'); }}
                             disabled={busy}
-                            className="text-xs px-3 py-2 rounded border border-gray-700 text-gray-200 hover:border-teal-300 hover:text-teal-200 disabled:opacity-40"
+                            className="text-xs px-3 py-2 rounded border border-gray-700 text-ui-text hover:border-teal-300 hover:text-teal-200 disabled:opacity-40"
                         >
                             仅重生开局剧情
                         </button>
@@ -552,7 +549,7 @@ const InputArea: React.FC<Props> = ({
                             type="button"
                             onClick={() => { void handleQuickRestartSelect('all'); }}
                             disabled={busy}
-                            className="text-xs px-3 py-2 rounded border border-gray-700 text-gray-200 hover:border-teal-300 hover:text-teal-200 disabled:opacity-40"
+                            className="text-xs px-3 py-2 rounded border border-gray-700 text-ui-text hover:border-teal-300 hover:text-teal-200 disabled:opacity-40"
                         >
                             世界观 + 开局剧情
                         </button>
@@ -561,7 +558,7 @@ const InputArea: React.FC<Props> = ({
                         <button
                             type="button"
                             onClick={() => setShowQuickRestartMenu(false)}
-                            className="text-[11px] px-2 py-1 rounded border border-gray-700 text-ui-text-muted hover:text-gray-200"
+                            className="text-[11px] px-2 py-1 rounded border border-gray-700 text-ui-text-muted hover:text-ui-text"
                         >
                             收起
                         </button>
@@ -619,10 +616,10 @@ const InputArea: React.FC<Props> = ({
                 </div>
 
                 {/* Input Field */}
-                <div className={`flex-1 min-w-0 bg-ui-base/40 border border-ui-border rounded-xl h-10 flex items-center px-3 transition-all shadow-inner sm:h-12 sm:px-4 ${busy ? 'opacity-50 cursor-not-allowed' : 'focus-within:border-ui-accent/50 focus-within:bg-ui-base/60'}`}>
+                <div className={`flex-1 min-w-0 bg-ui-base/40 border border-ui-border rounded-xl h-10 flex items-center px-3 transition-all sm:h-12 sm:px-4 bg-ui-elevated ${busy ? 'opacity-50 cursor-not-allowed' : 'focus-within:border-ui-accent/50 focus-within:bg-ui-base/60'}`}>
                     <input
                         type="text"
-                        className="w-full bg-transparent text-[13px] sm:text-[15px] text-ui-text-primary font-sans placeholder-gray-600 focus:outline-none"
+                        className="w-full bg-transparent text-[13px] sm:text-[15px] text-ui-text font-sans placeholder-gray-600 focus:outline-none"
                         placeholder={busy ? "等待处理中..." : "输入你的行动..."}
                         value={content}
                         onChange={(e) => setContent(e.target.value)}
@@ -635,7 +632,7 @@ const InputArea: React.FC<Props> = ({
                 {loading ? (
                     <button 
                         onClick={handleStop}
-                        className="w-11 sm:w-14 h-10 sm:h-12 shrink-0 bg-ui-danger text-white rounded-lg sm:rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(163,24,24,0.3)] hover:bg-red-600 hover:scale-105 active:scale-95 transition-all"
+                        className="w-11 sm:w-14 h-10 sm:h-12 shrink-0 bg-ui-danger text-ui-text rounded-lg sm:rounded-xl flex items-center justify-center hover:bg-red-600 hover:scale-105 active:scale-95 transition-all border border-ui-border bg-ui-elevated"
                         title="停止生成"
                     >
                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 sm:w-6 sm:h-6">
@@ -646,7 +643,7 @@ const InputArea: React.FC<Props> = ({
                     <button 
                         onClick={() => { void handleSend(); }} 
                         disabled={!content.trim() || busy} 
-                        className="w-11 sm:w-14 h-10 sm:h-12 shrink-0 bg-ui-accent text-ui-base rounded-lg sm:rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(230,200,110,0.3)] hover:bg-white hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:scale-100 disabled:shadow-none"
+                        className="w-11 sm:w-14 h-10 sm:h-12 shrink-0 bg-ui-accent text-ui-base rounded-lg sm:rounded-xl flex items-center justify-center hover:bg-white hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:scale-100 border border-ui-border bg-ui-elevated disabled:border disabled:border-ui-border disabled:bg-ui-elevated"
                         title="发送"
                     >
                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 sm:w-6 sm:h-6">
@@ -662,7 +659,7 @@ const InputArea: React.FC<Props> = ({
                     className="fixed inset-0 z-[1000] flex items-center justify-center bg-ui-base/75 backdrop-blur-sm p-4"
                 >
                     <div
-                        className="mx-auto w-full max-w-4xl rounded-lg border border-ui-info/35 bg-ui-base/95 p-5 shadow-[0_0_36px_rgba(0,0,0,0.85)]"
+                        className="mx-auto w-full max-w-4xl rounded-lg border border-ui-info/35 bg-ui-base/95 p-5 bg-ui-elevated"
                     >
                         <div className="flex items-center justify-between gap-4 mb-4">
                             <h4 className="text-lg font-sans font-bold text-ui-info">
@@ -671,7 +668,7 @@ const InputArea: React.FC<Props> = ({
                             <button
                                 type="button"
                                 onClick={() => setParseRepairModal(prev => ({ ...prev, open: false }))}
-                                className="text-ui-text-muted hover:text-white transition-colors"
+                                className="text-ui-text-muted hover:text-ui-text transition-colors"
                                 aria-label="关闭解析修复弹窗"
                             >
                                 ✕
@@ -733,7 +730,7 @@ const InputArea: React.FC<Props> = ({
                     onClick={() => setErrorModal(prev => ({ ...prev, open: false }))}
                 >
                     <div
-                        className="mx-auto w-full max-w-3xl rounded-lg border border-ui-accent/30 bg-ui-base/90 p-5 shadow-[0_0_30px_rgba(0,0,0,0.8)]"
+                        className="mx-auto w-full max-w-3xl rounded-lg border border-ui-accent/30 bg-ui-base/90 p-5 bg-ui-elevated"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-center justify-between gap-4 mb-4">
@@ -743,13 +740,13 @@ const InputArea: React.FC<Props> = ({
                             <button
                                 type="button"
                                 onClick={() => setErrorModal(prev => ({ ...prev, open: false }))}
-                                className="text-ui-text-muted hover:text-white transition-colors"
+                                className="text-ui-text-muted hover:text-ui-text transition-colors"
                                 aria-label="关闭错误详情"
                             >
                                 ✕
                             </button>
                         </div>
-                        <div className="max-h-[60vh] overflow-y-auto custom-scrollbar rounded-md border border-gray-700/80 bg-ui-base/60 p-3 text-xs text-gray-200 whitespace-pre-wrap">
+                        <div className="max-h-[60vh] overflow-y-auto custom-scrollbar rounded-md border border-gray-700/80 bg-ui-base/60 p-3 text-xs text-ui-text whitespace-pre-wrap">
                             {errorModal.content}
                         </div>
                         <div className="pt-4 flex justify-end">
@@ -796,7 +793,7 @@ const InputArea: React.FC<Props> = ({
                                 </button>
                             </div>
                         ) : (
-                            <div className="rounded-lg border border-ui-accent/25 bg-black p-2 space-y-2 shadow-[0_18px_60px_rgba(0,0,0,0.45)] max-h-[34svh] sm:max-h-[42vh] md:max-h-[55vh] overflow-y-auto no-scrollbar">
+                            <div className="rounded-lg border border-ui-accent/25 bg-black p-2 space-y-2 max-h-[34svh] sm:max-h-[42vh] md:max-h-[55vh] overflow-y-auto no-scrollbar bg-ui-elevated">
                                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                                     <div className="text-ui-accent">独立更新阶段队列</div>
                                     <div className="text-ui-text-muted">
@@ -825,7 +822,7 @@ const InputArea: React.FC<Props> = ({
                                                         ) : (
                                                             <span className={取阶段状态色(phase)}>●</span>
                                                         )}
-                                                        <span className="text-xs text-gray-100">{stage.label}</span>
+                                                        <span className="text-xs text-ui-text">{stage.label}</span>
                                                         <span className={`text-[11px] ${取阶段状态色(phase)}`}>
                                                             {取阶段状态文案(phase)}
                                                         </span>
@@ -844,7 +841,7 @@ const InputArea: React.FC<Props> = ({
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setExpandedCommandStageId(commandExpanded ? null : stage.id)}
-                                                                className="text-[10px] px-2 py-1 border border-gray-700 text-ui-text-secondary rounded hover:border-ui-accent/40 hover:text-white"
+                                                                className="text-[10px] px-2 py-1 border border-gray-700 text-ui-text-secondary rounded hover:border-ui-accent/40 hover:text-ui-text"
                                                             >
                                                                 {commandExpanded ? '收起命令' : '查看命令'}
                                                             </button>
@@ -853,7 +850,7 @@ const InputArea: React.FC<Props> = ({
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setExpandedRawStageId(rawExpanded ? null : stage.id)}
-                                                                className="text-[10px] px-2 py-1 border border-gray-700 text-ui-text-secondary rounded hover:border-ui-accent/40 hover:text-white"
+                                                                className="text-[10px] px-2 py-1 border border-gray-700 text-ui-text-secondary rounded hover:border-ui-accent/40 hover:text-ui-text"
                                                             >
                                                                 {rawExpanded ? '收起原始回复' : '查看原始回复'}
                                                             </button>
@@ -888,7 +885,7 @@ const InputArea: React.FC<Props> = ({
                                         <div className="grid grid-cols-1 gap-2">
                                             {historyStages.map((stage) => (
                                                 <div key={`history_${stage.id}`} className="rounded border border-ui-border/80 bg-ui-base/50 p-2">
-                                                    <div className="text-[11px] text-gray-100 mb-1">{stage.label}</div>
+                                                    <div className="text-[11px] text-ui-text mb-1">{stage.label}</div>
                                                     <pre className="text-[11px] whitespace-pre-wrap text-sky-100 leading-relaxed max-h-24 sm:max-h-36 overflow-y-auto no-scrollbar">
                                                         {(((stage.progress as { commandTexts?: string[] } | null)?.commandTexts) || []).join('\n')}
                                                     </pre>

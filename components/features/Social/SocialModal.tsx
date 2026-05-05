@@ -164,7 +164,7 @@ const SocialModal: React.FC<Props> = ({
                 confirmText: '删除',
                 danger: true,
             })
-            : window.confirm(`确认删除角色「${npc.姓名}」？此操作不可撤销。`); // 降级方案
+            : false;
         if (!confirmed) return;
         onDeleteNpc(npc.id);
     };
@@ -240,7 +240,7 @@ const SocialModal: React.FC<Props> = ({
     const PrivateTag: React.FC<{ label: string; value?: string; color?: string }> = ({ label, value, color = "text-pink-300" }) => (
         <div className="flex flex-col bg-ui-base/40 border border-ui-border p-2 rounded relative group hover:border-pink-500/50 transition-colors">
             <span className="text-[9px] text-ui-text-muted uppercase tracking-widest mb-1">{label}</span>
-            <span className={`font-sans text-sm ${color} drop-shadow-sm`}>{value || "???"}</span>
+            <span className={`font-sans text-sm ${color} `}>{value || "???"}</span>
         </div>
     );
     const RelationTag: React.FC<{ label: string; value?: string; accent?: string }> = ({ label, value, accent = "text-cyan-300" }) => (
@@ -252,13 +252,13 @@ const SocialModal: React.FC<Props> = ({
 
     return (
         <div className="fixed inset-0 bg-ui-base/90 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
-            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] flex flex-col rounded-2xl border border-ui-accent/20 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-ui-accent/10 relative overflow-hidden">
+            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] flex flex-col rounded-2xl border border-ui-accent/20 relative overflow-hidden bg-ui-elevated">
 
                 {/* Header */}
                 <div className="h-14 shrink-0 border-b border-white/10 bg-gradient-to-r from-black/80 to-black/40 flex items-center justify-between px-6 relative z-50">
                     <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-full bg-ui-accent animate-pulse shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>
-                        <h3 className="text-ui-accent font-sans font-bold text-xl tracking-[0.4em] drop-shadow-md">江湖谱<span className="text-[10px] text-ui-accent/50 ml-2 font-mono tracking-widest border border-ui-accent/20 px-2 py-0.5 rounded-full">SOCIAL LINK SYSTEM</span></h3>
+                        <div className="w-2 h-2 rounded-full bg-ui-accent animate-pulse border border-ui-border bg-ui-elevated"></div>
+                        <h3 className="text-ui-accent font-sans font-bold text-xl tracking-[0.4em]">江湖谱<span className="text-[10px] text-ui-accent/50 ml-2 font-mono tracking-widest border border-ui-accent/20 px-2 py-0.5 rounded-full">SOCIAL LINK SYSTEM</span></h3>
                     </div>
                     <button
                         onClick={onClose}
@@ -284,12 +284,12 @@ const SocialModal: React.FC<Props> = ({
                                 key={npc.id}
                                 onClick={() => setSelectedId(npc.id)}
                                 className={`w-full text-left p-2 rounded-xl transition-all relative group overflow-hidden flex items-center gap-3 ${selectedId === npc.id
-                                    ? 'bg-gradient-to-r from-ui-accent/20 to-ui-accent/5 border border-ui-accent/40 shadow-[0_0_15px_rgba(212,175,55,0.15)]'
+                                    ? 'bg-gradient-to-r from-ui-accent/20 to-ui-accent/5 border border-ui-accent/40 bg-ui-elevated'
                                     : 'border border-transparent hover:border-white/10 hover:bg-white/[0.03]'
                                     }`}
                             >
                                 {selectedId === npc.id && (
-                                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.8)] z-10"></div>
+                                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent z-10 border border-ui-border bg-ui-elevated"></div>
                                 )}
 
                                 <div className="relative w-12 h-12 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-ui-base/50 group-hover:border-white/30 transition-colors">
@@ -303,7 +303,7 @@ const SocialModal: React.FC<Props> = ({
                                 </div>
 
                                 <div className="flex-1 min-w-0">
-                                    <div className={`font-sans font-bold text-base truncate ${selectedId === npc.id ? 'text-ui-accent drop-shadow-sm' : 'text-gray-200'}`}>
+                                    <div className={`font-sans font-bold text-base truncate ${selectedId === npc.id ? 'text-ui-accent' : 'text-ui-text'}`}>
                                         {npc.姓名}
                                     </div>
                                     <div className="text-[10px] text-ui-text-muted flex items-center gap-1.5 mt-0.5">
@@ -322,7 +322,7 @@ const SocialModal: React.FC<Props> = ({
                                     </div>
                                 </div>
                                 <div className="text-right shrink-0 flex flex-col items-end justify-center">
-                                    <div className="text-xs font-mono text-ui-danger drop-shadow-[0_0_5px_rgba(220,38,38,0.3)] inline-flex items-center gap-1">
+                                    <div className="text-xs font-mono text-ui-danger inline-flex items-center gap-1">
                                         <IconHeart size={12} /> {npc.好感度}
                                     </div>
                                     {npc.是否主要角色 && (
@@ -396,13 +396,13 @@ const SocialModal: React.FC<Props> = ({
                         {currentNPC ? (
                             <div className={`flex-1 min-h-0 overflow-y-auto custom-scrollbar relative z-10 flex flex-col transition-all duration-500 ${showFullBackground ? 'p-0 gap-0 opacity-0 pointer-events-none' : 'p-6 gap-6 opacity-100'}`}>
                                 {/* JRPG Style Header */}
-                                <div className="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-r from-black/80 via-black/60 to-black/80 backdrop-blur-md p-6 flex items-start justify-between shadow-2xl group shrink-0">
+                                <div className="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-r from-black/80 via-black/60 to-black/80 backdrop-blur-md p-6 flex items-start justify-between group shrink-0 bg-ui-elevated">
                                     <div className="absolute top-0 right-0 w-64 h-64 bg-ui-accent/5 rounded-full filter blur-3xl group-hover:bg-ui-accent/10 transition-colors"></div>
 
                                     <div className="flex gap-6 relative z-10">
                                         {/* Portrait Thumbnail */}
                                         <div
-                                            className="w-24 h-32 rounded-lg border-2 border-ui-accent/30 overflow-hidden relative shadow-[0_0_20px_rgba(212,175,55,0.2)] bg-ui-base/50 shrink-0 group-hover:border-ui-accent/60 transition-all cursor-pointer group/portrait"
+                                            className="w-24 h-32 rounded-lg border-2 border-ui-accent/30 overflow-hidden relative bg-ui-base/50 shrink-0 group-hover:border-ui-accent/60 transition-all cursor-pointer group/portrait bg-ui-elevated"
                                             onClick={() => 打开图片查看器(当前立绘, `${currentNPC.姓名} 立绘`)}
                                             title={当前立绘 ? "点击查看图片大图" : ""}
                                         >
@@ -410,7 +410,7 @@ const SocialModal: React.FC<Props> = ({
                                                 <>
                                                     <img src={当前立绘} alt={currentNPC.姓名} className="w-full h-full object-cover group-hover/portrait:scale-110 transition-transform duration-500" />
                                                     <div className="absolute inset-0 bg-ui-base/50 opacity-0 group-hover/portrait:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6 text-ui-accent drop-shadow-[0_0_5px_rgba(212,175,55,0.8)]">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6 text-ui-accent">
                                                             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
                                                         </svg>
                                                     </div>
@@ -422,7 +422,7 @@ const SocialModal: React.FC<Props> = ({
 
                                         <div className="flex flex-col justify-center">
                                             <div className="flex items-end gap-4 mb-2">
-                                                <h2 className="text-4xl font-black font-sans text-ui-accent drop-shadow-[0_0_8px_rgba(212,175,55,0.4)] tracking-wider">{currentNPC.姓名}</h2>
+                                                <h2 className="text-4xl font-black font-sans text-ui-accent tracking-wider">{currentNPC.姓名}</h2>
                                                 <span className={`text-sm px-2 py-0.5 rounded border border-white/10 font-sans tracking-widest ${currentNPC.性别 === '女' ? 'bg-pink-900/20 text-pink-300' : 'bg-blue-900/20 text-blue-300'}`}>
                                                     {currentNPC.性别} | {currentNPC.年龄}岁
                                                 </span>
@@ -430,7 +430,7 @@ const SocialModal: React.FC<Props> = ({
 
                                             <div className="flex flex-wrap gap-2 mb-3">
                                                 {显示境界 && currentNPC.境界 && (
-                                                    <span className="text-xs bg-ui-base/60 border border-ui-accent/20 px-2 py-1 rounded text-ui-accent/80 shadow-inner">LV.{currentNPC.境界}</span>
+                                                    <span className="text-xs bg-ui-base/60 border border-ui-accent/20 px-2 py-1 rounded text-ui-accent/80 bg-ui-elevated">LV.{currentNPC.境界}</span>
                                                 )}
                                                 <span className="text-xs bg-ui-base/60 border border-white/10 px-2 py-1 rounded text-ui-text-secondary">{currentNPC.身份}</span>
                                                 <span className={`text-xs px-2 py-1 flex items-center gap-1 rounded border border-white/10 bg-ui-base/60 ${currentNPC.是否在场 ? 'text-emerald-400' : 'text-ui-text-muted'}`}>
@@ -444,7 +444,7 @@ const SocialModal: React.FC<Props> = ({
                                                     <span className="text-xs bg-fuchsia-950/30 border border-fuchsia-500/30 px-2 py-1 rounded text-fuchsia-200">已设背景</span>
                                                 )}
                                                 {currentNPC.是否队友 && (
-                                                    <span className="text-xs bg-ui-accent/10 border border-ui-accent/30 px-2 py-1 rounded text-ui-accent flex items-center gap-1 shadow-[0_0_8px_rgba(212,175,55,0.2)]">
+                                                    <span className="text-xs bg-ui-accent/10 border border-ui-accent/30 px-2 py-1 rounded text-ui-accent flex items-center gap-1 bg-ui-elevated">
                                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3">
                                                             <path fillRule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.735c0 5.936 2.302 11.332 6.136 15.166a.75.75 0 001.03 0 11.209 11.209 0 017.878-3.08.75.75 0 00.72-.514 12.74 12.74 0 00.635-3.971 12.74 12.74 0 00-.635-3.971.75.75 0 00-.72-.514 11.209 11.209 0 01-7.878 3.08.75.75 0 00-1.03 0C5.553 14.168 3.25 8.773 3.25 2.836A12.74 12.74 0 013.886 6.8c.189.923.473 1.83.844 2.71a.75.75 0 00.72.514 11.209 11.209 0 017.878-3.08.75.75 0 001.03 0z" clipRule="evenodd" />
                                                         </svg>
@@ -483,10 +483,10 @@ const SocialModal: React.FC<Props> = ({
                                         <div className="flex items-center gap-1 mb-1">
                                             <div className="text-[10px] text-ui-text-muted uppercase tracking-widest font-mono">Affection Point</div>
                                         </div>
-                                        <div className="text-5xl font-sans text-ui-danger drop-shadow-[0_0_10px_rgba(220,38,38,0.5)]">
+                                        <div className="text-5xl font-sans text-ui-danger">
                                             <IconHeart size={20} className="mr-1" />{currentNPC.好感度}
                                         </div>
-                                        <div className="text-xs text-ui-accent/80 tracking-widest uppercase mt-2 bg-ui-base/40 px-3 py-1 rounded border border-ui-accent/20 shadow-inner">
+                                        <div className="text-xs text-ui-accent/80 tracking-widest uppercase mt-2 bg-ui-base/40 px-3 py-1 rounded border border-ui-accent/20 bg-ui-elevated">
                                             {currentNPC.关系状态}
                                         </div>
                                         <button
@@ -509,7 +509,7 @@ const SocialModal: React.FC<Props> = ({
                                     {/* Left Column: Stats & Relationships (7/12 width) */}
                                     <div className="lg:col-span-7 space-y-6">
                                         {/* Shared Bio Section (For both Male and Female) */}
-                                        <div className="bg-ui-base/40 p-5 border border-white/10 rounded-xl relative overflow-hidden group hover:border-ui-accent/30 transition-colors shadow-lg">
+                                        <div className="bg-ui-base/40 p-5 border border-white/10 rounded-xl relative overflow-hidden group hover:border-ui-accent/30 transition-colors bg-ui-elevated">
                                             <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full filter blur-2xl group-hover:bg-ui-accent/5 transition-colors"></div>
                                             <h4 className="flex items-center gap-2 text-ui-accent/80 font-sans font-bold mb-3 uppercase tracking-[0.2em] text-sm">
                                                 <span className="w-1.5 h-1.5 rotate-45 bg-ui-accent/50"></span>
@@ -521,7 +521,7 @@ const SocialModal: React.FC<Props> = ({
                                         </div>
 
                                         {展示关系驱动面板 && (
-                                            <div className="bg-cyan-950/10 p-5 border border-cyan-900/40 rounded-xl shadow-lg relative overflow-hidden group">
+                                            <div className="bg-cyan-950/10 p-5 border border-cyan-900/40 rounded-xl relative overflow-hidden group bg-ui-elevated">
                                                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-900/50 via-cyan-500/20 to-transparent"></div>
                                                 <div className="flex items-center justify-between mb-4 relative z-10">
                                                     <h4 className="flex items-center gap-2 text-cyan-400/90 font-sans font-bold uppercase tracking-widest text-sm">
@@ -575,7 +575,7 @@ const SocialModal: React.FC<Props> = ({
                                         )}
 
                                         {/* Memory Lane */}
-                                        <div className="bg-ui-base/40 p-5 border border-white/10 rounded-xl relative overflow-hidden shadow-lg">
+                                        <div className="bg-ui-base/40 p-5 border border-white/10 rounded-xl relative overflow-hidden bg-ui-elevated">
                                             <h4 className="flex items-center gap-2 text-ui-text-muted font-sans font-bold mb-4 uppercase tracking-[0.2em] text-sm">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4 text-ui-text-muted">
                                                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -607,8 +607,8 @@ const SocialModal: React.FC<Props> = ({
                                                         <div className="space-y-4 relative before:absolute before:inset-0 before:ml-[5px] before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-800 before:to-transparent">
                                                             {当前记忆展示.记忆.slice().reverse().map((mem) => (
                                                                 <div key={`memory-${mem.原始索引}`} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                                                                    <div className="flex items-center justify-center w-3 h-3 rounded-full border border-gray-600 bg-ui-elevated text-ui-text-muted shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 group-hover:border-ui-accent/50 group-hover:bg-ui-accent/20 transition-colors z-10"></div>
-                                                                    <div className="w-[calc(100%-2rem)] md:w-[calc(50%-1.5rem)] p-3 rounded-lg border border-white/5 bg-ui-base/50 shadow-sm group-hover:border-white/10 transition-colors">
+                                                                    <div className="flex items-center justify-center w-3 h-3 rounded-full border border-gray-600 bg-ui-elevated text-ui-text-muted shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 group-hover:border-ui-accent/50 group-hover:bg-ui-accent/20 transition-colors z-10"></div>
+                                                                    <div className="w-[calc(100%-2rem)] md:w-[calc(50%-1.5rem)] p-3 rounded-lg border border-white/5 bg-ui-base/50 group-hover:border-white/10 transition-colors">
                                                                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                                                                             <div className="text-[9px] text-ui-text-muted font-mono tracking-wider">{mem.时间}</div>
                                                                             <div className="text-[9px] text-ui-accent/70 font-mono">{mem.标签}</div>
@@ -634,7 +634,7 @@ const SocialModal: React.FC<Props> = ({
                                             <div className="space-y-6 animate-fadeIn">
 
                                                 {/* Appearance Section */}
-                                                <div className="bg-gradient-to-br from-pink-950/10 to-black/60 p-5 border border-pink-900/30 rounded-xl relative overflow-hidden shadow-lg group">
+                                                <div className="bg-gradient-to-br from-pink-950/10 to-black/60 p-5 border border-pink-900/30 rounded-xl relative overflow-hidden group bg-ui-elevated">
                                                     <div className="absolute top-0 right-0 w-32 h-32 bg-pink-500/5 rounded-full filter blur-2xl group-hover:bg-pink-500/10 transition-colors"></div>
                                                     <div className="absolute -bottom-4 -right-4 text-[80px] text-pink-500/5 font-sans pointer-events-none select-none">颜</div>
 
@@ -645,7 +645,7 @@ const SocialModal: React.FC<Props> = ({
 
                                                     <div className="relative z-10">
                                                         <div className="mb-4 pl-3 border-l-2 border-pink-500/30">
-                                                            <p className="text-gray-200 font-sans leading-relaxed italic text-sm">“{读取外貌(currentNPC) || '暂无外貌描写'}”</p>
+                                                            <p className="text-ui-text font-sans leading-relaxed italic text-sm">“{读取外貌(currentNPC) || '暂无外貌描写'}”</p>
                                                         </div>
                                                         <div className="flex flex-col gap-2 text-xs text-ui-text-muted bg-ui-base/40 p-3 rounded-lg border border-white/5">
                                                             <div className="grid grid-cols-2 gap-2">
@@ -671,7 +671,7 @@ const SocialModal: React.FC<Props> = ({
                                                 </div>
 
                                                 {展示女性私密档案 && (
-                                                    <div className="relative bg-ui-base/40 border border-pink-900/40 rounded-xl p-5 shadow-lg group hover:border-pink-900/60 transition-colors">
+                                                    <div className="relative bg-ui-base/40 border border-pink-900/40 rounded-xl p-5 group hover:border-pink-900/60 transition-colors bg-ui-elevated">
                                                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-900/50 via-pink-500/20 to-transparent"></div>
                                                         <div className="flex items-center justify-between mb-5 relative z-10">
                                                             <h4 className="text-pink-400 font-sans font-bold text-sm flex items-center gap-2 tracking-widest">
@@ -701,7 +701,7 @@ const SocialModal: React.FC<Props> = ({
                                                                     <div className="font-sans text-pink-100 text-sm flex items-end gap-2 flex-wrap">
                                                                         <span className="text-ui-accent/80 text-xs font-mono bg-ui-accent/10 px-1 rounded border border-ui-accent/20 mr-1">{currentNPC.初夜时间}</span>
                                                                         <span>交给</span>
-                                                                        <span className="text-ui-accent font-bold text-lg drop-shadow-[0_0_5px_rgba(212,175,55,0.5)]">{currentNPC.初夜夺取者}</span>
+                                                                        <span className="text-ui-accent font-bold text-lg">{currentNPC.初夜夺取者}</span>
                                                                     </div>
                                                                     {currentNPC.初夜描述 && (
                                                                         <div className="mt-3 text-[11px] text-pink-200/80 italic border-t border-pink-500/20 pt-2 leading-relaxed">
@@ -772,12 +772,12 @@ const SocialModal: React.FC<Props> = ({
                                                                     <span className="w-1 h-3 bg-pink-500/70 rounded-full"></span>
                                                                     子宫档案
                                                                 </h5>
-                                                                <span className="text-[10px] bg-ui-base/60 border border-pink-900/50 px-1.5 py-0.5 rounded text-pink-300 font-mono shadow-inner tracking-wider">
+                                                                <span className="text-[10px] bg-ui-base/60 border border-pink-900/50 px-1.5 py-0.5 rounded text-pink-300 font-mono tracking-wider bg-ui-elevated">
                                                                     STATUS: {当前子宫档案?.状态 || 'UNKNOWN'}
                                                                 </span>
                                                             </div>
 
-                                                            <div className="mb-4 text-xs text-ui-text-muted/80 flex items-center gap-2 bg-ui-base/40 p-2 rounded border border-white/5 relative z-10">
+                                                            <div className="mb-4 text-xs text-ui-text-muted flex items-center gap-2 bg-ui-base/40 p-2 rounded border border-white/5 relative z-10">
                                                                 <span className="shrink-0 text-pink-500/50">宫口状态</span>
                                                                 <span className="text-pink-200 font-sans">{当前子宫档案?.宫口状态 || '紧闭'}</span>
                                                             </div>
@@ -825,7 +825,7 @@ const SocialModal: React.FC<Props> = ({
                             </div>
                         ) : (
                             <div className="flex flex-col items-center justify-center h-full text-ui-text-muted font-sans w-full absolute inset-0 z-10 bg-ui-base/80">
-                                <IconScroll size={64} className="mb-6 opacity-20 text-ui-accent filter drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]" />
+                                <IconScroll size={64} className="mb-6 opacity-20 text-ui-accent filter" />
                                 <span className="text-xl tracking-[0.5em] text-ui-accent/80 uppercase">请选择人物档案</span>
                                 <span className="text-[10px] font-mono mt-4 opacity-50 border border-white/10 px-3 py-1 rounded">SELECT A CHARACTER FROM THE ROSTER</span>
                             </div>
@@ -839,7 +839,7 @@ const SocialModal: React.FC<Props> = ({
                     className="fixed inset-0 z-[300] bg-ui-base/95 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn cursor-pointer"
                     onClick={() => setImageViewer(null)}
                 >
-                    <div className="relative max-w-[90vw] max-h-[95vh] rounded-lg shadow-[0_0_50px_rgba(212,175,55,0.15)] overflow-hidden cursor-default group" onClick={e => e.stopPropagation()}>
+                    <div className="relative max-w-[90vw] max-h-[95vh] rounded-lg overflow-hidden cursor-default group border border-ui-border bg-ui-elevated" onClick={e => e.stopPropagation()}>
                         <img
                             src={imageViewer.src}
                             alt={imageViewer.alt}

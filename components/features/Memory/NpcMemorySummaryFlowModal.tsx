@@ -45,7 +45,7 @@ const NpcMemorySummaryFlowModal: React.FC<Props> = ({
 
     return (
         <div className="fixed inset-0 z-[232] bg-ui-base/75 backdrop-blur-sm hidden md:flex items-center justify-center p-3">
-            <div className="w-full max-w-3xl rounded-2xl border border-ui-accent/30 bg-ui-base/95 shadow-[0_20px_60px_rgba(0,0,0,0.7)] overflow-hidden">
+            <div className="w-full max-w-3xl rounded-2xl border border-ui-accent/30 bg-ui-base/95 overflow-hidden bg-ui-elevated">
                 <div className="px-4 py-3 border-b border-ui-border/80 bg-ui-base/40 flex items-center justify-between">
                     <div className="text-ui-accent font-sans font-bold tracking-widest text-sm md:text-base">
                         NPC记忆总结流程
@@ -54,7 +54,7 @@ const NpcMemorySummaryFlowModal: React.FC<Props> = ({
                         <button
                             type="button"
                             onClick={onCancel}
-                            className="px-2 py-1 text-[11px] rounded border border-gray-700 text-ui-text-muted hover:text-white"
+                            className="px-2 py-1 text-[11px] rounded border border-gray-700 text-ui-text-muted hover:text-ui-text"
                         >
                             关闭
                         </button>
@@ -71,7 +71,7 @@ const NpcMemorySummaryFlowModal: React.FC<Props> = ({
 
                     {stage === 'remind' && (
                         <div className="space-y-4">
-                            <div className="rounded-lg border border-ui-info/30 bg-ui-info/5 p-3 text-sm text-gray-200 leading-relaxed">
+                            <div className="rounded-lg border border-ui-info/30 bg-ui-info/5 p-3 text-sm text-ui-text leading-relaxed">
                                 检测到 NPC 原始记忆达到总结条件，需要先压缩旧记忆，再继续保留较新的即时记忆。
                             </div>
                             <div className="flex justify-end gap-2">
@@ -112,7 +112,7 @@ const NpcMemorySummaryFlowModal: React.FC<Props> = ({
                             <textarea
                                 value={draft}
                                 onChange={(e) => onDraftChange(e.target.value)}
-                                className="w-full h-56 md:h-64 bg-ui-base/70 border border-gray-700 rounded-lg p-3 text-xs text-gray-200 leading-relaxed font-mono resize-none outline-none focus:border-ui-accent/50 no-scrollbar"
+                                className="w-full h-56 md:h-64 bg-ui-base/70 border border-gray-700 rounded-lg p-3 text-xs text-ui-text leading-relaxed font-mono resize-none outline-none focus:border-ui-accent/50 no-scrollbar"
                                 placeholder="这里是 NPC 总结记忆结果。你可以直接修改，然后点击“确认写入”。"
                             />
 

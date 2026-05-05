@@ -128,7 +128,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                             setMode('all');
                         }}
                         className={`px-3 py-1 text-xs rounded border transition-colors ${
-                            contextPage === 'main' ? 'border-ui-accent bg-ui-accent/10 text-ui-accent' : 'border-gray-700 text-ui-text-muted'
+                            contextPage === 'main' ? 'border-ui-accent bg-ui-accent/10 text-ui-accent' : 'border-ui-border text-ui-text-muted'
                         }`}
                     >
                         主剧情
@@ -143,7 +143,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                         className={`px-3 py-1 text-xs rounded border transition-colors ${
                             contextPage === 'recall'
                                 ? 'border-ui-info bg-ui-info/10 text-ui-info'
-                                : 'border-gray-700 text-ui-text-muted'
+                                : 'border-ui-border text-ui-text-muted'
                         } ${!hasRecallSections ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                         回忆API
@@ -151,7 +151,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                     <button
                         onClick={() => setMode('all')}
                         className={`px-3 py-1 text-xs rounded border transition-colors ${
-                            mode === 'all' ? 'border-ui-accent bg-ui-accent/10 text-ui-accent' : 'border-gray-700 text-ui-text-muted'
+                            mode === 'all' ? 'border-ui-accent bg-ui-accent/10 text-ui-accent' : 'border-ui-border text-ui-text-muted'
                         }`}
                     >
                         全部内容
@@ -159,7 +159,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                     <button
                         onClick={() => setMode('single')}
                         className={`px-3 py-1 text-xs rounded border transition-colors ${
-                            mode === 'single' ? 'border-ui-info bg-ui-info/10 text-ui-info' : 'border-gray-700 text-ui-text-muted'
+                            mode === 'single' ? 'border-ui-info bg-ui-info/10 text-ui-info' : 'border-ui-border text-ui-text-muted'
                         }`}
                     >
                         单项查看
@@ -176,7 +176,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                     value={重要角色记忆N}
                     disabled={!可保存上下文配置 || 保存中}
                     onChange={(e) => set重要角色记忆N(parseInt(e.target.value) || 20)}
-                    className="bg-ui-base/50 border border-gray-600 p-1 text-white font-mono w-20 text-center focus:border-ui-accent outline-none text-xs"
+                    className="bg-ui-base/50 border border-ui-border p-1 text-ui-text font-mono w-20 text-center focus:border-ui-accent outline-none text-xs"
                 />
                 <button
                     onClick={handleSaveMemoryInContext}
@@ -186,7 +186,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                     {保存中 ? '保存中...' : '保存'}
                 </button>
                 {已保存 && <span className="text-[11px] text-green-400">已保存</span>}
-                {!可保存上下文配置 && <span className="text-[11px] text-gray-600">当前会话不可修改</span>}
+                {!可保存上下文配置 && <span className="text-[11px] text-ui-text-muted">当前会话不可修改</span>}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] gap-4 flex-1 min-h-0">
@@ -220,7 +220,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                                                 setMode('single');
                                             }}
                                         >
-                                            <td className="p-2 text-center text-gray-600">{item.order}</td>
+                                            <td className="p-2 text-center text-ui-text-muted">{item.order}</td>
                                             <td className="p-2 text-ui-text-muted truncate" title={item.category}>{item.category}</td>
                                             <td className="p-2 text-ui-text-secondary truncate" title={item.title}>{item.title}</td>
                                             <td className="p-2 text-right text-ui-text-muted">{estimatedTokens.toLocaleString('en-US')}</td>
@@ -237,7 +237,7 @@ const ContextViewer: React.FC<Props> = ({ snapshot, memoryConfig, onSaveMemory }
                         <span>
                             {mode === 'all' ? '全部上下文内容' : (selectedSection?.title || '单项内容')}
                         </span>
-                        <span className="text-gray-600">
+                        <span className="text-ui-text-muted">
                             {mode === 'all'
                                 ? `实际上传 ${pageEstimatedTokens.toLocaleString('en-US')} Tokens`
                                 : `${selectedSection?.category || '未分类'} · 实际上传 ${selectedEstimatedTokens.toLocaleString('en-US')} Tokens`}

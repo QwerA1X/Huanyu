@@ -31,17 +31,17 @@ const AgreementModal: React.FC<Props> = ({ agreements, onClose, onDeleteAgreemen
 
     const getNatureColor = (nature: 约定性质) => {
         switch(nature) {
-            case '情感': return 'text-pink-400 border-pink-400/30 bg-pink-900/10 shadow-[0_0_10px_rgba(244,114,182,0.1)]';
-            case '复仇': return 'text-red-500 border-red-500/30 bg-red-900/10 shadow-[0_0_10px_rgba(239,68,68,0.1)]';
-            case '交易': return 'text-ui-accent border-ui-accent/30 bg-ui-accent/10 shadow-[0_0_10px_rgba(212,175,55,0.1)]';
-            case '赌约': return 'text-purple-400 border-purple-400/30 bg-purple-900/10 shadow-[0_0_10px_rgba(192,132,252,0.1)]';
-            default: return 'text-blue-300 border-blue-300/30 bg-blue-900/10 shadow-[0_0_10px_rgba(147,197,253,0.1)]';
+            case '情感': return 'text-pink-400 border-pink-400/30 bg-pink-900/10 bg-ui-elevated';
+            case '复仇': return 'text-red-500 border-red-500/30 bg-red-900/10 bg-ui-elevated';
+            case '交易': return 'text-ui-accent border-ui-accent/30 bg-ui-accent/10 bg-ui-elevated';
+            case '赌约': return 'text-purple-400 border-purple-400/30 bg-purple-900/10 bg-ui-elevated';
+            default: return 'text-blue-300 border-blue-300/30 bg-blue-900/10 bg-ui-elevated';
         }
     };
 
     return (
         <div className="fixed inset-0 bg-ui-base/95 backdrop-blur-sm z-[200] hidden md:flex items-center justify-center p-4 animate-fadeIn">
-            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-ui-accent/20 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-ui-accent/10 relative overflow-hidden">
+            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-ui-accent/20 relative overflow-hidden bg-ui-elevated">
                 
                 {/* 背景装饰 */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
@@ -52,8 +52,8 @@ const AgreementModal: React.FC<Props> = ({ agreements, onClose, onDeleteAgreemen
                 {/* 顶栏 */}
                 <div className="h-16 shrink-0 border-b border-ui-accent/10 bg-gradient-to-r from-black/80 to-black/40 flex items-center justify-between px-6 relative z-50">
                     <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-full bg-ui-accent animate-pulse shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>
-                        <h3 className="text-ui-accent font-sans font-bold text-xl tracking-[0.4em] drop-shadow-md">
+                        <div className="w-2 h-2 rounded-full bg-ui-accent animate-pulse border border-ui-border bg-ui-elevated"></div>
+                        <h3 className="text-ui-accent font-sans font-bold text-xl tracking-[0.4em]">
                             君子之约
                             <span className="text-[10px] text-ui-accent/50 ml-2 font-mono tracking-widest border border-ui-accent/20 px-2 py-0.5 rounded-full">AGREEMENTS</span>
                         </h3>
@@ -64,7 +64,7 @@ const AgreementModal: React.FC<Props> = ({ agreements, onClose, onDeleteAgreemen
                             <button
                                 type="button"
                                 onClick={handleDeleteCurrent}
-                                className="flex items-center gap-2 px-4 py-1.5 rounded bg-red-950/40 border border-red-900/50 text-red-500/80 text-xs font-sans tracking-[0.2em] hover:bg-red-900/60 hover:text-red-300 hover:border-red-500 shadow-sm transition-all"
+                                className="flex items-center gap-2 px-4 py-1.5 rounded bg-red-950/40 border border-red-900/50 text-red-500/80 text-xs font-sans tracking-[0.2em] hover:bg-red-900/60 hover:text-red-300 hover:border-red-500 transition-all"
                             >
                                 <span className="text-lg">✖</span>
                                 撕毁此契
@@ -97,19 +97,19 @@ const AgreementModal: React.FC<Props> = ({ agreements, onClose, onDeleteAgreemen
                                         onClick={() => setSelectedIdx(idx)}
                                         className={`w-full text-left p-5 rounded-2xl transition-all duration-300 relative group overflow-hidden border flex flex-col gap-3 ${
                                             isSelected 
-                                            ? 'border-ui-accent/40 bg-gradient-to-r from-ui-accent/10 to-black shadow-[0_0_15px_rgba(212,175,55,0.1)]' 
+                                            ? 'border-ui-accent/40 bg-gradient-to-r from-ui-accent/10 to-black bg-ui-elevated' 
                                             : 'border-white/5 bg-ui-base/40 hover:border-ui-accent/20 hover:bg-white/5'
                                         }`}
                                     >
-                                        {isSelected && <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>}
+                                        {isSelected && <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent border border-ui-border bg-ui-elevated"></div>}
                                         
                                         <div className="flex justify-between items-start mb-1 w-full gap-2 relative z-10">
                                             <div className="flex-1 min-w-0">
-                                                <div className={`font-sans text-lg truncate ${isSelected ? 'text-ui-accent font-bold drop-shadow-sm' : 'text-gray-200'}`}>
+                                                <div className={`font-sans text-lg truncate ${isSelected ? 'text-ui-accent font-bold' : 'text-ui-text'}`}>
                                                     {agree.标题}
                                                 </div>
                                             </div>
-                                            <div className={`shrink-0 text-[10px] px-2 py-0.5 rounded font-sans shadow-inner border tracking-widest ${natureTheme}`}>
+                                            <div className={`shrink-0 text-[10px] px-2 py-0.5 rounded font-sans border tracking-widest bg-ui-elevated ${natureTheme}`}>
                                                 {agree.性质}
                                             </div>
                                         </div>
@@ -148,11 +148,11 @@ const AgreementModal: React.FC<Props> = ({ agreements, onClose, onDeleteAgreemen
                         <div className="absolute inset-0 bg-gradient-radial from-ui-accent/5 to-transparent blur-[50px] pointer-events-none"></div>
 
                         {currentItem ? (
-                            <div className="relative w-full max-w-2xl bg-[#dad4c5] p-12 shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-[#a1967c] transform animate-fadeIn">
+                            <div className="relative w-full max-w-2xl bg-[#dad4c5] p-12 border border-[#a1967c] transform animate-fadeIn bg-ui-elevated">
                                 
                                 {/* 纸张纹理 */}
                                 <div className="absolute inset-0 bg-[url('/assets/images/ui/paper-texture.png')] opacity-60 mix-blend-multiply pointer-events-none"></div>
-                                <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(0,0,0,0.2)] pointer-events-none"></div>
+                                <div className="absolute inset-0 pointer-events-none border border-ui-border bg-ui-elevated"></div>
 
                                 {/* 四角装饰 */}
                                 <div className="absolute top-2 left-2 w-8 h-8 border-t-2 border-l-2 border-[#8b0000]/60 opacity-50"></div>
@@ -174,7 +174,7 @@ const AgreementModal: React.FC<Props> = ({ agreements, onClose, onDeleteAgreemen
                                     </div>
 
                                     {/* 标题 */}
-                                    <h2 className="text-3xl font-black text-center mb-10 tracking-[0.3em] font-sans text-[#8b0000] drop-shadow-sm">
+                                    <h2 className="text-3xl font-black text-center mb-10 tracking-[0.3em] font-sans text-[#8b0000]">
                                         {currentItem.标题}
                                     </h2>
 
@@ -217,7 +217,7 @@ const AgreementModal: React.FC<Props> = ({ agreements, onClose, onDeleteAgreemen
                             </div>
                         ) : (
                             <div className="flex flex-col items-center justify-center text-ui-accent/20 font-sans gap-6 relative z-10">
-                                <IconScroll size={120} className="opacity-20 drop-shadow-2xl" />
+                                <IconScroll size={120} className="opacity-20" />
                                 <span className="text-2xl tracking-[0.3em] font-bold">请查阅左侧卷宗</span>
                             </div>
                         )}

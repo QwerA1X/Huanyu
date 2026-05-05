@@ -1,0 +1,184 @@
+<h2>首页右上角按钮美化方案</h2>
+<p class="subtitle">当前：全屏按钮（圆形）和主题切换（圆角方形）形状不统一。以下是三个方案，每行展示浅色/深色两种模式。</p>
+
+<div class="section">
+  <h3>现状 — 两个按钮形状不一致</h3>
+</div>
+
+<div class="split">
+  <div class="mockup" style="min-height:360px">
+    <div class="mockup-header">深色模式 · 当前</div>
+    <div class="mockup-body" style="background:#0E0E12;padding:24px 16px;min-height:300px;position:relative;border-radius:8px">
+      <div style="position:absolute;top:16px;right:16px;display:flex;gap:8px;align-items:center">
+        <button style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(140,135,150,0.4);background:rgba(14,14,24,0.5);color:rgb(140,135,150);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 8.25M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15.75M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 8.25M20.25 20.25h-4.5m4.5 0v-4.5m0 4.5L15 15.75"/></svg>
+        </button>
+        <button style="height:36px;padding:0 12px;border-radius:6px;border:1px solid rgba(140,135,150,0.4);background:rgba(14,14,24,0.5);color:rgb(140,135,150);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;gap:6px">
+          <span style="font-size:16px">☀</span> <span style="opacity:0.6">深色</span>
+        </button>
+      </div>
+      <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center">
+        <div style="font-size:clamp(2rem,6vw,3.5rem);color:rgb(250,250,250);font-family:serif;margin-bottom:6px">寰宇沙盒</div>
+        <div style="font-size:10px;color:rgba(110,110,118,0.8);letter-spacing:0.3em">UNIVERSAL SANDBOX</div>
+      </div>
+      <div style="position:absolute;top:16px;right:80px;border:2px dashed rgba(255,100,100,0.5);border-radius:4px;width:132px;height:36px;pointer-events:none"></div>
+      <div style="position:absolute;top:16px;right:52px;color:rgba(255,100,100,0.7);font-size:10px;font-family:mono">形状不一致 ✗</div>
+    </div>
+  </div>
+  <div class="mockup" style="min-height:360px">
+    <div class="mockup-header">浅色模式 · 当前</div>
+    <div class="mockup-body" style="background:#F8F8F6;padding:24px 16px;min-height:300px;position:relative;border-radius:8px">
+      <div style="position:absolute;top:16px;right:16px;display:flex;gap:8px;align-items:center">
+        <button style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(105,100,115,0.3);background:rgba(248,248,246,0.5);color:rgb(105,100,115);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 8.25M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15.75M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 8.25M20.25 20.25h-4.5m4.5 0v-4.5m0 4.5L15 15.75"/></svg>
+        </button>
+        <button style="height:36px;padding:0 12px;border-radius:6px;border:1px solid rgba(105,100,115,0.3);background:rgba(248,248,246,0.5);color:rgb(105,100,115);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;gap:6px">
+          <span style="font-size:16px">☀</span> <span style="opacity:0.6">浅色</span>
+        </button>
+      </div>
+      <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center">
+        <div style="font-size:clamp(2rem,6vw,3.5rem);color:rgb(24,24,28);font-family:serif;margin-bottom:6px">寰宇沙盒</div>
+        <div style="font-size:10px;color:rgba(130,130,140,0.8);letter-spacing:0.3em">UNIVERSAL SANDBOX</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>方案 A：统一图标组</h3>
+  <p class="subtitle">两个按钮都改成 36×36 的等大方块，去掉多余文字和背景色差异，视觉上像一个工具组。</p>
+</div>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">深色 · 方案 A</div>
+    <div class="mockup-body" style="background:#0E0E12;padding:24px 16px;min-height:300px;position:relative;border-radius:8px">
+      <div style="position:absolute;top:16px;right:16px;display:flex;gap:4px">
+        <button style="width:36px;height:36px;border-radius:8px;border:1px solid rgba(44,44,52,0.6);background:rgba(24,24,30,0.4);color:rgb(180,180,190);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 8.25M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15.75M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 8.25M20.25 20.25h-4.5m4.5 0v-4.5m0 4.5L15 15.75"/></svg>
+        </button>
+        <button style="width:36px;height:36px;border-radius:8px;border:1px solid rgba(44,44,52,0.6);background:rgba(24,24,30,0.4);color:rgb(180,180,190);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px">
+          ☀
+        </button>
+      </div>
+      <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center">
+        <div style="font-size:clamp(2rem,6vw,3.5rem);color:rgb(250,250,250);font-family:serif;margin-bottom:6px">寰宇沙盒</div>
+        <div style="font-size:10px;color:rgba(110,110,118,0.8);letter-spacing:0.3em">UNIVERSAL SANDBOX</div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">浅色 · 方案 A</div>
+    <div class="mockup-body" style="background:#F8F8F6;padding:24px 16px;min-height:300px;position:relative;border-radius:8px">
+      <div style="position:absolute;top:16px;right:16px;display:flex;gap:4px">
+        <button style="width:36px;height:36px;border-radius:8px;border:1px solid rgba(212,212,220,0.6);background:rgba(255,255,255,0.4);color:rgb(100,100,112);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 8.25M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15.75M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 8.25M20.25 20.25h-4.5m4.5 0v-4.5m0 4.5L15 15.75"/></svg>
+        </button>
+        <button style="width:36px;height:36px;border-radius:8px;border:1px solid rgba(212,212,220,0.6);background:rgba(255,255,255,0.4);color:rgb(100,100,112);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px">
+          ☀
+        </button>
+      </div>
+      <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center">
+        <div style="font-size:clamp(2rem,6vw,3.5rem);color:rgb(24,24,28);font-family:serif;margin-bottom:6px">寰宇沙盒</div>
+        <div style="font-size:10px;color:rgba(130,130,140,0.8);letter-spacing:0.3em">UNIVERSAL SANDBOX</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>方案 B：极简透明图标</h3>
+  <p class="subtitle">去掉边框和背景，仅保留图标。默认半透明融入背景，hover 时显现边框和背景。最大程度弱化存在感。</p>
+</div>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">深色 · 方案 B（左侧按钮 hover 中）</div>
+    <div class="mockup-body" style="background:#0E0E12;padding:24px 16px;min-height:300px;position:relative;border-radius:8px">
+      <div style="position:absolute;top:16px;right:16px;display:flex;gap:6px">
+        <button style="width:36px;height:36px;border-radius:6px;border:1px solid rgba(140,135,150,0.4);background:rgba(24,24,30,0.6);color:rgb(200,195,210);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 8.25M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15.75M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 8.25M20.25 20.25h-4.5m4.5 0v-4.5m0 4.5L15 15.75"/></svg>
+        </button>
+        <button style="width:36px;height:36px;border-radius:6px;border:none;background:transparent;color:rgba(180,180,190,0.35);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px">
+          ☀
+        </button>
+      </div>
+      <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center">
+        <div style="font-size:clamp(2rem,6vw,3.5rem);color:rgb(250,250,250);font-family:serif;margin-bottom:6px">寰宇沙盒</div>
+        <div style="font-size:10px;color:rgba(110,110,118,0.8);letter-spacing:0.3em">UNIVERSAL SANDBOX</div>
+      </div>
+      <div style="position:absolute;top:24px;right:64px;color:rgba(140,135,150,0.5);font-size:9px;font-family:mono;text-align:right;line-height:1.4">
+        hover 显现<br/>默认透明
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">浅色 · 方案 B</div>
+    <div class="mockup-body" style="background:#F8F8F6;padding:24px 16px;min-height:300px;position:relative;border-radius:8px">
+      <div style="position:absolute;top:16px;right:16px;display:flex;gap:6px">
+        <button style="width:36px;height:36px;border-radius:6px;border:none;background:transparent;color:rgba(75,75,88,0.25);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 8.25M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15.75M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 8.25M20.25 20.25h-4.5m4.5 0v-4.5m0 4.5L15 15.75"/></svg>
+        </button>
+        <button style="width:36px;height:36px;border-radius:6px;border:none;background:transparent;color:rgba(75,75,88,0.25);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px">
+          ☀
+        </button>
+      </div>
+      <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center">
+        <div style="font-size:clamp(2rem,6vw,3.5rem);color:rgb(24,24,28);font-family:serif;margin-bottom:6px">寰宇沙盒</div>
+        <div style="font-size:10px;color:rgba(130,130,140,0.8);letter-spacing:0.3em">UNIVERSAL SANDBOX</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>方案 C：胶囊组合</h3>
+  <p class="subtitle">两个按钮收纳进同一个半透明胶囊形容器，视觉上合并为「一个控制组」，不分散注意力。</p>
+</div>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">深色 · 方案 C</div>
+    <div class="mockup-body" style="background:#0E0E12;padding:24px 16px;min-height:300px;position:relative;border-radius:8px">
+      <div style="position:absolute;top:16px;right:16px;display:flex;border-radius:24px;border:1px solid rgba(44,44,52,0.5);background:rgba(24,24,30,0.3);padding:3px;gap:1px">
+        <button style="width:32px;height:32px;border-radius:22px;border:none;background:transparent;color:rgb(180,180,190);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 8.25M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15.75M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 8.25M20.25 20.25h-4.5m4.5 0v-4.5m0 4.5L15 15.75"/></svg>
+        </button>
+        <div style="width:1px;background:rgba(44,44,52,0.5);margin:4px 0"></div>
+        <button style="width:32px;height:32px;border-radius:22px;border:none;background:transparent;color:rgb(180,180,190);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px">
+          ☀
+        </button>
+      </div>
+      <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center">
+        <div style="font-size:clamp(2rem,6vw,3.5rem);color:rgb(250,250,250);font-family:serif;margin-bottom:6px">寰宇沙盒</div>
+        <div style="font-size:10px;color:rgba(110,110,118,0.8);letter-spacing:0.3em">UNIVERSAL SANDBOX</div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">浅色 · 方案 C</div>
+    <div class="mockup-body" style="background:#F8F8F6;padding:24px 16px;min-height:300px;position:relative;border-radius:8px">
+      <div style="position:absolute;top:16px;right:16px;display:flex;border-radius:24px;border:1px solid rgba(212,212,220,0.5);background:rgba(255,255,255,0.3);padding:3px;gap:1px">
+        <button style="width:32px;height:32px;border-radius:22px;border:none;background:transparent;color:rgb(100,100,112);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 8.25M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15.75M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 8.25M20.25 20.25h-4.5m4.5 0v-4.5m0 4.5L15 15.75"/></svg>
+        </button>
+        <div style="width:1px;background:rgba(212,212,220,0.4);margin:4px 0"></div>
+        <button style="width:32px;height:32px;border-radius:22px;border:none;background:transparent;color:rgb(100,100,112);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px">
+          ☀
+        </button>
+      </div>
+      <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center">
+        <div style="font-size:clamp(2rem,6vw,3.5rem);color:rgb(24,24,28);font-family:serif;margin-bottom:6px">寰宇沙盒</div>
+        <div style="font-size:10px;color:rgba(130,130,140,0.8);letter-spacing:0.3em">UNIVERSAL SANDBOX</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>我的推荐：方案 A（统一图标组）</h3>
+  <p class="subtitle">
+    <strong>理由</strong>：改动最小，效果最直接。两个 36×36 等大方块间距 4px，形同一体。<br/>
+    方案 B 过于低调可能找不到按钮，方案 C 的胶囊分隔线在极简风格下略显多余。
+  </p>
+</div>

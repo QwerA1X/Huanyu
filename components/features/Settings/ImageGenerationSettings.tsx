@@ -115,7 +115,7 @@ const 图片后端需要鉴权 = (backend: 功能模型占位配置结构['文�
 const ComfyUI工作流占位提示 = '__PROMPT__ / {{prompt}}，__NEGATIVE_PROMPT__ / {{negative_prompt}}，__WIDTH__ / {{width}}，__HEIGHT__ / {{height}}，__STEPS__ / {{steps}}，__CFG__ / {{cfg}}，__CFG_RESCALE__ / {{cfg_rescale}}，__SAMPLER__ / {{sampler}}，__SCHEDULER__ / {{scheduler}}，__SEED__ / {{seed}}，__SMEA__ / {{smea}}，__SMEA_DYN__ / {{smea_dyn}}';
 
 const 页面容器样式 = 'rounded-2xl border border-fuchsia-500/20 bg-ui-base/25 p-5 space-y-5';
-const 卡片样式 = 'rounded-xl border border-white/10 bg-ui-base/20 p-4 space-y-4';
+const 卡片样式 = 'rounded-xl border border-ui-border/40 bg-ui-base/20 p-4 space-y-4';
 const 标签样式 = 'text-sm font-bold text-fuchsia-200';
 const 生成预设ID = (prefix: string) => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 const 创建空画师串预设 = (scope: 画师串适用页签): 画师串预设结构 => {
@@ -624,7 +624,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                 </div>
                 <div className="rounded-xl border border-emerald-500/20 bg-emerald-950/10 p-4">
                     <div className="text-base font-bold text-emerald-200">当前后端</div>
-                    <div className="mt-2 text-xl font-sans text-white">{文生图后端选项.find((item) => item.value === 当前后端)?.label || '未选择'}</div>
+                    <div className="mt-2 text-xl font-sans text-ui-text">{文生图后端选项.find((item) => item.value === 当前后端)?.label || '未选择'}</div>
                 </div>
             </div>
 
@@ -643,7 +643,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(value) => handleBackendChange(value as 功能模型占位配置结构['文生图后端类型'])}
                                                    />
                     </div>
-                    <div className="rounded-xl border border-fuchsia-500/20 bg-fuchsia-950/10 px-4 py-3 text-sm text-white">{文生图后端选项.find((item) => item.value === 当前后端)?.label}</div>
+                    <div className="rounded-xl border border-fuchsia-500/20 bg-fuchsia-950/10 px-4 py-3 text-sm text-ui-text">{文生图后端选项.find((item) => item.value === 当前后端)?.label}</div>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
@@ -660,7 +660,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     : 当前后端 === 'comfyui'
                                         ? '例如：http://127.0.0.1:8188'
                                         : 'https://api.openai.com/v1'}
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-fuchsia-400"
                         />
                     </div>
                     <div className="space-y-2">
@@ -674,7 +674,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 : 当前后端 === 'sd_webui' || 当前后端 === 'comfyui'
                                     ? '可留空；默认不会发送 Authorization'
                                     : '留空则回退当前接口配置'}
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-fuchsia-400"
                         />
                     </div>
                 </div>
@@ -713,7 +713,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             value={form.功能模型占位.文生图模型使用模型}
                             onChange={(e) => updatePlaceholder('文生图模型使用模型', e.target.value)}
                             placeholder="例如：gpt-image-1 / nai-diffusion-4-5-full"
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-fuchsia-400"
                         />
                     </>
                 ) : (
@@ -733,7 +733,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(value) => updatePlaceholder('文生图接口路径模式', value as 功能模型占位配置结构['文生图接口路径模式'])}
                                                    />
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-ui-base/20 px-4 py-3 text-sm text-white">{activeConfig?.名称 || '未选择接口配置'}</div>
+                    <div className="rounded-xl border border-ui-border/40 bg-ui-base/20 px-4 py-3 text-sm text-ui-text">{activeConfig?.名称 || '未选择接口配置'}</div>
                 </div>
 
                 {form.功能模型占位.文生图接口路径模式 === 'preset' ? (
@@ -759,7 +759,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     : 当前后端 === 'comfyui'
                                         ? '/prompt'
                                         : '/v1/images/generations'}
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-fuchsia-400"
                         />
                     </div>
                 )}
@@ -828,7 +828,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 value={form.功能模型占位.NovelAI步数}
                                 onChange={(e) => updatePlaceholder('NovelAI步数', Math.max(1, Math.min(50, Number(e.target.value) || 28)))}
                                 disabled={!form.功能模型占位.NovelAI启用自定义参数}
-                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
                             />
                         </div>
                     </div>
@@ -841,7 +841,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             rows={6}
                             disabled={!form.功能模型占位.NovelAI启用自定义参数}
                             placeholder="例如：lowres, bad anatomy, text, watermark"
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-emerald-400 resize-y disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-emerald-400 resize-y disabled:cursor-not-allowed disabled:opacity-50"
                         />
                     </div>
                 </div>
@@ -856,7 +856,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(e) => updatePlaceholder('ComfyUI工作流JSON', e.target.value)}
                             rows={14}
                             placeholder={'粘贴从 ComfyUI 导出的 API workflow JSON。\n可用占位符：__PROMPT__、__NEGATIVE_PROMPT__、__WIDTH__、__HEIGHT__'}
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 font-mono text-white outline-none transition-all focus:border-fuchsia-400 resize-y"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 font-mono text-ui-text outline-none transition-all focus:border-fuchsia-400 resize-y"
                         />
                     </div>
                     <div className="rounded-xl border border-sky-500/20 bg-sky-950/10 px-4 py-3 text-xs leading-6 text-sky-100">
@@ -916,7 +916,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(e) => updatePlaceholder('词组转化器API地址', e.target.value)}
                             placeholder="留空则沿用主剧情接口"
                             disabled={!form.功能模型占位.词组转化器启用独立模型}
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
                         />
                     </div>
                     <div className="space-y-2">
@@ -927,7 +927,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(e) => updatePlaceholder('词组转化器API密钥', e.target.value)}
                             placeholder="留空则沿用主剧情 API Key"
                             disabled={!form.功能模型占位.词组转化器启用独立模型}
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
                         />
                     </div>
                 </div>
@@ -960,7 +960,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                         value={form.功能模型占位.词组转化器使用模型}
                         onChange={(e) => updatePlaceholder('词组转化器使用模型', e.target.value)}
                         placeholder="例如：gpt-4o-mini / gemini-2.5-flash"
-                        className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-cyan-400"
+                        className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-cyan-400"
                     />
                 )}
             </div>
@@ -986,7 +986,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(e) => updatePlaceholder('PNG提炼API地址', e.target.value)}
                             placeholder="例如：https://api.openai.com/v1"
                             disabled={!form.功能模型占位.PNG提炼启用独立模型}
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
                         />
                     </div>
                     <div className="space-y-2">
@@ -997,7 +997,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             onChange={(e) => updatePlaceholder('PNG提炼API密钥', e.target.value)}
                             placeholder="留空则沿用主剧情 API Key"
                             disabled={!form.功能模型占位.PNG提炼启用独立模型}
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
                         />
                     </div>
                 </div>
@@ -1029,7 +1029,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     onChange={(e) => updatePlaceholder('PNG提炼使用模型', e.target.value)}
                     placeholder="例如：gpt-4o-mini / gemini-2.5-flash"
                     disabled={!form.功能模型占位.PNG提炼启用独立模型}
-                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
                 />
             </div>
 
@@ -1044,8 +1044,8 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     <div className="flex flex-wrap gap-2">
                         <button type="button" onClick={handleAddArtistPreset} className="rounded-lg border border-fuchsia-500/30 bg-fuchsia-950/20 px-3 py-2 text-xs text-fuchsia-100">新增</button>
                         <button type="button" onClick={handleDeleteArtistPreset} disabled={!selectedArtistPreset} className="rounded-lg border border-red-500/30 bg-red-950/20 px-3 py-2 text-xs text-red-200 disabled:opacity-40">删除</button>
-                        <button type="button" onClick={handleExportArtistPresets} className="rounded-lg border border-white/10 bg-ui-base/30 px-3 py-2 text-xs text-white">导出</button>
-                        <button type="button" onClick={() => artistImportRef.current?.click()} className="rounded-lg border border-white/10 bg-ui-base/30 px-3 py-2 text-xs text-white">导入</button>
+                        <button type="button" onClick={handleExportArtistPresets} className="rounded-lg border border-ui-border/40 bg-ui-base/30 px-3 py-2 text-xs text-ui-text">导出</button>
+                        <button type="button" onClick={() => artistImportRef.current?.click()} className="rounded-lg border border-ui-border/40 bg-ui-base/30 px-3 py-2 text-xs text-ui-text">导入</button>
                         <input ref={artistImportRef} type="file" accept="application/json" onChange={handleImportArtistPresets} className="hidden" />
                     </div>
                 </div>
@@ -1093,7 +1093,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 type="text"
                                 value={selectedArtistPreset.名称}
                                 onChange={(e) => updateArtistPreset(selectedArtistPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))}
-                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-fuchsia-400"
                             />
                         </div>
                         <div className="space-y-2">
@@ -1102,7 +1102,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 value={selectedArtistPreset.正面提示词}
                                 onChange={(e) => updateArtistPreset(selectedArtistPreset.id, (preset) => ({ ...preset, 正面提示词: e.target.value, updatedAt: Date.now() }))}
                                 rows={5}
-                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400 resize-y"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-fuchsia-400 resize-y"
                             />
                         </div>
                         <div className="space-y-2">
@@ -1111,12 +1111,12 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 value={selectedArtistPreset.负面提示词}
                                 onChange={(e) => updateArtistPreset(selectedArtistPreset.id, (preset) => ({ ...preset, 负面提示词: e.target.value, updatedAt: Date.now() }))}
                                 rows={4}
-                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-fuchsia-400 resize-y"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-fuchsia-400 resize-y"
                             />
                         </div>
                     </div>
                 ) : (
-                    <div className="rounded-xl border border-dashed border-white/10 bg-ui-base/20 p-4 text-sm text-ui-text-muted">当前范围还没有预设。</div>
+                    <div className="rounded-xl border border-dashed border-ui-border/40 bg-ui-base/20 p-4 text-sm text-ui-text-muted">当前范围还没有预设。</div>
                 )}
             </div>
 
@@ -1126,8 +1126,8 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     <div className="flex flex-wrap gap-2">
                         <button type="button" onClick={handleAddTransformerPreset} className="rounded-lg border border-cyan-500/30 bg-cyan-950/20 px-3 py-2 text-xs text-cyan-100">新增</button>
                         <button type="button" onClick={handleDeleteTransformerPreset} disabled={!selectedTransformerPreset} className="rounded-lg border border-red-500/30 bg-red-950/20 px-3 py-2 text-xs text-red-200 disabled:opacity-40">删除</button>
-                        <button type="button" onClick={handleExportTransformerPresets} className="rounded-lg border border-white/10 bg-ui-base/30 px-3 py-2 text-xs text-white">导出</button>
-                        <button type="button" onClick={() => transformerImportRef.current?.click()} className="rounded-lg border border-white/10 bg-ui-base/30 px-3 py-2 text-xs text-white">导入</button>
+                        <button type="button" onClick={handleExportTransformerPresets} className="rounded-lg border border-ui-border/40 bg-ui-base/30 px-3 py-2 text-xs text-ui-text">导出</button>
+                        <button type="button" onClick={() => transformerImportRef.current?.click()} className="rounded-lg border border-ui-border/40 bg-ui-base/30 px-3 py-2 text-xs text-ui-text">导入</button>
                         <input ref={transformerImportRef} type="file" accept="application/json" onChange={handleImportTransformerPresets} className="hidden" />
                     </div>
                 </div>
@@ -1164,7 +1164,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 type="text"
                                 value={selectedTransformerPreset.名称}
                                 onChange={(e) => updateTransformerPreset(selectedTransformerPreset.id, (preset) => ({ ...preset, 名称: e.target.value, updatedAt: Date.now() }))}
-                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-cyan-400"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-cyan-400"
                             />
                         </div>
                         <div className="space-y-2">
@@ -1173,12 +1173,12 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 value={selectedTransformerPreset.提示词}
                                 onChange={(e) => updateTransformerPreset(selectedTransformerPreset.id, (preset) => ({ ...preset, 提示词: e.target.value, updatedAt: Date.now() }))}
                                 rows={10}
-                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-cyan-400 resize-y min-h-[220px]"
+                                className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-cyan-400 resize-y min-h-[220px]"
                             />
                         </div>
                     </div>
                 ) : (
-                    <div className="rounded-xl border border-dashed border-white/10 bg-ui-base/20 p-4 text-sm text-ui-text-muted">当前类型还没有预设。</div>
+                    <div className="rounded-xl border border-dashed border-ui-border/40 bg-ui-base/20 p-4 text-sm text-ui-text-muted">当前类型还没有预设。</div>
                 )}
             </div>
         </div>
@@ -1256,7 +1256,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                                     : 当前场景后端 === 'comfyui'
                                                         ? '例如：http://127.0.0.1:8188'
                                                         : 'https://api.openai.com/v1'}
-                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-sky-400"
+                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-sky-400"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -1270,7 +1270,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                                 : 当前场景后端 === 当前后端
                                                     ? (当前场景后端 === 'novelai' ? '留空则沿用主文生图 Token' : '留空则沿用主文生图 API Key')
                                                     : (当前场景后端 === 'novelai' ? '当前后端不同，建议填写独立 Token' : '当前后端不同，建议填写独立 API Key')}
-                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-sky-400"
+                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-sky-400"
                                         />
                                     </div>
                                 </div>
@@ -1303,7 +1303,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                             value={form.功能模型占位.场景生图模型使用模型}
                                             onChange={(e) => updatePlaceholder('场景生图模型使用模型', e.target.value)}
                                             placeholder="例如：nai-diffusion-4-5-full / gpt-image-1"
-                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-sky-400"
+                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-sky-400"
                                         />
                                     </>
                                 ) : (
@@ -1320,7 +1320,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                                             onChange={(e) => updatePlaceholder('场景ComfyUI工作流JSON', e.target.value)}
                                             rows={12}
                                             placeholder={'可留空以沿用主文生图 ComfyUI workflow。\n可用占位符：__PROMPT__、__NEGATIVE_PROMPT__、__WIDTH__、__HEIGHT__'}
-                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 font-mono text-white outline-none transition-all focus:border-sky-400 resize-y"
+                                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 font-mono text-ui-text outline-none transition-all focus:border-sky-400 resize-y"
                                         />
                                         <div className="rounded-xl border border-sky-500/20 bg-sky-950/10 px-4 py-3 text-xs leading-6 text-sky-100">
                                             场景独立接口使用原生 ComfyUI workflow；留空时，如果与主文生图后端同为 ComfyUI，会自动沿用主 workflow。
@@ -1385,7 +1385,7 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             value={safeSceneResolution}
                             onChange={(e) => updatePlaceholder('自动场景生图分辨率', e.target.value)}
                             placeholder="例如：1280x720"
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-sky-400"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-sky-400"
                         />
                         <div className="text-xs text-sky-200/70">格式：宽x高（如 1280x720）</div>
                     </div>
@@ -1450,9 +1450,9 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                     <div>
                         <h3 className="text-2xl font-bold font-sans text-fuchsia-200">文生图设置</h3>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-ui-base/25 px-4 py-3 text-right">
+                    <div className="rounded-xl border border-ui-border/40 bg-ui-base/25 px-4 py-3 text-right">
                         <div className="text-sm text-ui-text-muted">当前后端</div>
-                        <div className="mt-1 text-base text-white">{文生图后端选项.find((item) => item.value === 当前后端)?.label || '未选择'}</div>
+                        <div className="mt-1 text-base text-ui-text">{文生图后端选项.find((item) => item.value === 当前后端)?.label || '未选择'}</div>
                     </div>
                 </div>
 
@@ -1463,8 +1463,8 @@ const ImageGenerationSettings: React.FC<Props> = ({ settings, onSave }) => {
                             type="button"
                             onClick={() => setActivePage(item.value)}
                             className={`rounded-xl border px-4 py-3 text-left transition-all ${activePage === item.value
-                                ? 'border-fuchsia-400 bg-fuchsia-500/15 text-white shadow-[0_0_0_1px_rgba(217,70,239,0.25)]'
-                                : 'border-white/10 bg-ui-base/20 text-ui-text-secondary hover:border-fuchsia-500/40 hover:text-white'
+                                ? 'border-fuchsia-400 bg-fuchsia-500/15 text-ui-text bg-ui-elevated'
+                                : 'border-ui-border/40 bg-ui-base/20 text-ui-text-secondary hover:border-fuchsia-500/40 hover:text-ui-text'
                                 }`}
                         >
                             <div className="text-sm font-semibold">{item.label}</div>

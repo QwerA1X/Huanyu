@@ -411,7 +411,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
             </div>
 
             {form.configs.length === 0 ? (
-                <div className="rounded-md border border-dashed border-gray-700 bg-ui-base/20 p-6 text-center text-ui-text-muted">
+                <div className="rounded-md border border-dashed border-ui-border bg-ui-base/20 p-6 text-center text-ui-text-muted">
                     还没有任何接口配置，请先点击上方“新建配置”。
                 </div>
             ) : (
@@ -428,7 +428,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 className={`w-full rounded-md border px-3 py-2 text-left transition-colors ${
                                     activeConfig?.id === cfg.id
                                         ? 'border-ui-accent bg-ui-accent/10 text-ui-accent'
-                                        : 'border-gray-700 bg-ui-base/40 text-ui-text-secondary hover:border-gray-500'
+                                        : 'border-ui-border bg-ui-base/40 text-ui-text-secondary hover:border-ui-border'
                                 }`}
                             >
                                 <div className="truncate font-bold">{cfg.名称 || '未命名配置'}</div>
@@ -447,7 +447,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         value={activeConfig.名称}
                                         onChange={(e) => updateActiveConfig({ 名称: e.target.value })}
                                         placeholder="例如：主线生成配置"
-                                        className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
+                                        className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-ui-accent"
                                     />
                                 </div>
                                 <div className="space-y-2">
@@ -456,7 +456,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         type="text"
                                         value={供应商标签[activeConfig.供应商]}
                                         disabled
-                                        className="w-full rounded-md border border-gray-700 bg-ui-base/40 p-3 text-ui-text-muted"
+                                        className="w-full rounded-md border border-ui-border bg-ui-base/40 p-3 text-ui-text-muted"
                                     />
                                 </div>
                             </div>
@@ -468,7 +468,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     value={activeConfig.baseUrl}
                                     onChange={(e) => updateActiveConfig({ baseUrl: e.target.value })}
                                     placeholder="https://api.openai.com/v1"
-                                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
+                                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-ui-accent"
                                 />
                             </div>
 
@@ -479,7 +479,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                     value={activeConfig.apiKey}
                                     onChange={(e) => updateActiveConfig({ apiKey: e.target.value })}
                                     placeholder="sk-..."
-                                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
+                                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-ui-accent"
                                 />
                             </div>
 
@@ -504,7 +504,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                                 className={`rounded-md border px-3 py-2 text-xs transition-colors ${
                                                     selected
                                                         ? 'border-ui-accent bg-ui-accent/15 text-ui-accent'
-                                                        : 'border-gray-700 bg-ui-base/40 text-ui-text-secondary hover:border-gray-500'
+                                                        : 'border-ui-border bg-ui-base/40 text-ui-text-secondary hover:border-ui-border'
                                                 }`}
                                             >
                                                 {preset.label}
@@ -533,7 +533,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                             });
                                         }}
                                         placeholder="输入自定义最大输出 Token"
-                                        className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
+                                        className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-ui-accent"
                                     />
                                 )}
 
@@ -563,7 +563,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         });
                                     }}
                                     placeholder="留空按场景默认（主剧情0.7/世界0.8/回忆0.2）"
-                                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
+                                    className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-ui-accent"
                                 />
                                 <div className="text-[11px] text-ui-text-muted">OpenAI/Gemini/DeepSeek 范围 0-2；Claude 范围 0-1（超过 1 会自动按 1 发送）。</div>
                             </div>
@@ -596,7 +596,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                     <div className="text-[11px] text-ui-text-muted">这里只有主剧情模型。剧情回忆、变量生成、世界演变、文生图等功能模型请到各自独立页面设置。</div>
                 </div>
 
-                <div className="space-y-3 rounded-md border border-gray-700/70 bg-ui-base/40 p-3">
+                <div className="space-y-3 rounded-md border border-ui-border/70 bg-ui-base/40 p-3">
                     <div className="flex items-center justify-between gap-3">
                         <label className="text-sm font-bold text-ui-info">主剧情使用模型（必选）</label>
                         <Button
@@ -658,7 +658,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                                 }
                             }}
                             placeholder="可直接手动输入模型名称"
-                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-white outline-none transition-all focus:border-ui-accent"
+                            className="w-full rounded-md border-2 border-transparent bg-ui-base/50 p-3 text-ui-text outline-none transition-all focus:border-ui-accent"
                         />
                     </div>
 
@@ -687,7 +687,7 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                     onClick={() => setTestResultModal((prev) => ({ ...prev, open: false }))}
                 >
                     <div
-                        className="w-full max-w-3xl rounded-lg border border-ui-accent/30 bg-ui-base/90 p-5 shadow-[0_0_30px_rgba(0,0,0,0.8)]"
+                        className="w-full max-w-3xl rounded-lg border border-ui-accent/30 bg-ui-base/90 p-5 bg-ui-elevated"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="mb-4 flex items-center justify-between gap-4">
@@ -697,13 +697,13 @@ const ApiSettings: React.FC<Props> = ({ settings, onSave }) => {
                             <button
                                 type="button"
                                 onClick={() => setTestResultModal((prev) => ({ ...prev, open: false }))}
-                                className="text-ui-text-muted transition-colors hover:text-white"
+                                className="text-ui-text-muted transition-colors hover:text-ui-text"
                                 aria-label="关闭测试结果"
                             >
                                 ✕
                             </button>
                         </div>
-                        <div className="max-h-[60vh] overflow-y-auto rounded-md border border-gray-700/80 bg-ui-base/60 p-3 text-xs whitespace-pre-wrap text-gray-200 custom-scrollbar">
+                        <div className="max-h-[60vh] overflow-y-auto rounded-md border border-ui-border/80 bg-ui-base/60 p-3 text-xs whitespace-pre-wrap text-ui-text custom-scrollbar">
                             {testResultModal.content}
                         </div>
                         <div className="flex justify-end pt-4">

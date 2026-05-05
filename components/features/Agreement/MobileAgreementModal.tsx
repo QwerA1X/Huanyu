@@ -59,7 +59,7 @@ const MobileAgreementModal: React.FC<Props> = ({ agreements, onClose, onDeleteAg
 
     return (
         <div className="fixed inset-0 bg-ui-base/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[640px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[640px] h-[86vh] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 <div className="h-12 shrink-0 border-b border-ui-border/60 bg-ui-base/40 flex items-center justify-between px-4">
                     <div>
                         <div className="text-ui-accent font-sans font-bold text-base tracking-[0.2em]">君子之约</div>
@@ -105,17 +105,17 @@ const MobileAgreementModal: React.FC<Props> = ({ agreements, onClose, onDeleteAg
                             <div className="grid grid-cols-2 gap-2 text-[10px] text-ui-text-muted">
                                 <div className="rounded-lg border border-ui-border bg-ui-base/30 px-3 py-2">
                                     约定地点
-                                    <div className="mt-1 text-gray-200">{currentItem.约定地点 || '未定'}</div>
+                                    <div className="mt-1 text-ui-text">{currentItem.约定地点 || '未定'}</div>
                                 </div>
                                 <div className="rounded-lg border border-ui-border bg-ui-base/30 px-3 py-2">
                                     约定时间
-                                    <div className="mt-1 text-gray-200">{currentItem.约定时间 || '未定'}</div>
+                                    <div className="mt-1 text-ui-text">{currentItem.约定时间 || '未定'}</div>
                                 </div>
                             </div>
 
                             <div className="rounded-xl border border-ui-accent/20 bg-ui-accent/5 p-4">
                                 <div className="text-[10px] text-ui-accent/70 tracking-[0.3em] mb-2">誓言内容</div>
-                                <div className="text-sm text-gray-200 font-sans leading-relaxed">“{currentItem.誓言内容 || '暂无誓辞。'}”</div>
+                                <div className="text-sm text-ui-text font-sans leading-relaxed">“{currentItem.誓言内容 || '暂无誓辞。'}”</div>
                             </div>
 
                             {currentItem.背景故事 && (
@@ -157,7 +157,7 @@ const MobileAgreementModal: React.FC<Props> = ({ agreements, onClose, onDeleteAg
                                     >
                                         <div className="flex items-start justify-between gap-2">
                                             <div className="min-w-0">
-                                                <div className={`font-sans text-sm font-bold truncate ${selected ? 'text-ui-accent' : 'text-gray-200'}`}>
+                                                <div className={`font-sans text-sm font-bold truncate ${selected ? 'text-ui-accent' : 'text-ui-text'}`}>
                                                     {item.标题 || `约定 ${idx + 1}`}
                                                 </div>
                                                 <div className="text-[10px] text-ui-text-muted mt-1 truncate">

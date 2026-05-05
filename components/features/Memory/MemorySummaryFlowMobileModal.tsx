@@ -74,7 +74,7 @@ const MemorySummaryFlowMobileModal: React.FC<Props> = ({
                     </div>
 
                     {stage === 'remind' && (
-                        <div className="rounded-lg border border-ui-info/30 bg-ui-info/5 p-3 text-sm text-gray-200 leading-relaxed">
+                        <div className="rounded-lg border border-ui-info/30 bg-ui-info/5 p-3 text-sm text-ui-text leading-relaxed">
                             检测到记忆达到压缩阈值，需要先执行总结，再写入下一层记忆。
                         </div>
                     )}
@@ -97,7 +97,7 @@ const MemorySummaryFlowMobileModal: React.FC<Props> = ({
                             <textarea
                                 value={draft}
                                 onChange={(e) => onDraftChange(e.target.value)}
-                                className="w-full h-[46vh] bg-ui-base/70 border border-gray-700 rounded-lg p-3 text-[11px] text-gray-200 leading-relaxed font-mono resize-none outline-none focus:border-ui-accent/50 no-scrollbar"
+                                className="w-full h-[46vh] bg-ui-base/70 border border-gray-700 rounded-lg p-3 text-[11px] text-ui-text leading-relaxed font-mono resize-none outline-none focus:border-ui-accent/50 no-scrollbar"
                                 placeholder="这里是总结结果。你可以直接修改，然后点击“确认写入”。"
                             />
                             {!draft.trim() && !error && (

@@ -196,7 +196,7 @@ const MobileSettingsModal: React.FC<Props> = ({
 
     return (
         <div className="fixed inset-0 bg-ui-base/90 backdrop-blur-sm z-[220] flex items-center justify-center p-0 sm:p-4 md:hidden animate-fadeIn">
-            <div className="w-full h-full sm:h-[90vh] bg-[#0b0b0c]/95 border-0 sm:border border-ui-accent/30 rounded-none sm:rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.9)] flex flex-col">
+            <div className="w-full h-full sm:h-[90vh] bg-[#0b0b0c]/95 border-0 sm:border border-ui-accent/30 rounded-none sm:rounded-2xl overflow-hidden flex flex-col bg-ui-elevated">
                 <div className="shrink-0 px-4 py-3 border-b border-ui-border/70 bg-ui-base/35">
                     <div className="flex items-center justify-between">
                         <div>
@@ -214,7 +214,7 @@ const MobileSettingsModal: React.FC<Props> = ({
                             )}
                             <button
                                 onClick={onClose}
-                                className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-700 bg-ui-base/50 text-ui-text-secondary"
+                                className="w-8 h-8 flex items-center justify-center rounded-full border border-ui-border bg-ui-base/50 text-ui-text-secondary"
                                 title="关闭"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">

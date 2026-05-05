@@ -26,12 +26,12 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
     );
 
     const StatBox: React.FC<{ label: string; value: string | number; sub?: string; icon?: React.ReactNode }> = ({ label, value, sub, icon }) => (
-        <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-accent/10 p-3 rounded-xl flex flex-col items-center justify-center min-w-[90px] shadow-inner hover:border-ui-accent/30 transition-colors group">
+        <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-accent/10 p-3 rounded-xl flex flex-col items-center justify-center min-w-[90px] hover:border-ui-accent/30 transition-colors group bg-ui-elevated">
             <div className="flex items-center gap-1.5 mb-1.5">
                 {icon && <span className="text-ui-accent/50 opacity-70 group-hover:opacity-100 transition-opacity">{icon}</span>}
                 <span className="text-[10px] text-gray-500 uppercase tracking-widest font-sans">{label}</span>
             </div>
-            <span className="font-mono text-xl text-ui-accent font-bold drop-shadow-[0_0_5px_rgba(212,175,55,0.3)]">{value}</span>
+            <span className="font-mono text-xl text-ui-accent font-bold">{value}</span>
             {sub && <span className="text-[9px] text-gray-400 mt-1 bg-black/40 px-2 py-0.5 rounded-full border border-gray-800">{sub}</span>}
         </div>
     );
@@ -50,7 +50,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-black/95 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
-            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-ui-accent/20 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-ui-accent/10 relative overflow-hidden">
+            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-ui-accent/20 relative overflow-hidden bg-ui-elevated">
                 
                 {/* 装饰类背景层 */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
@@ -61,8 +61,8 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                 {/* 顶栏 */}
                 <div className="h-14 shrink-0 border-b border-ui-accent/10 bg-gradient-to-r from-black/80 to-black/40 flex items-center justify-between px-6 relative z-50">
                     <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-sm rotate-45 bg-ui-accent animate-pulse shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>
-                        <h3 className="text-ui-accent font-sans font-bold text-xl tracking-[0.4em] drop-shadow-md">
+                        <div className="w-2 h-2 rounded-sm rotate-45 bg-ui-accent animate-pulse border border-ui-border bg-ui-elevated"></div>
+                        <h3 className="text-ui-accent font-sans font-bold text-xl tracking-[0.4em]">
                             武学典籍
                             <span className="text-[10px] text-ui-accent/50 ml-2 font-mono tracking-widest border border-ui-accent/20 px-2 py-0.5 rounded-full">MARTIAL ARTS</span>
                         </h3>
@@ -72,7 +72,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                         <div className="flex flex-wrap bg-black/50 rounded-lg p-1 border border-gray-800 gap-1 scrollbar-none">
                             <button
                                 onClick={() => setActiveFilter('全部')}
-                                className={`px-4 py-1.5 text-xs rounded transition-all font-sans tracking-widest ${activeFilter === '全部' ? 'bg-ui-accent/20 text-ui-accent shadow-sm' : 'text-gray-500 hover:text-gray-300'}`}
+                                className={`px-4 py-1.5 text-xs rounded transition-all font-sans tracking-widest ${activeFilter === '全部' ? 'bg-ui-accent/20 text-ui-accent border border-ui-border' : 'text-gray-500 hover:text-gray-300'}`}
                             >
                                 览尽群书
                             </button>
@@ -80,7 +80,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                 <button
                                     key={cat}
                                     onClick={() => setActiveFilter(cat)}
-                                    className={`px-4 py-1.5 text-xs rounded transition-all font-sans tracking-widest ${activeFilter === cat ? 'bg-ui-accent/20 text-ui-accent shadow-sm' : 'text-gray-500 hover:text-gray-300'}`}
+                                    className={`px-4 py-1.5 text-xs rounded transition-all font-sans tracking-widest ${activeFilter === cat ? 'bg-ui-accent/20 text-ui-accent border border-ui-border' : 'text-gray-500 hover:text-gray-300'}`}
                                 >
                                     {cat}
                                 </button>
@@ -115,19 +115,19 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                         onClick={() => setSelectedId(skill.ID)}
                                         className={`w-full text-left p-4 rounded-xl transition-all relative group overflow-hidden border flex flex-col gap-2 ${
                                             isSelected
-                                                ? `bg-gradient-to-br ${qStyles.bg} bg-opacity-10 border-ui-accent/40 shadow-[0_0_15px_rgba(212,175,55,0.1)]`
+                                                ? `bg-gradient-to-br ${qStyles.bg} bg-opacity-10 border-ui-accent/40 bg-ui-elevated`
                                                 : 'border-ui-accent/5 bg-black/40 hover:border-ui-accent/20 hover:bg-white/5'
                                         }`}
                                     >
-                                        {isSelected && <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>}
+                                        {isSelected && <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent border border-ui-border bg-ui-elevated"></div>}
                                         
                                         <div className="flex justify-between items-start w-full relative z-10">
                                             <div className="flex-1 min-w-0 pr-2">
-                                                <div className={`font-sans text-lg truncate drop-shadow-sm ${getRarityNameClass(skill.品质)} ${isSelected ? 'font-bold' : ''}`}>
+                                                <div className={`font-sans text-lg truncate ${getRarityNameClass(skill.品质)} ${isSelected ? 'font-bold' : ''}`}>
                                                     {skill.名称}
                                                 </div>
                                                 <div className="flex items-center gap-2 mt-1">
-                                                    <span className={`text-[10px] px-1.5 py-0.5 border rounded-sm font-sans tracking-widest shadow-inner bg-black/60 ${qStyles.text} ${qStyles.border}`}>
+                                                    <span className={`text-[10px] px-1.5 py-0.5 border rounded-sm font-sans tracking-widest bg-black/60 bg-ui-elevated ${qStyles.text} ${qStyles.border}`}>
                                                         {skill.品质}
                                                     </span>
                                                     <span className="text-[10px] text-gray-500 font-sans tracking-widest">{skill.类型}</span>
@@ -145,7 +145,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                         <div className="w-full relative z-10 mt-1">
                                             <div className="h-1 bg-black/60 rounded-full border border-white/5 overflow-hidden">
                                                 <div 
-                                                    className={`h-full transition-all duration-500 shadow-[0_0_5px_currentColor] ${isMaxed ? 'bg-ui-accent' : 'bg-ui-accent/60'}`} 
+                                                    className={`h-full transition-all duration-500 border border-ui-border bg-ui-elevated ${isMaxed ? 'bg-ui-accent' : 'bg-ui-accent/60'}`} 
                                                     style={{ width: `${progress}%` }}
                                                 ></div>
                                             </div>
@@ -182,17 +182,17 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                     <div className="absolute -left-4 top-0 bottom-0 w-1 bg-gradient-to-b from-ui-accent/0 via-ui-accent/50 to-ui-accent/0"></div>
                                     <div className="flex-1">
                                         <div className="flex items-center gap-4 mb-4">
-                                            <div className="w-4 h-4 rotate-45 border-2 border-ui-accent/50 flex items-center justify-center bg-black/50 shadow-[0_0_10px_rgba(212,175,55,0.3)]">
+                                            <div className="w-4 h-4 rotate-45 border-2 border-ui-accent/50 flex items-center justify-center bg-black/50 bg-ui-elevated">
                                                 <div className="w-1.5 h-1.5 bg-ui-accent"></div>
                                             </div>
-                                            <h2 className={`text-4xl font-black font-sans tracking-[0.1em] drop-shadow-lg ${getRarityNameClass(currentSkill.品质)}`}>{currentSkill.名称}</h2>
+                                            <h2 className={`text-4xl font-black font-sans tracking-[0.1em] ${getRarityNameClass(currentSkill.品质)}`}>{currentSkill.名称}</h2>
                                         </div>
                                         
                                         <div className="flex items-center gap-3 mb-6">
-                                            <span className={`text-xs px-3 py-1 border rounded-sm font-sans tracking-widest shadow-inner bg-black/60 ${getRarityStyles(currentSkill.品质).text} ${getRarityStyles(currentSkill.品质).border}`}>
+                                            <span className={`text-xs px-3 py-1 border rounded-sm font-sans tracking-widest bg-black/60 bg-ui-elevated ${getRarityStyles(currentSkill.品质).text} ${getRarityStyles(currentSkill.品质).border}`}>
                                                 品质 · {currentSkill.品质}
                                             </span>
-                                            <span className="text-[10px] px-3 py-1.5 bg-gray-900 text-gray-400 rounded-sm border border-gray-700 font-sans tracking-widest shadow-inner">
+                                            <span className="text-[10px] px-3 py-1.5 bg-gray-900 text-gray-400 rounded-sm border border-gray-700 font-sans tracking-widest bg-ui-elevated">
                                                 武学类别 · {currentSkill.类型}
                                             </span>
                                             <div className="flex-1 border-b border-dashed border-ui-accent/20 mx-4"></div>
@@ -201,7 +201,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                             </div>
                                         </div>
 
-                                        <div className="bg-black/30 border-l-4 border-ui-accent/40 p-5 rounded-r-xl shadow-inner relative overflow-hidden">
+                                        <div className="bg-black/30 border-l-4 border-ui-accent/40 p-5 rounded-r-xl relative overflow-hidden bg-ui-elevated">
                                             <svg className="absolute text-ui-accent/5 w-24 h-24 -top-4 -right-4 rotate-12" fill="currentColor" viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm2 2v12h12V6H6zm2 2h8v2H8V8zm0 4h8v2H8v-2z" /></svg>
                                             <p className="text-gray-300 text-base font-sans italic leading-loose tracking-wide">
                                                 “ {currentSkill.描述 || '此功法精妙绝伦，非恒心者不能大成。'} ”
@@ -211,31 +211,31 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                 </div>
 
                                 {/* 功法造诣概览 */}
-                                <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-accent/20 p-6 rounded-2xl shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+                                <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-accent/20 p-6 rounded-2xl bg-ui-elevated">
                                     <div className="flex justify-between items-end mb-4 border-b border-ui-accent/10 pb-4">
                                         <div className="flex items-center gap-3">
-                                            <IconYinYang size={24} className="text-ui-accent drop-shadow-md" />
+                                            <IconYinYang size={24} className="text-ui-accent" />
                                             <div>
                                                 <h4 className="text-ui-accent font-sans font-bold text-lg tracking-widest">修炼造诣</h4>
                                                 <div className="text-[10px] text-gray-500 font-sans mt-1">当前境界：第 {currentSkill.当前重数} 重层级</div>
                                             </div>
                                         </div>
                                         <div className="text-right">
-                                            <span className="text-3xl font-mono text-ui-accent font-bold drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]">{currentSkill.当前熟练度}</span>
+                                            <span className="text-3xl font-mono text-ui-accent font-bold">{currentSkill.当前熟练度}</span>
                                             <span className="text-gray-500 font-mono text-lg ml-2">/ {currentSkill.升级经验}</span>
                                             <div className="text-[10px] text-ui-accent/50 tracking-widest font-sans mt-1 border-t border-ui-accent/10 pt-1">武道熟练度</div>
                                         </div>
                                     </div>
                                     
-                                    <div className="w-full h-3 bg-black/80 rounded-full overflow-hidden border border-white/10 relative shadow-inner mb-6">
+                                    <div className="w-full h-3 bg-black/80 rounded-full overflow-hidden border border-white/10 relative mb-6 bg-ui-elevated">
                                         <div
-                                            className="h-full bg-gradient-to-r from-ui-accent-muted to-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.6)] transition-all duration-1000 ease-out"
+                                            className="h-full bg-gradient-to-r from-ui-accent-muted to-ui-accent transition-all duration-1000 ease-out border border-ui-border bg-ui-elevated"
                                             style={{ width: `${Math.min((currentSkill.当前熟练度 / Math.max(currentSkill.升级经验, 1)) * 100, 100)}%` }}
                                         ></div>
                                     </div>
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                        <div className="flex bg-black/40 border border-ui-accent/10 rounded-xl overflow-hidden shadow-inner">
+                                        <div className="flex bg-black/40 border border-ui-accent/10 rounded-xl overflow-hidden bg-ui-elevated">
                                             <div className="bg-gradient-to-b from-gray-900 to-black p-3 flex flex-col items-center justify-center border-r border-ui-accent/10 shrink-0 w-24">
                                                 <span className="text-gray-500 text-[10px] font-sans tracking-widest mb-1">天资所限</span>
                                                 <IconLock size={14} className="text-ui-accent/60" />
@@ -244,7 +244,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                                 {currentSkill.境界限制 ? currentSkill.境界限制 : <span className="text-gray-600 italic">有教无类，并无门槛</span>}
                                             </div>
                                         </div>
-                                        <div className="flex bg-black/40 border border-ui-accent/10 rounded-xl overflow-hidden shadow-inner">
+                                        <div className="flex bg-black/40 border border-ui-accent/10 rounded-xl overflow-hidden bg-ui-elevated">
                                             <div className="bg-gradient-to-b from-gray-900 to-black p-3 flex flex-col items-center justify-center border-r border-ui-accent/10 shrink-0 w-24">
                                                 <span className="text-gray-500 text-[10px] font-sans tracking-widest mb-1">破境机缘</span>
                                                 <IconSparkles size={14} className="text-ui-accent/60" />
@@ -296,7 +296,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                                 <div className="flex items-center gap-2">
                                                     <span className="text-[10px] text-gray-500 uppercase tracking-widest font-sans">招式范围</span>
                                                 </div>
-                                                <span className="text-gray-300 font-sans text-sm bg-black/50 px-3 py-1 rounded shadow-inner border border-white/5">
+                                                <span className="text-gray-300 font-sans text-sm bg-black/50 px-3 py-1 rounded border border-white/5 bg-ui-elevated">
                                                     {currentSkill.目标类型 || '单体'} · 最多 <span className="text-ui-accent font-mono font-bold mx-1">{currentSkill.最大目标数 || 1}</span> 目标
                                                 </span>
                                             </div>
@@ -315,9 +315,9 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                                 </div>
                                                 <div className="space-y-3">
                                                     {currentSkill.附带效果.map((eff, i) => (
-                                                        <div key={`eff-${i}`} className="bg-gradient-to-r from-cyan-950/20 to-black border border-cyan-900/30 p-4 rounded-xl shadow-inner hover:border-cyan-700/50 transition-colors group">
+                                                        <div key={`eff-${i}`} className="bg-gradient-to-r from-cyan-950/20 to-black border border-cyan-900/30 p-4 rounded-xl hover:border-cyan-700/50 transition-colors group bg-ui-elevated">
                                                             <div className="flex justify-between items-center mb-3">
-                                                                <span className="text-cyan-300 font-sans font-bold text-lg drop-shadow-[0_0_5px_rgba(34,211,238,0.3)]">{eff.名称}</span>
+                                                                <span className="text-cyan-300 font-sans font-bold text-lg">{eff.名称}</span>
                                                                 <span className="text-[10px] text-cyan-200/60 font-mono bg-cyan-950/50 border border-cyan-900/50 px-2 py-0.5 rounded uppercase tracking-widest">
                                                                     触发机率: {eff.触发概率}
                                                                 </span>
@@ -348,14 +348,14 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                                     <span className="w-1 h-3 bg-emerald-600/70 rounded-full"></span>
                                                     <div className="text-sm text-emerald-400/90 font-sans tracking-widest font-bold">潜移默化：被动修正</div>
                                                 </div>
-                                                <div className="bg-gradient-to-br from-black/40 to-black/80 border border-emerald-900/20 p-4 rounded-xl shadow-inner divide-y divide-emerald-900/20">
+                                                <div className="bg-gradient-to-br from-black/40 to-black/80 border border-emerald-900/20 p-4 rounded-xl divide-y divide-emerald-900/20 bg-ui-elevated">
                                                     {currentSkill.被动修正.map((mod, i) => (
                                                         <div key={`mod-${i}`} className="flex justify-between items-center text-sm py-2.5 first:pt-0 last:pb-0 hover:bg-emerald-950/10 px-2 -mx-2 rounded transition-colors group">
                                                             <span className="text-gray-300 font-sans flex items-center gap-2">
                                                                 <span className="w-1 h-1 rounded-full bg-emerald-500/30 group-hover:bg-emerald-500 transition-colors"></span>
                                                                 {mod.属性名}
                                                             </span>
-                                                            <span className="text-emerald-400 font-mono font-bold bg-emerald-950/40 border border-emerald-900/30 px-2 py-0.5 rounded shadow-[0_0_5px_rgba(52,211,153,0.1)]">
+                                                            <span className="text-emerald-400 font-mono font-bold bg-emerald-950/40 border border-emerald-900/30 px-2 py-0.5 rounded bg-ui-elevated">
                                                                 {mod.数值 > 0 ? '+' : ''}{mod.数值}{mod.类型 === '百分比' ? '%' : ''}
                                                             </span>
                                                         </div>
@@ -384,17 +384,17 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                                                     key={`stage-${idx}`}
                                                                     className={`relative p-4 rounded-xl border transition-all duration-300 ${
                                                                         isReached 
-                                                                            ? 'bg-gradient-to-r from-ui-accent/10 to-black/40 border-ui-accent/30 shadow-[0_0_10px_rgba(212,175,55,0.05)]' 
+                                                                            ? 'bg-gradient-to-r from-ui-accent/10 to-black/40 border-ui-accent/30 bg-ui-elevated' 
                                                                             : 'bg-black/60 border-gray-800/50 opacity-60'
                                                                     }`}
                                                                 >
                                                                     {/* Timeline Dot */}
-                                                                    <div className={`absolute -left-[23px] top-5 w-3 h-3 rounded-full border-2 ${isReached ? 'bg-ui-accent border-amber-200 shadow-[0_0_8px_rgba(212,175,55,1)]' : 'bg-gray-800 border-gray-600'}`}></div>
+                                                                    <div className={`absolute -left-[23px] top-5 w-3 h-3 rounded-full border-2 ${isReached ? 'bg-ui-accent border-amber-200 bg-ui-elevated' : 'bg-gray-800 border-gray-600'}`}></div>
                                                                     
                                                                     <div className={`text-[10px] font-sans tracking-widest mb-1.5 ${isReached ? 'text-ui-accent' : 'text-gray-500'}`}>
                                                                         第 {stage.重数} 重境界
                                                                     </div>
-                                                                    <div className={`text-sm font-sans leading-relaxed ${isReached ? 'text-gray-200' : 'text-gray-600'}`}>
+                                                                    <div className={`text-sm font-sans leading-relaxed ${isReached ? 'text-ui-text' : 'text-gray-600'}`}>
                                                                         {stage.描述}
                                                                     </div>
                                                                 </div>
@@ -419,12 +419,12 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                                                 key={`eff-k-${i}`}
                                                                 className={`flex gap-4 p-4 rounded-xl border transition-all duration-300 ${
                                                                     isUnlocked
-                                                                        ? 'bg-gradient-to-br from-purple-900/20 to-black/40 border-purple-900/40 shadow-inner'
+                                                                        ? 'bg-gradient-to-br from-purple-900/20 to-black/40 border-purple-900/40 bg-ui-elevated'
                                                                         : 'bg-black/40 border-gray-800/50 opacity-40 grayscale'
                                                                 }`}
                                                             >
                                                                 <div className={`shrink-0 w-16 flex flex-col items-center justify-center border-r pr-4 ${isUnlocked ? 'border-purple-900/50' : 'border-gray-800'}`}>
-                                                                    <div className={`text-2xl font-mono font-black ${isUnlocked ? 'text-purple-400 drop-shadow-[0_0_5px_rgba(168,85,247,0.5)]' : 'text-gray-600'}`}>{eff.解锁重数}</div>
+                                                                    <div className={`text-2xl font-mono font-black ${isUnlocked ? 'text-purple-400' : 'text-gray-600'}`}>{eff.解锁重数}</div>
                                                                     <div className="text-[9px] font-sans uppercase tracking-widest text-gray-500 mt-1">重解锁</div>
                                                                 </div>
                                                                 <div className={`text-sm font-sans leading-relaxed flex items-center ${isUnlocked ? 'text-purple-100' : 'text-gray-500'}`}>
@@ -440,7 +440,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                         {(currentSkill.大成方向 || currentSkill.圆满效果) && (
                                             <div className="grid grid-cols-1 gap-4 pt-4">
                                                 {currentSkill.大成方向 && (
-                                                    <div className="bg-gradient-to-r from-amber-950/20 to-black border border-amber-900/30 rounded-xl p-4 shadow-inner relative overflow-hidden group hover:border-amber-900/50 transition-colors">
+                                                    <div className="bg-gradient-to-r from-amber-950/20 to-black border border-amber-900/30 rounded-xl p-4 relative overflow-hidden group hover:border-amber-900/50 transition-colors bg-ui-elevated">
                                                         <div className="absolute right-0 top-0 text-amber-500 opacity-5 text-6xl group-hover:opacity-10 transition-opacity font-sans transform translate-x-4 -translate-y-2 pointer-events-none">悟</div>
                                                         <div className="flex items-center gap-2 mb-2">
                                                             <span className="w-1.5 h-1.5 rounded-full bg-amber-500/50"></span>
@@ -452,10 +452,10 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                                     </div>
                                                 )}
                                                 {currentSkill.圆满效果 && (
-                                                    <div className="bg-gradient-to-r from-ui-accent/10 to-black border border-ui-accent/30 rounded-xl p-4 shadow-[0_0_15px_rgba(212,175,55,0.05)] relative overflow-hidden group hover:border-ui-accent/50 transition-colors">
+                                                    <div className="bg-gradient-to-r from-ui-accent/10 to-black border border-ui-accent/30 rounded-xl p-4 relative overflow-hidden group hover:border-ui-accent/50 transition-colors bg-ui-elevated">
                                                         <div className="absolute right-0 top-0 text-ui-accent opacity-5 text-6xl group-hover:opacity-10 transition-opacity font-sans transform translate-x-4 -translate-y-2 pointer-events-none">极</div>
                                                         <div className="flex items-center gap-2 mb-2">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-ui-accent/70 shadow-[0_0_5px_rgba(212,175,55,0.8)]"></span>
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-ui-accent/70 border border-ui-border bg-ui-elevated"></span>
                                                             <div className="text-[10px] text-ui-accent/80 font-sans tracking-widest uppercase font-bold">功法圆满</div>
                                                         </div>
                                                         <div className="text-sm font-sans text-ui-accent/90 leading-relaxed px-3 border-l-2 border-ui-accent/40">
@@ -471,7 +471,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                             </div>
                         ) : (
                             <div className="flex flex-col items-center justify-center h-full text-ui-accent/30 font-sans gap-6">
-                                <IconScroll size={120} className="opacity-20 drop-shadow-2xl" />
+                                <IconScroll size={120} className="opacity-20" />
                                 <span className="text-2xl tracking-[0.3em] font-bold">随意翻阅，悟道长生</span>
                                 <span className="text-sm text-gray-500 tracking-widest">请在左侧寻阅经典卷宗</span>
                             </div>

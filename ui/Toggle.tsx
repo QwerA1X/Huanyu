@@ -73,7 +73,7 @@ export const Toggle: React.FC<ToggleProps> = ({
       >
         <span
           className={cn(
-            'absolute top-1/2 -translate-y-1/2 rounded-full bg-white shadow-sm',
+            'absolute top-1/2 -translate-y-1/2 rounded-full bg-white border border-ui-border',
             'transition-transform duration-[--ui-duration-fast]',
             thumbSizes[size],
             checked

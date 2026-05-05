@@ -170,7 +170,7 @@ const MobileSocial: React.FC<Props> = ({
                 confirmText: '删除',
                 danger: true,
             })
-            : window.confirm(`确认删除角色「${npc.姓名}」？此操作不可撤销。`); // 降级方案
+            : false;
         if (!confirmed) return;
         onDeleteNpc(npc.id);
     };
@@ -246,7 +246,7 @@ const MobileSocial: React.FC<Props> = ({
     const PrivateTag: React.FC<{ label: string; value?: string; color?: string }> = ({ label, value, color = "text-pink-300" }) => (
         <div className="flex flex-col bg-ui-base/40 border border-ui-border p-2 rounded relative group active:border-pink-500/50 transition-colors">
             <span className="text-[9px] text-ui-text-muted uppercase tracking-widest mb-1">{label}</span>
-            <span className={`font-sans text-[11px] ${color} drop-shadow-sm`}>{value || "???"}</span>
+            <span className={`font-sans text-[11px] ${color} `}>{value || "???"}</span>
         </div>
     );
     const RelationTag: React.FC<{ label: string; value?: string; accent?: string }> = ({ label, value, accent = "text-cyan-300" }) => (
@@ -258,13 +258,13 @@ const MobileSocial: React.FC<Props> = ({
 
     return (
         <div className="fixed inset-0 bg-ui-base/90 backdrop-blur-sm z-[200] flex items-center justify-center p-0 sm:p-4 md:hidden animate-fadeIn">
-            <div className="bg-ui-base/95 w-full h-full sm:h-[90vh] sm:rounded-2xl border-0 sm:border border-ui-accent/20 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-ui-accent/10 flex flex-col relative overflow-hidden">
+            <div className="bg-ui-base/95 w-full h-full sm:h-[90vh] sm:rounded-2xl border-0 sm:border border-ui-accent/20 flex flex-col relative overflow-hidden bg-ui-elevated">
                 
                 {/* Header */}
                 <div className="h-14 shrink-0 border-b border-white/10 bg-gradient-to-r from-black/80 to-black/40 flex items-center justify-between px-4 relative z-[100]">
                     <div className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-ui-accent animate-pulse shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>
-                        <h3 className="text-ui-accent font-sans font-bold text-lg tracking-[0.2em] drop-shadow-md">江湖谱<span className="text-[8px] text-ui-accent/50 ml-1.5 font-mono tracking-widest border border-ui-accent/20 px-1 py-0.5 rounded-full">SOCIAL</span></h3>
+                        <div className="w-1.5 h-1.5 rounded-full bg-ui-accent animate-pulse border border-ui-border bg-ui-elevated"></div>
+                        <h3 className="text-ui-accent font-sans font-bold text-lg tracking-[0.2em]">江湖谱<span className="text-[8px] text-ui-accent/50 ml-1.5 font-mono tracking-widest border border-ui-accent/20 px-1 py-0.5 rounded-full">SOCIAL</span></h3>
                     </div>
                     <button 
                         onClick={onClose}
@@ -279,7 +279,7 @@ const MobileSocial: React.FC<Props> = ({
 
                 <div className="flex-1 flex flex-col overflow-hidden relative z-0">
                     {/* Top: Horizontal Party Selection */}
-                    <div className="h-[100px] shrink-0 border-b border-white/5 bg-gradient-to-b from-black/80 to-black/90 relative z-[90] pt-1 pb-2 shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
+                    <div className="h-[100px] shrink-0 border-b border-white/5 bg-gradient-to-b from-black/80 to-black/90 relative z-[90] pt-1 pb-2 bg-ui-elevated">
                         <div className="text-[9px] text-ui-accent/50 tracking-[0.2em] uppercase mb-1 px-3 flex items-center justify-between">
                             <div className="flex items-center gap-1.5">
                                 <span className="w-1.5 h-1.5 rounded bg-ui-accent/30 rotate-45"></span>
@@ -294,12 +294,12 @@ const MobileSocial: React.FC<Props> = ({
                                     onClick={() => setSelectedId(npc.id)}
                                     className={`w-[140px] shrink-0 p-1.5 rounded-xl transition-all relative group overflow-hidden flex items-center gap-2 ${
                                         selectedId === npc.id 
-                                        ? 'bg-gradient-to-r from-ui-accent/20 to-ui-accent/5 border border-ui-accent/40 shadow-[0_0_15px_rgba(212,175,55,0.15)]' 
+                                        ? 'bg-gradient-to-r from-ui-accent/20 to-ui-accent/5 border border-ui-accent/40 bg-ui-elevated' 
                                         : 'border border-transparent bg-white/[0.03] active:bg-white/[0.05]'
                                     }`}
                                 >
                                     {selectedId === npc.id && (
-                                        <div className="absolute top-0 bottom-0 left-0 w-0.5 bg-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.8)] z-10"></div>
+                                        <div className="absolute top-0 bottom-0 left-0 w-0.5 bg-ui-accent z-10 border border-ui-border bg-ui-elevated"></div>
                                     )}
                                     
                                     <div className="relative w-10 h-10 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-ui-base/50">
@@ -313,7 +313,7 @@ const MobileSocial: React.FC<Props> = ({
                                     </div>
 
                                     <div className="flex-1 min-w-0 text-left">
-                                        <div className={`font-sans font-bold text-sm truncate ${selectedId === npc.id ? 'text-ui-accent drop-shadow-sm' : 'text-gray-200'}`}>
+                                        <div className={`font-sans font-bold text-sm truncate ${selectedId === npc.id ? 'text-ui-accent' : 'text-ui-text'}`}>
                                             {npc.姓名}
                                         </div>
                                         <div className="flex items-center mt-0.5 gap-2">
@@ -322,7 +322,7 @@ const MobileSocial: React.FC<Props> = ({
                                                     {npc.境界}
                                                 </div>
                                             )}
-                                            <div className={`text-[9px] font-mono text-ui-danger drop-shadow-[0_0_5px_rgba(220,38,38,0.3)] inline-flex items-center gap-1 ${显示境界 && npc.境界 ? 'shrink-0 ml-1' : 'ml-auto'}`}>
+                                            <div className={`text-[9px] font-mono text-ui-danger inline-flex items-center gap-1 ${显示境界 && npc.境界 ? 'shrink-0 ml-1' : 'ml-auto'}`}>
                                                 <IconHeart size={10} /> {npc.好感度}
                                             </div>
                                         </div>
@@ -331,8 +331,8 @@ const MobileSocial: React.FC<Props> = ({
                                         </div>
                                     </div>
                                     {npc.是否主要角色 && (
-                                        <div className="absolute top-0 right-0 w-0 h-0 border-t-[20px] border-t-ui-accent/60 border-l-[20px] border-l-transparent select-none shadow-[0_0_5px_rgba(212,175,55,0.5)]">
-                                            <span className="absolute -top-[18px] -left-[9px] text-[7px] font-bold text-black rotate-45 transform origin-center font-sans leading-none shadow-sm">主</span>
+                                        <div className="absolute top-0 right-0 w-0 h-0 border-t-[20px] border-t-ui-accent/60 border-l-[20px] border-l-transparent select-none bg-ui-elevated">
+                                            <span className="absolute -top-[18px] -left-[9px] text-[7px] font-bold text-black rotate-45 transform origin-center font-sans leading-none border border-ui-border">主</span>
                                         </div>
                                     )}
                                 </button>
@@ -388,14 +388,14 @@ const MobileSocial: React.FC<Props> = ({
                                 )}
 
                                 {/* JRPG Style Header (Mobile) */}
-                                <div className="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-black/60 to-black/80 backdrop-blur-md p-4 flex flex-col shadow-xl origin-top animate-fadeIn">
+                                <div className="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-black/60 to-black/80 backdrop-blur-md p-4 flex flex-col origin-top animate-fadeIn bg-ui-elevated">
                                     <div className="absolute top-0 right-0 w-48 h-48 bg-ui-accent/5 rounded-full filter blur-3xl pointer-events-none"></div>
                                     
                                     <div className="flex gap-4 relative z-10 items-start">
                                         {/* Portrait Thumbnail */}
                                         <button
                                             type="button"
-                                            className="w-20 h-28 rounded-lg border border-ui-accent/30 overflow-hidden relative shadow-[0_0_15px_rgba(212,175,55,0.2)] bg-ui-base/50 shrink-0"
+                                            className="w-20 h-28 rounded-lg border border-ui-accent/30 overflow-hidden relative bg-ui-base/50 shrink-0 bg-ui-elevated"
                                             onClick={() => 打开图片查看器(当前立绘, `${currentNPC.姓名} 立绘`)}
                                             title={当前立绘 ? '点击查看图片大图' : ''}
                                         >
@@ -408,15 +408,15 @@ const MobileSocial: React.FC<Props> = ({
                                         
                                         <div className="flex-1 flex flex-col min-w-0">
                                             <div className="flex items-end justify-between gap-2 mb-1">
-                                                <h2 className="text-2xl font-black font-sans text-ui-accent drop-shadow-[0_0_8px_rgba(212,175,55,0.4)] tracking-wider truncate">{currentNPC.姓名}</h2>
+                                                <h2 className="text-2xl font-black font-sans text-ui-accent tracking-wider truncate">{currentNPC.姓名}</h2>
                                                 <div className="text-right shrink-0 flex flex-col items-end">
-                                                    <div className="text-xl font-sans text-ui-danger drop-shadow-[0_0_10px_rgba(220,38,38,0.5)] font-bold flex items-center gap-1">
+                                                    <div className="text-xl font-sans text-ui-danger font-bold flex items-center gap-1">
                                                         <IconHeart size={14} />{currentNPC.好感度}
                                                     </div>
                                                 </div>
                                             </div>
                                             
-                                            <div className="text-[10px] text-ui-accent/80 tracking-widest uppercase mb-2 bg-ui-base/40 px-2 py-0.5 rounded border border-ui-accent/20 shadow-inner w-fit font-bold">
+                                            <div className="text-[10px] text-ui-accent/80 tracking-widest uppercase mb-2 bg-ui-base/40 px-2 py-0.5 rounded border border-ui-accent/20 w-fit font-bold bg-ui-elevated">
                                                 {currentNPC.关系状态}
                                             </div>
 
@@ -425,7 +425,7 @@ const MobileSocial: React.FC<Props> = ({
                                                     {currentNPC.性别} | {currentNPC.年龄}岁
                                                 </span>
                                                 {显示境界 && currentNPC.境界 && (
-                                                    <span className="text-[9px] bg-ui-base/60 border border-ui-accent/20 px-1.5 py-0.5 rounded text-ui-accent/80 shadow-inner">LV.{currentNPC.境界}</span>
+                                                    <span className="text-[9px] bg-ui-base/60 border border-ui-accent/20 px-1.5 py-0.5 rounded text-ui-accent/80 bg-ui-elevated">LV.{currentNPC.境界}</span>
                                                 )}
                                                 <span className="text-[9px] bg-ui-base/60 border border-white/10 px-1.5 py-0.5 rounded text-ui-text-secondary">{currentNPC.身份}</span>
                                                 <span className={`text-[9px] px-1.5 py-0.5 flex items-center gap-1 rounded border border-white/10 bg-ui-base/60 ${currentNPC.是否在场 ? 'text-emerald-400' : 'text-ui-text-muted'}`}>
@@ -433,7 +433,7 @@ const MobileSocial: React.FC<Props> = ({
                                                     {currentNPC.是否在场 ? '在场' : '离场'}
                                                 </span>
                                                 {currentNPC.是否队友 && (
-                                                    <span className="text-[9px] bg-ui-accent/10 border border-ui-accent/30 px-1.5 py-0.5 rounded text-ui-accent flex items-center gap-0.5 shadow-[0_0_8px_rgba(212,175,55,0.2)]">
+                                                    <span className="text-[9px] bg-ui-accent/10 border border-ui-accent/30 px-1.5 py-0.5 rounded text-ui-accent flex items-center gap-0.5 bg-ui-elevated">
                                                         队友
                                                     </span>
                                                 )}
@@ -481,7 +481,7 @@ const MobileSocial: React.FC<Props> = ({
                                 </div>
 
                                 {/* Shared Bio Section */}
-                                <div className="bg-ui-base/40 p-4 border border-white/10 rounded-xl relative overflow-hidden active:border-ui-accent/30 transition-colors shadow-lg">
+                                <div className="bg-ui-base/40 p-4 border border-white/10 rounded-xl relative overflow-hidden active:border-ui-accent/30 transition-colors bg-ui-elevated">
                                     <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full filter blur-xl pointer-events-none"></div>
                                     <h4 className="flex items-center gap-1.5 text-ui-accent/80 font-sans font-bold mb-2 uppercase tracking-[0.2em] text-xs">
                                         <span className="w-1.5 h-1.5 rotate-45 bg-ui-accent/50"></span>
@@ -493,7 +493,7 @@ const MobileSocial: React.FC<Props> = ({
                                 </div>
 
                                 {展示关系驱动面板 && (
-                                    <div className="bg-cyan-950/10 p-4 border border-cyan-900/40 rounded-xl shadow-lg relative overflow-hidden">
+                                    <div className="bg-cyan-950/10 p-4 border border-cyan-900/40 rounded-xl relative overflow-hidden bg-ui-elevated">
                                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-900/50 via-cyan-500/20 to-transparent"></div>
                                         <div className="flex items-center justify-between mb-3 relative z-10">
                                             <h4 className="flex items-center gap-1.5 text-cyan-400/90 font-sans font-bold uppercase tracking-widest text-xs">
@@ -545,7 +545,7 @@ const MobileSocial: React.FC<Props> = ({
                                 )}
 
                                 {/* Memory Lane */}
-                                <div className="bg-ui-base/40 p-4 border border-white/10 rounded-xl relative overflow-hidden shadow-lg">
+                                <div className="bg-ui-base/40 p-4 border border-white/10 rounded-xl relative overflow-hidden bg-ui-elevated">
                                     <h4 className="flex items-center gap-1.5 text-ui-text-muted font-sans font-bold mb-3 uppercase tracking-[0.2em] text-xs">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-3.5 h-3.5 text-ui-text-muted">
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -577,7 +577,7 @@ const MobileSocial: React.FC<Props> = ({
                                                     {当前记忆展示.记忆.slice().reverse().map((mem) => (
                                                         <div key={`memory-${mem.原始索引}`} className="relative flex items-start group is-active">
                                                             <div className="flex items-center justify-center w-2.5 h-2.5 rounded-full border border-gray-600 bg-ui-elevated mt-[7px] shrink-0 z-10"></div>
-                                                            <div className="w-[calc(100%-1rem)] ml-3 p-2 rounded-lg border border-white/5 bg-ui-base/50 shadow-sm">
+                                                            <div className="w-[calc(100%-1rem)] ml-3 p-2 rounded-lg border border-white/5 bg-ui-base/50">
                                                                 <div className="flex flex-wrap items-center justify-between gap-1 mb-0.5">
                                                                     <div className="text-[8px] text-ui-text-muted font-mono tracking-wider">{mem.时间}</div>
                                                                     <div className="text-[8px] text-ui-accent/70 font-mono">{mem.标签}</div>
@@ -599,7 +599,7 @@ const MobileSocial: React.FC<Props> = ({
                                 {展示女性扩展 ? (
                                     <div className="space-y-4 animate-fadeIn">
                                         {/* Appearance Section */}
-                                        <div className="bg-gradient-to-br from-pink-950/10 to-black/60 p-4 border border-pink-900/30 rounded-xl relative overflow-hidden shadow-lg group">
+                                        <div className="bg-gradient-to-br from-pink-950/10 to-black/60 p-4 border border-pink-900/30 rounded-xl relative overflow-hidden group bg-ui-elevated">
                                             <div className="absolute top-0 right-0 w-24 h-24 bg-pink-500/5 rounded-full filter blur-xl transition-colors pointer-events-none"></div>
                                             <div className="absolute -bottom-2 -right-2 text-[60px] text-pink-500/5 font-sans pointer-events-none select-none">颜</div>
                                             
@@ -610,7 +610,7 @@ const MobileSocial: React.FC<Props> = ({
                                             
                                             <div className="relative z-10">
                                                 <div className="mb-3 pl-2.5 border-l-2 border-pink-500/30">
-                                                    <p className="text-gray-200 font-sans leading-relaxed italic text-[11px]">“{读取外貌(currentNPC) || '暂无外貌描写'}”</p>
+                                                    <p className="text-ui-text font-sans leading-relaxed italic text-[11px]">“{读取外貌(currentNPC) || '暂无外貌描写'}”</p>
                                                 </div>
                                                 <div className="flex flex-col gap-1.5 text-[10px] text-ui-text-muted bg-ui-base/40 p-2.5 rounded-lg border border-white/5">
                                                     <div className="grid grid-cols-2 gap-1.5">
@@ -636,7 +636,7 @@ const MobileSocial: React.FC<Props> = ({
                                         </div>
 
                                         {展示女性私密档案 && (
-                                        <div className="relative bg-ui-base/40 border border-pink-900/40 rounded-xl p-4 shadow-lg active:border-pink-900/60 transition-colors">
+                                        <div className="relative bg-ui-base/40 border border-pink-900/40 rounded-xl p-4 active:border-pink-900/60 transition-colors bg-ui-elevated">
                                             <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-pink-900/50 via-pink-500/20 to-transparent"></div>
                                             <div className="flex items-center justify-between mb-4 relative z-10">
                                                 <h4 className="text-pink-400 font-sans font-bold text-xs flex items-center gap-1.5 tracking-widest">
@@ -666,7 +666,7 @@ const MobileSocial: React.FC<Props> = ({
                                                         <div className="font-sans text-pink-100 text-[11px] flex items-end gap-1.5 flex-wrap">
                                                             <span className="text-ui-accent/80 text-[10px] font-mono bg-ui-accent/10 px-1 rounded border border-ui-accent/20 mr-1">{currentNPC.初夜时间}</span>
                                                             <span>交给</span>
-                                                            <span className="text-ui-accent font-bold text-base drop-shadow-[0_0_5px_rgba(212,175,55,0.5)]">{currentNPC.初夜夺取者}</span>
+                                                            <span className="text-ui-accent font-bold text-base">{currentNPC.初夜夺取者}</span>
                                                         </div>
                                                         {currentNPC.初夜描述 && (
                                                             <div className="mt-2 text-[10px] text-pink-200/80 italic border-t border-pink-500/20 pt-2 leading-relaxed">
@@ -736,12 +736,12 @@ const MobileSocial: React.FC<Props> = ({
                                                         <span className="w-1 h-3 bg-pink-500/70 rounded-full"></span>
                                                         子宫档案
                                                     </h5>
-                                                    <span className="text-[8px] bg-ui-base/60 border border-pink-900/50 px-1 py-0.5 rounded text-pink-300 font-mono shadow-inner tracking-wider">
+                                                    <span className="text-[8px] bg-ui-base/60 border border-pink-900/50 px-1 py-0.5 rounded text-pink-300 font-mono tracking-wider bg-ui-elevated">
                                                         ST: {当前子宫档案?.状态 || 'UKN'}
                                                     </span>
                                                 </div>
                                                 
-                                                <div className="mb-3 text-[10px] text-ui-text-muted/80 flex items-center gap-2 bg-ui-base/40 p-2 rounded border border-white/5 relative z-10">
+                                                <div className="mb-3 text-[10px] text-ui-text-muted flex items-center gap-2 bg-ui-base/40 p-2 rounded border border-white/5 relative z-10">
                                                     <span className="shrink-0 text-pink-500/50">宫口状态</span>
                                                     <span className="text-pink-200 font-sans">{当前子宫档案?.宫口状态 || '紧闭'}</span>
                                                 </div>
@@ -787,7 +787,7 @@ const MobileSocial: React.FC<Props> = ({
                             </div>
                         ) : (
                             <div className="flex flex-col items-center justify-center h-full text-ui-text-muted font-sans w-full absolute inset-0 z-10 pt-20">
-                                <IconScroll size={52} className="mb-4 opacity-20 text-ui-accent filter drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]" />
+                                <IconScroll size={52} className="mb-4 opacity-20 text-ui-accent filter" />
                                 <span className="text-lg tracking-[0.4em] text-ui-accent/80 uppercase">请选择人物档案</span>
                                 <span className="text-[8px] font-mono mt-3 opacity-50 border border-white/10 px-2 py-0.5 rounded">SELECT ROSTER PROFILE</span>
                             </div>
@@ -802,7 +802,7 @@ const MobileSocial: React.FC<Props> = ({
                     onClick={() => setImageViewer(null)}
                 >
                     <div
-                        className="relative max-w-[94vw] max-h-[92vh] rounded-lg overflow-hidden border border-ui-accent/20 shadow-[0_0_40px_rgba(212,175,55,0.18)]"
+                        className="relative max-w-[94vw] max-h-[92vh] rounded-lg overflow-hidden border border-ui-accent/20 bg-ui-elevated"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <img src={imageViewer.src} alt={imageViewer.alt} className="max-w-[94vw] max-h-[92vh] object-contain bg-black" />

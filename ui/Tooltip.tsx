@@ -89,7 +89,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
           ref={tooltipRef}
           className={cn(
             'absolute z-10 px-3 py-1.5 text-xs rounded-md',
-            'bg-ui-elevated border border-ui-border shadow-lg',
+            'bg-ui-elevated border border-ui-border',
             'text-ui-text-secondary whitespace-nowrap',
             'pointer-events-none',
             'transition-[transform,opacity] duration-[--ui-duration-fast]',

@@ -67,7 +67,7 @@ const NpcMemorySummaryFlowMobileModal: React.FC<Props> = ({
                     </div>
 
                     {stage === 'remind' && (
-                        <div className="rounded-lg border border-ui-info/30 bg-ui-info/5 p-3 text-sm text-gray-200 leading-relaxed">
+                        <div className="rounded-lg border border-ui-info/30 bg-ui-info/5 p-3 text-sm text-ui-text leading-relaxed">
                             检测到 NPC 原始记忆达到总结条件，需要先沉淀旧记忆。
                         </div>
                     )}
@@ -90,7 +90,7 @@ const NpcMemorySummaryFlowMobileModal: React.FC<Props> = ({
                             <textarea
                                 value={draft}
                                 onChange={(e) => onDraftChange(e.target.value)}
-                                className="w-full h-[46vh] bg-ui-base/70 border border-gray-700 rounded-lg p-3 text-[11px] text-gray-200 leading-relaxed font-mono resize-none outline-none focus:border-ui-accent/50 no-scrollbar"
+                                className="w-full h-[46vh] bg-ui-base/70 border border-gray-700 rounded-lg p-3 text-[11px] text-ui-text leading-relaxed font-mono resize-none outline-none focus:border-ui-accent/50 no-scrollbar"
                                 placeholder="这里是 NPC 总结记忆结果。你可以直接修改，然后点击“确认写入”。"
                             />
                         </>

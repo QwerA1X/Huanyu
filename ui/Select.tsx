@@ -159,7 +159,7 @@ export function Select<T extends string>({
         <div
           className={cn(
             'absolute left-0 right-0 top-full mt-1 z-20',
-            'bg-ui-elevated border border-ui-border rounded-lg shadow-lg',
+            'bg-ui-elevated border border-ui-border rounded-lg',
             'overflow-hidden min-w-48'
           )}
         >

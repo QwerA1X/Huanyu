@@ -83,7 +83,7 @@ const GameSettings: React.FC<Props> = ({ settings, onSave }) => {
                     type="button"
                     onClick={() => setOpenMenu(prev => (prev === params.menuKey ? null : params.menuKey))}
                     className={`w-full bg-ui-base/40 border p-3 text-left rounded-md transition-all flex items-center justify-between ${
-                        isOpen ? 'border-ui-accent text-white' : 'border-gray-600 text-white'
+                        isOpen ? 'border-ui-accent text-ui-text' : 'border-ui-border text-ui-text'
                     }`}
                 >
                     <span>{selected?.label || '请选择'}</span>
@@ -98,7 +98,7 @@ const GameSettings: React.FC<Props> = ({ settings, onSave }) => {
                 </button>
 
                 {isOpen && (
-                    <div className="absolute z-50 mt-2 w-full bg-ui-base/95 border border-ui-accent/40 rounded-md shadow-[0_10px_30px_rgba(0,0,0,0.45)] overflow-hidden">
+                    <div className="absolute z-50 mt-2 w-full bg-ui-base/95 border border-ui-accent/40 rounded-md overflow-hidden bg-ui-elevated">
                         <div className="max-h-56 overflow-y-auto custom-scrollbar py-1">
                             {params.options.map(option => {
                                 const active = option.value === params.value;
@@ -113,7 +113,7 @@ const GameSettings: React.FC<Props> = ({ settings, onSave }) => {
                                         className={`w-full px-3 py-2 text-left text-sm transition-colors flex items-center justify-between ${
                                             active
                                                 ? 'bg-ui-accent/15 text-ui-accent'
-                                                : 'text-gray-200 hover:bg-white/5'
+                                                : 'text-ui-text hover:bg-white/5'
                                         }`}
                                     >
                                         <span>{option.label}</span>
@@ -149,7 +149,7 @@ const GameSettings: React.FC<Props> = ({ settings, onSave }) => {
                             const n = Number(e.target.value);
                             实时应用更新({ 字数要求: Number.isFinite(n) && n > 0 ? Math.max(50, Math.floor(n)) : 450 });
                         }}
-                        className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all font-sans tracking-wider"
+                        className="w-full bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all font-sans tracking-wider"
                         placeholder="例如 450"
                     />
                 </div>
@@ -357,7 +357,7 @@ const GameSettings: React.FC<Props> = ({ settings, onSave }) => {
                         setForm(next);
                         onSave(next);
                     }}
-                    className="w-full h-32 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-white outline-none rounded-md transition-all resize-none custom-scrollbar"
+                    className="w-full h-32 bg-ui-base/50 border-2 border-transparent focus:border-ui-accent p-3 text-ui-text outline-none rounded-md transition-all resize-none custom-scrollbar"
                     placeholder="在此输入需要追加到 Prompt 最后的特殊指令，例如：'严禁使用现代词汇'..."
                 />
             </div>

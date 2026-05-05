@@ -27,7 +27,8 @@ declare module 'react' {
 }
 
 const App: React.FC = () => {
-    const { state, meta, setters, actions } = useGame();
+    const { confirmState, requestConfirm, resolveConfirm } = useConfirmDialog();
+    const { state, meta, setters, actions } = useGame({ requestConfirm });
     const [showCharacter, setShowCharacter] = React.useState(false);
     const [showImageManager, setShowImageManager] = React.useState(false);
     const [showWorldbookManager, setShowWorldbookManager] = React.useState(false);
@@ -107,7 +108,6 @@ const App: React.FC = () => {
         meta.worldbooks
     ]);
     const 最近小说分解报错提示IDRef = React.useRef('');
-    const { confirmState, requestConfirm, resolveConfirm } = useConfirmDialog();
 
     React.useEffect(() => {
         const unsubscribe = 小说拆分后台调度服务.subscribe((schedulerState) => {
@@ -548,10 +548,10 @@ const App: React.FC = () => {
 
             {state.view === 'game' && (
                 /* Main Game Frame Container */
-                <div className="relative flex-1 flex flex-col w-full h-full rounded-2xl overflow-hidden bg-ui-base shadow-2xl">
+                <div className="relative flex-1 flex flex-col w-full h-full rounded-2xl overflow-hidden bg-ui-base border border-ui-border bg-ui-elevated">
 
                     {/* 顶部导航栏 */}
-                    <div className="shrink-0 z-40 bg-ui-base/90 border-b border-ui-accent/20 shadow-[0_10px_30px_rgba(0,0,0,0.8)] relative rounded-t-xl overflow-visible mx-1 mt-1">
+                    <div className="shrink-0 z-40 bg-ui-base/90 border-b border-ui-accent/20 relative rounded-t-xl overflow-visible mx-1 mt-1 bg-ui-elevated">
                         <TopBar 
                             环境={state.环境} 
                             游戏初始时间={state.游戏初始时间}
@@ -565,7 +565,7 @@ const App: React.FC = () => {
                     <div className="flex-1 flex overflow-hidden relative z-10 mx-1 mb-1">
                         
                         {/* 左侧栏 */}
-                        <div className="hidden md:block w-[14.285714%] h-full relative z-20 bg-ui-base/95 border-r border-ui-accent/20 flex flex-col shadow-[10px_0_20px_rgba(0,0,0,0.5)]">
+                        <div className="hidden md:block w-[14.285714%] h-full relative z-20 bg-ui-base/95 border-r border-ui-accent/20 flex flex-col bg-ui-elevated">
                             <LeftPanel
                                 角色={state.角色}
                                 onOpenCharacter={openCharacter}
@@ -676,7 +676,7 @@ const App: React.FC = () => {
                             </div>
                             {sceneQuickGenToastVisible && (
                                 <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center">
-                                    <div className="rounded-xl border border-emerald-400/40 bg-black/75 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-emerald-100 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur">
+                                    <div className="rounded-xl border border-emerald-400/40 bg-black/75 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-emerald-100 backdrop-blur bg-ui-elevated">
                                         已提交场景生图请求
                                     </div>
                                 </div>
@@ -684,7 +684,7 @@ const App: React.FC = () => {
                         </div>
 
                         {/* 右侧栏 */}
-                        <div className="hidden md:block w-[14.285714%] h-full relative z-20 bg-ui-base/95 border-l border-ui-accent/20 flex flex-col shadow-[-10px_0_20px_rgba(0,0,0,0.5)]">
+                        <div className="hidden md:block w-[14.285714%] h-full relative z-20 bg-ui-base/95 border-l border-ui-accent/20 flex flex-col bg-ui-elevated">
                             <RightPanel 
                                 onOpenSettings={openSettings} 
                                 onOpenInventory={openInventory}
@@ -719,7 +719,7 @@ const App: React.FC = () => {
                             {meta.notifications.map((toast) => (
                                 <div
                                     key={toast.id}
-                                    className={`pointer-events-auto w-[280px] rounded-xl border px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md ${
+                                    className={`pointer-events-auto w-[280px] rounded-xl border px-4 py-3 backdrop-blur-md bg-ui-elevated ${
                                         toast.tone === 'success'
                                             ? 'border-emerald-600/50 bg-emerald-950/85 text-emerald-100'
                                             : toast.tone === 'error'
@@ -787,7 +787,7 @@ const App: React.FC = () => {
                     )}
 
                     {!hideBottomTicker && (
-                        <div className="hidden md:flex shrink-0 h-[37px] bg-ui-base/90 border-t border-ui-accent/20 justify-between px-4 items-center text-xs font-mono text-ui-accent-muted z-50 shadow-[0_-5px_15px_rgba(0,0,0,0.8)] relative rounded-b-xl mx-1 mb-1 overflow-hidden">
+                        <div className="hidden md:flex shrink-0 h-[37px] bg-ui-base/90 border-t border-ui-accent/20 justify-between px-4 items-center text-xs font-mono text-ui-accent-muted z-50 relative rounded-b-xl mx-1 mb-1 overflow-hidden bg-ui-elevated">
                             <div className="shrink-0 text-ui-accent font-bold mr-2 z-20 bg-ui-base/90 px-2 flex items-center h-full border-r border-gray-800">
                                 【世界大事】
                             </div>
@@ -834,18 +834,6 @@ const App: React.FC = () => {
                 </div>
             )}
 
-            {/* Global Golden Border Frame */}
-            <div className="pointer-events-none fixed inset-3 z-[100] border-4 border-double border-ui-accent/40 rounded-2xl shadow-[inset_0_0_30px_rgba(0,0,0,0.5)]">
-                {/* Corner Ornaments */}
-                <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-ui-accent rounded-tl-xl shadow-[-2px_-2px_5px_rgba(0,0,0,0.5)]"></div>
-                <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-ui-accent rounded-tr-xl shadow-[2px_-2px_5px_rgba(0,0,0,0.5)]"></div>
-                <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-ui-accent rounded-bl-xl shadow-[-2px_2px_5px_rgba(0,0,0,0.5)]"></div>
-                <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-ui-accent rounded-br-xl shadow-[2px_2px_5px_rgba(0,0,0,0.5)]"></div>
-                
-                {/* Mid-point Accents */}
-                <div className="absolute top-1/2 left-0 w-1 h-12 -translate-y-1/2 bg-ui-accent/60"></div>
-                <div className="absolute top-1/2 right-0 w-1 h-12 -translate-y-1/2 bg-ui-accent/60"></div>
-            </div>
 
             {/* Save/Load Modal */}
             {state.showSaveLoad.show && (

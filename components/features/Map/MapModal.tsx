@@ -70,7 +70,7 @@ const MapModal: React.FC<Props> = ({ world, env, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-ui-base/95 backdrop-blur-sm z-[220] flex items-center justify-center p-4 animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/20 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.9)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/20 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 
                 {/* 背景装饰 */}
                 <div className="absolute inset-0 pointer-events-none z-0">
@@ -84,12 +84,12 @@ const MapModal: React.FC<Props> = ({ world, env, onClose }) => {
                 {/* 顶栏 */}
                 <div className="h-20 shrink-0 border-b border-ui-accent/10 bg-gradient-to-r from-black/80 to-black/40 flex items-center justify-between px-8 relative z-50">
                     <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full border border-ui-accent/40 bg-gradient-to-br from-ui-accent/20 to-black flex items-center justify-center text-ui-accent font-sans font-bold text-2xl shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                        <div className="w-12 h-12 rounded-full border border-ui-accent/40 bg-gradient-to-br from-ui-accent/20 to-black flex items-center justify-center text-ui-accent font-sans font-bold text-2xl bg-ui-elevated">
                             图
                         </div>
                         <div>
                             <div className="flex items-center gap-3">
-                                <h3 className="text-ui-accent font-sans font-bold text-2xl tracking-[0.4em] drop-shadow-[0_0_10px_rgba(212,175,55,0.3)]">堪舆图鉴</h3>
+                                <h3 className="text-ui-accent font-sans font-bold text-2xl tracking-[0.4em]">堪舆图鉴</h3>
                                 <span className="text-[10px] uppercase text-ui-accent/50 tracking-widest border border-ui-accent/20 px-2 py-0.5 rounded-full mt-1">MAPS & ARCHITECTURE</span>
                             </div>
                             <p className="text-ui-text-muted text-xs tracking-widest mt-1.5 italic font-sans flex items-center gap-2">
@@ -103,7 +103,7 @@ const MapModal: React.FC<Props> = ({ world, env, onClose }) => {
                         onClick={onClose}
                         className="w-10 h-10 flex items-center justify-center rounded-full bg-ui-base/60 border border-gray-700 text-ui-text-muted hover:text-ui-danger hover:border-ui-danger hover:bg-red-950/30 transition-all hover:rotate-90 group"
                     >
-                        <svg className="w-5 h-5 group-hover:drop-shadow-[0_0_5px_rgba(220,38,38,0.8)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
@@ -113,7 +113,7 @@ const MapModal: React.FC<Props> = ({ world, env, onClose }) => {
                 <div className="flex-1 grid grid-cols-12 gap-6 p-6 overflow-hidden relative z-10">
                     
                     {/* 左侧：地图列表 */}
-                    <div className="col-span-3 border border-ui-border/80 rounded-xl bg-ui-base/40 overflow-hidden flex flex-col shadow-inner backdrop-blur-sm relative group">
+                    <div className="col-span-3 border border-ui-border/80 rounded-xl bg-ui-base/40 overflow-hidden flex flex-col backdrop-blur-sm relative group bg-ui-elevated">
                         <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-radial from-ui-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                         <div className="px-5 py-3 border-b border-ui-accent/10 bg-ui-base/60 flex items-center justify-between">
                             <div className="text-sm font-bold tracking-widest text-ui-accent/90 font-sans flex items-center gap-2">
@@ -133,12 +133,12 @@ const MapModal: React.FC<Props> = ({ world, env, onClose }) => {
                                         onClick={() => setSelectedMapIndex(idx)}
                                         className={`w-full text-left p-3 mb-2 rounded-lg border transition-all relative overflow-hidden flex flex-col gap-1.5 ${
                                             active 
-                                            ? 'border-ui-accent/40 bg-gradient-to-r from-ui-accent/10 to-transparent shadow-[0_0_15px_rgba(212,175,55,0.1)]' 
+                                            ? 'border-ui-accent/40 bg-gradient-to-r from-ui-accent/10 to-transparent bg-ui-elevated' 
                                             : 'border-ui-border/50 bg-ui-base/30 hover:border-gray-600 hover:bg-ui-base/50'
                                         }`}
                                     >
-                                        {active && <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent shadow-[0_0_8px_rgba(212,175,55,0.8)]"></div>}
-                                        <div className={`text-sm font-bold tracking-wide font-sans ${active ? 'text-ui-accent drop-shadow-sm' : 'text-ui-text-secondary'}`}>
+                                        {active && <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent border border-ui-border bg-ui-elevated"></div>}
+                                        <div className={`text-sm font-bold tracking-wide font-sans ${active ? 'text-ui-accent' : 'text-ui-text-secondary'}`}>
                                             {item?.名称 || `无名地带 ${idx + 1}`}
                                         </div>
                                         <div className="flex items-center justify-between text-[10px] text-ui-text-muted font-mono">
@@ -152,7 +152,7 @@ const MapModal: React.FC<Props> = ({ world, env, onClose }) => {
                     </div>
 
                     {/* 中间：地图详情 */}
-                    <div className="col-span-5 border border-ui-border/80 rounded-xl bg-ui-base/40 overflow-hidden flex flex-col shadow-inner backdrop-blur-sm relative group">
+                    <div className="col-span-5 border border-ui-border/80 rounded-xl bg-ui-base/40 overflow-hidden flex flex-col backdrop-blur-sm relative group bg-ui-elevated">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-radial from-ui-info/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                         <div className="px-5 py-3 border-b border-ui-info/10 bg-ui-base/60 flex items-center justify-between">
                             <div className="text-sm font-bold tracking-widest text-ui-info/90 font-sans flex items-center gap-2">
@@ -163,8 +163,8 @@ const MapModal: React.FC<Props> = ({ world, env, onClose }) => {
                             {当前地图 ? (
                                 <div className="space-y-6">
                                     <div className="flex items-end justify-between border-b border-ui-border/60 pb-4">
-                                        <div className="text-3xl font-bold text-gray-100 font-sans tracking-[0.1em]">{当前地图.名称 || '未具名之地'}</div>
-                                        <div className="text-xs text-ui-info/80 font-mono border border-ui-info/20 bg-cyan-950/20 px-3 py-1 rounded shadow-inner">
+                                        <div className="text-3xl font-bold text-ui-text font-sans tracking-[0.1em]">{当前地图.名称 || '未具名之地'}</div>
+                                        <div className="text-xs text-ui-info/80 font-mono border border-ui-info/20 bg-cyan-950/20 px-3 py-1 rounded bg-ui-elevated">
                                             坐标：<span className="font-bold">{当前地图.坐标 || '暂不可考'}</span>
                                         </div>
                                     </div>
@@ -216,7 +216,7 @@ const MapModal: React.FC<Props> = ({ world, env, onClose }) => {
                                             {当前地图建筑列表.length > 0 ? (
                                                 <div className="flex flex-wrap gap-2">
                                                     {当前地图建筑列表.map((b: any, i) => (
-                                                        <span key={`matched-${b?.名称}-${i}`} className="px-2 py-1 text-xs bg-ui-accent/10 border border-ui-accent/30 rounded text-ui-accent/90 font-bold tracking-widest shadow-inner">
+                                                        <span key={`matched-${b?.名称}-${i}`} className="px-2 py-1 text-xs bg-ui-accent/10 border border-ui-accent/30 rounded text-ui-accent/90 font-bold tracking-widest bg-ui-elevated">
                                                             {b?.名称 || '未名'}
                                                         </span>
                                                     ))}
@@ -239,7 +239,7 @@ const MapModal: React.FC<Props> = ({ world, env, onClose }) => {
                     </div>
 
                     {/* 右侧：建筑变量注入 */}
-                    <div className="col-span-4 border border-ui-accent/20 rounded-xl bg-gradient-to-b from-black/60 to-black/30 overflow-hidden flex flex-col shadow-[0_0_20px_rgba(212,175,55,0.05)] relative">
+                    <div className="col-span-4 border border-ui-accent/20 rounded-xl bg-gradient-to-b from-black/60 to-black/30 overflow-hidden flex flex-col relative bg-ui-elevated">
                         <div className="absolute top-0 right-0 w-full h-1 bg-gradient-to-r from-transparent via-ui-accent/50 to-transparent"></div>
                         
                         <div className="px-5 py-4 border-b border-ui-border/60 bg-ui-base/60">
@@ -267,12 +267,12 @@ const MapModal: React.FC<Props> = ({ world, env, onClose }) => {
                                     </div>
                                     
                                     {命中建筑列表.map((building: any, idx: number) => (
-                                        <div key={`hit-building-${building?.名称 || idx}`} className="p-4 rounded-xl border border-ui-accent/30 bg-gradient-to-br from-ui-accent/5 relative overflow-hidden group hover:border-ui-accent/60 transition-colors shadow-sm">
+                                        <div key={`hit-building-${building?.名称 || idx}`} className="p-4 rounded-xl border border-ui-accent/30 bg-gradient-to-br from-ui-accent/5 relative overflow-hidden group hover:border-ui-accent/60 transition-colors">
                                             <div className="absolute -right-4 -top-4 text-6xl text-ui-accent opacity-[0.03] group-hover:scale-110 transition-transform font-sans pointer-events-none">建</div>
                                             
                                             <div className="flex items-center justify-between mb-3 relative z-10">
-                                                <div className="text-base font-bold text-gray-100 font-sans drop-shadow-sm">{building?.名称 || '未命名建筑'}</div>
-                                                <div className="w-2 h-2 rounded-full bg-ui-accent animate-pulse shadow-[0_0_5px_rgba(212,175,55,0.8)]"></div>
+                                                <div className="text-base font-bold text-ui-text font-sans">{building?.名称 || '未命名建筑'}</div>
+                                                <div className="w-2 h-2 rounded-full bg-ui-accent animate-pulse border border-ui-border bg-ui-elevated"></div>
                                             </div>
                                             
                                             <div className="text-xs text-ui-text-muted mb-3 leading-relaxed text-justify font-sans italic border-l-2 border-gray-700/50 pl-2 relative z-10">

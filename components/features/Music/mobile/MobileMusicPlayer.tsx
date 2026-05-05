@@ -57,7 +57,7 @@ const MobileMusicPlayer: React.FC<Props> = ({ open, onClose }) => {
 
                 {/* Track Info */}
                 <div className="w-full flex flex-col items-center mb-6">
-                    <div className={`w-36 h-36 rounded-full border-4 border-ui-accent/20 shadow-2xl overflow-hidden mb-6 bg-black ${isPlaying ? 'animate-[spin_10s_linear_infinite]' : ''}`}>
+                    <div className={`w-36 h-36 rounded-full border-4 border-ui-accent/20 overflow-hidden mb-6 bg-black bg-ui-elevated ${isPlaying ? 'animate-[spin_10s_linear_infinite]' : ''}`}>
                         {currentTrack?.封面URL ? (
                             <img src={currentTrack.封面URL} alt="cover" className="w-full h-full object-cover" />
                         ) : (
@@ -77,7 +77,7 @@ const MobileMusicPlayer: React.FC<Props> = ({ open, onClose }) => {
 
                 {/* Lyrics Gap */}
                 <div className="h-12 w-full flex items-center justify-center px-6 mb-4">
-                    <p className="text-sm text-ui-accent/90 italic text-center line-clamp-2 drop-shadow-[0_0_3px_rgba(230,200,110,0.3)]">
+                    <p className="text-sm text-ui-accent/90 italic text-center line-clamp-2">
                         {currentLyric || (isPlaying ? '🎶 ...' : '曲终人散，余音袅袅')}
                     </p>
                 </div>
@@ -93,11 +93,11 @@ const MobileMusicPlayer: React.FC<Props> = ({ open, onClose }) => {
                         onClick={handleProgressClick}
                     >
                         <div 
-                            className="absolute h-full bg-ui-accent shadow-[0_0_10px_rgba(230,200,110,0.5)] rounded-full transition-all duration-200"
+                            className="absolute h-full bg-ui-accent rounded-full transition-all duration-200 border border-ui-border bg-ui-elevated"
                             style={{ width: `${progress}%` }}
                         ></div>
                         <div 
-                            className="absolute w-3 h-3 bg-white rounded-full shadow-md top-1/2 -translate-y-1/2 -translate-x-1/2 border border-ui-accent transition-all"
+                            className="absolute w-3 h-3 bg-white rounded-full top-1/2 -translate-y-1/2 -translate-x-1/2 border border-ui-accent transition-all bg-ui-elevated"
                             style={{ left: `${progress}%` }}
                         ></div>
                     </div>
@@ -147,7 +147,7 @@ const MobileMusicPlayer: React.FC<Props> = ({ open, onClose }) => {
 
                     <button 
                         onClick={togglePlay}
-                        className="w-16 h-16 rounded-full bg-ui-accent text-black flex items-center justify-center shadow-[0_0_20px_rgba(230,200,110,0.4)] active:scale-95 transition-all"
+                        className="w-16 h-16 rounded-full bg-ui-accent text-black flex items-center justify-center active:scale-95 transition-all border border-ui-border bg-ui-elevated"
                     >
                         {isPlaying ? (
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>

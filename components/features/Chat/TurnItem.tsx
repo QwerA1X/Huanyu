@@ -307,13 +307,13 @@ const TurnItem: React.FC<Props> = ({
                 {/* 中间核心标题区域：提高透明度 */}
                 <div className="shrink-0 flex flex-col items-center min-w-0 max-w-[46vw] sm:max-w-none">
                     {可切换原文优化视图 ? (
-                        <button type="button" onClick={handleToggleBodyView} className="bg-ui-base/40 border border-ui-accent/15 px-2.5 sm:px-5 py-1 sm:py-1.5 rounded-lg backdrop-blur-sm shadow-md min-w-[96px] sm:min-w-[136px] max-w-full text-center transition-all hover:border-ui-accent/40 hover:bg-ui-base/60 hover:scale-[1.02] group/turnbtn active:scale-95" title={`点击切换到${showOriginalBody ? '优化' : '原文'}视图`}>
-                            <span className="text-[10px] sm:text-[11px] text-ui-accent/80 font-sans font-bold tracking-[0.14em] sm:tracking-[0.3em] uppercase block text-center drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] truncate">{turnDisplay}</span>
+                        <button type="button" onClick={handleToggleBodyView} className="bg-ui-base/40 border border-ui-accent/15 px-2.5 sm:px-5 py-1 sm:py-1.5 rounded-lg backdrop-blur-sm min-w-[96px] sm:min-w-[136px] max-w-full text-center transition-all hover:border-ui-accent/40 hover:bg-ui-base/60 hover:scale-[1.02] group/turnbtn active:scale-95 bg-ui-elevated" title={`点击切换到${showOriginalBody ? '优化' : '原文'}视图`}>
+                            <span className="text-[10px] sm:text-[11px] text-ui-accent/80 font-sans font-bold tracking-[0.14em] sm:tracking-[0.3em] uppercase block text-center truncate">{turnDisplay}</span>
                             <span className="text-[7px] sm:text-[8px] text-amber-300/40 tracking-[0.04em] sm:tracking-[0.1em] block mt-0.5 group-hover/turnbtn:text-amber-300/80 transition-colors uppercase leading-none font-sans truncate">{`${优化标识文本} · ${当前正文来源提示}`}</span>
                         </button>
                     ) : (
-                        <div className="bg-ui-base/40 border border-ui-accent/15 px-2.5 sm:px-5 py-1 sm:py-1.5 rounded-lg backdrop-blur-sm shadow-md min-w-[96px] sm:min-w-[136px] max-w-full text-center">
-                            <span className="text-[10px] sm:text-[11px] text-ui-accent/80 font-sans font-bold tracking-[0.14em] sm:tracking-[0.3em] uppercase block text-center drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] truncate">{turnDisplay}</span>
+                        <div className="bg-ui-base/40 border border-ui-accent/15 px-2.5 sm:px-5 py-1 sm:py-1.5 rounded-lg backdrop-blur-sm min-w-[96px] sm:min-w-[136px] max-w-full text-center bg-ui-elevated">
+                            <span className="text-[10px] sm:text-[11px] text-ui-accent/80 font-sans font-bold tracking-[0.14em] sm:tracking-[0.3em] uppercase block text-center truncate">{turnDisplay}</span>
                             {已优化正文 && <span className="text-[7px] sm:text-[8px] text-amber-300/40 tracking-[0.06em] sm:tracking-[0.15em] block mt-0.5 uppercase leading-none font-sans truncate">{优化标识文本}</span>}
                         </div>
                     )}
@@ -359,7 +359,7 @@ const TurnItem: React.FC<Props> = ({
                 </div>
                 {(hasInputTokens || hasDuration || hasOutputTokens) && (
                     <div className="mt-1.5 flex justify-center">
-                        <div className="inline-flex items-center gap-1.5 sm:gap-2.5 px-1.5 sm:px-2.5 py-0.5 rounded-full bg-ui-base/40 border border-white/5 shadow-sm scale-[0.8] sm:scale-90 origin-top max-w-full">
+                        <div className="inline-flex items-center gap-1.5 sm:gap-2.5 px-1.5 sm:px-2.5 py-0.5 rounded-full bg-ui-base/40 border border-white/5 scale-[0.8] sm:scale-90 origin-top max-w-full">
                             <div className="flex items-center gap-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-2.5 h-2.5 text-violet-300 opacity-60">
                                     <path fillRule="evenodd" d="M10 18a.75.75 0 0 1-.75-.75V7.56L6.53 10.28a.75.75 0 1 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 1 1-1.06 1.06l-2.72-2.72v9.69A.75.75 0 0 1 10 18Z" clipRule="evenodd" />
@@ -388,7 +388,7 @@ const TurnItem: React.FC<Props> = ({
             {/* 展开面板区域：居中展开，不使用绝对定位，避免移动端溢出并保证清晰度 */}
             <div className="px-4 space-y-4 mb-6">
                 {showCommandChanges && isLatest && commands.length > 0 && (
-                    <div className="mx-auto w-[min(100%,720px)] p-4 bg-[#121417] border-y border-emerald-500/30 text-xs text-ui-text-secondary font-mono leading-relaxed shadow-xl animate-in fade-in slide-in-from-top-2 duration-300 relative overflow-hidden">
+                    <div className="mx-auto w-[min(100%,720px)] p-4 bg-[#121417] border-y border-emerald-500/30 text-xs text-ui-text-secondary font-mono leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300 relative overflow-hidden bg-ui-elevated">
                         <div className="absolute top-0 left-0 w-1.5 h-full bg-emerald-500/40"></div>
                         <div className="flex items-center justify-between gap-3 mb-4 pb-2 border-b border-white/5">
                             <div className="flex flex-col">
@@ -415,7 +415,7 @@ const TurnItem: React.FC<Props> = ({
                                         <div className="flex items-center justify-between p-2 flex-wrap gap-2">
                                             <div className="flex items-center gap-2">
                                                 <span className={`inline-flex px-1.5 py-0.5 rounded text-[9px] font-black tracking-tighter uppercase ${命令样式映射[cmd.action]}`}>{命令标签映射[cmd.action]}</span>
-                                                <span className="font-mono text-[11px] text-gray-200 font-bold">{cmd.key}</span>
+                                                <span className="font-mono text-[11px] text-ui-text font-bold">{cmd.key}</span>
                                             </div>
                                             {isCompact && cmd.action !== 'delete' && (
                                                 <div className="text-[10px] flex items-center gap-1.5">
@@ -442,7 +442,7 @@ const TurnItem: React.FC<Props> = ({
                 )}
 
                 {showCalibrationDetails && hasCalibrationRecord && (
-                    <div className="mx-auto w-[min(100%,720px)] p-4 bg-[#0f1216] border-y border-sky-500/30 text-xs text-ui-text-secondary leading-relaxed shadow-xl animate-in fade-in slide-in-from-top-2 duration-300 relative overflow-hidden">
+                    <div className="mx-auto w-[min(100%,720px)] p-4 bg-[#0f1216] border-y border-sky-500/30 text-xs text-ui-text-secondary leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300 relative overflow-hidden bg-ui-elevated">
                         <div className="absolute top-0 left-0 w-1.5 h-full bg-sky-500/40"></div>
                         <div className="flex items-center justify-between gap-3 mb-4 pb-2 border-b border-white/5">
                             <div className="flex flex-col">
@@ -453,7 +453,7 @@ const TurnItem: React.FC<Props> = ({
                                     {response.variable_calibration_model ? `ENGINE: ${response.variable_calibration_model}` : 'UNKNOWN ENGINE'}
                                 </div>
                             </div>
-                            <button onClick={() => setShowCalibrationDetails(false)} className="px-2 py-0.5 text-[9px] rounded border border-white/10 text-ui-text-muted hover:text-white transition-all uppercase">CLOSE</button>
+                            <button onClick={() => setShowCalibrationDetails(false)} className="px-2 py-0.5 text-[9px] rounded border border-white/10 text-ui-text-muted hover:text-ui-text transition-all uppercase">CLOSE</button>
                         </div>
                         <div className="max-h-[50vh] overflow-y-auto custom-scrollbar-thin pr-1">
                             {calibrationReports.length > 0 && (
@@ -461,7 +461,7 @@ const TurnItem: React.FC<Props> = ({
                                     <div className="text-[9px] font-black text-sky-400/50 mb-2 uppercase tracking-widest border-b border-sky-500/10 pb-1">Summary</div>
                                     <div className="space-y-2">
                                         {calibrationReports.map((report, index) => (
-                                            <div key={`report-${index}`} className="p-3 bg-ui-base/40 border border-sky-500/10 text-[11px] text-gray-200">
+                                            <div key={`report-${index}`} className="p-3 bg-ui-base/40 border border-sky-500/10 text-[11px] text-ui-text">
                                                 {report}
                                             </div>
                                         ))}
@@ -498,7 +498,7 @@ const TurnItem: React.FC<Props> = ({
             {polishError && <div className="mb-4 text-center text-[11px] text-amber-300/90">{polishError}</div>}
 
             {showThinking && preThinkingBlocks.length > 0 && (
-                <div className="mb-6 mx-4 p-4 bg-ui-base/80 border-t border-b border-ui-info/30 text-xs text-ui-text-secondary font-mono leading-relaxed whitespace-pre-wrap shadow-inner relative">
+                <div className="mb-6 mx-4 p-4 bg-ui-base/80 border-t border-b border-ui-info/30 text-xs text-ui-text-secondary font-mono leading-relaxed whitespace-pre-wrap relative bg-ui-elevated">
                     <div className="absolute top-0 left-0 w-1 h-full bg-ui-info/50"></div>
                     <span className="text-ui-info/70 block mb-2 font-bold text-[10px] tracking-widest">【AI前置思考】</span>
                     <div className="space-y-4">{preThinkingBlocks.map(block => <div key={block.key}><span className="text-ui-info/80 block mb-1">{`· ${block.label}`}</span><div>{block.value}</div></div>)}</div>

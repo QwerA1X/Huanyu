@@ -69,7 +69,7 @@ const MobileCustomSelect: React.FC<Props> = ({
             </button>
 
             {isOpen && (
-                <div className={`absolute z-50 w-full mt-1 rounded border shadow-lg max-h-60 overflow-y-auto custom-scrollbar ${variant === 'pink' ? 'border-pink-900/50 bg-ui-base/95' : 'border-ui-accent/30 bg-ui-base/95'}`}>
+                <div className={`absolute z-50 w-full mt-1 rounded border max-h-60 overflow-y-auto custom-scrollbar bg-ui-elevated ${variant === 'pink' ? 'border-pink-900/50 bg-ui-base/95' : 'border-ui-accent/30 bg-ui-base/95'}`}>
                     {options.length === 0 ? (
                         <div className={`px-3 py-2 text-xs ${variant === 'pink' ? 'text-pink-200/50' : 'text-ui-accent/50'}`}>
                             暂无选项

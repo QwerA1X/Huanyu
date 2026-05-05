@@ -266,7 +266,7 @@ const ChatList: React.FC<Props> = ({ history, loading, scrollRef: _scrollRef, on
                                     }}
                                     className="flex w-full justify-end animate-slide-in mb-8"
                                 >
-                                    <div className="relative max-w-[88%] sm:max-w-[80%] bg-ui-elevated text-ui-accent px-3 py-3 sm:p-4 clip-message-right shadow-lg border-r-2 border-ui-accent" style={chatStyle}>
+                                    <div className="relative max-w-[88%] sm:max-w-[80%] bg-ui-elevated text-ui-accent px-3 py-3 sm:p-4 clip-message-right border-r-2 border-ui-accent" style={chatStyle}>
                                         <p className="whitespace-pre-wrap leading-relaxed text-base sm:text-lg">{msg.content}</p>
                                         <div className="text-[9px] text-gray-500 mt-2 text-right font-mono">PLAYER ACTION</div>
                                     </div>
@@ -297,10 +297,10 @@ const ChatList: React.FC<Props> = ({ history, loading, scrollRef: _scrollRef, on
                                     className="flex w-full justify-center animate-slide-in mb-6"
                                 >
                                     <div className="w-full max-w-3xl px-1 md:px-4">
-                                        <div className="relative mx-auto max-w-[94%] md:max-w-[88%] rounded-2xl border border-ui-accent/40 bg-gradient-to-b from-ui-accent/10 via-black/55 to-black/65 px-4 py-3 shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
+                                        <div className="relative mx-auto max-w-[94%] md:max-w-[88%] rounded-2xl border border-ui-accent/40 bg-gradient-to-b from-ui-accent/10 via-black/55 to-black/65 px-4 py-3 bg-ui-elevated">
                                             <span className="block text-[10px] tracking-[0.2em] text-ui-accent/90 font-mono mb-2">流式草稿</span>
                                             {shouldCollapseThinking && streamDisplay.是否思考中 && (
-                                                <div className="mb-3 flex items-center gap-2 rounded-xl border border-ui-accent/30 bg-black/35 px-3 py-2 text-ui-accent/90 shadow-[inset_0_0_18px_rgba(255,215,110,0.08)]">
+                                                <div className="mb-3 flex items-center gap-2 rounded-xl border border-ui-accent/30 bg-black/35 px-3 py-2 text-ui-accent/90 bg-ui-elevated">
                                                     <span className="inline-flex items-center gap-1.5 text-[11px] font-mono tracking-[0.18em] uppercase">
                                                         <span className="relative flex h-2.5 w-2.5">
                                                             <span className="absolute inline-flex h-full w-full rounded-full bg-ui-accent/40 animate-ping"></span>
@@ -310,7 +310,7 @@ const ChatList: React.FC<Props> = ({ history, loading, scrollRef: _scrollRef, on
                                                     </span>
                                                 </div>
                                             )}
-                                            <p className="whitespace-pre-wrap leading-relaxed text-gray-100" style={chatStyle}>{displayText || '...'}</p>
+                                            <p className="whitespace-pre-wrap leading-relaxed text-ui-text" style={chatStyle}>{displayText || '...'}</p>
                                             <div className="mt-2 flex items-center justify-between">
                                                 <span className="text-[9px] text-ui-accent/75 font-mono tracking-[0.12em]">STREAMING</span>
                                                 <span className="inline-flex items-center gap-1 text-ui-accent/70">
@@ -380,7 +380,7 @@ const ChatList: React.FC<Props> = ({ history, loading, scrollRef: _scrollRef, on
                 <button
                     type="button"
                     onClick={快速置底}
-                    className="absolute right-4 md:right-8 bottom-4 md:bottom-6 z-20 w-10 h-10 flex items-center justify-center rounded-full border border-ui-accent/60 bg-black/75 text-ui-accent shadow-[0_6px_20px_rgba(0,0,0,0.55)] transition-all hover:border-ui-accent hover:text-ui-accent hover:bg-black/90"
+                    className="absolute right-4 md:right-8 bottom-4 md:bottom-6 z-20 w-10 h-10 flex items-center justify-center rounded-full border border-ui-accent/60 bg-black/75 text-ui-accent transition-all hover:border-ui-accent hover:text-ui-accent hover:bg-black/90 bg-ui-elevated"
                     title="快速置底"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">

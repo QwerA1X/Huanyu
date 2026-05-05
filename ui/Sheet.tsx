@@ -104,7 +104,7 @@ export const Sheet: React.FC<SheetProps> = ({
       <div
         ref={panelRef}
         className={cn(
-          'absolute top-0 bottom-0 bg-ui-base border-ui-border shadow-xl',
+          'absolute top-0 bottom-0 bg-ui-base border-ui-border bg-ui-elevated',
           'flex flex-col overflow-hidden',
           'transition-[transform,opacity] duration-[--ui-duration-slow]',
           animVisible

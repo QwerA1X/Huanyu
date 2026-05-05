@@ -42,7 +42,7 @@ const MobileTask: React.FC<Props> = ({ tasks, onDeleteTask, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-ui-base/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[620px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[620px] h-[86vh] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 <div className="h-12 shrink-0 border-b border-ui-border/60 bg-ui-base/40 flex items-center justify-between px-4">
                     <h3 className="text-ui-accent font-sans font-bold text-base tracking-[0.3em]">江湖传书</h3>
                     <button
@@ -123,7 +123,7 @@ const MobileTask: React.FC<Props> = ({ tasks, onDeleteTask, onClose }) => {
                                         ✓
                                     </div>
                                     <div className="flex-1">
-                                        <div className={`text-[11px] ${obj.完成状态 ? 'text-ui-text-muted line-through' : 'text-gray-200'}`}>
+                                        <div className={`text-[11px] ${obj.完成状态 ? 'text-ui-text-muted line-through' : 'text-ui-text'}`}>
                                             {obj.描述}
                                         </div>
                                         <div className="mt-1 h-1.5 w-full bg-ui-base rounded-full overflow-hidden">

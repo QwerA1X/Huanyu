@@ -42,7 +42,7 @@ interface Props {
 type 页面标签 = 'image' | 'profile';
 
 const 主角锚点绑定ID = '__player__';
-const 输入框样式 = 'w-full rounded-xl border border-ui-border bg-ui-base/40 px-3 py-2.5 text-sm text-gray-200 outline-none transition-all focus:border-ui-accent/40';
+const 输入框样式 = 'w-full rounded-xl border border-ui-border bg-ui-base/40 px-3 py-2.5 text-sm text-ui-text outline-none transition-all focus:border-ui-accent/40';
 const 文本域样式 = `${输入框样式} min-h-[88px] resize-y`;
 
 const 读取角色锚点特征摘要 = (anchor?: 角色锚点结构 | null): string => {
@@ -82,7 +82,7 @@ const 读取预设名称 = (preset?: 画师串预设结构 | PNG画风预设结�
 
 const 标签按钮样式 = (active: boolean): string => `inline-flex min-w-[128px] flex-1 items-center justify-center rounded-xl border px-5 py-2.5 text-sm tracking-[0.22em] transition-all ${
     active
-        ? 'border-ui-accent/60 bg-ui-accent/12 text-ui-accent shadow-[0_0_18px_rgba(212,175,55,0.15)]'
+        ? 'border-ui-accent/60 bg-ui-accent/12 text-ui-accent bg-ui-elevated'
         : 'border-ui-border bg-ui-base/35 text-ui-text-muted hover:border-ui-accent/35 hover:text-ui-accent/80'
 }`;
 
@@ -247,7 +247,7 @@ const CharacterModal: React.FC<Props> = ({
 
     return (
         <div className="fixed inset-0 z-[200] hidden md:flex items-center justify-center bg-ui-base/90 p-4 backdrop-blur-sm animate-fadeIn">
-            <div className="relative flex h-[88vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl border border-ui-accent/30 bg-ui-base/95 shadow-[0_0_80px_rgba(0,0,0,0.9)]">
+            <div className="relative flex h-[88vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl border border-ui-accent/30 bg-ui-base/95 bg-ui-elevated">
                 <div className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 border-b border-ui-border/60 bg-ui-base/40 px-6 py-4">
                     <div className="min-w-0">
                         <h3 className="text-lg font-bold tracking-[0.25em] text-ui-accent">角色档案</h3>
@@ -281,7 +281,7 @@ const CharacterModal: React.FC<Props> = ({
                         </div>
                     ) : (
                         <div className="space-y-6">
-                            <section className="rounded-2xl border border-ui-accent/15 bg-ui-base/30 p-4 shadow-[0_0_24px_rgba(0,0,0,0.35)]">
+                            <section className="rounded-2xl border border-ui-accent/15 bg-ui-base/30 p-4 bg-ui-elevated">
                                 <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                                     <div className="rounded-xl border border-ui-border/80 bg-ui-base/35 px-4 py-3">
                                         <div className="text-[10px] tracking-[0.2em] text-ui-text-muted">影像总数</div>
@@ -289,22 +289,22 @@ const CharacterModal: React.FC<Props> = ({
                                     </div>
                                     <div className="rounded-xl border border-ui-border/80 bg-ui-base/35 px-4 py-3">
                                         <div className="text-[10px] tracking-[0.2em] text-ui-text-muted">头像绑定</div>
-                                        <div className="mt-1 text-sm text-gray-200">{selectedAvatarId ? '已设置' : '未设置'}</div>
+                                        <div className="mt-1 text-sm text-ui-text">{selectedAvatarId ? '已设置' : '未设置'}</div>
                                     </div>
                                     <div className="rounded-xl border border-ui-border/80 bg-ui-base/35 px-4 py-3">
                                         <div className="text-[10px] tracking-[0.2em] text-ui-text-muted">立绘绑定</div>
-                                        <div className="mt-1 text-sm text-gray-200">{selectedPortraitId ? '已设置' : '未设置'}</div>
+                                        <div className="mt-1 text-sm text-ui-text">{selectedPortraitId ? '已设置' : '未设置'}</div>
                                     </div>
                                     <div className="rounded-xl border border-ui-border/80 bg-ui-base/35 px-4 py-3">
                                         <div className="text-[10px] tracking-[0.2em] text-ui-text-muted">角色锚点</div>
-                                        <div className="mt-1 text-sm text-gray-200">{playerAnchor?.名称 ? playerAnchor.名称 : '未建立'}</div>
+                                        <div className="mt-1 text-sm text-ui-text">{playerAnchor?.名称 ? playerAnchor.名称 : '未建立'}</div>
                                     </div>
                                 </div>
                             </section>
 
                             <div className="grid gap-6 2xl:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
                                 <div className="space-y-5">
-                                <section className="rounded-2xl border border-ui-accent/20 bg-[linear-gradient(180deg,rgba(20,16,12,0.96),rgba(8,8,8,0.96))] p-5 shadow-[0_0_35px_rgba(0,0,0,0.45)]">
+                                <section className="rounded-2xl border border-ui-accent/20 bg-[linear-gradient(180deg,rgba(20,16,12,0.96),rgba(8,8,8,0.96))] p-5 bg-ui-elevated">
                                     <div className="border-b border-ui-accent/10 pb-4">
                                         <div className="text-sm font-bold tracking-[0.2em] text-ui-accent">主角生图</div>
                                         <div className="mt-1 text-[11px] text-ui-text-muted">主角影像独立管理，预设选择与自定义画师串可叠加使用。</div>
@@ -404,7 +404,7 @@ const CharacterModal: React.FC<Props> = ({
                                     </div>
                                 </section>
 
-                                <section className="rounded-2xl border border-ui-accent/20 bg-[linear-gradient(180deg,rgba(20,16,12,0.96),rgba(8,8,8,0.96))] p-5 shadow-[0_0_35px_rgba(0,0,0,0.45)]">
+                                <section className="rounded-2xl border border-ui-accent/20 bg-[linear-gradient(180deg,rgba(20,16,12,0.96),rgba(8,8,8,0.96))] p-5 bg-ui-elevated">
                                     <div className="border-b border-ui-accent/10 pb-4">
                                         <div className="text-sm font-bold tracking-[0.2em] text-ui-accent">主角角色锚点</div>
                                         <div className="mt-1 text-[11px] text-ui-text-muted">可直接查看、编辑、删除锚点，也可重新 AI 提取。</div>
@@ -438,7 +438,7 @@ const CharacterModal: React.FC<Props> = ({
                                             <button type="button" onClick={() => void handleExtractAnchor()} disabled={!onExtractPlayerAnchor || Boolean(busyAction)} className="rounded-lg border border-cyan-800/40 bg-cyan-950/20 px-3 py-2 text-xs tracking-[0.2em] text-cyan-100 transition-all hover:border-cyan-500 hover:text-cyan-300 disabled:cursor-not-allowed disabled:opacity-50">
                                                 {busyAction === 'extract_player_anchor' ? '提取中...' : 'AI 提取锚点'}
                                             </button>
-                                            <button type="button" onClick={() => void handleSaveAnchor()} disabled={!onSavePlayerAnchor || !anchorDraft || Boolean(busyAction)} className="rounded-lg border border-ui-accent/20 bg-ui-base/35 px-3 py-2 text-xs tracking-[0.2em] text-gray-200 transition-all hover:border-ui-accent hover:text-ui-accent disabled:cursor-not-allowed disabled:opacity-50">
+                                            <button type="button" onClick={() => void handleSaveAnchor()} disabled={!onSavePlayerAnchor || !anchorDraft || Boolean(busyAction)} className="rounded-lg border border-ui-accent/20 bg-ui-base/35 px-3 py-2 text-xs tracking-[0.2em] text-ui-text transition-all hover:border-ui-accent hover:text-ui-accent disabled:cursor-not-allowed disabled:opacity-50">
                                                 保存锚点
                                             </button>
                                             <button type="button" onClick={() => void handleDeleteAnchor()} disabled={!onDeletePlayerAnchor || !(anchorDraft?.id || playerAnchor?.id) || Boolean(busyAction)} className="rounded-lg border border-ui-danger/25 bg-ui-base/35 px-3 py-2 text-xs tracking-[0.2em] text-ui-text-secondary transition-all hover:border-ui-danger hover:text-ui-danger disabled:cursor-not-allowed disabled:opacity-50">
@@ -509,7 +509,7 @@ const CharacterModal: React.FC<Props> = ({
                                     </div>
                                 </section>
                             </div>
-                            <section className="min-h-0 rounded-2xl border border-ui-accent/20 bg-[linear-gradient(180deg,rgba(20,16,12,0.96),rgba(8,8,8,0.96))] p-5 shadow-[0_0_35px_rgba(0,0,0,0.45)]">
+                            <section className="min-h-0 rounded-2xl border border-ui-accent/20 bg-[linear-gradient(180deg,rgba(20,16,12,0.96),rgba(8,8,8,0.96))] p-5 bg-ui-elevated">
                                 <div className="flex items-start justify-between gap-3 border-b border-ui-accent/10 pb-4">
                                     <div>
                                         <div className="text-sm font-bold tracking-[0.2em] text-ui-accent">主角影像档案</div>

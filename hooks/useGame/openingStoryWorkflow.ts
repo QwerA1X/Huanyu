@@ -191,6 +191,7 @@ type 开场剧情生成依赖 = {
         autoApply?: boolean;
     }) => void;
     提取新增NPC列表: (beforeList: any[], afterList: any[]) => any[];
+    requestConfirm: (options: { title: string; message: string; confirmText?: string; cancelText?: string }) => Promise<boolean>;
 };
 
 const 构建开局角色建档摘要 = (
@@ -366,10 +367,17 @@ export const 执行开场剧情生成工作流 = async (
                 '',
                 '选择“重试”会重新执行当前阶段；选择“跳过”会继续后续阶段。'
             ].join('\n');
-            if (typeof window !== 'undefined') {
-                return window.confirm(`${message}\n\n按“确定”重试，按“取消”跳过。`) ? 'retry' : 'skip';
+            try {
+                const accepted = await deps.requestConfirm({
+                    title: '开局阶段失败',
+                    message,
+                    confirmText: '重试',
+                    cancelText: '跳过'
+                });
+                return accepted ? 'retry' : 'skip';
+            } catch {
+                return 'skip';
             }
-            return 'skip';
         };
         const 执行可重试开局阶段 = async <T,>(params: {
             stageLabel: string;

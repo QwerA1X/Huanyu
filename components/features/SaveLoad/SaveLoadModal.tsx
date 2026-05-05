@@ -18,6 +18,11 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
     const [activeTab, setActiveTab] = useState<'auto' | 'manual'>('manual');
     const [loading, setLoading] = useState(true);
     const [syncing, setSyncing] = useState(false);
+    const [notice, setNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+    const pushNotice = (type: 'success' | 'error', text: string) => {
+        setNotice({ type, text });
+        setTimeout(() => setNotice(null), 3500);
+    };
     const [saveProtectionEnabled, setSaveProtectionEnabled] = useState(false);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -89,7 +94,7 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
     const handleDelete = async (id: number, e: React.MouseEvent) => {
         e.stopPropagation();
         if (saveProtectionEnabled) {
-            alert('存档保护已开启，请先在“设置-数据存储”中关闭后再删除存档。');
+            pushNotice('error', '存档保护已开启，请先在“设置-数据存储”中关闭后再删除存档。');
             return;
         }
         const ok = requestConfirm
@@ -114,7 +119,7 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
             await Promise.resolve(onLoadGame(save));
         } catch (error: any) {
             console.error(error);
-            alert(`读取失败：${error?.message || '未知错误'}`);
+            pushNotice('error', `读取失败：${error?.message || '未知错误'}`);
         }
     };
 
@@ -127,7 +132,7 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
             await loadSaves();
         } catch (error: any) {
             console.error(error);
-            alert(`保存失败：${error?.message || '未知错误'}`);
+            pushNotice('error', `保存失败：${error?.message || '未知错误'}`);
         } finally {
             setSyncing(false);
         }
@@ -149,7 +154,7 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
             URL.revokeObjectURL(url);
         } catch (error: any) {
             console.error(error);
-            alert(`导出失败：${error?.message || '未知错误'}`);
+            pushNotice('error', `导出失败：${error?.message || '未知错误'}`);
         } finally {
             setSyncing(false);
         }
@@ -192,10 +197,10 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
             await loadSaves();
             setActiveTab('manual');
 
-            alert(`导入完成：新增 ${result.imported} 条，跳过 ${result.skipped} 条。${repairedTip}`);
+            pushNotice('success', `导入完成：新增 ${result.imported} 条，跳过 ${result.skipped} 条。${repairedTip}`);
         } catch (error: any) {
             console.error(error);
-            alert(`导入失败：${error?.message || '未知错误'}`);
+            pushNotice('error', `导入失败：${error?.message || '未知错误'}`);
         } finally {
             setSyncing(false);
         }
@@ -209,13 +214,22 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
 
     return (
         <div className="fixed inset-0 bg-ui-base/90 backdrop-blur-sm z-[300] flex items-center justify-center p-4 animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-4xl h-[600px] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.9)] rounded-2xl relative overflow-hidden">
+            {notice && (
+                <div className={`absolute top-4 left-1/2 -translate-x-1/2 z-[310] px-4 py-2 rounded border text-sm font-medium shadow-lg backdrop-blur-sm ${
+                    notice.type === 'success'
+                        ? 'border-green-500/40 bg-green-900/30 text-green-200'
+                        : 'border-ui-danger/40 bg-red-900/30 text-red-200'
+                }`}>
+                    {notice.text}
+                </div>
+            )}
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-4xl h-[600px] flex flex-col rounded-2xl relative overflow-hidden bg-ui-elevated">
 
                 <div className="h-16 shrink-0 border-b border-ui-border/50 bg-ui-base/40 flex items-center justify-between px-6 relative z-50">
-                    <h3 className="text-ui-accent font-sans font-bold text-2xl tracking-[0.3em] drop-shadow-md" style={{ fontSize: 'var(--ui-页面标题-font-size, 28px)', lineHeight: 'var(--ui-页面标题-line-height, 1.2)' }}>
+                    <h3 className="text-ui-accent font-sans font-bold text-2xl tracking-[0.3em]" style={{ fontSize: 'var(--ui-页面标题-font-size, 28px)', lineHeight: 'var(--ui-页面标题-line-height, 1.2)' }}>
                         {mode === 'save' ? '铭刻时光' : '时光回溯'}
                     </h3>
-                    <button onClick={onClose} className="text-ui-text-muted hover:text-white transition-colors text-2xl">×</button>
+                    <button onClick={onClose} className="text-ui-text-muted hover:text-ui-text transition-colors text-2xl">×</button>
                 </div>
 
                 <div className="flex-1 flex overflow-hidden">
@@ -297,7 +311,7 @@ const SaveLoadModal: React.FC<Props> = ({ onClose, onLoadGame, onSaveGame, mode,
                                             <span className={`text-[10px] px-1.5 rounded border ${save.类型 === 'auto' ? 'border-blue-500 text-blue-400' : 'border-ui-accent text-ui-accent'}`}>
                                                 {save.类型 === 'auto' ? 'AUTO' : 'MANUAL'}
                                             </span>
-                                            <span className="font-bold text-gray-200 text-sm">{构建存档标题(save)}</span>
+                                            <span className="font-bold text-ui-text text-sm">{构建存档标题(save)}</span>
                                             <span className="text-xs text-ui-text-muted">
                                                 {save.角色数据?.境界 || '未知境界'}
                                             </span>

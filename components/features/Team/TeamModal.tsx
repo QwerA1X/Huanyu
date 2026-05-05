@@ -61,7 +61,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
     const EquipItem: React.FC<{ label: string; value?: string; highlight?: boolean }> = ({ label, value, highlight }) => (
         <div className={`flex justify-between items-center text-sm border-b border-ui-accent/10 py-2.5 last:border-0 hover:bg-ui-accent/5 px-2 -mx-2 rounded transition-colors ${highlight ? 'hover:bg-pink-900/10' : ''}`}>
             <span className={`text-ui-text-muted font-sans ${highlight ? 'text-pink-400/80 tracking-widest' : ''}`}>{label}</span>
-            <span className={`${value && value !== '无' ? 'text-gray-200 font-sans' : 'text-gray-600 italic'}`}>{value || '无'}</span>
+            <span className={`${value && value !== '无' ? 'text-ui-text font-sans' : 'text-gray-600 italic'}`}>{value || '无'}</span>
         </div>
     );
 
@@ -89,13 +89,13 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                 {/* 头部信息 */}
                 <div className="flex items-start justify-between border-b border-ui-accent/10 pb-6 mb-6">
                     <div className="flex items-center gap-5">
-                        <div className={`w-20 h-20 rounded-2xl border-2 flex items-center justify-center text-3xl font-sans font-bold shadow-[0_0_20px_rgba(0,0,0,0.5)] ${themeBorder} ${themeBg} ${themeText}`}>
+                        <div className={`w-20 h-20 rounded-2xl border-2 flex items-center justify-center text-3xl font-sans font-bold bg-ui-elevated ${themeBorder} ${themeBg} ${themeText}`}>
                             {npc.姓名[0]}
                         </div>
                         <div>
                             <div className="flex items-center gap-3 mb-2">
-                                <span className="text-3xl text-gray-100 font-sans font-bold tracking-wider drop-shadow-md">{npc.姓名}</span>
-                                <span className="px-3 py-1 bg-ui-base/40 border border-gray-600 text-ui-text-secondary text-xs rounded-full font-sans shadow-sm tracking-widest">{npc.身份 || '流莺'}</span>
+                                <span className="text-3xl text-ui-text font-sans font-bold tracking-wider">{npc.姓名}</span>
+                                <span className="px-3 py-1 bg-ui-base/40 border border-gray-600 text-ui-text-secondary text-xs rounded-full font-sans tracking-widest">{npc.身份 || '流莺'}</span>
                                 <span className="text-[10px] bg-ui-accent/20 text-ui-accent px-2 py-0.5 rounded border border-ui-accent/30">{npc.境界 || '境界不明'}</span>
                             </div>
                             <div className="text-xs text-ui-text-muted font-mono">
@@ -108,7 +108,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 overflow-y-auto custom-scrollbar pb-6">
                     {/* 左侧：状态与属性 */}
                     <div className="space-y-6">
-                        <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-accent/10 rounded-2xl p-5 shadow-inner">
+                        <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-accent/10 rounded-2xl p-5 bg-ui-elevated">
                             <div className="flex items-center gap-2 mb-4 border-b border-ui-accent/10 pb-2">
                                 <IconHeart size={14} className="text-ui-accent/60" />
                                 <div className="text-sm text-ui-accent/80 font-sans tracking-widest font-bold">气血精元</div>
@@ -120,7 +120,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                                         <span className="text-ui-text-secondary">{safeHpCur} / {safeHpMax}</span>
                                     </div>
                                     <div className="h-1.5 rounded-full bg-black border border-white/5 overflow-hidden">
-                                        <div className="h-full bg-gradient-to-r from-red-600 to-red-400 shadow-[0_0_5px_rgba(220,38,38,0.5)]" style={{width: `${hpPct}%`}}></div>
+                                        <div className="h-full bg-gradient-to-r from-red-600 to-red-400 border border-ui-border bg-ui-elevated" style={{width: `${hpPct}%`}}></div>
                                     </div>
                                 </div>
                                 <div>
@@ -129,7 +129,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                                         <span className="text-ui-text-secondary">{safeSpCur} / {safeSpMax}</span>
                                     </div>
                                     <div className="h-1.5 rounded-full bg-black border border-white/5 overflow-hidden">
-                                        <div className="h-full bg-gradient-to-r from-teal-600 to-teal-400 shadow-[0_0_5px_rgba(45,212,191,0.5)]" style={{width: `${spPct}%`}}></div>
+                                        <div className="h-full bg-gradient-to-r from-teal-600 to-teal-400 border border-ui-border bg-ui-elevated" style={{width: `${spPct}%`}}></div>
                                     </div>
                                 </div>
                                 <div>
@@ -138,13 +138,13 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                                         <span className="text-ui-text-secondary">{safeQiCur} / {safeQiMax}</span>
                                     </div>
                                     <div className="h-1.5 rounded-full bg-black border border-white/5 overflow-hidden">
-                                        <div className="h-full bg-gradient-to-r from-indigo-600 to-indigo-400 shadow-[0_0_5px_rgba(99,102,241,0.5)]" style={{width: `${qiPct}%`}}></div>
+                                        <div className="h-full bg-gradient-to-r from-indigo-600 to-indigo-400 border border-ui-border bg-ui-elevated" style={{width: `${qiPct}%`}}></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-accent/10 rounded-2xl p-5 shadow-inner">
+                        <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-accent/10 rounded-2xl p-5 bg-ui-elevated">
                             <div className="flex items-center gap-2 mb-4 border-b border-ui-accent/10 pb-2">
                                 <IconSwords size={14} className="text-ui-accent/60" />
                                 <div className="text-sm text-ui-accent/80 font-sans tracking-widest font-bold">武道根基</div>
@@ -152,11 +152,11 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="bg-ui-base/50 border border-red-900/30 rounded-xl p-3 flex flex-col items-center justify-center hover:bg-red-950/30 transition-colors">
                                     <span className="text-xs text-red-500/70 font-sans tracking-widest mb-1">威能</span>
-                                    <span className="text-2xl font-mono font-bold text-red-300 drop-shadow-[0_0_8px_rgba(220,38,38,0.5)]">{npc.攻击力 || 0}</span>
+                                    <span className="text-2xl font-mono font-bold text-red-300">{npc.攻击力 || 0}</span>
                                 </div>
                                 <div className="bg-ui-base/50 border border-blue-900/30 rounded-xl p-3 flex flex-col items-center justify-center hover:bg-blue-950/30 transition-colors">
                                     <span className="text-xs text-blue-500/70 font-sans tracking-widest mb-1">护体</span>
-                                    <span className="text-2xl font-mono font-bold text-blue-300 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]">{npc.防御力 || 0}</span>
+                                    <span className="text-2xl font-mono font-bold text-blue-300">{npc.防御力 || 0}</span>
                                 </div>
                             </div>
                         </div>
@@ -180,7 +180,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                         </div>
 
                         {isFemale && (
-                            <div className="bg-pink-950/10 border border-pink-900/20 rounded-2xl p-5 shadow-inner hover:border-pink-900/40 transition-colors">
+                            <div className="bg-pink-950/10 border border-pink-900/20 rounded-2xl p-5 hover:border-pink-900/40 transition-colors bg-ui-elevated">
                                 <div className="flex items-center gap-2 mb-4 border-b border-pink-900/20 pb-2">
                                     <span className="w-1.5 h-1.5 rounded-full bg-pink-500/70"></span>
                                     <div className="text-sm text-pink-400/90 font-sans tracking-widest font-bold">裙衫装束</div>
@@ -203,7 +203,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                             <div className="flex flex-wrap gap-2.5">
                                 {npc.背包 && npc.背包.length > 0 ? (
                                     npc.背包.map((item, i) => (
-                                        <span key={i} className="text-xs bg-gradient-to-b from-black/60 to-black/80 border border-gray-700 hover:border-ui-accent/40 hover:text-ui-accent transition-colors px-3 py-1.5 rounded shadow-sm text-ui-text-secondary font-sans">
+                                        <span key={i} className="text-xs bg-gradient-to-b from-black/60 to-black/80 border border-gray-700 hover:border-ui-accent/40 hover:text-ui-accent transition-colors px-3 py-1.5 rounded text-ui-text-secondary font-sans">
                                             {typeof item === 'string' ? item : item?.名称 || '未命名物品'}
                                         </span>
                                     ))
@@ -223,7 +223,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
     return (
         <div className="fixed inset-0 bg-ui-base/90 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
             {/* 标准黑金修仙武侠主题大窗口 */}
-            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-ui-accent/20 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-ui-accent/10 relative overflow-hidden">
+            <div className="bg-ui-base/95 w-full max-w-7xl max-h-[90vh] h-[90vh] flex flex-col rounded-2xl border border-ui-accent/20 relative overflow-hidden bg-ui-elevated">
                 
                 {/* 装饰类背景层 */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
@@ -234,8 +234,8 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                 {/* 顶栏 */}
                 <div className="h-14 shrink-0 border-b border-ui-accent/10 bg-gradient-to-r from-black/80 to-black/40 flex items-center justify-between px-6 relative z-50">
                     <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-full bg-ui-accent animate-pulse shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>
-                        <h3 className="text-ui-accent font-sans font-bold text-xl tracking-[0.4em] drop-shadow-md">
+                        <div className="w-2 h-2 rounded-full bg-ui-accent animate-pulse border border-ui-border bg-ui-elevated"></div>
+                        <h3 className="text-ui-accent font-sans font-bold text-xl tracking-[0.4em]">
                             队伍预览
                             <span className="text-[10px] text-ui-accent/50 ml-2 font-mono tracking-widest border border-ui-accent/20 px-2 py-0.5 rounded-full">TEAM ROSTER</span>
                         </h3>
@@ -257,7 +257,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                     
                     {/* 侧边栏：编队列表 */}
                     <div className="w-64 shrink-0 border-r border-ui-accent/10 bg-ui-base/40 backdrop-blur-sm flex flex-col relative z-10 overflow-hidden">
-                        <div className="p-4 border-b border-ui-accent/10 bg-ui-base/60 shadow-md">
+                        <div className="p-4 border-b border-ui-accent/10 bg-ui-base/60 bg-ui-elevated">
                             <div className="text-[10px] text-ui-accent/50 tracking-[0.3em] font-sans uppercase mb-2 flex items-center gap-2">
                                 <span className="w-1 h-3 bg-ui-accent/50 rounded-full"></span>同行之人 ({activeTeammates.length + 1})
                             </div>
@@ -273,16 +273,16 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                                     onClick={() => setSelectedTab(npc.id)}
                                     className={`w-full flex items-center gap-3 p-3 rounded-xl border transition-all duration-300 relative overflow-hidden group ${
                                         selectedTab === npc.id
-                                            ? 'border-ui-accent/40 bg-gradient-to-r from-ui-accent/10 to-transparent shadow-[0_0_15px_rgba(212,175,55,0.1)]'
+                                            ? 'border-ui-accent/40 bg-gradient-to-r from-ui-accent/10 to-transparent bg-ui-elevated'
                                             : 'border-transparent bg-ui-base/20 hover:bg-white/5 hover:border-white/10'
                                     }`}
                                 >
-                                    {selectedTab === npc.id && <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>}
+                                    {selectedTab === npc.id && <div className="absolute left-0 top-0 bottom-0 w-1 bg-ui-accent border border-ui-border bg-ui-elevated"></div>}
                                     <div className={`w-10 h-10 rounded-full border flex items-center justify-center text-sm font-sans font-bold bg-ui-base/60 ${npc.性别 === '女' ? 'border-pink-900/50 text-pink-400' : 'border-blue-900/50 text-blue-400'}`}>
                                         {npc.姓名[0]}
                                     </div>
                                     <div className="text-left flex-1 min-w-0">
-                                        <div className={`font-sans font-bold truncate ${selectedTab === npc.id ? 'text-ui-accent' : 'text-gray-200'}`}>{npc.姓名}</div>
+                                        <div className={`font-sans font-bold truncate ${selectedTab === npc.id ? 'text-ui-accent' : 'text-ui-text'}`}>{npc.姓名}</div>
                                         <div className="text-[10px] text-ui-text-muted mt-0.5 truncate tracking-widest">{npc.身份 || '追随者'}</div>
                                     </div>
                                 </button>

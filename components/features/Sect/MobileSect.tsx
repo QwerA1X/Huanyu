@@ -35,7 +35,7 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 md:hidden animate-fadeIn">
-            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[620px] h-[86vh] flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden rounded-2xl">
+            <div className="bg-ui-base/95 border border-ui-accent/30 w-full max-w-[620px] h-[86vh] flex flex-col relative overflow-hidden rounded-2xl bg-ui-elevated">
                 <div className="h-12 shrink-0 border-b border-gray-800/60 bg-black/40 flex items-center justify-between px-4">
                     <div className="flex items-center gap-3">
                         <div className="w-8 h-8 bg-ui-accent/10 border border-ui-accent/50 rounded-full flex items-center justify-center text-base font-sans font-bold text-ui-accent">
@@ -84,9 +84,9 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                         <>
                             <div className="bg-black/40 border border-gray-800 rounded-xl p-4">
                                 <div className="flex justify-between text-[11px] text-gray-400">
-                                    <span>资金 <span className="text-gray-200">{sectData.门派资金}</span></span>
-                                    <span>物资 <span className="text-gray-200">{sectData.门派物资}</span></span>
-                                    <span>建设 <span className="text-gray-200">{sectData.建设度}</span></span>
+                                    <span>资金 <span className="text-ui-text">{sectData.门派资金}</span></span>
+                                    <span>物资 <span className="text-ui-text">{sectData.门派物资}</span></span>
+                                    <span>建设 <span className="text-ui-text">{sectData.建设度}</span></span>
                                 </div>
                                 <div className="mt-3 flex items-center justify-between">
                                     <div className="text-[10px] text-gray-500">贡献点</div>
@@ -158,7 +158,7 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                         <div key={mission.id} className="bg-black/40 border border-gray-800 rounded-xl p-4">
                                             <div className="flex items-start justify-between gap-3">
                                                 <div>
-                                                    <div className="text-sm text-gray-200 font-bold">{mission.标题}</div>
+                                                    <div className="text-sm text-ui-text font-bold">{mission.标题}</div>
                                                     <div className="text-[10px] text-gray-500 mt-1">{mission.描述}</div>
                                                 </div>
                                                 <span className={`text-[10px] px-2 py-0.5 rounded border ${statusColor}`}>
@@ -188,7 +188,7 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                         <div className="grid grid-cols-2 gap-3">
                             {sectData.兑换列表.map(good => (
                                 <div key={good.id} className="bg-black/40 border border-gray-800 rounded-xl p-3 space-y-2">
-                                    <div className="text-sm text-gray-200 font-bold">{good.物品名称}</div>
+                                    <div className="text-sm text-ui-text font-bold">{good.物品名称}</div>
                                     <div className="text-[10px] text-gray-500">要求 {good.要求职位}</div>
                                     <div className="flex items-center justify-between text-[10px]">
                                         <span className="text-ui-accent font-mono">{good.兑换价格} 贡献</span>
@@ -210,7 +210,7 @@ const MobileSect: React.FC<Props> = ({ sectData, currentTime, onClose }) => {
                                     </div>
                                     <div className="flex-1">
                                         <div className="flex items-center justify-between">
-                                            <span className="text-gray-200 font-bold">{mem.姓名}</span>
+                                            <span className="text-ui-text font-bold">{mem.姓名}</span>
                                             <span className="text-[9px] text-ui-accent bg-ui-accent/10 px-2 py-0.5 rounded border border-ui-accent/20">{mem.身份}</span>
                                         </div>
                                         <div className="text-[10px] text-gray-500 mt-1">{mem.性别} · {mem.年龄}岁 · {mem.境界}</div>

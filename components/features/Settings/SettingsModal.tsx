@@ -206,7 +206,7 @@ const SettingsModal: React.FC<Props> = ({
     return (
         <div className="fixed inset-0 bg-ui-base/80 backdrop-blur-sm z-[200] overflow-y-auto animate-fadeIn">
             <div className="min-h-full w-full flex items-start md:items-center justify-center p-0 md:p-4">
-                <div className="w-full h-[100dvh] md:max-w-7xl md:h-[85vh] md:max-h-[90vh] flex shadow-[0_0_80px_rgba(0,0,0,0.9)] p-0 overflow-hidden backdrop-blur-md rounded-none md:rounded-2xl">
+                <div className="w-full h-[100dvh] md:max-w-7xl md:h-[85vh] md:max-h-[90vh] flex p-0 overflow-hidden backdrop-blur-md rounded-none md:rounded-2xl border border-ui-border bg-ui-elevated">
                     <div className="flex w-full h-full min-h-0">
                     {/* Sidebar */}
                     <div className="hidden md:flex w-[220px] lg:w-[236px] bg-ui-base/40 border-r border-ui-accent/10 flex-col pt-9 relative z-10 min-h-0">
@@ -218,7 +218,7 @@ const SettingsModal: React.FC<Props> = ({
                                     onClick={() => onTabChange(item.id as any)}
                                     className={`w-full px-4 py-3 text-left text-sm font-bold tracking-[0.2em] transition-all hover:bg-white/5 hover:pl-6 ${
                                         activeTab === item.id 
-                                        ? 'text-ui-accent border-l-4 border-ui-accent bg-white/5 shadow-[inset_10px_0_20px_rgba(0,0,0,0.5)]' 
+                                        ? 'text-ui-accent border-l-4 border-ui-accent bg-white/5 bg-ui-elevated' 
                                         : 'text-ui-text-muted border-l-4 border-transparent'
                                     }`}
                                 >
@@ -243,7 +243,7 @@ const SettingsModal: React.FC<Props> = ({
                             
                             <button 
                                 onClick={onClose}
-                                className="w-full py-3 bg-ui-accent text-black font-bold text-xs tracking-[0.2em] hover:bg-white transition-colors shadow-lg"
+                                className="w-full py-3 border border-ui-border bg-ui-base/30 text-ui-text-secondary text-xs tracking-[0.2em] hover:border-ui-border-strong hover:text-ui-text transition-all"
                             >
                                 关闭设置
                             </button>
@@ -281,7 +281,7 @@ const SettingsModal: React.FC<Props> = ({
                                             className={`px-3 py-1.5 rounded border text-xs whitespace-nowrap transition-colors ${
                                                 activeTab === item.id
                                                     ? 'border-ui-accent bg-ui-accent/10 text-ui-accent'
-                                                    : 'border-gray-700 text-ui-text-muted'
+                                                    : 'border-ui-border text-ui-text-muted'
                                             }`}
                                         >
                                             {item.label}
