@@ -1,0 +1,153 @@
+<h2>Layer 2 — Configuration</h2>
+<p class="subtitle">This is where "customizable" happens. Six sub-systems, all driven by JSON config files.</p>
+
+<div class="section">
+  <h3>1. Schema Engine — User Defines State Fields</h3>
+  <div class="mockup">
+    <div class="mockup-body" style="font-size:12px;">
+      <strong>Extended JSON Schema</strong> — describes state tree structure + AI write permissions + UI hints + auto-calibration rules.<br><br>
+      <pre style="background:#0a0a0f;padding:12px;border-radius:6px;color:#aaa;overflow-x:auto;">{
+  "角色": {
+    "type": "object", <span style="color:#16817a;">writable: true</span>,
+    "properties": {
+      "姓名": { "type": "string", "writable": true, <span style="color:#533483;">ui: { label: "姓名", widget: "text" }</span> },
+      "当前生命": { "type": "number", "writable": true, "min": 0,
+        <span style="color:#e94560;">calibrate: { clamp: { min: 0, maxField: "角色.最大生命" } }</span> }
+    }
+  }
+}</pre>
+      <strong>Schema extensions beyond JSON Schema:</strong><br>
+      <code>writable</code> — can AI modify this field via commands?<br>
+      <code>ui</code> — widget hint for auto-generated panels (text, number, bar, select, textarea, hidden)<br>
+      <code>calibrate</code> — auto-correction rule (clamp range, sync pairs, derive from formula)<br>
+      <code>format</code> — custom validators (game-time, markdown, chinese-name)<br>
+      <code>memoryArchive</code> — should this field auto-archive to memory on change?
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>2. Prompt Assembler — User Defines Context</h3>
+  <div class="mockup">
+    <div class="mockup-body" style="font-size:12px;">
+      <strong>Slot-based system</strong> — generalizes the current worldbook. Each slot = one position in the final system prompt.<br><br>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px;">
+        <div>
+          <strong>Slot Definition:</strong>
+          <pre style="background:#0a0a0f;padding:8px;border-radius:4px;color:#aaa;font-size:11px;">{
+  id: "ai-role",
+  label: "AI角色声明",
+  scope: "main_story",    // when active
+  position: 1,            // order in prompt
+  template: "你是${state.世界.名称}中的叙事者...",
+  condition: null,        // always inject
+  source: "profile"       // from profile or module
+}</pre>
+        </div>
+        <div>
+          <strong>Slot Types:</strong><br>
+          <code>static</code> — always injected<br>
+          <code>conditional</code> — keyword/state match (like worldbook match_any)<br>
+          <code>state-ref</code> — reads value from state tree at runtime<br>
+          <code>history-ref</code> — injects N recent messages<br>
+          <code>memory-ref</code> — injects memory tier content<br><br>
+          <strong>Template Variables:</strong><br>
+          <code>${state.角色.姓名}</code><br>
+          <code>${profile.name}</code><br>
+          <code>${history.lastN.5}</code><br>
+          <code>${memory.short}</code><br>
+          <code>${module.combat.slot.rules}</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>3 & 4. Response Parser + Profile Manager</h3>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+    <div class="mockup">
+      <div class="mockup-header">Response Parser Config</div>
+      <div class="mockup-body" style="font-size:12px;">
+        Defines how AI output is parsed into structured data.<br><br>
+        <pre style="background:#0a0a0f;padding:8px;border-radius:4px;color:#aaa;font-size:11px;">{
+  "parser": "tag-protocol",
+  "tags": {
+    "body": "正文",
+    "thinking": "thinking",
+    "commands": "命令",
+    "memory": "短期记忆"
+  },
+  "fallbackParser": "json-structured",
+  "repairEnabled": true
+}</pre>
+        <strong>Built-in parsers:</strong> tag-protocol, json-structured, markdown-blocks, passthrough. Users can define custom tag names.
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">Profile = Complete Config Bundle</div>
+      <div class="mockup-body" style="font-size:12px;">
+        A profile is everything needed to run a session:<br><br>
+        <pre style="background:#0a0a0f;padding:8px;border-radius:4px;color:#aaa;font-size:10px;">{
+  id: "wuxia-narrative",
+  name: "武侠叙事",
+  schema: { ... },
+  promptSlots: [ ... ],
+  parser: { ... },
+  modules: ["combat", "sect", "kungfu"],
+  memory: { tiers: 4, thresholds: {...} },
+  postHooks: ["calibration", "world-evolution"],
+  ui: { panels: [...], theme: "ink" }
+}</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>5 & 6. Module Loader + Preset Manager</h3>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+    <div class="mockup">
+      <div class="mockup-header">Domain Module (config, not code)</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <pre style="background:#0a0a0f;padding:8px;border-radius:4px;color:#aaa;font-size:10px;">{
+  id: "wuxia-combat",
+  name: "战斗系统",
+  dependsOn: ["wuxia-char"],
+  schema: { /* state fields to add */ },
+  prompts: [ /* slots to contribute */ ],
+  calibrations: [ /* auto-fix rules */ ],
+  postHooks: [ /* post-turn processors */ ],
+  uiPanels: ["battle"]
+}</pre>
+        <strong>Modules declare dependencies.</strong> Loading a profile loads its modules in order. Module schema extensions are merged into the profile's base schema.
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">Preset = Shareable Config Snapshot</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <strong>Preset types:</strong><br>
+        • <code>profile</code> — complete config (schema + prompts + modules)<br>
+        • <code>schema</code> — just state schema<br>
+        • <code>prompts</code> — just prompt slot collection<br>
+        • <code>module</code> — a single domain module<br>
+        • <code>theme</code> — visual theme definition<br><br>
+        <strong>Operations:</strong> export to JSON file, import from file, share as ZIP, browse presets, merge partial presets into active profile.<br><br>
+        <strong>Current wuxia preset ships as:</strong> 1 base profile + 8 domain modules (character, combat, kungfu, sect, world, story, heroine, image)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>How This Replaces Current Hardcoded Systems</h3>
+  <table style="width:100%; font-size:12px; border-collapse:collapse;">
+    <tr style="border-bottom:1px solid #333;"><th style="text-align:left;padding:6px;">Current Hardcoded</th><th style="text-align:left;padding:6px;">Becomes Config</th></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:6px;">models/character.ts — 50+ typed fields</td><td style="padding:6px;">Profile schema: <code>"角色"</code> object definition</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:6px;">prompts/ — 76 wuxia prompt files</td><td style="padding:6px;">Profile promptSlots + Module prompt contributions</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:6px;">systemPromptBuilder.ts (87KB) — hardcoded assembly</td><td style="padding:6px;">PromptAssembler: iterate slots → resolve templates → concatenate</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:6px;">stateTransforms.ts (62KB) — hardcoded normalizers</td><td style="padding:6px;">Schema calibrations + format validators</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:6px;">gameSettings.ts — typed game config</td><td style="padding:6px;">Profile-level settings (just another schema section)</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:6px;">worldbook.ts (61KB) — 22 hardcoded slots</td><td style="padding:6px;">PromptAssembler with any number of user-defined slots</td></tr>
+  </table>
+</div>

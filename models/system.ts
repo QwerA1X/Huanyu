@@ -14,6 +14,7 @@ import { 女主剧情规划结构 } from './heroinePlan';
 import { 同人剧情规划结构 } from './fandomPlanning/story';
 import { 同人女主剧情规划结构 } from './fandomPlanning/heroinePlan';
 import { 战斗状态结构 } from './battle';
+import type { WorldTemplateId } from '../worldTemplates/types';
 
 export type 接口供应商类型 = 'gemini' | 'claude' | 'openai' | 'deepseek' | 'zhipu' | 'openai_compatible';
 
@@ -416,6 +417,7 @@ export interface OpeningConfig {
 }
 
 export interface WorldGenConfig {
+    templateId?: WorldTemplateId;
     worldName: string;
     worldSize: '弹丸之地' | '九州宏大' | '无尽位面';
     dynastySetting: string;
@@ -555,6 +557,8 @@ export interface 存档结构 {
     id: number;
     类型: 'manual' | 'auto'; // Added Save Type
     时间戳: number;
+    templateId?: WorldTemplateId;
+    templateState?: Record<string, unknown>;
     描述?: string; // Legacy field, no longer required by UI
     元数据?: 存档元数据结构;
     游戏初始时间?: string;

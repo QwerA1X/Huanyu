@@ -249,7 +249,7 @@ const EquipmentModal: React.FC<Props> = ({ character, onClose }) => {
                                 
                                 <button
                                     onClick={() => setSelectedItem(null)}
-                                    className="absolute top-4 md:top-5 right-4 md:right-5 text-ui-text-muted hover:text-ui-text hover:rotate-90 transition-all bg-ui-base/40 rounded-full p-1.5 border border-ui-border"
+                                    className="absolute top-4 md:top-5 right-4 md:right-5 text-ui-text-muted hover:text-white hover:rotate-90 transition-all bg-ui-base/40 rounded-full p-1.5 border border-ui-border"
                                 >
                                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -272,7 +272,7 @@ const EquipmentModal: React.FC<Props> = ({ character, onClose }) => {
                                     <div className="grid grid-cols-2 gap-3 md:gap-4">
                                         <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-border/80 rounded-xl p-3 md:p-4 flex flex-col items-center justify-center hover:border-ui-accent/30 transition-colors bg-ui-elevated">
                                             <span className="text-[10px] text-ui-text-muted font-sans tracking-widest mb-1.5">万钧之重</span>
-                                            <span className="text-lg md:text-xl font-mono text-ui-text">{selectedItem.重量} <span className="text-xs text-ui-text-muted font-sans">斤</span></span>
+                                            <span className="text-lg md:text-xl font-mono text-gray-200">{selectedItem.重量} <span className="text-xs text-ui-text-muted font-sans">斤</span></span>
                                         </div>
                                         <div className="bg-gradient-to-br from-black/60 to-black/30 border border-ui-border/80 rounded-xl p-3 md:p-4 flex flex-col items-center justify-center hover:border-amber-500/30 transition-colors bg-ui-elevated">
                                             <span className="text-[10px] text-ui-text-muted font-sans tracking-widest mb-1.5">坊市估值</span>
@@ -343,7 +343,7 @@ const EquipmentModal: React.FC<Props> = ({ character, onClose }) => {
                                         <div className="space-y-3">
                                             {selectedItem.词条列表.map((mod, i) => (
                                                 <div key={`mod_${i}`} className="bg-gradient-to-r from-cyan-950/20 to-black border border-cyan-900/30 p-4 rounded-xl flex justify-between items-center hover:border-cyan-700/50 transition-colors group">
-                                                    <span className="text-ui-text font-sans flex items-center gap-2">
+                                                    <span className="text-gray-200 font-sans flex items-center gap-2">
                                                         <span className="text-cyan-600 group-hover:text-cyan-400 transition-colors">◈</span>
                                                         {mod.名称} <span className="text-[10px] text-ui-text-muted font-mono tracking-widest ml-2">({mod.属性})</span>
                                                     </span>

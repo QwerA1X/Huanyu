@@ -13,6 +13,12 @@ import type { 当前可用接口结构 } from '../../utils/apiConfig';
 import { 获取主剧情接口配置, 接口配置是否可用 } from '../../utils/apiConfig';
 import { 执行开场剧情生成工作流 } from './openingStoryWorkflow';
 import { 执行世界生成工作流 } from './worldGenerationWorkflow';
+import {
+    DEFAULT_WORLD_TEMPLATE_ID,
+    createDefaultTemplateState,
+    normalizeWorldTemplateId
+} from '../../worldTemplates';
+import type { WorldTemplateId } from '../../worldTemplates/types';
 
 type 快速重开模式 = 'world_only' | 'opening_only' | 'all';
 
@@ -58,6 +64,8 @@ type 会话生命周期依赖 = {
     apiConfig: any;
     gameConfig: any;
     memoryConfig: any;
+    templateId: WorldTemplateId;
+    templateState: Record<string, unknown>;
     view: 'home' | 'game' | 'new_game';
     prompts: 提示词结构[];
     历史记录: any[];
@@ -106,6 +114,8 @@ type 会话生命周期依赖 = {
     设置同人剧情规划: (value: any) => void;
     设置同人女主剧情规划: (value: any) => void;
     设置开局配置: (value: OpeningConfig | undefined) => void;
+    setTemplateId: (value: WorldTemplateId) => void;
+    setTemplateState: (value: Record<string, unknown>) => void;
     设置开局变量生成进度: (value: any) => void;
     设置开局世界演变进度: (value: any) => void;
     设置开局规划进度: (value: any) => void;
@@ -181,6 +191,8 @@ export const 创建会话生命周期工作流 = (deps: 会话生命周期依赖
         deps.设置同人剧情规划(undefined);
         deps.设置同人女主剧情规划(undefined);
         deps.设置开局配置(undefined);
+        deps.setTemplateId(DEFAULT_WORLD_TEMPLATE_ID);
+        deps.setTemplateState(createDefaultTemplateState(DEFAULT_WORLD_TEMPLATE_ID));
         deps.设置开局变量生成进度(null);
         deps.设置开局世界演变进度(null);
         deps.设置开局规划进度(null);
@@ -321,6 +333,9 @@ export const 创建会话生命周期工作流 = (deps: 会话生命周期依赖
         options?: 世界生成选项
     ) => {
         const promptPool = (Array.isArray(deps.prompts) && deps.prompts.length > 0) ? deps.prompts : await deps.ensurePromptsLoaded();
+        const nextTemplateId = normalizeWorldTemplateId(worldConfig.templateId);
+        deps.setTemplateId(nextTemplateId);
+        deps.setTemplateState(createDefaultTemplateState(nextTemplateId));
         deps.设置开局变量生成进度(null);
         deps.设置开局世界演变进度(null);
         deps.设置开局规划进度(null);

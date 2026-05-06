@@ -1,0 +1,88 @@
+<h2>Migration Map — Current Wuxia → New Framework</h2>
+<p class="subtitle">What stays, what becomes config, what's discarded, and what's new</p>
+
+<div class="section">
+  <h3>Code Budget</h3>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+    <div class="mockup">
+      <div class="mockup-header" style="color:#e94560;">Removed / Replaced by Config</div>
+      <div class="mockup-body" style="font-size:11px;">
+        models/ (17 files, ~120 types) → JSON Schema<br>
+        prompts/ (76 files) → Profile slots<br>
+        hooks/useGame.ts (3000 lines) → 5 Managers<br>
+        hooks/useGameState.ts (700 lines) → Profile init<br>
+        hooks/useGame/storyState.ts (45KB) → Schema defaults<br>
+        hooks/useGame/stateTransforms.ts (62KB) → Schema validators<br>
+        hooks/useGame/systemPromptBuilder.ts (87KB) → PromptAssembler<br>
+        hooks/useGame/promptRuntime.ts (767 lines) → Slot resolution<br>
+        worldTemplates/ (19 files) → Module configs<br>
+        data/ (3 files) → Profile presets<br>
+        ~30 domain UI panels → Auto-generated or module-contributed<br>
+        <strong>Total: ~350KB of hardcoded domain code eliminated</strong>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header" style="color:#16817a;">New Framework Code</div>
+      <div class="mockup-body" style="font-size:11px;">
+        <strong>Layer 2 (~1,500 lines total):</strong><br>
+        SchemaEngine, PromptAssembler, ProfileManager, ModuleLoader, PresetManager, ResponseParserConfig<br><br>
+        <strong>Layer 1 (~1,500 lines total):</strong><br>
+        MessageOrchestrator, StateManager, CommandProcessor, MemoryManager, SessionLifecycle, PostHookExecutor<br><br>
+        <strong>Layer 3 (~900 lines total):</strong><br>
+        ConfigPanelRenderer, LayoutShell refactor<br><br>
+        <strong>Config files (~2,000 lines JSON):</strong><br>
+        Wuxia profile + 8 modules, built-in defaults<br><br>
+        <strong>Total: ~4,000 lines TS + 2,000 lines JSON</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Detailed File-by-File Map</h3>
+  <table style="width:100%; font-size:11px; border-collapse:collapse;">
+    <tr style="border-bottom:1px solid #333;"><th style="text-align:left;padding:4px;">Current (~200 files)</th><th style="text-align:left;padding:4px;">Fate</th><th style="text-align:left;padding:4px;">New Location</th></tr>
+    <tr style="border-bottom:1px solid #222;background:#0a1a0a;"><td style="padding:4px;">services/ai/chatCompletionClient.ts</td><td style="padding:4px;color:#16817a;">Reuse (strip COT)</td><td style="padding:4px;">Layer 0 AI Client</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#0a1a0a;"><td style="padding:4px;">services/dbService.ts</td><td style="padding:4px;color:#16817a;">Reuse (generalize)</td><td style="padding:4px;">Layer 0 Database</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#0a1a0a;"><td style="padding:4px;">services/ai/imageTasks.ts</td><td style="padding:4px;color:#16817a;">Reuse</td><td style="padding:4px;">Layer 0 Image Pipeline</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#0a1a0a;"><td style="padding:4px;">utils/jsonRepair.ts, tokenEstimate.ts, cn.ts, id.ts, imageAssets.ts</td><td style="padding:4px;color:#16817a;">Reuse unchanged</td><td style="padding:4px;">Layer 0 Utils</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#0a1a0a;"><td style="padding:4px;">ui/ (16 components)</td><td style="padding:4px;color:#16817a;">Reuse</td><td style="padding:4px;">Layer 3 Built-in Shell</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#0a1a0a;"><td style="padding:4px;">components/features/Chat/ (4 files)</td><td style="padding:4px;color:#16817a;">Reuse (generalize)</td><td style="padding:4px;">Layer 3 Shell</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#0a1a0a;"><td style="padding:4px;">components/layout/TopBar, LandingPage, ThemeToggle</td><td style="padding:4px;color:#16817a;">Reuse (generalize)</td><td style="padding:4px;">Layer 3 Shell</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#1a1a0a;"><td style="padding:4px;">services/ai/storyResponseParser.ts</td><td style="padding:4px;color:#e9c46a;">Generalize (configurable tags)</td><td style="padding:4px;">Layer 2 Parser Config</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#1a1a0a;"><td style="padding:4px;">hooks/useGame/responseCommandProcessor.ts</td><td style="padding:4px;color:#e9c46a;">Generalize (schema validation)</td><td style="padding:4px;">Layer 1 CommandProcessor</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#1a1a0a;"><td style="padding:4px;">hooks/useGame/memoryUtils.ts</td><td style="padding:4px;color:#e9c46a;">Generalize (configurable tiers)</td><td style="padding:4px;">Layer 1 MemoryManager</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#1a1a0a;"><td style="padding:4px;">hooks/useGame/timeUtils.ts, utils/gameTime.ts</td><td style="padding:4px;color:#e9c46a;">Generalize (schema formats)</td><td style="padding:4px;">Layer 2 Schema validators</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#1a1a0a;"><td style="padding:4px;">components/features/Settings/ (25 files)</td><td style="padding:4px;color:#e9c46a;">Generalize</td><td style="padding:4px;">Layer 3 Shell Settings</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#1a1a0a;"><td style="padding:4px;">utils/worldbook.ts, utils/builtinPrompts.ts</td><td style="padding:4px;color:#e9c46a;">Generalize</td><td style="padding:4px;">Layer 2 PromptAssembler</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#1a1a0a;"><td style="padding:4px;">BattleModal, EquipmentModal, KungfuModal, TeamModal, SectModal, WorldModal, MapModal, ImageManagerModal</td><td style="padding:4px;color:#e9c46a;">Module-contributed</td><td style="padding:4px;">Wuxia module (custom components)</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#2a0a0a;"><td style="padding:4px;">models/ (all 17 files)</td><td style="padding:4px;color:#e94560;">Discarded</td><td style="padding:4px;">JSON Schema in profile</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#2a0a0a;"><td style="padding:4px;">prompts/ (all 76 files)</td><td style="padding:4px;color:#e94560;">Discarded</td><td style="padding:4px;">Prompt slots in profile + modules</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#2a0a0a;"><td style="padding:4px;">hooks/useGame.ts (3000 lines)</td><td style="padding:4px;color:#e94560;">Discarded</td><td style="padding:4px;">Split across Layer 1 managers</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#2a0a0a;"><td style="padding:4px;">hooks/useGame/systemPromptBuilder.ts (87KB)</td><td style="padding:4px;color:#e94560;">Discarded</td><td style="padding:4px;">PromptAssembler (generic)</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#2a0a0a;"><td style="padding:4px;">hooks/useGame/stateTransforms.ts (62KB)</td><td style="padding:4px;color:#e94560;">Discarded</td><td style="padding:4px;">Schema validators + calibrations</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#2a0a0a;"><td style="padding:4px;">hooks/useGame/storyState.ts (45KB)</td><td style="padding:4px;color:#e94560;">Discarded</td><td style="padding:4px;">SchemaEngine defaults</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#2a0a0a;"><td style="padding:4px;">LeftPanel, RightPanel, MobileQuickMenu</td><td style="padding:4px;color:#e94560;">Rewritten</td><td style="padding:4px;">Config-driven layout shell</td></tr>
+    <tr style="border-bottom:1px solid #222;background:#2a0a0a;"><td style="padding:4px;">30 simple domain modals</td><td style="padding:4px;color:#e94560;">Auto-generated</td><td style="padding:4px;">ConfigPanelRenderer</td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h3>Wuxia Preset = 1 Profile + 8 Modules (pure JSON)</h3>
+  <pre style="background:#0a0a0f;padding:12px;border-radius:6px;color:#aaa;font-size:10px;line-height:1.6;">
+wuxia-preset/
+  profile.json          — base schema + prompt slots + layout + modules list
+  modules/
+    wuxia-character/    — name, gender, age, attributes, body, talents, background, realm, money...
+    wuxia-combat/       — battle state, enemy list, HP/stamina/Qi tracking
+    wuxia-kungfu/       — skill list, cultivation realm, breakthrough conditions
+    wuxia-sect/         — faction membership, missions, exchange shop
+    wuxia-world/        — world events, NPC activity, map locations, history
+    wuxia-story/        — chapter tracking, story plan, heroine plan
+    wuxia-equipment/    — equipment slots, item attributes, inventory
+    wuxia-image/        — image generation presets, character anchors, scene generation
+  presets/
+    default.json        — out-of-box wuxia experience
+    light.json          — minimal wuxia (no combat, no sect)
+    modern.json         — (future) modern setting</pre>
+</div>

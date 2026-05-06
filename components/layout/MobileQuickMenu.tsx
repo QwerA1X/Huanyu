@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useMusic } from '../features/Music/MusicProvider';
+import type { WorldTemplatePanelId } from '../../worldTemplates/types';
 import {
   ProfileIcon,
   BattleIcon,
@@ -31,6 +32,7 @@ interface Props {
     enableKungfu?: boolean;
     enableImageManager?: boolean;
     enableNovelDecomposition?: boolean;
+    enabledPanels?: WorldTemplatePanelId[];
 }
 
 type IconName =
@@ -56,7 +58,34 @@ type IconName =
     | 'grid'
     | 'novel';
 
-const PRIMARY_MENUS = ['角色', '战斗', '装备', '背包', '社交'];
+type MobileMenuItem = {
+    panel: WorldTemplatePanelId;
+    label: string;
+    primaryOrder?: number;
+};
+
+const MENU_CONFIG: MobileMenuItem[] = [
+    { panel: 'character', label: '角色', primaryOrder: 0 },
+    { panel: 'battle', label: '战斗', primaryOrder: 1 },
+    { panel: 'equipment', label: '装备', primaryOrder: 2 },
+    { panel: 'inventory', label: '背包', primaryOrder: 3 },
+    { panel: 'social', label: '社交', primaryOrder: 4 },
+    { panel: 'world', label: '世界', primaryOrder: 5 },
+    { panel: 'story', label: '剧情', primaryOrder: 6 },
+    { panel: 'map', label: '地图' },
+    { panel: 'kungfu', label: '功法' },
+    { panel: 'team', label: '队伍' },
+    { panel: 'sect', label: '门派' },
+    { panel: 'task', label: '任务' },
+    { panel: 'agreement', label: '约定' },
+    { panel: 'heroinePlan', label: '规划' },
+    { panel: 'memory', label: '记忆' },
+    { panel: 'imageManager', label: '图册' },
+    { panel: 'novelDecomposition', label: '小说分解' },
+    { panel: 'save', label: '保存' },
+    { panel: 'load', label: '读取' },
+    { panel: 'settings', label: '设置' },
+];
 
 const MENU_ICON_MAP: Record<string, IconName> = {
     角色: 'profile',
@@ -89,7 +118,8 @@ const MobileQuickMenu: React.FC<Props> = ({
     enableHeroinePlan = false,
     enableKungfu = true,
     enableImageManager = false,
-    enableNovelDecomposition = false
+    enableNovelDecomposition = false,
+    enabledPanels
 }) => {
     const [showAllMenus, setShowAllMenus] = useState(false);
     const { enabled, isPlaying, tracks, currentTrackId } = useMusic();
@@ -97,24 +127,27 @@ const MobileQuickMenu: React.FC<Props> = ({
         () => tracks.find((track) => track.id === currentTrackId)?.封面URL || '',
         [tracks, currentTrackId]
     );
-    const allMenus = useMemo(() => ([
-        ...PRIMARY_MENUS,
-        '世界',
-        '地图',
-        ...(enableKungfu ? ['功法'] : []),
-        '队伍',
-        '门派',
-        '任务',
-        '约定',
-        '剧情',
-        ...(enableHeroinePlan ? ['规划'] : []),
-        '记忆',
-        ...(enableImageManager ? ['图册'] : []),
-        ...(enableNovelDecomposition ? ['小说分解'] : []),
-        '保存',
-        '读取',
-        '设置',
-    ]), [enableHeroinePlan, enableKungfu, enableImageManager, enableNovelDecomposition]);
+    const availableMenus = useMemo(() => {
+        const enabledPanelSet = new Set<WorldTemplatePanelId>(enabledPanels || []);
+        const panelAllowed = (panel: WorldTemplatePanelId) => !enabledPanels || enabledPanelSet.has(panel);
+        return MENU_CONFIG.filter((item) => {
+            if (!panelAllowed(item.panel)) return false;
+            if (item.panel === 'kungfu') return enableKungfu;
+            if (item.panel === 'heroinePlan') return enableHeroinePlan;
+            if (item.panel === 'imageManager') return enableImageManager;
+            if (item.panel === 'novelDecomposition') return enableNovelDecomposition;
+            return true;
+        });
+    }, [enableHeroinePlan, enableKungfu, enableImageManager, enableNovelDecomposition, enabledPanels]);
+    const primaryMenus = useMemo(
+        () => availableMenus
+            .filter((item) => typeof item.primaryOrder === 'number')
+            .sort((a, b) => (a.primaryOrder || 0) - (b.primaryOrder || 0))
+            .slice(0, 5)
+            .map((item) => item.label),
+        [availableMenus]
+    );
+    const allMenus = useMemo(() => availableMenus.map((item) => item.label), [availableMenus]);
 
     const handleMenuClick = (menu: string) => {
         onMenuClick(menu);
@@ -127,7 +160,7 @@ const MobileQuickMenu: React.FC<Props> = ({
                 <div className="relative rounded-2xl border border-gray-800 bg-black/40">
                     <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
                     <div className={`grid ${enabled ? 'grid-cols-7' : 'grid-cols-6'}`}>
-                        {PRIMARY_MENUS.slice(0, 3).map((menu) => (
+                        {primaryMenus.slice(0, 3).map((menu) => (
                             <QuickButton
                                 key={menu}
                                 icon={getIcon(menu)}
@@ -163,7 +196,7 @@ const MobileQuickMenu: React.FC<Props> = ({
                             </div>
                         )}
 
-                        {PRIMARY_MENUS.slice(3).map((menu) => (
+                        {primaryMenus.slice(3).map((menu) => (
                             <QuickButton
                                 key={menu}
                                 icon={getIcon(menu)}

@@ -1,0 +1,107 @@
+<h2>Layer 1 — Engine</h2>
+<p class="subtitle">The turn lifecycle. Domain-agnostic — all game-specific behavior comes from Layer 2 config.</p>
+
+<div class="section">
+  <h3>Sub-Systems (5 Managers)</h3>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+
+    <div class="mockup">
+      <div class="mockup-header">1. Message Orchestrator</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <strong>The turn loop — one function call:</strong><br><br>
+        <code>processTurn(userInput) → TurnResult</code><br><br>
+        <strong>Internal flow:</strong><br>
+        ① Ask Layer 2 for context snapshot<br>
+        ② Build message list (system + history + user)<br>
+        ③ Call Layer 0 AI Client (streaming)<br>
+        ④ Ask Layer 2 to parse response<br>
+        ⑤ Apply parsed commands via StateManager<br>
+        ⑥ Update memory via MemoryManager<br>
+        ⑦ Append to history<br>
+        ⑧ Emit events (stateChanged, turnComplete, etc.)<br><br>
+        <strong>What it does NOT do:</strong> build prompts, parse domain protocols, know what fields exist
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">2. State Manager</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <strong>Schema-driven state tree:</strong><br><br>
+        <code>init(schema) → stateTree</code><br>
+        <code>applyCommand(cmd) → { ok, error? }</code><br>
+        <code>getSnapshot() → deepCopy(stateTree)</code><br>
+        <code>serialize() → json</code><br>
+        <code>deserialize(json, schema) → stateTree</code><br><br>
+        <strong>Command validation:</strong><br>
+        • Path must exist in schema<br>
+        • Field must be marked `writable: true`<br>
+        • Value must match field type<br>
+        • Nested paths resolved via dotted notation<br><br>
+        <strong>Key design:</strong> uses the same <code>{action, key, value}</code> command format as current project. Paths are schema-relative, not hardcoded.
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">3. Command Processor</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <strong>Generalizes tavern_commands:</strong><br><br>
+        <code>parseCommands(responseText, schema) → Command[]</code><br>
+        <code>validateCommand(cmd, schema) → { valid, error? }</code><br>
+        <code>executeCommands(cmds, stateTree) → CommandResult[]</code><br><br>
+        <strong>Supported actions:</strong><br>
+        <code>set</code> — replace value at path<br>
+        <code>add</code> — increment numeric, merge objects<br>
+        <code>push</code> — append to array<br>
+        <code>delete</code> — remove key or array element<br>
+        <code>sub</code> — decrement numeric<br><br>
+        <strong>Auto-calibration hooks:</strong> schema can define post-command validators (e.g., "HP must be 0..maxHP")
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">4. Memory Manager</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <strong>Generic N-tier memory pipeline:</strong><br><br>
+        <code>configure({ tiers: [...], thresholds, compressionPrompts })</code><br>
+        <code>pushEntry(text, timestamp) → void</code><br>
+        <code>checkCompression() → CompressionTask?</code><br>
+        <code>getMemoryContext(maxTokens) → string</code><br><br>
+        <strong>Default 4-tier setup:</strong><br>
+        T0 Immediate → T1 Short-term → T2 Mid-term → T3 Long-term<br><br>
+        <strong>Configurable:</strong> tier count, thresholds, compression prompts, whether a tier exists at all. Schema defines which state fields get auto-archived into memory.
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">5. Session Lifecycle</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <code>createSession(profileId, schema) → session</code><br>
+        <code>saveSession(session) → saveId</code><br>
+        <code>loadSession(saveId) → session</code><br>
+        <code>switchProfile(profileId) → session</code><br><br>
+        <strong>Session =</strong><br>
+        • Active profile reference<br>
+        • State tree snapshot<br>
+        • Message history<br>
+        • Memory tiers<br>
+        • Pending tasks (compression, etc.)<br><br>
+        <strong>Save format:</strong> profileId + stateSnapshot + history + memory → Layer 0 DB
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>From 3000-line useGame.ts to Layer 1</h3>
+  <table style="width:100%; font-size:13px; border-collapse:collapse;">
+    <tr style="border-bottom:1px solid #333;"><th style="text-align:left;padding:8px;">useGame.ts Section</th><th style="text-align:left;padding:8px;">Becomes in Layer 1</th></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">handleSend() (main entry)</td><td style="padding:8px;">MessageOrchestrator.processTurn()</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">processResponseCommands()</td><td style="padding:8px;">CommandProcessor.executeCommands()</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">All state normalizers (stateTransforms.ts, storyState.ts)</td><td style="padding:8px;">Gone. Replaced by schema validation + auto-calibration hooks.</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">Memory utils (memoryUtils.ts)</td><td style="padding:8px;">MemoryManager — same concept, generic implementation</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">Save/Load (saveCoordinator.ts)</td><td style="padding:8px;">SessionLifecycle — generic, schema-aware serialization</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">Variable calibration (variableCalibration.ts, coordinator)</td><td style="padding:8px;">Auto-calibration hooks in schema — no separate coordinator</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">World evolution, planning, body polish</td><td style="padding:8px;">Post-turn hooks defined in Layer 2 profile config</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">~90 action functions exposed to UI</td><td style="padding:8px;">5 managers with ~20 public methods total</td></tr>
+  </table>
+</div>

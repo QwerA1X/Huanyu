@@ -40,6 +40,8 @@ import {
     创建空剧情规划,
     创建空门派状态
 } from './useGame/storyState';
+import { DEFAULT_WORLD_TEMPLATE_ID, createDefaultTemplateState } from '../worldTemplates';
+import type { WorldTemplateId } from '../worldTemplates/types';
 
 const 加载默认提示词 = async (): Promise<提示词结构[]> => {
     const mod = await import('../prompts');
@@ -142,6 +144,10 @@ export const useGameState = () => {
     const [同人女主剧情规划, 设置同人女主剧情规划] = useState<同人女主剧情规划结构 | undefined>(() => 创建空同人女主剧情规划状态());
     const [开局配置, 设置开局配置] = useState<OpeningConfig | undefined>(undefined);
     const [游戏初始时间, 设置游戏初始时间] = useState('');
+    const [templateId, setTemplateId] = useState<WorldTemplateId>(DEFAULT_WORLD_TEMPLATE_ID);
+    const [templateState, setTemplateState] = useState<Record<string, unknown>>(
+        () => createDefaultTemplateState(DEFAULT_WORLD_TEMPLATE_ID)
+    );
 
     // New Game State for Memory
     const [记忆系统, 设置记忆系统] = useState<记忆系统结构>({
@@ -353,6 +359,8 @@ export const useGameState = () => {
         同人女主剧情规划, 设置同人女主剧情规划,
         开局配置, 设置开局配置,
         游戏初始时间, 设置游戏初始时间,
+        templateId, setTemplateId,
+        templateState, setTemplateState,
         历史记录, 设置历史记录,
         记忆系统, 设置记忆系统, 
         loading, setLoading,

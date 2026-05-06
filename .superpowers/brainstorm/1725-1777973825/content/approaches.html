@@ -1,0 +1,38 @@
+<h2>Three Architectural Approaches</h2>
+<p class="subtitle">Given: JSON config as source of truth, slot-based context, hybrid modules, schema-driven state</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Plugin Engine</h3>
+      <p>Framework = plugin host. Domain features are plugins with defined interfaces. Rich plugin API for state management, prompt assembly, UI panels. New use case = new plugin package.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Strong isolation between domain features</li><li>Plugin marketplace potential</li><li>Clear extension contract</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Plugin API surface is large and hard to design well</li><li>Over-engineered for a personal tool</li><li>Plugin interop adds complexity</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Config Kernel + Thin Shell</h3>
+      <p>Framework is minimal: AI client, messaging, prompt assembler, config loader. No built-in state management, no UI generation. Users build everything on top via config + own code.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Maximum flexibility, minimal constraints</li><li>Very small codebase to maintain</li><li>Nothing is "hardcoded" because nothing is built-in</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Too thin — doesn't help with state tracking, UI, or narrative</li><li>User must write code for anything beyond simple chat</li><li>Rejects most of what the existing project already does well</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Layered Runtime (Recommended)</h3>
+      <p>Four layers with clear boundaries. Transport → Engine → Configuration → UI. Each layer usable independently. Domain features are configuration packages, not code plugins.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Clean separation — each layer has one job</li><li>Reuses existing infra (AI client, DB, JSON repair, UI kit)</li><li>Schema-driven state + slot-based prompts hit the sweet spot</li><li>Wuxia becomes a config package, not a separate codebase</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Schema system (state + prompt + UI) is non-trivial</li><li>Need to carefully define config formats</li><li>Migration from 200+ files is substantial work</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

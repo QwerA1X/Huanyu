@@ -61,7 +61,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
     const EquipItem: React.FC<{ label: string; value?: string; highlight?: boolean }> = ({ label, value, highlight }) => (
         <div className={`flex justify-between items-center text-sm border-b border-ui-accent/10 py-2.5 last:border-0 hover:bg-ui-accent/5 px-2 -mx-2 rounded transition-colors ${highlight ? 'hover:bg-pink-900/10' : ''}`}>
             <span className={`text-ui-text-muted font-sans ${highlight ? 'text-pink-400/80 tracking-widest' : ''}`}>{label}</span>
-            <span className={`${value && value !== '无' ? 'text-ui-text font-sans' : 'text-gray-600 italic'}`}>{value || '无'}</span>
+            <span className={`${value && value !== '无' ? 'text-gray-200 font-sans' : 'text-gray-600 italic'}`}>{value || '无'}</span>
         </div>
     );
 
@@ -94,7 +94,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                         </div>
                         <div>
                             <div className="flex items-center gap-3 mb-2">
-                                <span className="text-3xl text-ui-text font-sans font-bold tracking-wider">{npc.姓名}</span>
+                                <span className="text-3xl text-gray-100 font-sans font-bold tracking-wider">{npc.姓名}</span>
                                 <span className="px-3 py-1 bg-ui-base/40 border border-gray-600 text-ui-text-secondary text-xs rounded-full font-sans tracking-widest">{npc.身份 || '流莺'}</span>
                                 <span className="text-[10px] bg-ui-accent/20 text-ui-accent px-2 py-0.5 rounded border border-ui-accent/30">{npc.境界 || '境界不明'}</span>
                             </div>
@@ -282,7 +282,7 @@ const TeamModal: React.FC<Props> = ({ character, teammates, onClose }) => {
                                         {npc.姓名[0]}
                                     </div>
                                     <div className="text-left flex-1 min-w-0">
-                                        <div className={`font-sans font-bold truncate ${selectedTab === npc.id ? 'text-ui-accent' : 'text-ui-text'}`}>{npc.姓名}</div>
+                                        <div className={`font-sans font-bold truncate ${selectedTab === npc.id ? 'text-ui-accent' : 'text-gray-200'}`}>{npc.姓名}</div>
                                         <div className="text-[10px] text-ui-text-muted mt-0.5 truncate tracking-widest">{npc.身份 || '追随者'}</div>
                                     </div>
                                 </button>

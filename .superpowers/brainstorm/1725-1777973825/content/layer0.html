@@ -1,0 +1,95 @@
+<h2>Layer 0 — Transport</h2>
+<p class="subtitle">Thin wrappers over external systems. No domain knowledge. No framework logic.</p>
+
+<div class="section">
+  <h3>Six Modules</h3>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+
+    <div class="mockup">
+      <div class="mockup-header">AI Client</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <span class="label">from</span> chatCompletionClient.ts (generalized)<br><br>
+        <strong>Public API:</strong><br>
+        <code>streamChat(messages, config) → AsyncIterable</code><br>
+        <code>completeChat(messages, config) → string</code><br><br>
+        <strong>Responsibilities:</strong><br>
+        • Multi-provider routing (OpenAI/Gemini/Claude/DeepSeek/Zhipu/OpenAI-compatible)<br>
+        • SSE streaming + automatic retry<br>
+        • Protocol adaptation (message format per provider)<br>
+        • JSON response format enforcement<br><br>
+        <strong>Does NOT:</strong><br>
+        • Know about game state, prompts, or domain logic<br>
+        • Construct messages — just sends what it receives
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">Database</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <span class="label">from</span> dbService.ts (generalized)<br><br>
+        <strong>Public API:</strong><br>
+        <code>db.save(key, value)</code><br>
+        <code>db.load(key) → value</code><br>
+        <code>db.delete(key)</code><br>
+        <code>db.list(prefix) → entries</code><br>
+        <code>db.export() → blob</code><br>
+        <code>db.import(blob) → result</code><br><br>
+        <strong>Stores:</strong> profiles, presets, history snapshots, settings, images<br>
+        <strong>Does NOT:</strong> know save format schema — it's a key-value store
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">File I/O</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <span class="label">from</span> epubImport + saveArchiveService<br><br>
+        <code>parseEPUB(file) → chapters[]</code><br>
+        <code>exportZIP(data) → blob</code><br>
+        <code>importZIP(blob) → data</code><br>
+        <code>readTextFile(file) → string</code><br><br>
+        No domain knowledge — just file format handling.
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">JSON Repair</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <span class="label">from</span> jsonRepair.ts (unchanged)<br><br>
+        <code>repairAndParse(text) → { value, repaired, error }</code><br><br>
+        The 11-step repair pipeline stays exactly as-is. Already generic.
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">Token Estimator</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <span class="label">from</span> tokenEstimate.ts (unchanged)<br><br>
+        <code>estimateTokens(text, model?) → number</code><br>
+        <code>estimateMessagesTokens(messages, model?) → number</code><br><br>
+        LRU cache, model-aware encoding selection.
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">Image Pipeline</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <span class="label">from</span> imageTasks.ts + imageAssets.ts<br><br>
+        <code>generateImage(prompt, config) → result</code><br>
+        <code>parsePNGMetadata(file) → params</code><br>
+        <code>manageAsset(dataUrl) → reference</code><br><br>
+        Multi-backend (NovelAI/ComfyUI/SD/OpenAI). Image asset cache.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>What Changes from Current Code</h3>
+  <table style="width:100%; font-size:13px; border-collapse:collapse;">
+    <tr style="border-bottom:1px solid #333;"><th style="text-align:left;padding:8px;color:#e94560;">Before</th><th style="text-align:left;padding:8px;color:#16817a;">After</th></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">chatCompletionClient has COT-related helpers embedded</td><td style="padding:8px;">Strip COT logic — it's Layer 1 concern. Client just sends messages.</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">dbService knows about 存档结构 and game settings fields</td><td style="padding:8px;">Generic key-value store. Schema validation moves to Layer 1/2.</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">storyTasks.ts calls specific prompt constructors</td><td style="padding:8px;">Moved to Layer 1. Layer 0 knows nothing about "story tasks."</td></tr>
+    <tr style="border-bottom:1px solid #222;"><td style="padding:8px;">saveArchiveService knows game save structure</td><td style="padding:8px;">Generic data blob export/import. Structure lives in Layer 1.</td></tr>
+  </table>
+</div>

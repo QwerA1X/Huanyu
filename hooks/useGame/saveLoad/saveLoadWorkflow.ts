@@ -18,6 +18,7 @@ import type {
     世界数据结构,
     提示词结构
 } from '../../../types';
+import type { WorldTemplateId } from '../../../worldTemplates/types';
 import { 执行手动存档, 执行自动存档, 执行读取存档 } from '../saveCoordinator';
 import type { 自动存档快照结构 } from '../saveCoordinator';
 
@@ -45,6 +46,8 @@ type 存档编排工作流依赖 = {
     游戏初始时间: string;
     gameConfig: 游戏设置结构;
     memoryConfig: any;
+    templateId: WorldTemplateId;
+    templateState: Record<string, unknown>;
     获取当前视觉设置快照: () => 视觉设置结构;
     获取当前场景图片档案快照: () => 场景图片档案;
     获取角色锚点列表: () => any[];
@@ -81,6 +84,8 @@ type 存档编排工作流依赖 = {
     设置游戏初始时间: (value: string) => void;
     设置角色锚点列表: (value: any[]) => void;
     设置当前角色锚点ID: (value: string) => void;
+    setTemplateId: (value: WorldTemplateId) => void;
+    setTemplateState: (value: Record<string, unknown>) => void;
     setView: (value: 'home' | 'game' | 'new_game') => void;
     setShowSaveLoad: (value: { show: boolean; mode: 'save' | 'load' }) => void;
     设置最近开局配置: (value: any) => void;
@@ -131,6 +136,8 @@ export const 创建存读档工作流 = (deps: 存档编排工作流依赖) => {
         游戏初始时间: deps.游戏初始时间,
         gameConfig: deps.gameConfig,
         memoryConfig: deps.memoryConfig,
+        templateId: deps.templateId,
+        templateState: deps.templateState,
         visualConfig: deps.获取当前视觉设置快照(),
         sceneImageArchive: deps.获取当前场景图片档案快照(),
         角色锚点列表: deps.获取角色锚点列表(),
@@ -174,6 +181,8 @@ export const 创建存读档工作流 = (deps: 存档编排工作流依赖) => {
         设置游戏初始时间: deps.设置游戏初始时间,
         设置角色锚点列表: deps.设置角色锚点列表,
         设置当前角色锚点ID: deps.设置当前角色锚点ID,
+        setTemplateId: deps.setTemplateId,
+        setTemplateState: deps.setTemplateState,
         setView: deps.setView,
         setShowSaveLoad: deps.setShowSaveLoad,
         设置最近开局配置: deps.设置最近开局配置,

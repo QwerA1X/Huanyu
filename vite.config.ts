@@ -138,6 +138,10 @@ export default defineConfig(({ mode }) => {
       cssCodeSplit: true,
       reportCompressedSize: true,
       rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          framework: path.resolve(__dirname, 'framework.html'),
+        },
         output: {
           manualChunks(id) {
             const normalizedId = id.replace(/\\/g, '/');

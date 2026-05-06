@@ -24,6 +24,8 @@ import {
 } from '../../../../utils/openingConfig';
 import { 默认境界母板提示词 } from '../../../../prompts/runtime/fandom';
 import { 设置键 } from '../../../../utils/settingsSchema';
+import { DEFAULT_WORLD_TEMPLATE_ID, worldTemplateList } from '../../../../worldTemplates';
+import type { WorldTemplateId } from '../../../../worldTemplates/types';
 
 interface Props {
     onComplete: (
@@ -71,6 +73,10 @@ const 宗门密度下拉选项: Array<{ value: WorldGenConfig['sectDensity']; la
     { value: '适中', label: '适中 (数大宗门)' },
     { value: '林立', label: '林立 (百家争鸣)' }
 ];
+const 世界模板下拉选项: Array<{ value: WorldTemplateId; label: string }> = worldTemplateList.map((template) => ({
+    value: template.id,
+    label: `${template.name} (${template.id})`
+}));
 
 type DropdownProps = {
     value: number;
@@ -157,6 +163,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
 
     // --- State: World Config ---
     const [worldConfig, setWorldConfig] = useState<WorldGenConfig>({
+        templateId: DEFAULT_WORLD_TEMPLATE_ID,
         worldName: '太古界',
         worldSize: '九州宏大',
         dynastySetting: '群雄逐鹿，王朝末年',
@@ -167,6 +174,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
         manualRealmPrompt: '',
         difficulty: 'normal' as 游戏难度 // Default difficulty
     });
+    const [selectedTemplateId, setSelectedTemplateId] = useState<WorldTemplateId>(DEFAULT_WORLD_TEMPLATE_ID);
 
     // --- State: Character Config ---
     const [charName, setCharName] = useState('');
@@ -882,7 +890,10 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
     };
 
     const handleGenerate = async (preset?: 开局预设方案结构) => {
-        const effectiveWorldConfig = preset ? { ...worldConfig, ...preset.worldConfig } : worldConfig;
+        const effectiveWorldConfig = {
+            ...(preset ? { ...worldConfig, ...preset.worldConfig } : worldConfig),
+            templateId: selectedTemplateId
+        };
         const effectiveOpeningConfig = preset
             ? 规范化可选开局配置(preset.openingConfig)
             : (openingConfigEnabled ? 规范化开局配置(openingConfig) : undefined);
@@ -1001,6 +1012,17 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                                 
                                 <div className="space-y-6">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div className="space-y-2">
+                                            <label className="text-sm text-ui-info font-bold">世界模板</label>
+                                            <Select
+                                                value={selectedTemplateId}
+                                                options={世界模板下拉选项}
+                                                onChange={(templateId) => setSelectedTemplateId(templateId)}
+                                            />
+                                            <p className="text-xs text-ui-text-muted">
+                                                Base 隐藏武侠扩展面板；Wuxia 保留战斗、装备、队伍、功法、门派。
+                                            </p>
+                                        </div>
                                         <div className="space-y-2">
                                             <label className="text-sm text-ui-info font-bold">世界名称</label>
                                             <input 
@@ -1846,6 +1868,7 @@ const MobileNewGameWizard: React.FC<Props> = ({ onComplete, onCancel, loading, r
                             <div className="max-w-lg w-full p-6">
                                 <div className="text-sm space-y-3 font-mono text-ui-text-secondary">
                                     <p>世界: <span className="text-ui-text">{worldConfig.worldName}</span></p>
+                                    <p>模板: <span className="text-ui-text">{selectedTemplateId}</span></p>
                                     <p>难度: <span className="text-ui-text uppercase">{worldConfig.difficulty}</span></p>
                                     <p>世界观额外要求: <span className="text-ui-text">{worldConfig.worldExtraRequirement.trim() || '无'}</span></p>
                                     <p>手动世界观提示词: <span className="text-ui-text">{worldConfig.manualWorldPrompt.trim() ? '已提供' : '未提供'}</span></p>

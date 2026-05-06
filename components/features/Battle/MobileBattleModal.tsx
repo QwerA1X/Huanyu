@@ -90,7 +90,7 @@ const MobileBattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                         <div className="flex items-center justify-between mb-2">
                             <div>
                                 <div className="text-[10px] text-gray-500 tracking-[0.18em]">PLAYER</div>
-                                <div className="text-sm text-ui-text font-sans">{character.姓名 || '无名侠客'}</div>
+                                <div className="text-sm text-gray-100 font-sans">{character.姓名 || '无名侠客'}</div>
                             </div>
                             <div className="text-[10px] text-ui-accent/80">{玩家境界展示 || '未定境界'}</div>
                         </div>
@@ -118,7 +118,7 @@ const MobileBattleModal: React.FC<Props> = ({ character, battle, onClose }) => {
                                         <div key={`${enemy?.名字 || 'enemy'}-${idx}`} className="rounded-lg border border-red-900/35 bg-red-950/10 p-3">
                                             <div className="flex items-start justify-between">
                                                 <div>
-                                                    <div className="text-sm text-ui-text font-sans">{enemy?.名字 || `敌方${idx + 1}`}</div>
+                                                    <div className="text-sm text-gray-100 font-sans">{enemy?.名字 || `敌方${idx + 1}`}</div>
                                                     <div className="text-[10px] text-gray-500 mt-0.5">{enemy?.境界 || '未知境界'}</div>
                                                 </div>
                                                 <div className="text-right text-[10px] font-mono">

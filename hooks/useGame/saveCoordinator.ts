@@ -25,6 +25,20 @@ import { 核心_世界观 } from '../../prompts/core/world';
 import { 核心_境界体系 } from '../../prompts/core/realm';
 import { 设置键 } from '../../utils/settingsSchema';
 import { 环境时间转标准串 } from './timeUtils';
+import {
+    LEGACY_WORLD_TEMPLATE_ID,
+    createDefaultTemplateState,
+    normalizeWorldTemplateId
+} from '../../worldTemplates';
+import {
+    创建通用世界存档,
+    创建通用角色存档,
+    合并武侠模板状态,
+    应用武侠模板状态到运行态,
+    提取武侠模板状态
+} from '../../worldTemplates/wuxiaState';
+import { mergeModernTemplateState } from '../../worldTemplates/modernState';
+import type { WorldTemplateId } from '../../worldTemplates/types';
 
 export type 自动存档快照结构 = {
     history?: 聊天记录结构[];
@@ -45,6 +59,7 @@ export type 自动存档快照结构 = {
     openingConfig?: OpeningConfig;
     visualConfig?: 视觉设置结构;
     sceneImageArchive?: 场景图片档案;
+    templateState?: Record<string, unknown>;
     force?: boolean;
 };
 
@@ -73,6 +88,8 @@ type 存档协调当前状态 = {
     sceneImageArchive: 场景图片档案;
     角色锚点列表: 角色锚点结构[];
     当前角色锚点ID: string;
+    templateId: WorldTemplateId;
+    templateState: Record<string, unknown>;
 };
 
 type 存档协调依赖 = {
@@ -112,6 +129,8 @@ type 存档协调依赖 = {
     设置游戏初始时间: (value: string) => void;
     设置角色锚点列表: (value: 角色锚点结构[]) => void;
     设置当前角色锚点ID: (value: string) => void;
+    setTemplateId: (value: WorldTemplateId) => void;
+    setTemplateState: (value: Record<string, unknown>) => void;
     setView: (value: 'home' | 'game' | 'new_game') => void;
     setShowSaveLoad: (value: { show: boolean; mode: 'save' | 'load' }) => void;
     设置最近开局配置: (value: any) => void;
@@ -233,6 +252,24 @@ export const 创建存档数据 = (
     const sceneImageArchiveSource = snapshot?.sceneImageArchive
         ? snapshot.sceneImageArchive
         : currentState.sceneImageArchive;
+    const normalizedTemplateId = normalizeWorldTemplateId(currentState.templateId);
+    const runtimeWuxiaState = {
+        角色: roleSource,
+        社交: socialSource,
+        世界: worldSource,
+        战斗: battleSource,
+        玩家门派: sectSource
+    };
+    const templateStateMergers: Record<string, (existing: Record<string, unknown>, runtime?: any) => Record<string, unknown>> = {
+        wuxia: (existing, runtime) => 合并武侠模板状态(existing, runtime),
+        modern: (existing, _runtime) => mergeModernTemplateState(existing),
+    };
+    const mergeFn = templateStateMergers[normalizedTemplateId];
+    const templateStateSource = mergeFn
+        ? mergeFn(snapshot?.templateState || currentState.templateState, runtimeWuxiaState)
+        : (snapshot?.templateState || currentState.templateState || createDefaultTemplateState(normalizedTemplateId));
+    const roleSaveSource = 创建通用角色存档(roleSource);
+    const worldSaveSource = 创建通用世界存档(worldSource);
     const coreWorldPrompt = 读取核心提示词内容(currentState.提示词池, 'core_world');
     const coreRealmPrompt = 读取核心提示词内容(currentState.提示词池, 'core_realm');
     const 核心提示词快照 = (coreWorldPrompt || coreRealmPrompt)
@@ -252,13 +289,13 @@ export const 创建存档数据 = (
             自动存档签名: type === 'auto' ? (autoSignature || '') : undefined
         },
         游戏初始时间: currentState.游戏初始时间,
-        角色数据: deps.深拷贝(roleSource),
+        templateId: normalizedTemplateId,
+        templateState: deps.深拷贝(templateStateSource),
+        角色数据: deps.深拷贝(roleSaveSource),
         环境信息: deps.规范化环境信息(deps.深拷贝(envSource)),
         历史记录: historySnapshot,
         社交: deps.深拷贝(socialSource),
-        世界: deps.深拷贝(worldSource),
-        战斗: deps.深拷贝(battleSource),
-        玩家门派: deps.深拷贝(sectSource),
+        世界: deps.深拷贝(worldSaveSource),
         任务列表: deps.深拷贝(tasksSource),
         约定列表: deps.深拷贝(agreementsSource),
         剧情: deps.规范化剧情状态(deps.深拷贝(storySource)),
@@ -335,12 +372,53 @@ export const 执行读取存档 = async (
     deps.设置最近开局配置(null);
 
     const saveGameConfig = save.游戏设置 ? deps.规范化游戏设置(save.游戏设置) : undefined;
-    deps.设置角色(deps.规范化角色物品容器映射(save.角色数据));
+    const nextTemplateId = save.templateId
+        ? normalizeWorldTemplateId(save.templateId)
+        : LEGACY_WORLD_TEMPLATE_ID;
+    const normalizedRole = deps.规范化角色物品容器映射(save.角色数据);
+    const normalizedSocial = deps.规范化社交列表(save.社交 || []);
+    const normalizedWorld = deps.规范化世界状态(save.世界 || deps.创建开场空白世界());
+    const normalizedBattle = deps.规范化战斗状态(save.战斗 || deps.创建开场空白战斗());
+    const normalizedSect = save.玩家门派 || deps.创建空门派状态();
+    const migratedWuxiaState = nextTemplateId === LEGACY_WORLD_TEMPLATE_ID
+        ? 提取武侠模板状态(save)
+        : undefined;
+    const restoredRuntimeState = migratedWuxiaState
+        ? 应用武侠模板状态到运行态({
+            角色: normalizedRole,
+            社交: normalizedSocial,
+            世界: normalizedWorld,
+            战斗: normalizedBattle,
+            玩家门派: normalizedSect
+        }, migratedWuxiaState)
+        : {
+            角色: normalizedRole,
+            社交: normalizedSocial,
+            世界: normalizedWorld,
+            战斗: normalizedBattle,
+            玩家门派: normalizedSect
+        };
+    const incomingTemplateState = save.templateState && typeof save.templateState === 'object'
+        ? deps.深拷贝(save.templateState)
+        : {};
+    const nextTemplateState = nextTemplateId === LEGACY_WORLD_TEMPLATE_ID
+        ? {
+            ...createDefaultTemplateState(nextTemplateId),
+            ...incomingTemplateState,
+            wuxia: migratedWuxiaState
+        }
+        : {
+            ...createDefaultTemplateState(nextTemplateId),
+            ...incomingTemplateState
+        };
+    deps.setTemplateId(nextTemplateId);
+    deps.setTemplateState(nextTemplateState);
+    deps.设置角色(restoredRuntimeState.角色);
     deps.设置环境(deps.规范化环境信息(save.环境信息 || deps.创建开场空白环境()));
-    deps.设置社交(deps.规范化社交列表(save.社交 || []));
-    deps.设置世界(deps.规范化世界状态(save.世界 || deps.创建开场空白世界()));
-    deps.设置战斗(deps.规范化战斗状态(save.战斗 || deps.创建开场空白战斗()));
-    deps.设置玩家门派(save.玩家门派 || deps.创建空门派状态());
+    deps.设置社交(restoredRuntimeState.社交);
+    deps.设置世界(restoredRuntimeState.世界);
+    deps.设置战斗(deps.规范化战斗状态(restoredRuntimeState.战斗));
+    deps.设置玩家门派(restoredRuntimeState.玩家门派);
     deps.设置任务列表(save.任务列表 || []);
     deps.设置约定列表(save.约定列表 || []);
     deps.设置剧情(deps.规范化剧情状态(save.剧情 || deps.创建开场空白剧情()));

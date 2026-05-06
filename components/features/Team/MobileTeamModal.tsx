@@ -69,7 +69,7 @@ const MobileTeamModal: React.FC<Props> = ({ character, teammates, onClose }) => 
                                 <div key={npc.id} className="bg-ui-base/35 border border-ui-border rounded-lg p-3">
                                     <div className="flex items-center justify-between">
                                         <div>
-                                            <div className="text-sm text-ui-text font-sans">{npc.姓名}</div>
+                                            <div className="text-sm text-gray-200 font-sans">{npc.姓名}</div>
                                             <div className="text-[10px] text-ui-text-muted">{npc.身份} · {npc.境界}</div>
                                         </div>
                                         <div className="text-right">

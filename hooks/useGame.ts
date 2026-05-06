@@ -335,6 +335,8 @@ export const useGame = (depsOptions?: { requestConfirm?: (options: { title: stri
         同人女主剧情规划, 设置同人女主剧情规划,
         开局配置, 设置开局配置,
         游戏初始时间, 设置游戏初始时间,
+        templateId, setTemplateId,
+        templateState, setTemplateState,
         历史记录, 设置历史记录,
         记忆系统, 设置记忆系统,
         loading, setLoading,
@@ -1965,7 +1967,11 @@ export const useGame = (depsOptions?: { requestConfirm?: (options: { title: stri
         promptPool,
         memoryData,
         socialData,
-        statePayload,
+        statePayload: {
+            templateId,
+            templateState,
+            ...statePayload
+        },
         gameConfig,
         memoryConfig,
         fallbackPlayerName: 角色?.姓名,
@@ -2323,7 +2329,9 @@ export const useGame = (depsOptions?: { requestConfirm?: (options: { title: stri
             女主剧情规划,
             同人剧情规划,
             同人女主剧情规划,
-            开局配置
+            开局配置,
+            templateId,
+            templateState
         ];
         const cached = 上下文快照缓存Ref.current;
         if (
@@ -2540,6 +2548,8 @@ export const useGame = (depsOptions?: { requestConfirm?: (options: { title: stri
         游戏初始时间,
         gameConfig,
         memoryConfig,
+        templateId,
+        templateState,
         获取当前视觉设置快照: () => 规范化视觉设置(深拷贝(visualConfigRef.current || visualConfig)),
         获取当前场景图片档案快照: () => 规范化场景图片档案(深拷贝(场景图片档案Ref.current || 场景图片档案)),
         获取角色锚点列表: () => 规范化接口设置(apiConfigRef.current).功能模型占位.角色锚点列表,
@@ -2574,6 +2584,8 @@ export const useGame = (depsOptions?: { requestConfirm?: (options: { title: stri
         设置视觉设置: 应用视觉设置到状态,
         设置场景图片档案: 应用场景图片档案到状态,
         设置游戏初始时间,
+        setTemplateId,
+        setTemplateState,
         设置角色锚点列表: (value) => {
             void updateApiConfig(config => ({
                 ...config,
@@ -2630,6 +2642,8 @@ export const useGame = (depsOptions?: { requestConfirm?: (options: { title: stri
         apiConfig,
         gameConfig,
         memoryConfig,
+        templateId,
+        templateState,
         view,
         prompts,
         历史记录,
@@ -2678,6 +2692,8 @@ export const useGame = (depsOptions?: { requestConfirm?: (options: { title: stri
         设置同人剧情规划,
         设置同人女主剧情规划,
         设置开局配置,
+        setTemplateId,
+        setTemplateState,
         设置开局变量生成进度: set开局变量生成进度,
         设置开局世界演变进度: set开局世界演变进度,
         设置开局规划进度: set开局规划进度,

@@ -1,0 +1,71 @@
+<h2>Layered Runtime — Overall Architecture</h2>
+<p class="subtitle">Four layers, each a self-contained system with a single responsibility</p>
+
+<div class="section">
+  <div class="mockup">
+    <div class="mockup-header">Layer Stack</div>
+    <div class="mockup-body" style="font-family: monospace; font-size: 13px; line-height: 1.8;">
+      <div style="background:#1a1a2e; border:1px solid #e94560; border-radius:8px; padding:12px; margin-bottom:8px;">
+        <span style="color:#e94560; font-weight:bold;">LAYER 3 — UI</span><br>
+        <span style="color:#aaa;">Config-driven panels + built-in shell (settings, profile manager, chat view)</span><br>
+        <span style="color:#666;">Rendered from schemas | Built-in: TopBar, ChatList, InputArea, Settings, ProfileManager</span>
+      </div>
+      <div style="background:#16213e; border:1px solid #0f3460; border-radius:8px; padding:12px; margin-bottom:8px;">
+        <span style="color:#0f3460; font-weight:bold;">LAYER 2 — Configuration</span><br>
+        <span style="color:#aaa;">Schema Engine + Prompt Assembler + Profile/Preset Manager + Module Loader</span><br>
+        <span style="color:#666;">State schema | Prompt slots | Profile bundles | Domain module definitions | Validation rules</span>
+      </div>
+      <div style="background:#16213e; border:1px solid #533483; border-radius:8px; padding:12px; margin-bottom:8px;">
+        <span style="color:#533483; font-weight:bold;">LAYER 1 — Engine</span><br>
+        <span style="color:#aaa;">Message Orchestrator + State Manager + Command Processor + Memory Manager</span><br>
+        <span style="color:#666;">Turn lifecycle | State CRUD via commands | Memory tiers | Session lifecycle | Event bus</span>
+      </div>
+      <div style="background:#1a1a2e; border:1px solid #16817a; border-radius:8px; padding:12px;">
+        <span style="color:#16817a; font-weight:bold;">LAYER 0 — Transport</span><br>
+        <span style="color:#aaa;">AI Client + Database + File I/O + JSON Repair + Token Estimator</span><br>
+        <span style="color:#666;">SSE streaming | IndexedDB | Image persistence | Multi-provider | ZIP import/export</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>What Survives from Current Lu_One</h3>
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">Reuse (migrate)</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <span class="label" style="background:#16817a;">Transport</span> aiService, dbService, epubImport, saveArchive<br>
+        <span class="label" style="background:#16817a;">Utils</span> jsonRepair, tokenEstimate, cn, id, imageAssets<br>
+        <span class="label" style="background:#16817a;">UI Kit</span> Modal, Button, Tabs, Select, Sheet, Toast, Tooltip<br>
+        <span class="label" style="background:#533483;">Engine</span> chatCompletionClient, storyResponseParser (generalize)<br>
+        <span class="label" style="background:#533483;">Engine</span> memory system design, worldbook slot mechanism<br>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">Discard (replaced by config)</div>
+      <div class="mockup-body" style="font-size:12px;">
+        <span class="label" style="background:#e94560;">Models</span> character.ts, kungfu.ts, battle.ts, sect.ts, etc. → JSON Schema<br>
+        <span class="label" style="background:#e94560;">Prompts</span> 76 wuxia prompt files → config package<br>
+        <span class="label" style="background:#e94560;">State</span> storyState.ts, stateTransforms.ts → generic schema engine<br>
+        <span class="label" style="background:#e94560;">UI</span> LeftPanel, RightPanel, all domain modals → config-driven<br>
+        <span class="label" style="background:#e94560;">Config</span> apiConfig.ts, gameSettings → profile system<br>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Key Principle: Data Flow is One-Way</h3>
+  <div style="text-align:center; padding:16px; font-family:monospace; font-size:14px; color:#aaa;">
+    User Input → Layer 3 (capture)<br>
+    ↓<br>
+    Layer 2 (assemble context: profile + schema + slots + history + state snapshot)<br>
+    ↓<br>
+    Layer 1 (build message chain, dispatch to AI, parse response, apply commands)<br>
+    ↓<br>
+    Layer 0 (send HTTP request, stream back, persist state to DB)<br>
+    ↓<br>
+    Layer 1 → Layer 2 → Layer 3 (update state, re-render UI)
+  </div>
+</div>

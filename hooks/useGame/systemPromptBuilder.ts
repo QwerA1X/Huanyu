@@ -46,6 +46,7 @@ import { 构建同人运行时提示词包, 应用境界体系区块替换 } fro
 import { 构建女主剧情规划协议 } from '../../prompts/core/heroinePlan';
 import { 构建女主规划专项提示词 } from '../../prompts/core/heroinePlanCot';
 import { 核心_境界体系 } from '../../prompts/core/realm';
+import { normalizeWorldTemplateId, getWorldTemplate } from '../../worldTemplates';
 
 export type 运行时提示词状态 = {
     当前启用: boolean;
@@ -565,7 +566,7 @@ export const 构建系统提示词 = ({
             突破条件: 突破条件列表
         };
 
-        return 包装树状上下文('用户角色数据', 裁剪修炼体系上下文数据(orderedRole, normalizedGameConfig));
+        return 包装树状上下文('用户角色数据', 裁剪修炼体系上下文数据(orderedRole, templateAwareGameConfig));
     };
     const 归一化文本 = (value: any) => (
         typeof value === 'string'
@@ -663,7 +664,7 @@ export const 构建系统提示词 = ({
             }))
         };
 
-        return 包装树状上下文('世界', 裁剪修炼体系上下文数据(orderedWorld, normalizedGameConfig));
+        return 包装树状上下文('世界', 裁剪修炼体系上下文数据(orderedWorld, templateAwareGameConfig));
     };
     const 构建战斗状态文本 = (payload: any) => {
         const battle = 规范化战斗状态(payload?.战斗);
@@ -744,7 +745,7 @@ export const 构建系统提示词 = ({
             兑换列表,
             重要成员
         };
-        return 包装树状上下文('玩家门派', 裁剪修炼体系上下文数据(orderedSect, normalizedGameConfig));
+        return 包装树状上下文('玩家门派', 裁剪修炼体系上下文数据(orderedSect, templateAwareGameConfig));
     };
     const 构建任务列表文本 = (payload: any) => {
         const tasks = Array.isArray(payload?.任务列表) ? payload.任务列表 : [];
@@ -772,7 +773,7 @@ export const 构建系统提示词 = ({
             奖励描述: 取数组(task?.奖励描述),
             剧情暗线: 取文本(task?.剧情暗线)
         }));
-        return 包装树状上下文('任务列表', 裁剪修炼体系上下文数据(orderedTasks, normalizedGameConfig));
+        return 包装树状上下文('任务列表', 裁剪修炼体系上下文数据(orderedTasks, templateAwareGameConfig));
     };
     const 构建约定列表文本 = (payload: any) => {
         const agreements = Array.isArray(payload?.约定列表) ? payload.约定列表 : [];
@@ -1148,7 +1149,12 @@ export const 构建系统提示词 = ({
         'write_perspective_third'
     ];
     const normalizedGameConfig = 规范化游戏设置(gameConfig);
-    const 启用修炼体系 = normalizedGameConfig.启用修炼体系 !== false;
+    const activeTemplateId = normalizeWorldTemplateId(statePayload?.templateId);
+    const templateDef = getWorldTemplate(activeTemplateId);
+    const templateAwareGameConfig = templateDef.supportsCultivation
+        ? normalizedGameConfig
+        : { ...normalizedGameConfig, 启用修炼体系: false };
+    const 启用修炼体系 = templateAwareGameConfig.启用修炼体系 !== false;
     const activeWorldbookScopes: 世界书作用域[] = Array.isArray(options?.世界书作用域) && options.世界书作用域.length > 0
         ? options.世界书作用域
         : [normalizedGameConfig.启用酒馆预设模式 === true ? 'tavern' : 'main'];
@@ -1165,10 +1171,11 @@ export const 构建系统提示词 = ({
     });
     const { promptPool: effectivePromptPool, selectedCotPromptIds } = 构建运行时提示词池(
         promptPool,
-        normalizedGameConfig,
+        templateAwareGameConfig,
         {
             启用世界演变分流: options?.禁用世界演变分流 === true ? false : worldEvolutionEnabled,
             openingConfig,
+            templateId: activeTemplateId,
             强制剧情COT提示词ID: options?.强制剧情COT提示词ID
         }
     );
@@ -1188,7 +1195,7 @@ export const 构建系统提示词 = ({
             ? 剥离NoControl关联提示词(rendered)
             : rendered;
     };
-    const 按当前设置过滤提示词 = (content: string): string => 按功能开关过滤提示词内容(content, normalizedGameConfig);
+    const 按当前设置过滤提示词 = (content: string): string => 按功能开关过滤提示词内容(content, templateAwareGameConfig);
     const 读取主剧情内置槽位覆盖 = (promptId: string, fallbackContent: string): string => {
         switch (promptId) {
             case 'core_world':
@@ -1301,7 +1308,7 @@ export const 构建系统提示词 = ({
     ]
         .filter(Boolean)
         .join('\n\n'));
-    const realmPromptRaw = 启用修炼体系
+    const realmPromptRaw = templateDef.supportsCultivation && 启用修炼体系
         ? 渲染提示词文本(realmPromptSource?.内容 || '')
         : '';
     const realmPrompt = !启用修炼体系 || realmPromptRaw.includes('开局后此处会被完整替换')
@@ -1313,7 +1320,7 @@ export const 构建系统提示词 = ({
         realmPrompt
     });
     const 应用境界区块替换 = (content: string): string => (
-        启用修炼体系 && fandomPromptBundle.enabled
+        templateDef.supportsCultivation && 启用修炼体系 && fandomPromptBundle.enabled
             ? 应用境界体系区块替换(content, fandomPromptBundle)
             : content
     );
@@ -1367,7 +1374,7 @@ export const 构建系统提示词 = ({
             .filter((item) => item.content.trim().length > 0);
     })();
     const difficultyPromptSummary = 按当前设置过滤提示词(
-        构建主剧情难度摘要提示词(promptPool)
+        构建主剧情难度摘要提示词(effectivePromptPool)
     );
     const cotPromptEntries = enabledPrompts
         .filter(p => selectedCotPromptIds.includes(p.id))
@@ -1402,7 +1409,7 @@ export const 构建系统提示词 = ({
     );
     const difficultyPrompts = difficultyPromptSummary.trim();
     const fandomSummaryPrompt = 按当前设置过滤提示词(fandomPromptBundle.同人设定摘要 || '');
-    const realmTemplatePrompt = 启用修炼体系
+    const realmTemplatePrompt = templateDef.supportsCultivation && 启用修炼体系
         ? 按当前设置过滤提示词(渲染提示词文本(核心_境界体系.内容))
         : '';
     const otherPrompts = [
@@ -1526,8 +1533,8 @@ export const 构建系统提示词 = ({
     const contextWorldState = 构建世界状态文本(statePayload);
     const contextEnvironmentState = 构建环境状态文本(statePayload);
     const contextRoleState = 构建角色状态文本(statePayload);
-    const contextBattleState = 构建战斗状态文本(statePayload);
-    const contextSectState = 构建门派状态文本(statePayload);
+    const contextBattleState = templateDef.supportsBattle ? 构建战斗状态文本(statePayload) : '';
+    const contextSectState = templateDef.supportsSect ? 构建门派状态文本(statePayload) : '';
     const contextTaskState = 构建任务列表文本(statePayload);
     const contextAgreementState = 构建约定列表文本(statePayload);
     const normalizedMemoryConfig = 规范化记忆配置(memoryConfig);

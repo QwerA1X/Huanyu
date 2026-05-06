@@ -1,0 +1,81 @@
+{
+  "id": "minimal-demo",
+  "name": "最小演示",
+  "description": "最小演示配置，用于 Phase 1A integration test",
+  "version": "1.0.0",
+  "schema": {
+    "角色": {
+      "type": "object",
+      "writable": true,
+      "ui": { "panel": true, "label": "角色" },
+      "properties": {
+        "姓名": { "type": "string", "writable": true, "default": "无名", "ui": { "widget": "text", "label": "姓名" } },
+        "年龄": { "type": "integer", "writable": true, "default": 25, "minimum": 1, "ui": { "widget": "number", "label": "年龄" } },
+        "当前生命": { "type": "integer", "writable": true, "default": 100, "minimum": 0, "calibrate": { "clamp": { "min": 0, "maxField": "角色.最大生命" } }, "ui": { "widget": "bar", "label": "生命" } },
+        "最大生命": { "type": "integer", "writable": true, "default": 100, "minimum": 1, "ui": { "widget": "number", "label": "最大生命" } }
+      }
+    },
+    "环境": {
+      "type": "object",
+      "writable": true,
+      "ui": { "panel": true, "label": "环境" },
+      "properties": {
+        "地点": { "type": "string", "writable": true, "default": "无名小镇", "ui": { "widget": "text", "label": "地点" } },
+        "时间": { "type": "string", "writable": true, "default": "清晨", "ui": { "widget": "text", "label": "时间" } }
+      }
+    }
+  },
+  "promptSlots": [
+    {
+      "id": "ai-role",
+      "label": "AI角色",
+      "scope": "always",
+      "position": 1,
+      "template": "你是一个互动叙事AI。当前场景：地点=${state.环境.地点}，时间=${state.环境.时间}。",
+      "source": "profile"
+    },
+    {
+      "id": "character-context",
+      "label": "角色上下文",
+      "scope": "always",
+      "position": 2,
+      "template": "主角：${state.角色.姓名}，年龄=${state.角色.年龄}，生命=${state.角色.当前生命}/${state.角色.最大生命}。",
+      "source": "profile"
+    },
+    {
+      "id": "output-format",
+      "label": "输出格式",
+      "scope": "always",
+      "position": 3,
+      "template": "请用以下格式回复：\n<正文>\n叙事文本...\n</正文>\n<命令>\n{\"action\": \"set\", \"key\": \"路径\", \"value\": 值}\n</命令>\n<短期记忆>\n摘要\n</短期记忆>",
+      "source": "profile"
+    }
+  ],
+  "promptScopeOrder": ["always"],
+  "parser": {
+    "parser": "tag-protocol",
+    "tags": {
+      "body": "正文",
+      "commands": "命令",
+      "memory": "短期记忆"
+    },
+    "fallbackParser": "json-structured",
+    "repairEnabled": true
+  },
+  "modules": [],
+  "memory": {
+    "maxRecentEntries": 20
+  },
+  "postHooks": [
+    { "type": "auto-calibration" }
+  ],
+  "ui": {
+    "layout": "game",
+    "theme": "ink",
+    "panels": {
+      "left": ["角色"],
+      "right": ["环境"]
+    },
+    "mobileMenu": ["角色", "环境"]
+  }
+}

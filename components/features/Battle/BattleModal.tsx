@@ -37,7 +37,7 @@ const 资源条: React.FC<{
                     {icon && <span className="opacity-80">{icon}</span>}
                     {label}
                 </div>
-                <span className="font-mono text-ui-text">{safeCur} <span className="text-gray-500">/</span> {safeMax}</span>
+                <span className="font-mono text-gray-200">{safeCur} <span className="text-gray-500">/</span> {safeMax}</span>
             </div>
             <div className="h-2 rounded-full border border-white/5 bg-black/60 overflow-hidden bg-ui-elevated">
                 <div className={`h-full ${fillClass} transition-all duration-500 ease-out`} style={{ width: `${pct}%` }} />

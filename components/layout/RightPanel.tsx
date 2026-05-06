@@ -4,6 +4,7 @@ import { 视觉设置结构 } from '../../types';
 import { 构建区域文字样式 } from '../../utils/visualSettings';
 import { useMusic } from '../features/Music/MusicProvider';
 import MusicPlayerUI from '../features/Music/MusicPlayerUI';
+import type { WorldTemplatePanelId } from '../../worldTemplates/types';
 
 interface Props {
     onOpenSettings: () => void;
@@ -30,7 +31,16 @@ interface Props {
     onSave: () => void;
     onLoad: () => void;
     visualConfig?: 视觉设置结构;
+    enabledPanels?: WorldTemplatePanelId[];
 }
+
+type MenuItem = {
+    panel: WorldTemplatePanelId;
+    label: string;
+    action: () => void;
+    color?: string;
+    className?: string;
+};
 
 const RightPanel: React.FC<Props> = ({
     onOpenSettings, onOpenInventory, onOpenEquipment, onOpenBattle, onOpenTeam,
@@ -41,20 +51,30 @@ const RightPanel: React.FC<Props> = ({
     worldEvolutionUpdating = false,
     enableHeroinePlan = false,
     enableKungfu = true,
-    onSave, onLoad, visualConfig
+    onSave, onLoad, visualConfig, enabledPanels
 }) => {
     const { enabled, currentLyric } = useMusic();
     const areaStyle = 构建区域文字样式(visualConfig, '右侧栏');
     const 字号缩放 = (ratio: number, min = 9) => `${Math.max(min, Math.round((Number(areaStyle.fontSize) || 13) * ratio))}px`;
     
-    const MENU_ITEMS = [
-        { label: '战斗', action: onOpenBattle, color: 'primary' },
-        { label: '装备', action: onOpenEquipment, color: 'primary' },
-        { label: '背包', action: onOpenInventory, color: 'primary' },
-        { label: '队伍', action: onOpenTeam, color: 'primary' },
-        { label: '社交', action: onOpenSocial, color: 'primary' },
-        ...(enableKungfu ? [{ label: '功法', action: onOpenKungfu, color: 'primary' }] : []),
+    const enabledPanelSet = React.useMemo(
+        () => new Set<WorldTemplatePanelId>(enabledPanels || []),
+        [enabledPanels]
+    );
+    const panelAllowed = React.useCallback(
+        (panel: WorldTemplatePanelId) => !enabledPanels || enabledPanelSet.has(panel),
+        [enabledPanelSet, enabledPanels]
+    );
+
+    const MENU_ITEMS: MenuItem[] = [
+        { panel: 'battle' as const, label: '战斗', action: onOpenBattle, color: 'primary' },
+        { panel: 'equipment' as const, label: '装备', action: onOpenEquipment, color: 'primary' },
+        { panel: 'inventory' as const, label: '背包', action: onOpenInventory, color: 'primary' },
+        { panel: 'team' as const, label: '队伍', action: onOpenTeam, color: 'primary' },
+        { panel: 'social' as const, label: '社交', action: onOpenSocial, color: 'primary' },
+        ...(enableKungfu ? [{ panel: 'kungfu' as const, label: '功法', action: onOpenKungfu, color: 'primary' }] : []),
         {
+            panel: 'world' as const,
             label: worldEvolutionUpdating ? '世界·更新中' : '世界',
             action: onOpenWorld,
             color: worldEvolutionUpdating ? 'secondary' : 'primary',
@@ -62,22 +82,22 @@ const RightPanel: React.FC<Props> = ({
                 ? 'animate-pulse border border-ui-border bg-ui-elevated'
                 : ''
         },
-        { label: '地图', action: onOpenMap, color: 'primary' },
-        { label: '门派', action: onOpenSect, color: 'primary' },
-        { label: '任务', action: onOpenTask, color: 'primary' },
-        { label: '约定', action: onOpenAgreement, color: 'primary' },
-        { label: '剧情', action: onOpenStory, color: 'primary' },
-        ...(enableHeroinePlan ? [{ label: '规划', action: onOpenHeroinePlan, color: 'primary' }] : []),
-        { label: '记忆', action: onOpenMemory, color: 'primary' },
-        ...(onOpenImageManager ? [{ label: '图册', action: onOpenImageManager, color: 'secondary' }] : []),
-        ...(onOpenNovelDecomposition ? [{ label: '小说分解', action: onOpenNovelDecomposition, color: 'secondary' }] : []),
-    ];
+        { panel: 'map' as const, label: '地图', action: onOpenMap, color: 'primary' },
+        { panel: 'sect' as const, label: '门派', action: onOpenSect, color: 'primary' },
+        { panel: 'task' as const, label: '任务', action: onOpenTask, color: 'primary' },
+        { panel: 'agreement' as const, label: '约定', action: onOpenAgreement, color: 'primary' },
+        { panel: 'story' as const, label: '剧情', action: onOpenStory, color: 'primary' },
+        ...(enableHeroinePlan ? [{ panel: 'heroinePlan' as const, label: '规划', action: onOpenHeroinePlan, color: 'primary' }] : []),
+        { panel: 'memory' as const, label: '记忆', action: onOpenMemory, color: 'primary' },
+        ...(onOpenImageManager ? [{ panel: 'imageManager' as const, label: '图册', action: onOpenImageManager, color: 'secondary' }] : []),
+        ...(onOpenNovelDecomposition ? [{ panel: 'novelDecomposition' as const, label: '小说分解', action: onOpenNovelDecomposition, color: 'secondary' }] : []),
+    ].filter((item) => panelAllowed(item.panel));
 
     const SYSTEM_ITEMS = [
-        { label: '保存进度', action: onSave },
-        { label: '读取进度', action: onLoad },
-        { label: '江湖设置', action: onOpenSettings },
-    ];
+        { panel: 'save' as const, label: '保存进度', action: onSave },
+        { panel: 'load' as const, label: '读取进度', action: onLoad },
+        { panel: 'settings' as const, label: '江湖设置', action: onOpenSettings },
+    ].filter((item) => panelAllowed(item.panel));
 
     return (
         <div className="h-full flex flex-col p-3 border-l border-ui-accent/20 relative bg-transparent" style={areaStyle}>

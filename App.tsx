@@ -18,6 +18,8 @@ import { 小说拆分后台调度服务 } from './services/novelDecompositionSch
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { useConfirmDialog } from './hooks/useConfirmDialog';
 import { usePreloadModals } from './hooks/usePreloadModals';
+import { getWorldTemplate, isWorldTemplatePanelEnabled } from './worldTemplates';
+import type { WorldTemplatePanelId } from './worldTemplates/types';
 
 
 declare module 'react' {
@@ -210,6 +212,12 @@ const App: React.FC = () => {
         [state.开局配置]
     );
     const 启用修炼体系 = state.gameConfig?.启用修炼体系 !== false;
+    const currentTemplate = React.useMemo(() => getWorldTemplate(state.templateId), [state.templateId]);
+    const enabledPanels = currentTemplate.enabledPanels;
+    const isPanelEnabled = React.useCallback(
+        (panel: WorldTemplatePanelId) => isWorldTemplatePanelEnabled(state.templateId, panel),
+        [state.templateId]
+    );
     const 当前剧情规划 = 启用同人模式 ? state.同人剧情规划 : state.剧情规划;
     const 当前女主剧情规划 = 启用同人模式 ? state.同人女主剧情规划 : state.女主剧情规划;
 
@@ -276,15 +284,15 @@ const App: React.FC = () => {
 
     const activeMobileWindow =
         showCharacter ? '角色' :
-        state.showBattle ? '战斗' :
-        state.showEquipment ? '装备' :
+        (isPanelEnabled('battle') && state.showBattle) ? '战斗' :
+        (isPanelEnabled('equipment') && state.showEquipment) ? '装备' :
         state.showInventory ? '背包' :
         state.showSocial ? '社交' :
-        (启用修炼体系 && state.showKungfu) ? '功法' :
+        (isPanelEnabled('kungfu') && 启用修炼体系 && state.showKungfu) ? '功法' :
         state.showWorld ? '世界' :
         state.showMap ? '地图' :
-        state.showTeam ? '队伍' :
-        state.showSect ? '门派' :
+        (isPanelEnabled('team') && state.showTeam) ? '队伍' :
+        (isPanelEnabled('sect') && state.showSect) ? '门派' :
         state.showTask ? '任务' :
         state.showAgreement ? '约定' :
         state.showStory ? '剧情' :
@@ -323,17 +331,29 @@ const App: React.FC = () => {
     const openCharacter = React.useCallback(() => setShowCharacter(true), []);
     const openSettings = React.useCallback(() => setters.setShowSettings(true), [setters]);
     const openInventory = React.useCallback(() => setters.setShowInventory(true), [setters]);
-    const openEquipment = React.useCallback(() => setters.setShowEquipment(true), [setters]);
-    const openBattle = React.useCallback(() => setters.setShowBattle(true), [setters]);
-    const openTeam = React.useCallback(() => setters.setShowTeam(true), [setters]);
+    const openEquipment = React.useCallback(() => {
+        if (!isPanelEnabled('equipment')) return;
+        setters.setShowEquipment(true);
+    }, [isPanelEnabled, setters]);
+    const openBattle = React.useCallback(() => {
+        if (!isPanelEnabled('battle')) return;
+        setters.setShowBattle(true);
+    }, [isPanelEnabled, setters]);
+    const openTeam = React.useCallback(() => {
+        if (!isPanelEnabled('team')) return;
+        setters.setShowTeam(true);
+    }, [isPanelEnabled, setters]);
     const openSocial = React.useCallback(() => setters.setShowSocial(true), [setters]);
     const openKungfu = React.useCallback(() => {
-        if (!启用修炼体系) return;
+        if (!启用修炼体系 || !isPanelEnabled('kungfu')) return;
         setters.setShowKungfu(true);
-    }, [setters, 启用修炼体系]);
+    }, [isPanelEnabled, setters, 启用修炼体系]);
     const openWorld = React.useCallback(() => setters.setShowWorld(true), [setters]);
     const openMap = React.useCallback(() => setters.setShowMap(true), [setters]);
-    const openSect = React.useCallback(() => setters.setShowSect(true), [setters]);
+    const openSect = React.useCallback(() => {
+        if (!isPanelEnabled('sect')) return;
+        setters.setShowSect(true);
+    }, [isPanelEnabled, setters]);
     const openTask = React.useCallback(() => setters.setShowTask(true), [setters]);
     const openAgreement = React.useCallback(() => setters.setShowAgreement(true), [setters]);
     const openStory = React.useCallback(() => setters.setShowStory(true), [setters]);
@@ -435,9 +455,11 @@ const App: React.FC = () => {
                 setShowCharacter(true);
                 break;
             case '装备':
+                if (!isPanelEnabled('equipment')) break;
                 setters.setShowEquipment(true);
                 break;
             case '战斗':
+                if (!isPanelEnabled('battle')) break;
                 setters.setShowBattle(true);
                 break;
             case '背包':
@@ -447,7 +469,7 @@ const App: React.FC = () => {
                 setters.setShowSocial(true);
                 break;
             case '功法':
-                if (启用修炼体系) {
+                if (启用修炼体系 && isPanelEnabled('kungfu')) {
                     setters.setShowKungfu(true);
                 }
                 break;
@@ -458,9 +480,11 @@ const App: React.FC = () => {
                 setters.setShowMap(true);
                 break;
             case '队伍':
+                if (!isPanelEnabled('team')) break;
                 setters.setShowTeam(true);
                 break;
             case '门派':
+                if (!isPanelEnabled('sect')) break;
                 setters.setShowSect(true);
                 break;
             case '任务':
@@ -499,13 +523,17 @@ const App: React.FC = () => {
             default:
                 break;
         }
-    }, [activeMobileWindow, closeAllPanels, openImageManagerWithCheck, openNovelDecompositionWorkbench, setters, 启用修炼体系]);
+    }, [activeMobileWindow, closeAllPanels, isPanelEnabled, openImageManagerWithCheck, openNovelDecompositionWorkbench, setters, 启用修炼体系]);
 
     React.useEffect(() => {
-        if (!启用修炼体系 && state.showKungfu) {
+        if ((!启用修炼体系 || !isPanelEnabled('kungfu')) && state.showKungfu) {
             setters.setShowKungfu(false);
         }
-    }, [启用修炼体系, setters, state.showKungfu]);
+        if (!isPanelEnabled('equipment') && state.showEquipment) setters.setShowEquipment(false);
+        if (!isPanelEnabled('battle') && state.showBattle) setters.setShowBattle(false);
+        if (!isPanelEnabled('team') && state.showTeam) setters.setShowTeam(false);
+        if (!isPanelEnabled('sect') && state.showSect) setters.setShowSect(false);
+    }, [isPanelEnabled, 启用修炼体系, setters, state.showBattle, state.showEquipment, state.showKungfu, state.showSect, state.showTeam]);
 
 
     return (
@@ -707,6 +735,7 @@ const App: React.FC = () => {
                                 worldEvolutionUpdating={meta.worldEvolutionUpdating}
                                 enableHeroinePlan={state.gameConfig.启用女主剧情规划 === true}
                                 enableKungfu={启用修炼体系}
+                                enabledPanels={enabledPanels}
                                 onSave={openSave}
                                 onLoad={openLoad}
                                 visualConfig={state.visualConfig}
@@ -753,6 +782,7 @@ const App: React.FC = () => {
                         enableKungfu={启用修炼体系}
                         enableImageManager={true}
                         enableNovelDecomposition={true}
+                        enabledPanels={enabledPanels}
                     />
 
                     {!hideBottomTicker && (
@@ -1203,7 +1233,7 @@ const App: React.FC = () => {
                         </懒加载边界>
                     )}
 
-                    {state.showEquipment && (
+                    {isPanelEnabled('equipment') && state.showEquipment && (
                         <懒加载边界>
                             <EquipmentModal 
                                 character={state.角色} 
@@ -1212,7 +1242,7 @@ const App: React.FC = () => {
                         </懒加载边界>
                     )}
 
-                    {state.showBattle && (
+                    {isPanelEnabled('battle') && state.showBattle && (
                         <懒加载边界>
                             {isMobile ? (
                                 <MobileBattleModal
@@ -1230,7 +1260,7 @@ const App: React.FC = () => {
                         </懒加载边界>
                     )}
 
-                    {state.showTeam && (
+                    {isPanelEnabled('team') && state.showTeam && (
                         <懒加载边界>
                             {isMobile ? (
                                 <MobileTeamModal
@@ -1276,7 +1306,7 @@ const App: React.FC = () => {
                         </懒加载边界>
                     )}
 
-                    {启用修炼体系 && state.showKungfu && (
+                    {isPanelEnabled('kungfu') && 启用修炼体系 && state.showKungfu && (
                         <懒加载边界>
                             {isMobile ? (
                                 <MobileKungfuModal
@@ -1340,7 +1370,7 @@ const App: React.FC = () => {
                         </懒加载边界>
                     )}
 
-                    {state.showSect && (
+                    {isPanelEnabled('sect') && state.showSect && (
                         <懒加载边界>
                             {isMobile ? (
                                 <MobileSect

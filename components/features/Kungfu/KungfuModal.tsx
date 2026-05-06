@@ -115,7 +115,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                         onClick={() => setSelectedId(skill.ID)}
                                         className={`w-full text-left p-4 rounded-xl transition-all relative group overflow-hidden border flex flex-col gap-2 ${
                                             isSelected
-                                                ? `bg-gradient-to-br ${qStyles.bg} bg-opacity-10 border-ui-accent/40 bg-ui-elevated`
+                                                ? `bg-gradient-to-br ${qStyles.bg} bg-opacity-10 border-ui-accent/40 shadow-[0_0_15px_rgba(212,175,55,0.1)]`
                                                 : 'border-ui-accent/5 bg-black/40 hover:border-ui-accent/20 hover:bg-white/5'
                                         }`}
                                     >
@@ -394,7 +394,7 @@ const KungfuModal: React.FC<Props> = ({ skills, onClose }) => {
                                                                     <div className={`text-[10px] font-sans tracking-widest mb-1.5 ${isReached ? 'text-ui-accent' : 'text-gray-500'}`}>
                                                                         第 {stage.重数} 重境界
                                                                     </div>
-                                                                    <div className={`text-sm font-sans leading-relaxed ${isReached ? 'text-ui-text' : 'text-gray-600'}`}>
+                                                                    <div className={`text-sm font-sans leading-relaxed ${isReached ? 'text-gray-200' : 'text-gray-600'}`}>
                                                                         {stage.描述}
                                                                     </div>
                                                                 </div>

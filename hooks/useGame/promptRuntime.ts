@@ -18,6 +18,7 @@ import { 获取酒馆预设顺序 } from '../../utils/tavernPreset';
 import { 按功能开关过滤提示词内容 } from '../../utils/promptFeatureToggles';
 import { 提取响应规划文本 } from './thinkingContext';
 import { 变量命令提示词ID集合 } from '../../prompts/runtime/promptOwnership';
+import { normalizeWorldTemplateId, worldTemplateRegistry } from '../../worldTemplates';
 
 type 消息角色 = 'system' | 'user' | 'assistant';
 type 内部消息来源 = 'preset' | 'worldbook' | 'history' | 'latest_input' | 'persona';
@@ -497,9 +498,11 @@ export const 构建运行时提示词池 = (
     options?: {
         启用世界演变分流?: boolean;
         openingConfig?: OpeningConfig | null;
+        templateId?: string | null;
         强制剧情COT提示词ID?: string;
     }
 ): 运行时提示词构建结果 => {
+    const activeTemplateId = normalizeWorldTemplateId(options?.templateId);
     const selectedCotPromptId = typeof options?.强制剧情COT提示词ID === 'string' && options.强制剧情COT提示词ID.trim()
         ? options.强制剧情COT提示词ID.trim()
         : 选择剧情COT提示词ID(config, {
@@ -513,6 +516,18 @@ export const 构建运行时提示词池 = (
 
     let effectivePromptPool = promptPool.filter((item) => !COT_PROMPT_IDS.has(item.id));
     effectivePromptPool = [...effectivePromptPool, { ...selectedCotPrompt, 启用: true }];
+    // Collect prompt IDs exclusive to other templates (not the active one)
+    const otherTemplatePromptIds = new Set<string>();
+    for (const [tid, tpl] of Object.entries(worldTemplateRegistry)) {
+        if (tid !== activeTemplateId && tpl.promptIds) {
+            for (const pid of tpl.promptIds) {
+                otherTemplatePromptIds.add(pid);
+            }
+        }
+    }
+    if (otherTemplatePromptIds.size > 0) {
+        effectivePromptPool = effectivePromptPool.filter((item) => !otherTemplatePromptIds.has(item.id));
+    }
     effectivePromptPool = 替换或注入提示词(
         effectivePromptPool,
         获取提示词源(promptPool, 写作_防止说话.id, 写作_防止说话),
